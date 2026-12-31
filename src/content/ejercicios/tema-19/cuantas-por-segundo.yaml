@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- region-corta
+enunciado:
+  es: Cada paso por la región crítica dura 2 ms. ¿Cuántas veces por segundo se puede pasar como mucho,
+    entre todos los hilos?
+  en: Each pass through the critical region takes 2 ms. At most how many times per second can it be passed
+    through, among all the threads?
+casillas:
+- respuesta: 500
+pistas:
+- es: Solo hay uno dentro cada vez.
+  en: There is only one inside at a time.
+explicacion:
+  es: 1000 / 2. Ver [[region-corta]].
+  en: 1000 / 2. See [[region-corta]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- peterson
+- condiciones-de-una-solucion
+enunciado:
+  es: 'Se quita `turno` de Peterson: cada hilo pone `quiere[yo] = 1` y espera mientras `quiere[otro]`.
+    ¿Qué puede pasar?'
+  en: '`turno` is removed from Peterson: each thread sets `quiere[yo] = 1` and waits while `quiere[otro]`.
+    What may happen?'
+opciones:
+- texto:
+    es: Entran los dos a la vez
+    en: Both go in at once
+  porque:
+    es: Cada uno ve el aviso del otro.
+    en: Each sees the other's announcement.
+- texto:
+    es: Solo puede entrar el 0
+    en: Only 0 can go in
+  porque:
+    es: No hay preferencia.
+    en: There is no preference.
+- texto:
+    es: 'Nada: funciona igual'
+    en: 'Nothing: it works the same'
+  porque:
+    es: '`turno` resuelve el empate.'
+    en: '`turno` breaks the tie.'
+- texto:
+    es: Los dos esperan para siempre
+    en: Both wait forever
+  correcta: true
+  porque:
+    es: Los dos han avisado y ninguno cede.
+    en: Both have announced and neither gives way.
+pistas:
+- es: ¿Y si avisan a la vez?
+  en: What if they announce at once?
+explicacion:
+  es: Ver [[peterson]].
+  en: See [[peterson]].

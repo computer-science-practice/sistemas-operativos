@@ -1,0 +1,6 @@
+nombre: { es: "Comprobar y actuar", en: "Check and act" }
+tipo: regla
+definicion:
+  es: "Si se mira algo y se actúa después, puede haber cambiado. Hay que hacerlo de una vez."
+  en: "If something is checked and acted on later, it may have changed. It has to be done in one go."
+relacionados: [crear-sin-pisar, variable-cerrojo]

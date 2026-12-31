@@ -1,0 +1,48 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- variable-cerrojo
+enunciado:
+  es: Los hilos A y B usan una variable cerrojo, que empieza en 0. Completa su valor y cuántos hay dentro
+    después de cada paso.
+  en: Threads A and B use a lock variable, which starts at 0. Fill in its value and how many are inside
+    after each step.
+columnas:
+- es: Paso
+  en: Step
+- es: Cerrojo
+  en: Lock
+- es: Dentro
+  en: Inside
+filas:
+- - es: A lee 0
+    en: A reads 0
+  - ?0
+  - ?0
+- - es: B lee 0
+    en: B reads 0
+  - ?0
+  - ?0
+- - es: A escribe 1 y entra
+    en: A writes 1 and goes in
+  - ?1
+  - ?1
+- - es: B escribe 1 y entra
+    en: B writes 1 and goes in
+  - ?1
+  - ?2
+- - es: A sale y escribe 0
+    en: A leaves and writes 0
+  - ?0
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: B ya ha leído el 0 y no vuelve a mirar.
+  en: B has already read the 0 and does not look again.
+explicacion:
+  es: Entran los dos, y al salir A parece que no hay nadie. Ver [[variable-cerrojo]].
+  en: Both go in, and when A leaves it looks as if nobody is there. See [[variable-cerrojo]].

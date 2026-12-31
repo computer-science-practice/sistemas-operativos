@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- condicion-de-carrera
+enunciado:
+  es: ¿Qué es una condición de carrera?
+  en: What is a race condition?
+opciones:
+- texto:
+    es: El resultado depende del orden de ejecución
+    en: The result depends on the execution order
+  correcta: true
+  porque:
+    es: Y nadie controla ese orden.
+    en: And nobody controls that order.
+- texto:
+    es: Un hilo que espera para siempre
+    en: A thread that waits forever
+  porque:
+    es: Eso es otro problema.
+    en: That is another problem.
+- texto:
+    es: Dos hilos que compiten por acabar antes
+    en: Two threads competing to finish first
+  porque:
+    es: Competir no es un fallo.
+    en: Competing is not a failure.
+- texto:
+    es: Un programa que va demasiado deprisa
+    en: A program that runs too fast
+  porque:
+    es: La velocidad no es el fallo.
+    en: Speed is not the failure.
+pistas:
+- es: ¿Sale siempre lo mismo?
+  en: Is the result always the same?
+explicacion:
+  es: Ver [[condicion-de-carrera]].
+  en: See [[condicion-de-carrera]].

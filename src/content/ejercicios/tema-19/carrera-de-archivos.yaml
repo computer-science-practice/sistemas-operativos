@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comprobar-y-actuar
+enunciado:
+  es: Dos programas hacen `if [ ! -f turno ]; then touch turno; …`. ¿Por qué no sirve de cerrojo?
+  en: Two programs do `if [ ! -f turno ]; then touch turno; …`. Why is it no good as a lock?
+opciones:
+- texto:
+    es: Un archivo no se comparte
+    en: A file is not shared
+  porque:
+    es: Los dos lo ven.
+    en: Both see it.
+- texto:
+    es: '`[ -f ]` tarda demasiado'
+    en: '`[ -f ]` takes too long'
+  porque:
+    es: No es cuestión de tiempo.
+    en: It is not a matter of time.
+- texto:
+    es: '`touch` borra el archivo'
+    en: '`touch` deletes the file'
+  porque:
+    es: No lo borra.
+    en: It does not delete it.
+- texto:
+    es: Los dos pueden ver que no existe
+    en: Both may see it does not exist
+  correcta: true
+  porque:
+    es: Entre mirar y crear pasa tiempo.
+    en: Time passes between checking and creating.
+pistas:
+- es: Son dos pasos.
+  en: They are two steps.
+explicacion:
+  es: Ver [[comprobar-y-actuar]].
+  en: See [[comprobar-y-actuar]].

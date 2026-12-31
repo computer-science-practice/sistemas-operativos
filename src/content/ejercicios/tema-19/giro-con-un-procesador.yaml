@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cerrojo-de-giro
+enunciado:
+  es: ¿Por qué un cerrojo de giro es tan malo con un solo procesador?
+  en: Why is a spinlock so bad with a single processor?
+opciones:
+- texto:
+    es: Quien gira impide avanzar a quien lo tiene
+    en: The spinner stops the holder from moving on
+  correcta: true
+  porque:
+    es: No hay otro procesador donde seguir.
+    en: There is no other processor to go on.
+- texto:
+    es: Dos hilos pueden cogerlo a la vez
+    en: Two threads can take it at the same time
+  porque:
+    es: Sigue habiendo exclusión.
+    en: There is still exclusion.
+- texto:
+    es: '*Test-and-set* solo existe con varios'
+    en: Test-and-set only exists with several
+  porque:
+    es: Existe con uno.
+    en: It exists with one.
+- texto:
+    es: La memoria se llena de esperas
+    en: The memory fills up with waits
+  porque:
+    es: No gasta memoria.
+    en: It uses no memory.
+pistas:
+- es: ¿Quién lo va a soltar mientras tanto?
+  en: Who will release it meanwhile?
+explicacion:
+  es: Ver [[cerrojo-de-giro]].
+  en: See [[cerrojo-de-giro]].

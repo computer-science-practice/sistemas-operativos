@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- comprobar-y-actuar
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `x` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `x` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 2;\n\nvoid *hilo(void *arg) {\n    if (x < 3)\n        x = x + 1;\n    return NULL;\n\
+      }\n\n// Dos hilos ejecutan esta función"
+    en: "int x = 2;\n\nvoid *hilo(void *arg) {\n    if (x < 3)\n        x = x + 1;\n    return NULL;\n\
+      }\n\n// Two threads run this function"
+columnas:
+- '`x`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '1'
+  - ?0
+- - '2'
+  - ?0
+- - '3'
+  - ?1
+- - '4'
+  - ?1
+- - '5'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: El límite es 3. ¿Se puede pasar?
+  en: The limit is 3. Can it be exceeded?
+explicacion:
+  es: Si los dos comprueban con 2 y suman uno tras otro, 4. Ver [[comprobar-y-actuar]].
+  en: If both check with 2 and add one after the other, 4. See [[comprobar-y-actuar]].

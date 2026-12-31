@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sumar-no-es-un-paso
+enunciado:
+  es: ¿Cuántos pasos hace el procesador, como poco, para `oyentes++` con una variable normal en la memoria?
+  en: At least how many steps does the processor take for `oyentes++` with an ordinary variable in memory?
+respuestas:
+  es:
+  - 3 | tres
+  en:
+  - 3 | three
+pistas:
+- es: Leer, sumar…
+  en: Read, add…
+explicacion:
+  es: Ver [[sumar-no-es-un-paso]].
+  en: See [[sumar-no-es-un-paso]].

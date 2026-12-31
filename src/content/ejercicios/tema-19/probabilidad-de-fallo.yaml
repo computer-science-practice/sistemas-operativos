@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- falla-de-vez-en-cuando
+enunciado:
+  es: Un programa con una carrera falla 1 de cada 200 veces. Se ejecuta 1000 veces al día. ¿Cuántos fallos
+    se esperan de media al día?
+  en: A program with a race fails 1 in 200 times. It runs 1000 times a day. How many failures are expected
+    per day on average?
+casillas:
+- respuesta: 5
+pistas:
+- es: Divide.
+  en: Divide.
+explicacion:
+  es: 1000 / 200. Ver [[falla-de-vez-en-cuando]].
+  en: 1000 / 200. See [[falla-de-vez-en-cuando]].

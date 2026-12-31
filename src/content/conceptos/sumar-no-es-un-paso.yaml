@@ -1,0 +1,6 @@
+nombre: { es: "x++ son tres pasos", en: "x++ is three steps" }
+tipo: regla
+definicion:
+  es: "Leer, sumar y escribir. Otro hilo puede entrar en medio."
+  en: "Read, add and write. Another thread can come in between."
+relacionados: [suma-perdida, operacion-atomica]

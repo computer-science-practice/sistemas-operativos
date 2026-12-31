@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- region-corta
+- exclusion-mutua
+enunciado:
+  es: Se mete **todo** el trabajo de cada hilo dentro de la región crítica. ¿Qué pasa?
+  en: '**All** of each thread''s work is put inside the critical region. What happens?'
+opciones:
+- texto:
+    es: Va más deprisa, porque entra menos veces
+    en: It runs faster, as it enters fewer times
+  porque:
+    es: Los demás esperan todo el rato.
+    en: The others wait all the time.
+- texto:
+    es: 'Es incorrecto: se pierden sumas de vez en cuando'
+    en: 'It is wrong: additions are lost now and then'
+  porque:
+    es: Hay exclusión mutua.
+    en: There is mutual exclusion.
+- texto:
+    es: Es correcto, pero va como con un solo hilo
+    en: It is right, but runs like a single thread
+  correcta: true
+  porque:
+    es: Solo trabaja uno a la vez.
+    en: Only one works at a time.
+- texto:
+    es: Los hilos se quedan parados para siempre
+    en: The threads get stuck forever
+  porque:
+    es: Van pasando uno a uno.
+    en: They go through one by one.
+pistas:
+- es: ¿Cuántos trabajan a la vez?
+  en: How many work at once?
+explicacion:
+  es: Ver [[region-corta]].
+  en: See [[region-corta]].

@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- operacion-atomica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 7 12 17
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\nint main(void) {\n    atomic_int x = 7;\n    int a = atomic_fetch_add(&x,\
+      \ 5);\n    int b = atomic_fetch_add(&x, 5);\n    printf(\"%d %d %d\\n\", a, b, x);\n    return 0;\n\
+      }"
+    en: "#include <stdatomic.h>\n\nint main(void) {\n    atomic_int x = 7;\n    int a = atomic_fetch_add(&x,\
+      \ 5);\n    int b = atomic_fetch_add(&x, 5);\n    printf(\"%d %d %d\\n\", a, b, x);\n    return 0;\n\
+      }"
+pistas:
+- es: '`atomic_fetch_add` devuelve el valor que había antes.'
+  en: '`atomic_fetch_add` returns the value there was before.'
+explicacion:
+  es: 7, 12 y al final 17. Ver [[operacion-atomica]].
+  en: 7, 12 and in the end 17. See [[operacion-atomica]].

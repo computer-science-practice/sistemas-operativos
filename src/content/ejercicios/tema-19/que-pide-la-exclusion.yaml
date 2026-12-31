@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- exclusion-mutua
+enunciado:
+  es: ¿Qué garantiza la exclusión mutua?
+  en: What does mutual exclusion guarantee?
+opciones:
+- texto:
+    es: Que solo hay uno en la región
+    en: That only one is in the region
+  correcta: true
+  porque:
+    es: Los demás esperan.
+    en: The others wait.
+- texto:
+    es: Que hay un solo procesador
+    en: That there is only one processor
+  porque:
+    es: Puede haber varios.
+    en: There may be several.
+- texto:
+    es: Que entran por orden de llegada
+    en: That they enter in order of arrival
+  porque:
+    es: No dice nada del orden.
+    en: It says nothing about order.
+- texto:
+    es: Que todos tardan lo mismo
+    en: That they all take the same time
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: '"Mutua": cada uno excluye a los demás.'
+  en: '"Mutual": each one excludes the others.'
+explicacion:
+  es: Ver [[exclusion-mutua]].
+  en: See [[exclusion-mutua]].

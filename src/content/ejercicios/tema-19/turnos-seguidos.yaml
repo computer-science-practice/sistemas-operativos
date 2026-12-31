@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- turnos-estrictos
+enunciado:
+  es: Con turnos estrictos empieza el hilo 0. El hilo 1 entra 3 veces y termina el programa. ¿Cuántas
+    veces puede entrar el hilo 0 como mucho?
+  en: With strict turns thread 0 starts. Thread 1 enters 3 times and ends. At most how many times can
+    thread 0 enter?
+casillas:
+- respuesta: 4
+pistas:
+- es: Van 0, 1, 0, 1…
+  en: They go 0, 1, 0, 1…
+explicacion:
+  es: 0 1 0 1 0 1 0, y el 0 ya no puede volver a entrar. Ver [[turnos-estrictos]].
+  en: 0 1 0 1 0 1 0, and 0 can no longer enter again. See [[turnos-estrictos]].

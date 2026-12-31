@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- test-and-set
+enunciado:
+  es: ¿Qué hace *test-and-set*?
+  en: What does test-and-set do?
+opciones:
+- texto:
+    es: Suma 1 al valor y duerme el hilo que la usa
+    en: Adds 1 to the value and puts the thread to sleep
+  porque:
+    es: No duerme a nadie.
+    en: It puts nobody to sleep.
+- texto:
+    es: Mira si vale 1 y, si no, espera a que cambie
+    en: Checks whether it is 1 and, if not, waits for it
+  porque:
+    es: 'No espera: solo da el valor.'
+    en: 'It does not wait: it only gives the value.'
+- texto:
+    es: Lee el valor viejo y pone un 1, de una vez
+    en: Reads the old value and sets a 1, in one go
+  correcta: true
+  porque:
+    es: Nadie entra en medio.
+    en: Nobody comes in between.
+- texto:
+    es: Desactiva las interrupciones un momento
+    en: Turns interrupts off for a moment
+  porque:
+    es: Eso lo hace el núcleo.
+    en: The kernel does that.
+pistas:
+- es: '*Test*, probar; *set*, poner.'
+  en: '"Test" and "set".'
+explicacion:
+  es: Ver [[test-and-set]].
+  en: See [[test-and-set]].

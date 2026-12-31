@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quitar-las-interrupciones
+enunciado:
+  es: ¿Por qué un programa normal no puede desactivar las interrupciones?
+  en: Why can an ordinary program not turn interrupts off?
+opciones:
+- texto:
+    es: Podría quedarse el procesador
+    en: It could keep the processor
+  correcta: true
+  porque:
+    es: Es una instrucción privilegiada.
+    en: It is a privileged instruction.
+- texto:
+    es: Tardaría demasiado
+    en: It would take too long
+  porque:
+    es: Es muy rápida.
+    en: It is very fast.
+- texto:
+    es: Las interrupciones son del disco
+    en: Interrupts belong to the disk
+  porque:
+    es: También las hay del reloj.
+    en: There are clock ones too.
+- texto:
+    es: Solo existe en C
+    en: It only exists in C
+  porque:
+    es: Es del procesador.
+    en: It is the processor's.
+pistas:
+- es: ¿Quién quita el procesador cuando acaba el turno?
+  en: Who takes the processor away when the turn ends?
+explicacion:
+  es: Ver [[quitar-las-interrupciones]].
+  en: See [[quitar-las-interrupciones]].

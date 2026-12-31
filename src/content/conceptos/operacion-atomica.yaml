@@ -1,0 +1,6 @@
+nombre: { es: "Operación atómica", en: "Atomic operation" }
+tipo: definicion
+definicion:
+  es: "Se hace entera, sin que nadie la vea a medias. En C, con `atomic_int`."
+  en: "It is done whole, with nobody seeing it half done. In C, with `atomic_int`."
+relacionados: [sumar-no-es-un-paso, test-and-set]

@@ -1,0 +1,6 @@
+nombre: { es: "Test-and-set", en: "Test-and-set" }
+tipo: definicion
+definicion:
+  es: "Instrucción que lee el valor viejo y pone un 1, de una vez."
+  en: "Instruction that reads the old value and sets a 1, in one go."
+relacionados: [cerrojo-de-giro, variable-cerrojo]

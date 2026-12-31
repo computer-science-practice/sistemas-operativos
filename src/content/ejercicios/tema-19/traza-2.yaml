@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- suma-perdida
+- sumar-no-es-un-paso
+enunciado:
+  es: '`x` empieza en 3. Los hilos se mezclan en este orden. Completa lo que tiene en la mano el hilo
+    que actúa y lo que vale `x` después de cada paso.'
+  en: '`x` starts at 3. The threads mix in this order. Fill in what the acting thread holds and what `x`
+    is after each step.'
+columnas:
+- es: Paso
+  en: Step
+- es: Qué pasa
+  en: What happens
+- es: En la mano
+  en: Held
+- '`x`'
+filas:
+- - '1'
+  - es: A lee
+    en: A reads
+  - ?3
+  - ?3
+- - '2'
+  - es: A hace +1 y escribe
+    en: A does +1 and writes
+  - ?4
+  - ?4
+- - '3'
+  - es: B lee
+    en: B reads
+  - ?4
+  - ?4
+- - '4'
+  - es: B hace +1 y escribe
+    en: B does +1 and writes
+  - ?5
+  - ?5
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '"Escribe" usa lo que leyó él, no lo que haya ahora.'
+  en: '"Writes" uses what it read itself, not what is there now.'
+explicacion:
+  es: Sin mezclarse, no se pierde nada. Ver [[suma-perdida]].
+  en: Without mixing, nothing is lost. See [[suma-perdida]].

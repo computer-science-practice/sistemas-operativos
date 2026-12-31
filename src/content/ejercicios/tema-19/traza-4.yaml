@@ -1,0 +1,81 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- suma-perdida
+- probar-los-ordenes
+enunciado:
+  es: '`x` empieza en 0. Los hilos se mezclan en este orden. Completa lo que tiene en la mano el hilo
+    que actúa y lo que vale `x` después de cada paso.'
+  en: '`x` starts at 0. The threads mix in this order. Fill in what the acting thread holds and what `x`
+    is after each step.'
+columnas:
+- es: Paso
+  en: Step
+- es: Qué pasa
+  en: What happens
+- es: En la mano
+  en: Held
+- '`x`'
+filas:
+- - '1'
+  - es: A lee
+    en: A reads
+  - ?0
+  - ?0
+- - '2'
+  - es: B lee
+    en: B reads
+  - ?0
+  - ?0
+- - '3'
+  - es: B hace +1 y escribe
+    en: B does +1 and writes
+  - ?1
+  - ?1
+- - '4'
+  - es: B lee
+    en: B reads
+  - ?1
+  - ?1
+- - '5'
+  - es: B hace +1 y escribe
+    en: B does +1 and writes
+  - ?2
+  - ?2
+- - '6'
+  - es: A hace +1 y escribe
+    en: A does +1 and writes
+  - ?1
+  - ?1
+- - '7'
+  - es: B lee
+    en: B reads
+  - ?1
+  - ?1
+- - '8'
+  - es: A lee
+    en: A reads
+  - ?1
+  - ?1
+- - '9'
+  - es: A hace +1 y escribe
+    en: A does +1 and writes
+  - ?2
+  - ?2
+- - '10'
+  - es: B hace +1 y escribe
+    en: B does +1 and writes
+  - ?2
+  - ?2
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '"Escribe" usa lo que leyó él, no lo que haya ahora.'
+  en: '"Writes" uses what it read itself, not what is there now.'
+explicacion:
+  es: Se hacen 5 sumas y queda 2. Ver [[suma-perdida]].
+  en: 5 additions are made and 2 is left. See [[suma-perdida]].

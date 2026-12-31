@@ -1,0 +1,6 @@
+nombre: { es: "Turnos estrictos", en: "Strict turns" }
+tipo: regla
+definicion:
+  es: "Uno y uno: hay exclusión, pero quien no quiere entrar frena al otro."
+  en: "One and one: there is exclusion, but whoever does not want to enter holds up the other."
+relacionados: [condiciones-de-una-solucion, peterson]

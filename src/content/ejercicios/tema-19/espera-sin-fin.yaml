@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- condiciones-de-una-solucion
+enunciado:
+  es: Un cerrojo deja entrar siempre al último que llega. ¿Qué condición no cumple?
+  en: A lock always lets in the last one to arrive. Which condition does it not meet?
+opciones:
+- texto:
+    es: Progreso
+    en: Progress
+  porque:
+    es: Siempre entra alguien.
+    en: Someone always gets in.
+- texto:
+    es: Exclusión mutua
+    en: Mutual exclusion
+  porque:
+    es: Entra uno solo.
+    en: Only one gets in.
+- texto:
+    es: No suponer velocidades
+    en: No assumptions about speed
+  porque:
+    es: No supone nada.
+    en: It assumes nothing.
+- texto:
+    es: Espera limitada
+    en: Bounded waiting
+  correcta: true
+  porque:
+    es: El primero puede no entrar nunca.
+    en: The first may never get in.
+pistas:
+- es: ¿Qué le pasa a quien llegó primero si no paran de llegar?
+  en: What happens to the first to arrive if others keep coming?
+explicacion:
+  es: Ver [[condiciones-de-una-solucion]].
+  en: See [[condiciones-de-una-solucion]].

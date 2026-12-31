@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-segura-con-hilos
+enunciado:
+  es: Varios hilos separan palabras a la vez. ¿Qué va en el hueco?
+  en: Several threads split words at once. What goes in the gap?
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    char *t = arg, *sitio;\n    char *p = ____;\n    printf(\"%s\\n\",\
+      \ p);\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    char *t = arg, *sitio;\n    char *p = ____;\n    printf(\"%s\\n\",\
+      \ p);\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`strtok(t, " ")`'
+    en: '`strtok(t, " ")`'
+  porque:
+    es: Guarda el sitio en una variable común.
+    en: It keeps the place in a shared variable.
+- texto:
+    es: '`strtok(NULL, " ")`'
+    en: '`strtok(NULL, " ")`'
+  porque:
+    es: Sigue con el texto de otro.
+    en: It goes on with someone else's text.
+- texto:
+    es: '`strtok(strdup(t), " ")`'
+    en: '`strtok(strdup(t), " ")`'
+  porque:
+    es: Copia el texto, pero el sitio sigue siendo común.
+    en: It copies the text, but the place is still shared.
+- texto:
+    es: '`strtok_r(t, " ", &sitio)`'
+    en: '`strtok_r(t, " ", &sitio)`'
+  correcta: true
+  porque:
+    es: Cada hilo guarda su sitio.
+    en: Each thread keeps its own place.
+pistas:
+- es: La versión que recibe dónde apuntar.
+  en: The version that is told where to note things.
+explicacion:
+  es: Ver [[funcion-segura-con-hilos]].
+  en: See [[funcion-segura-con-hilos]].

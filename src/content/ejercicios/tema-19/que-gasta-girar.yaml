@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrojo-de-giro
+enunciado:
+  es: ¿Qué hace un hilo que espera en un cerrojo de giro?
+  en: What does a thread waiting at a spinlock do?
+opciones:
+- texto:
+    es: Termina y vuelve a empezar
+    en: It ends and starts again
+  porque:
+    es: Sigue en marcha.
+    en: It keeps running.
+- texto:
+    es: Gasta procesador dando vueltas
+    en: It uses up processor going round
+  correcta: true
+  porque:
+    es: Es espera activa.
+    en: It is busy waiting.
+- texto:
+    es: Duerme hasta que lo despiertan
+    en: It sleeps until woken
+  porque:
+    es: Eso es lo contrario.
+    en: That is the opposite.
+- texto:
+    es: Entra aunque haya otro
+    en: It goes in even if there is another
+  porque:
+    es: Entonces no serviría.
+    en: Then it would be useless.
+pistas:
+- es: '"Girar".'
+  en: '"Spin".'
+explicacion:
+  es: Ver [[cerrojo-de-giro]].
+  en: See [[cerrojo-de-giro]].

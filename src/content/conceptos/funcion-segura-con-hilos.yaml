@@ -1,0 +1,7 @@
+nombre: { es: "Segura con hilos", en: "Thread-safe" }
+tipo: definicion
+definicion:
+  es: "Función que varios hilos pueden usar a la vez sin fallos."
+  en: "Function that several threads can use at once without failures."
+alias: { es: ["thread-safe"], en: ["thread-safe"] }
+relacionados: [condicion-de-carrera]

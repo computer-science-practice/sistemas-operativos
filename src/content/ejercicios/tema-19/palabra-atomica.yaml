@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- operacion-atomica
+enunciado:
+  es: ¿Cómo se llama una operación que nadie puede ver a medias?
+  en: What is an operation that nobody can see half done called?
+respuestas:
+  es:
+  - atómica | atomica | operación atómica | operacion atomica
+  en:
+  - atomic | atomic operation
+pistas:
+- es: Que no se puede dividir.
+  en: That cannot be divided.
+explicacion:
+  es: Ver [[operacion-atomica]].
+  en: See [[operacion-atomica]].

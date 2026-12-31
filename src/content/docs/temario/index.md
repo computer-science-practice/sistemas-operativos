@@ -43,7 +43,7 @@ Explicación completa de cada tema de la asignatura.
 
 ## Coordinar procesos
 
-19. Condiciones de carrera y exclusión mutua
+19. [Condiciones de carrera y exclusión mutua](tema-19/)
 20. Semáforos
 21. Mutex, variables de condición y problemas clásicos
 22. Interbloqueos

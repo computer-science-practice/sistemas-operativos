@@ -67,7 +67,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Coordinar procesos
 
-19. Condiciones de carrera y exclusión mutua
+19. [Condiciones de carrera y exclusión mutua](temario/tema-19/) · [resumen](resumen/tema-19/) · [ejercicios](ejercicios/tema-19/) · [examen](ejercicios/tema-19/examen/)
 20. Semáforos
 21. Mutex, variables de condición y problemas clásicos
 22. Interbloqueos

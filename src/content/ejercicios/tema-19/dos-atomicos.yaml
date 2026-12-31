@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- operacion-atomica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '200'
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\natomic_int x = 0;\n\nvoid *f(void *arg) {\n    int k = *(int *) arg;\n\
+      \    for (int i = 0; i < 100; i++)\n        x += k;\n    return NULL;\n}\n\nint main(void) {\n \
+      \   pthread_t a, b;\n    int p = 3, q = -1;\n    pthread_create(&a, NULL, f, &p);\n    pthread_create(&b,\
+      \ NULL, f, &q);\n    pthread_join(a, NULL);\n    pthread_join(b, NULL);\n    printf(\"%d\\n\", x);\n\
+      \    return 0;\n}"
+    en: "#include <stdatomic.h>\n\natomic_int x = 0;\n\nvoid *f(void *arg) {\n    int k = *(int *) arg;\n\
+      \    for (int i = 0; i < 100; i++)\n        x += k;\n    return NULL;\n}\n\nint main(void) {\n \
+      \   pthread_t a, b;\n    int p = 3, q = -1;\n    pthread_create(&a, NULL, f, &p);\n    pthread_create(&b,\
+      \ NULL, f, &q);\n    pthread_join(a, NULL);\n    pthread_join(b, NULL);\n    printf(\"%d\\n\", x);\n\
+      \    return 0;\n}"
+pistas:
+- es: '`+=` sobre un `atomic_int` es una sola operación.'
+  en: '`+=` on an `atomic_int` is a single operation.'
+explicacion:
+  es: 300 − 100. Ver [[operacion-atomica]].
+  en: 300 − 100. See [[operacion-atomica]].

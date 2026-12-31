@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- suma-perdida
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. ¿Cuál
+    es el valor más pequeño y el más grande que puede tener `x` al acabar todos?
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. What are the smallest
+    and the largest value `x` can have when they have all ended?
+casillas:
+- nombre:
+    es: Más pequeño
+    en: Smallest
+  respuesta: 0
+- nombre:
+    es: Más grande
+    en: Largest
+  respuesta: 2
+figura:
+  codigo:
+    es: "int x = 3;\n\nvoid *hilo(void *arg) {\n    x = x - 1;\n    return NULL;\n}\n\n// 3 hilos ejecutan\
+      \ esta función"
+    en: "int x = 3;\n\nvoid *hilo(void *arg) {\n    x = x - 1;\n    return NULL;\n}\n\n// 3 threads run\
+      \ this function"
+pistas:
+- es: El más grande sale cuando se pierden dos.
+  en: The largest comes out when two are lost.
+explicacion:
+  es: Entre 0 y 2. Ver [[suma-perdida]].
+  en: Between 0 and 2. See [[suma-perdida]].

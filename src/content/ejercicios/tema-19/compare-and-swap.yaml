@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- operacion-atomica
+- test-and-set
+enunciado:
+  es: '`atomic_compare_exchange_strong(&x, &e, n)` pone `n` en `x` solo si vale `e`. Si no, copia en `e`
+    lo que hay. Devuelve si lo ha cambiado. ¿Qué escribe?'
+  en: '`atomic_compare_exchange_strong(&x, &e, n)` puts `n` in `x` only if it equals `e`. If not, it copies
+    what is there into `e`. It returns whether it changed it. What does it write?'
+salida: '0
+
+  5
+
+  1
+
+  9'
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\nint main(void) {\n    atomic_int x = 5;\n    int e = 4;\n    printf(\"\
+      %d\\n\", atomic_compare_exchange_strong(&x, &e, 9));\n    printf(\"%d\\n\", e);\n    printf(\"%d\\\
+      n\", atomic_compare_exchange_strong(&x, &e, 9));\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "#include <stdatomic.h>\n\nint main(void) {\n    atomic_int x = 5;\n    int e = 4;\n    printf(\"\
+      %d\\n\", atomic_compare_exchange_strong(&x, &e, 9));\n    printf(\"%d\\n\", e);\n    printf(\"%d\\\
+      n\", atomic_compare_exchange_strong(&x, &e, 9));\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: La primera vez no coincide.
+  en: The first time it does not match.
+explicacion:
+  es: Falla y deja un 5 en `e`; la segunda vez coincide. Ver [[operacion-atomica]].
+  en: It fails and leaves a 5 in `e`; the second time it matches. See [[operacion-atomica]].

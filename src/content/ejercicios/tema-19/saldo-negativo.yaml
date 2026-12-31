@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- comprobar-y-actuar
+enunciado:
+  es: '`if (saldo >= 50) saldo = saldo - 50;` lo ejecutan dos hilos con `saldo` = 60. ¿Cuál es el peor
+    resultado?'
+  en: Two threads run `if (saldo >= 50) saldo = saldo - 50;` with `saldo` = 60. What is the worst result?
+opciones:
+- texto:
+    es: −40
+    en: −40
+  correcta: true
+  porque:
+    es: Los dos comprueban antes de que reste ninguno.
+    en: Both check before either subtracts.
+- texto:
+    es: −50
+    en: −50
+  porque:
+    es: 60 − 50 − 50 no es −50.
+    en: 60 − 50 − 50 is not −50.
+- texto:
+    es: '60'
+    en: '60'
+  porque:
+    es: Alguno resta.
+    en: One of them subtracts.
+- texto:
+    es: '10'
+    en: '10'
+  porque:
+    es: Ese es el correcto.
+    en: That is the right one.
+pistas:
+- es: Los dos pueden ver el 60.
+  en: Both may see the 60.
+explicacion:
+  es: Ver [[comprobar-y-actuar]].
+  en: See [[comprobar-y-actuar]].

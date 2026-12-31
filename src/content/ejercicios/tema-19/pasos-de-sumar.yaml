@@ -1,0 +1,20 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- sumar-no-es-un-paso
+enunciado:
+  es: Ordena lo que hace el procesador con `oyentes++`.
+  en: Put in order what the processor does with `oyentes++`.
+pasos:
+- es: Leer `oyentes` de la memoria
+  en: Read `oyentes` from memory
+- es: Sumar 1 en un registro
+  en: Add 1 in a register
+- es: Escribir el resultado en la memoria
+  en: Write the result to memory
+pistas:
+- es: La suma se hace en el procesador.
+  en: The addition is done in the processor.
+explicacion:
+  es: Ver [[sumar-no-es-un-paso]].
+  en: See [[sumar-no-es-un-paso]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reordenar
+- peterson
+enunciado:
+  es: Peterson está demostrado, pero con variables `int` normales a veces falla. ¿Por qué?
+  en: Peterson is proven, but with ordinary `int` variables it sometimes fails. Why?
+opciones:
+- texto:
+    es: El planificador puede parar un hilo en cualquier sitio
+    en: The scheduler may stop a thread anywhere
+  porque:
+    es: Eso ya se tiene en cuenta.
+    en: That is already taken into account.
+- texto:
+    es: Las lecturas y escrituras pueden cambiar de orden
+    en: Reads and writes may change order
+  correcta: true
+  porque:
+    es: La demostración supone que no cambian.
+    en: The proof assumes they do not.
+- texto:
+    es: Los turnos de los hilos no duran siempre lo mismo
+    en: The threads' turns do not always last the same
+  porque:
+    es: No importa la velocidad.
+    en: Speed does not matter.
+- texto:
+    es: La demostración solo vale con un único procesador
+    en: The proof only holds with a single processor
+  porque:
+    es: Vale con varios, si no se reordena.
+    en: It holds with several, if nothing is reordered.
+pistas:
+- es: ¿Qué se da por hecho sobre la memoria?
+  en: What is taken for granted about memory?
+explicacion:
+  es: Ver [[reordenar]].
+  en: See [[reordenar]].

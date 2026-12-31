@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- operacion-atomica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '10000'
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\natomic_int x = 0;\n\nvoid *f(void *arg) {\n    for (int i = 0; i <\
+      \ 5000; i++)\n        atomic_fetch_add(&x, 1);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ a, b;\n    pthread_create(&a, NULL, f, NULL);\n    pthread_create(&b, NULL, f, NULL);\n    pthread_join(a,\
+      \ NULL);\n    pthread_join(b, NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "#include <stdatomic.h>\n\natomic_int x = 0;\n\nvoid *f(void *arg) {\n    for (int i = 0; i <\
+      \ 5000; i++)\n        atomic_fetch_add(&x, 1);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ a, b;\n    pthread_create(&a, NULL, f, NULL);\n    pthread_create(&b, NULL, f, NULL);\n    pthread_join(a,\
+      \ NULL);\n    pthread_join(b, NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: No se pierde ninguna suma.
+  en: No addition is lost.
+explicacion:
+  es: 2 · 5000. Ver [[operacion-atomica]].
+  en: 2 · 5000. See [[operacion-atomica]].

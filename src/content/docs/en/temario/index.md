@@ -43,7 +43,7 @@ A full explanation of each topic in the subject.
 
 ## Coordinating processes
 
-19. Race conditions and mutual exclusion
+19. [Race conditions and mutual exclusion](tema-19/)
 20. Semaphores
 21. Mutexes, condition variables and classic problems
 22. Deadlocks

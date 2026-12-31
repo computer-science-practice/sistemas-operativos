@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- peterson
+enunciado:
+  es: Dos hilos llegan a la vez a la solución de Peterson. Completa las variables tras cada paso.
+  en: Two threads arrive at once at Peterson's solution. Fill in the variables after each step.
+columnas:
+- es: Paso
+  en: Step
+- '`quiere[0]`'
+- '`quiere[1]`'
+- '`turno`'
+filas:
+- - es: El 0 avisa
+    en: 0 announces
+  - ?1
+  - '0'
+  - '0'
+- - es: El 1 avisa
+    en: 1 announces
+  - ?1
+  - ?1
+  - '0'
+- - es: El 1 cede el turno
+    en: 1 gives the turn away
+  - ?1
+  - ?1
+  - ?0
+- - es: El 0 cede el turno
+    en: 0 gives the turn away
+  - ?1
+  - ?1
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Ceder es poner el número del **otro**.
+  en: Giving it away is setting the **other**'s number.
+explicacion:
+  es: 'El 0 espera: el 1 quiere y le toca. Entra el 1. Ver [[peterson]].'
+  en: '0 waits: 1 wants to and it is its turn. 1 goes in. See [[peterson]].'

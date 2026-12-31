@@ -1,0 +1,6 @@
+nombre: { es: "La región, corta", en: "Keep the region short" }
+tipo: regla
+definicion:
+  es: "Mientras uno está dentro, los demás esperan: dentro, solo lo que toca el dato."
+  en: "While one is inside, the others wait: inside, only what touches the data."
+relacionados: [region-critica]

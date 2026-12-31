@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- suma-perdida
+- probar-los-ordenes
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 3, ¿puede valer `x` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 3 have
+    ended, can `x` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 0;\n\nvoid *hilo(void *arg) {\n    x++;\n    return NULL;\n}\n\n// 3 hilos ejecutan esta\
+      \ función"
+    en: "int x = 0;\n\nvoid *hilo(void *arg) {\n    x++;\n    return NULL;\n}\n\n// 3 threads run this\
+      \ function"
+columnas:
+- '`x`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '0'
+  - ?0
+- - '1'
+  - ?1
+- - '2'
+  - ?1
+- - '3'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: En el peor caso, los tres leen lo mismo.
+  en: At worst, all three read the same.
+explicacion:
+  es: De 1, si los tres leen 0, a 3. Ver [[suma-perdida]].
+  en: From 1, if all three read 0, to 3. See [[suma-perdida]].

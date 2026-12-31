@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cerrojo-de-giro
+enunciado:
+  es: Hay **un** procesador, con turnos de 10 ms. A tiene un cerrojo de giro y le faltan 1 ms para soltarlo
+    cuando se acaba su turno. Pasa B, que lo quiere, y no hay nadie más. ¿Cuántos ms tarda A en soltarlo
+    desde ese momento, sin contar los cambios?
+  en: There is **one** processor, with 10 ms turns. A holds a spinlock and is 1 ms away from releasing
+    it when its turn ends. B comes in, wants it, and there is nobody else. How many ms does A take to
+    release it from that moment, not counting the switches?
+casillas:
+- respuesta: 11
+pistas:
+- es: B gasta su turno entero girando.
+  en: B spends its whole turn spinning.
+explicacion:
+  es: 10 + 1. Ver [[cerrojo-de-giro]].
+  en: 10 + 1. See [[cerrojo-de-giro]].

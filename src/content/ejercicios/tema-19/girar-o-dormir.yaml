@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cerrojo-de-giro
+- dormir-en-lugar-de-girar
+enunciado:
+  es: Un cambio de contexto cuesta 3 µs, y dormir y despertar son dos. La espera dura 2 µs. ¿Cuántos µs
+    de procesador se gastan de cada forma?
+  en: A context switch costs 3 µs, and sleeping and waking are two. The wait lasts 2 µs. How many µs of
+    processor are spent each way?
+casillas:
+- nombre:
+    es: Girando
+    en: Spinning
+  respuesta: 2
+- nombre:
+    es: Durmiendo
+    en: Sleeping
+  respuesta: 6
+pistas:
+- es: Girando se gasta lo que dure la espera.
+  en: Spinning spends as long as the wait lasts.
+explicacion:
+  es: Aquí conviene girar. Ver [[cerrojo-de-giro]].
+  en: Here spinning is better. See [[cerrojo-de-giro]].

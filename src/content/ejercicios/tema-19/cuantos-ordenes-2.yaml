@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- probar-los-ordenes
+enunciado:
+  es: Dos hilos hacen 2 y 1 pasos. ¿En cuántos órdenes se pueden mezclar?
+  en: Two threads take 2 and 1 steps. In how many orders can they be mixed?
+casillas:
+- respuesta: 3
+pistas:
+- es: Dentro de cada hilo el orden no cambia.
+  en: Inside each thread the order does not change.
+explicacion:
+  es: 3! / (2! · 1!). Ver [[probar-los-ordenes]].
+  en: 3! / (2! · 1!). See [[probar-los-ordenes]].

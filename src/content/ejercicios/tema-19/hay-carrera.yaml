@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- condicion-de-carrera
+enunciado:
+  es: Dos hilos usan `x` a la vez. ¿Hay carrera? Escribe 1 si la hay y 0 si no.
+  en: Two threads use `x` at once. Is there a race? Write 1 if so and 0 if not.
+columnas:
+- es: Hilo 1
+  en: Thread 1
+- es: Hilo 2
+  en: Thread 2
+- es: ¿Carrera?
+  en: Race?
+filas:
+- - es: Lee `x`
+    en: Reads `x`
+  - es: Lee `x`
+    en: Reads `x`
+  - ?0
+- - es: Escribe `x`
+    en: Writes `x`
+  - es: Lee `x`
+    en: Reads `x`
+  - ?1
+- - es: Escribe `x`
+    en: Writes `x`
+  - es: Escribe `x`
+    en: Writes `x`
+  - ?1
+casillas:
+- texto
+- texto
+- bit
+titulos: true
+pistas:
+- es: Hace falta que alguno escriba.
+  en: At least one has to write.
+explicacion:
+  es: Ver [[condicion-de-carrera]].
+  en: See [[condicion-de-carrera]].

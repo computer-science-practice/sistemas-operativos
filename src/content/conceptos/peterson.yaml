@@ -1,0 +1,6 @@
+nombre: { es: "Solución de Peterson", en: "Peterson's solution" }
+tipo: metodo
+definicion:
+  es: "Avisar de que se quiere entrar, ceder el turno y esperar si el otro quiere y le toca."
+  en: "Announce that you want to enter, give the turn away and wait if the other wants to and it is their turn."
+relacionados: [turnos-estrictos, reordenar]

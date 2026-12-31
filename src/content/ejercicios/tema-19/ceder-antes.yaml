@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- peterson
+enunciado:
+  es: 'Se cambia el orden en Peterson: primero `turno = otro` y después `quiere[yo] = 1`. ¿Sigue valiendo?'
+  en: 'The order in Peterson is changed: first `turno = otro` and then `quiere[yo] = 1`. Does it still
+    work?'
+opciones:
+- texto:
+    es: Sí, si `turno` empieza en 0
+    en: Yes, if `turno` starts at 0
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: 'No: pueden esperar los dos'
+    en: 'No: both may wait'
+  porque:
+    es: '`turno` siempre deja pasar a uno.'
+    en: '`turno` always lets one through.'
+- texto:
+    es: 'No: pueden entrar los dos'
+    en: 'No: both may get in'
+  correcta: true
+  porque:
+    es: Uno entra antes de que el otro avise.
+    en: One goes in before the other announces.
+- texto:
+    es: 'Sí: son las mismas órdenes'
+    en: 'Yes: they are the same statements'
+  porque:
+    es: El orden importa.
+    en: The order matters.
+pistas:
+- es: 'Prueba: el 0 cede, el 1 cede, avisa y entra…'
+  en: 'Try: 0 gives way, 1 gives way, announces and goes in…'
+explicacion:
+  es: Ver [[peterson]].
+  en: See [[peterson]].

@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- region-critica
+enunciado:
+  es: ¿Cómo se llama el trozo de código que usa un dato compartido?
+  en: What is the piece of code that uses shared data called?
+respuestas:
+  es:
+  - región crítica | la región crítica | sección crítica | la sección crítica | region critica | seccion
+    critica
+  en:
+  - critical region | the critical region | critical section | the critical section
+pistas:
+- es: Dos palabras.
+  en: Two words.
+explicacion:
+  es: Ver [[region-critica]].
+  en: See [[region-critica]].

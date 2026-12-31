@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- condicion-de-carrera
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `x` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `x` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 0;\n\nvoid *uno(void *arg) {\n    x = 1;\n    return NULL;\n}\n\nvoid *dos(void *arg)\
+      \ {\n    x = 2;\n    return NULL;\n}"
+    en: "int x = 0;\n\nvoid *uno(void *arg) {\n    x = 1;\n    return NULL;\n}\n\nvoid *dos(void *arg)\
+      \ {\n    x = 2;\n    return NULL;\n}"
+columnas:
+- '`x`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '0'
+  - ?0
+- - '1'
+  - ?1
+- - '2'
+  - ?1
+- - '3'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Escribir un número fijo es un solo paso.
+  en: Writing a fixed number is a single step.
+explicacion:
+  es: Gana el último que escribe. Ver [[condicion-de-carrera]].
+  en: The last to write wins. See [[condicion-de-carrera]].

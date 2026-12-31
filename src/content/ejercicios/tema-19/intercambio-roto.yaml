@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- probar-los-ordenes
+- region-critica
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `y` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `y` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 1;\nint y = 2;\n\nvoid *hilo(void *arg) {\n    int t = x;\n    x = y;\n    y = t;\n \
+      \   return NULL;\n}\n\n// Dos hilos ejecutan esta función"
+    en: "int x = 1;\nint y = 2;\n\nvoid *hilo(void *arg) {\n    int t = x;\n    x = y;\n    y = t;\n \
+      \   return NULL;\n}\n\n// Two threads run this function"
+columnas:
+- '`y`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '0'
+  - ?0
+- - '1'
+  - ?1
+- - '2'
+  - ?1
+- - '3'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Bien hecho, dos cambios lo dejan todo igual.
+  en: Done right, two swaps leave everything the same.
+explicacion:
+  es: 'Si se mezclan, los dos pueden acabar iguales: se pierde un valor. Ver [[probar-los-ordenes]].'
+  en: 'If they mix, both may end up equal: one value is lost. See [[probar-los-ordenes]].'

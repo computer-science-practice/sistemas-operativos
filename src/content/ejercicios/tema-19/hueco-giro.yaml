@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- test-and-set
+- cerrojo-de-giro
+enunciado:
+  es: ¿Qué va en el hueco para entrar en la región con un cerrojo de giro?
+  en: What goes in the gap to enter the region with a spinlock?
+figura:
+  codigo:
+    es: "atomic_flag o = ATOMIC_FLAG_INIT;\nint x = 0;\n\nvoid *f(void *arg) {\n    ____\n        ;\n\
+      \    x++;\n    atomic_flag_clear(&o);\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+    en: "atomic_flag o = ATOMIC_FLAG_INIT;\nint x = 0;\n\nvoid *f(void *arg) {\n    ____\n        ;\n\
+      \    x++;\n    atomic_flag_clear(&o);\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`while (atomic_flag_test_and_set(&o))`'
+    en: '`while (atomic_flag_test_and_set(&o))`'
+  correcta: true
+  porque:
+    es: Repite hasta leer un 0.
+    en: It repeats until it reads a 0.
+- texto:
+    es: '`atomic_flag_clear(&o); while (0)`'
+    en: '`atomic_flag_clear(&o); while (0)`'
+  porque:
+    es: Lo suelta sin tenerlo.
+    en: It releases it without having it.
+- texto:
+    es: '`if (atomic_flag_test_and_set(&o))`'
+    en: '`if (atomic_flag_test_and_set(&o))`'
+  porque:
+    es: Solo lo intenta una vez y entra igual.
+    en: It only tries once and goes in anyway.
+- texto:
+    es: '`while (!atomic_flag_test_and_set(&o))`'
+    en: '`while (!atomic_flag_test_and_set(&o))`'
+  porque:
+    es: 'Está al revés: gira cuando está libre.'
+    en: 'It is the wrong way round: it spins when it is free.'
+pistas:
+- es: Un 1 quiere decir que ya estaba cogido.
+  en: A 1 means it was already taken.
+explicacion:
+  es: Ver [[test-and-set]].
+  en: See [[test-and-set]].

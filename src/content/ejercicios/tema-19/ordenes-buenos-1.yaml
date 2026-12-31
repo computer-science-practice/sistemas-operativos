@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- probar-los-ordenes
+- suma-perdida
+enunciado:
+  es: 'Dos hilos hacen `x++`: cada uno lee y después escribe.'
+  en: 'Two threads do `x++`: each one reads and then writes.'
+casillas:
+- nombre:
+    es: Órdenes posibles
+    en: Possible orders
+  respuesta: 6
+- nombre:
+    es: Órdenes en que no se pierde nada
+    en: Orders in which nothing is lost
+  respuesta: 2
+pistas:
+- es: No se pierde nada si cada uno lee y escribe sin que entre otro.
+  en: Nothing is lost if each reads and writes with nobody coming in between.
+explicacion:
+  es: De 6, solo valen los 2 en que van enteros, uno tras otro. Ver [[probar-los-ordenes]].
+  en: Out of 6, only the 2 in which they go whole, one after another, are right. See [[probar-los-ordenes]].

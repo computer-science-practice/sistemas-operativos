@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- region-critica
+enunciado:
+  es: Se protege la función que suma oyentes, pero no la que resta. ¿Qué pasa?
+  en: The function that adds listeners is protected, but not the one that subtracts. What happens?
+opciones:
+- texto:
+    es: Va bien si se resta poco
+    en: It works if it subtracts seldom
+  porque:
+    es: Fallaría menos veces.
+    en: It would fail less often.
+- texto:
+    es: 'Va bien: solo una cambia el dato'
+    en: 'It works: only one changes the data'
+  porque:
+    es: Las dos lo cambian.
+    en: Both change it.
+- texto:
+    es: Sigue habiendo una carrera
+    en: There is still a race
+  correcta: true
+  porque:
+    es: La resta no pide permiso.
+    en: The subtraction asks for no permission.
+- texto:
+    es: El programa se queda parado
+    en: The program gets stuck
+  porque:
+    es: Nadie espera de más.
+    en: Nobody waits too long.
+pistas:
+- es: Son críticas todas las que usan el dato.
+  en: All those that use the data are critical.
+explicacion:
+  es: Ver [[region-critica]].
+  en: See [[region-critica]].

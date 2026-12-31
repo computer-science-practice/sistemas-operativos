@@ -1,0 +1,40 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- funcion-segura-con-hilos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'uno
+
+  tres
+
+  dos
+
+  cuatro'
+figura:
+  codigo:
+    es: 'char a[] = "uno dos", b[] = "tres cuatro", *p, *q;
+
+      printf("%s\n", strtok_r(a, " ", &p));
+
+      printf("%s\n", strtok_r(b, " ", &q));
+
+      printf("%s\n", strtok_r(NULL, " ", &p));
+
+      printf("%s\n", strtok_r(NULL, " ", &q));'
+    en: 'char a[] = "uno dos", b[] = "tres cuatro", *p, *q;
+
+      printf("%s\n", strtok_r(a, " ", &p));
+
+      printf("%s\n", strtok_r(b, " ", &q));
+
+      printf("%s\n", strtok_r(NULL, " ", &p));
+
+      printf("%s\n", strtok_r(NULL, " ", &q));'
+pistas:
+- es: Cada texto lleva su propia marca.
+  en: Each text has its own mark.
+explicacion:
+  es: '`p` recuerda por dónde va `a`, y `q`, por dónde va `b`. Ver [[funcion-segura-con-hilos]].'
+  en: '`p` remembers where `a` is up to, and `q`, where `b` is. See [[funcion-segura-con-hilos]].'

@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- test-and-set
+- cerrojo-de-giro
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 600 0
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\natomic_flag o = ATOMIC_FLAG_INIT;\nint x = 0, dentro = 0, malo = 0;\n\
+      \nvoid *f(void *arg) {\n    for (int i = 0; i < 300; i++) {\n        while (atomic_flag_test_and_set(&o))\n\
+      \            ;\n        dentro++;\n        if (dentro > 1)\n            malo = 1;\n        x++;\n\
+      \        dentro--;\n        atomic_flag_clear(&o);\n    }\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t a, b;\n    pthread_create(&a, NULL, f, NULL);\n    pthread_create(&b, NULL, f,\
+      \ NULL);\n    pthread_join(a, NULL);\n    pthread_join(b, NULL);\n    printf(\"%d %d\\n\", x, malo);\n\
+      \    return 0;\n}"
+    en: "#include <stdatomic.h>\n\natomic_flag o = ATOMIC_FLAG_INIT;\nint x = 0, dentro = 0, malo = 0;\n\
+      \nvoid *f(void *arg) {\n    for (int i = 0; i < 300; i++) {\n        while (atomic_flag_test_and_set(&o))\n\
+      \            ;\n        dentro++;\n        if (dentro > 1)\n            malo = 1;\n        x++;\n\
+      \        dentro--;\n        atomic_flag_clear(&o);\n    }\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t a, b;\n    pthread_create(&a, NULL, f, NULL);\n    pthread_create(&b, NULL, f,\
+      \ NULL);\n    pthread_join(a, NULL);\n    pthread_join(b, NULL);\n    printf(\"%d %d\\n\", x, malo);\n\
+      \    return 0;\n}"
+pistas:
+- es: ¿Puede haber dos dentro?
+  en: Can there be two inside?
+explicacion:
+  es: 'Nunca hay dos: ni se pierden sumas ni se marca `malo`. Ver [[test-and-set]].'
+  en: 'There are never two: no additions are lost and `malo` is not set. See [[test-and-set]].'

@@ -1,0 +1,7 @@
+nombre: { es: "Cerrojo de giro", en: "Spinlock" }
+tipo: definicion
+definicion:
+  es: "Quien espera da vueltas gastando procesador. Para esperas muy cortas."
+  en: "Whoever waits goes round using up processor. For very short waits."
+alias: { es: ["spinlock"], en: ["spinlock"] }
+relacionados: [espera-activa, dormir-en-lugar-de-girar]

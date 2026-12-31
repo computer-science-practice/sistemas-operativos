@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- peterson
+enunciado:
+  es: Es la entrada del hilo 1 en la solución de Peterson. ¿Qué va en el hueco?
+  en: This is thread 1's entry in Peterson's solution. What goes in the gap?
+figura:
+  codigo:
+    es: "int quiere[2], turno, x;\n\nvoid *uno(void *arg) {\n    ____\n        ;\n    x++;\n    quiere[1]\
+      \ = 0;\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+    en: "int quiere[2], turno, x;\n\nvoid *uno(void *arg) {\n    ____\n        ;\n    x++;\n    quiere[1]\
+      \ = 0;\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`quiere[1] = 1; turno = 0; while (quiere[0] && turno == 0)`'
+    en: '`quiere[1] = 1; turno = 0; while (quiere[0] && turno == 0)`'
+  correcta: true
+  porque:
+    es: Avisa, cede y espera si el otro quiere.
+    en: It announces, gives way and waits if the other wants to.
+- texto:
+    es: '`quiere[1] = 1; turno = 1; while (quiere[0] && turno == 0)`'
+    en: '`quiere[1] = 1; turno = 1; while (quiere[0] && turno == 0)`'
+  porque:
+    es: 'No cede: se da el turno a sí mismo.'
+    en: 'It does not give way: it takes the turn itself.'
+- texto:
+    es: '`turno = 0; quiere[1] = 1; while (quiere[0] && turno == 0)`'
+    en: '`turno = 0; quiere[1] = 1; while (quiere[0] && turno == 0)`'
+  porque:
+    es: Avisa tarde, y pueden entrar los dos.
+    en: It announces late, and both may get in.
+- texto:
+    es: '`quiere[1] = 1; turno = 0; while (quiere[0] || turno == 0)`'
+    en: '`quiere[1] = 1; turno = 0; while (quiere[0] || turno == 0)`'
+  porque:
+    es: Espera aunque el otro no quiera.
+    en: It waits even if the other does not want to.
+pistas:
+- es: Primero avisa y después cede.
+  en: First it announces and then gives way.
+explicacion:
+  es: Ver [[peterson]].
+  en: See [[peterson]].

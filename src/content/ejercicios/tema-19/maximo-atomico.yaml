@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- operacion-atomica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '40'
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\nint v[4] = {12, 40, 7, 33};\natomic_int x = 0;\n\nvoid *f(void *arg)\
+      \ {\n    int n = *(int *) arg, e = x;\n    while (n > e && !atomic_compare_exchange_weak(&x, &e,\
+      \ n))\n        ;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h[4];\n    for (int i =\
+      \ 0; i < 4; i++)\n        pthread_create(&h[i], NULL, f, &v[i]);\n    for (int i = 0; i < 4; i++)\n\
+      \        pthread_join(h[i], NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "#include <stdatomic.h>\n\nint v[4] = {12, 40, 7, 33};\natomic_int x = 0;\n\nvoid *f(void *arg)\
+      \ {\n    int n = *(int *) arg, e = x;\n    while (n > e && !atomic_compare_exchange_weak(&x, &e,\
+      \ n))\n        ;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h[4];\n    for (int i =\
+      \ 0; i < 4; i++)\n        pthread_create(&h[i], NULL, f, &v[i]);\n    for (int i = 0; i < 4; i++)\n\
+      \        pthread_join(h[i], NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: Cada hilo pone su número solo si es mayor que el que hay, y si cambia entre medias lo vuelve a mirar.
+  en: Each thread sets its number only if it is larger than what is there, and looks again if it changes
+    meanwhile.
+explicacion:
+  es: Queda siempre el mayor, en cualquier orden. Ver [[operacion-atomica]].
+  en: The largest is always left, in any order. See [[operacion-atomica]].

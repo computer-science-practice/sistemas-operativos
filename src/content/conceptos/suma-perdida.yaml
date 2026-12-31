@@ -1,0 +1,6 @@
+nombre: { es: "Suma perdida", en: "Lost update" }
+tipo: regla
+definicion:
+  es: "Dos hilos leen el mismo valor y la segunda escritura pisa la primera."
+  en: "Two threads read the same value and the second write overwrites the first."
+relacionados: [sumar-no-es-un-paso]

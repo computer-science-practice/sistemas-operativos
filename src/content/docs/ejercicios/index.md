@@ -42,3 +42,7 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 16. [Directorios, enlaces y protección](tema-16/) · [examen](tema-16/examen/)
 17. [Cómo se guarda un archivo en el disco](tema-17/) · [examen](tema-17/examen/)
 18. [Tuberías desde C](tema-18/) · [examen](tema-18/examen/)
+
+## Coordinar procesos
+
+19. [Condiciones de carrera y exclusión mutua](tema-19/) · [examen](tema-19/examen/)

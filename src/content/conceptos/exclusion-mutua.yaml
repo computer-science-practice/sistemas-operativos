@@ -1,0 +1,6 @@
+nombre: { es: "Exclusión mutua", en: "Mutual exclusion" }
+tipo: definicion
+definicion:
+  es: "Solo un hilo puede estar en la región crítica."
+  en: "Only one thread can be in the critical region."
+relacionados: [region-critica, condiciones-de-una-solucion]

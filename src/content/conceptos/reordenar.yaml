@@ -1,0 +1,6 @@
+nombre: { es: "Lecturas y escrituras cambiadas de orden", en: "Reads and writes out of order" }
+tipo: regla
+definicion:
+  es: "El compilador y el procesador las reordenan. Con variables normales no hay promesas entre hilos."
+  en: "The compiler and the processor reorder them. With ordinary variables there are no promises between threads."
+relacionados: [peterson, operacion-atomica]

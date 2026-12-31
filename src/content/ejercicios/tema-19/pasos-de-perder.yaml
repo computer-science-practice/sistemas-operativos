@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- suma-perdida
+enunciado:
+  es: Ordena los pasos para que se pierda la suma de **B**.
+  en: Put the steps in order so that **B**'s addition is lost.
+pasos:
+- es: A lee `x`
+  en: A reads `x`
+- es: B lee `x`
+  en: B reads `x`
+- es: B escribe su suma
+  en: B writes its sum
+- es: A escribe la suya
+  en: A writes its own
+pistas:
+- es: A tiene que escribir el último, con un valor viejo.
+  en: A has to write last, with an old value.
+explicacion:
+  es: Ver [[suma-perdida]].
+  en: See [[suma-perdida]].

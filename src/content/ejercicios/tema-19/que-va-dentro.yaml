@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- region-corta
+enunciado:
+  es: ¿Qué se debe dejar fuera de la región crítica?
+  en: What should be left outside the critical region?
+opciones:
+- texto:
+    es: La lectura del dato
+    en: Reading the data
+  porque:
+    es: Leer también cuenta.
+    en: Reading counts too.
+- texto:
+    es: La suma del dato
+    en: Adding to the data
+  porque:
+    es: Va entre leer y escribir.
+    en: It goes between reading and writing.
+- texto:
+    es: Lo que no usa el dato
+    en: What does not use the data
+  correcta: true
+  porque:
+    es: Así los demás esperan menos.
+    en: That way the others wait less.
+- texto:
+    es: La escritura del dato
+    en: Writing the data
+  porque:
+    es: Es lo más importante.
+    en: It is the most important part.
+pistas:
+- es: Cuanto más corta, mejor.
+  en: The shorter, the better.
+explicacion:
+  es: Ver [[region-corta]].
+  en: See [[region-corta]].

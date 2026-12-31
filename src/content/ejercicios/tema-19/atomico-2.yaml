@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- operacion-atomica
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '180'
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\natomic_int x = 100;\n\nvoid *f(void *arg) {\n    for (int i = 0; i\
+      \ < 20; i++) {\n        atomic_fetch_add(&x, 3);\n        atomic_fetch_sub(&x, 1);\n    }\n    return\
+      \ NULL;\n}\n\nint main(void) {\n    pthread_t a, b;\n    pthread_create(&a, NULL, f, NULL);\n  \
+      \  pthread_create(&b, NULL, f, NULL);\n    pthread_join(a, NULL);\n    pthread_join(b, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "#include <stdatomic.h>\n\natomic_int x = 100;\n\nvoid *f(void *arg) {\n    for (int i = 0; i\
+      \ < 20; i++) {\n        atomic_fetch_add(&x, 3);\n        atomic_fetch_sub(&x, 1);\n    }\n    return\
+      \ NULL;\n}\n\nint main(void) {\n    pthread_t a, b;\n    pthread_create(&a, NULL, f, NULL);\n  \
+      \  pthread_create(&b, NULL, f, NULL);\n    pthread_join(a, NULL);\n    pthread_join(b, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: Cada vuelta suma 2.
+  en: Each round adds 2.
+explicacion:
+  es: 100 + 2 · 20 · 2. Ver [[operacion-atomica]].
+  en: 100 + 2 · 20 · 2. See [[operacion-atomica]].

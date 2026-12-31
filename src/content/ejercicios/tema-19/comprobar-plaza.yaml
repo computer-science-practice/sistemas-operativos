@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- comprobar-y-actuar
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `plazas` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `plazas` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int plazas = 1;\n\nvoid *hilo(void *arg) {\n    if (plazas > 0)\n        plazas = plazas - 1;\n\
+      \    return NULL;\n}\n\n// Dos hilos ejecutan esta función"
+    en: "int plazas = 1;\n\nvoid *hilo(void *arg) {\n    if (plazas > 0)\n        plazas = plazas - 1;\n\
+      \    return NULL;\n}\n\n// Two threads run this function"
+columnas:
+- '`plazas`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - −1
+  - ?1
+- - '0'
+  - ?1
+- - '1'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Los dos pueden comprobar antes de restar.
+  en: Both may check before subtracting.
+explicacion:
+  es: 0, o −1 si entran los dos. (Si además se pierde una resta, 0.) Ver [[comprobar-y-actuar]].
+  en: 0, or −1 if both get in. (If a subtraction is also lost, 0.) See [[comprobar-y-actuar]].

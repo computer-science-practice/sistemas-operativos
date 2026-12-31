@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- operacion-atomica
+- sumar-no-es-un-paso
+enunciado:
+  es: '`x` es un `int` normal y `a`, un `atomic_int`. ¿Se hace de una sola vez? Escribe 1 si es seguro
+    que sí y 0 si no.'
+  en: '`x` is an ordinary `int` and `a`, an `atomic_int`. Is it done in a single go? Write 1 if that is
+    guaranteed and 0 if not.'
+columnas:
+- es: Orden
+  en: Statement
+- es: ¿De una vez?
+  en: In one go?
+filas:
+- - '`atomic_fetch_add(&a, 1)`'
+  - ?1
+- - '`x = x + 1`'
+  - ?0
+- - '`if (a > 0) atomic_fetch_sub(&a, 1)`'
+  - ?0
+- - '`a++`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: En C, `++` sobre un tipo atómico también es atómico.
+  en: In C, `++` on an atomic type is atomic too.
+explicacion:
+  es: La comprobación y la resta son dos operaciones. Ver [[operacion-atomica]].
+  en: The check and the subtraction are two operations. See [[operacion-atomica]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- falla-de-vez-en-cuando
+enunciado:
+  es: Un programa con hilos ha pasado 1000 pruebas. ¿Qué se sabe?
+  en: A program with threads has passed 1000 tests. What do we know?
+opciones:
+- texto:
+    es: Que irá bien en otro ordenador
+    en: That it will work on another computer
+  porque:
+    es: Puede cambiar el orden.
+    en: The order may change.
+- texto:
+    es: Que puede tener una carrera
+    en: That it may have a race
+  correcta: true
+  porque:
+    es: Los órdenes malos son raros.
+    en: Bad orders are rare.
+- texto:
+    es: Que no tiene carreras
+    en: That it has no races
+  porque:
+    es: Las pruebas no lo demuestran.
+    en: The tests do not prove it.
+- texto:
+    es: Que solo usa un hilo
+    en: That it uses only one thread
+  porque:
+    es: Usa varios.
+    en: It uses several.
+pistas:
+- es: ¿Se han probado todos los órdenes?
+  en: Have all the orders been tried?
+explicacion:
+  es: Ver [[falla-de-vez-en-cuando]].
+  en: See [[falla-de-vez-en-cuando]].

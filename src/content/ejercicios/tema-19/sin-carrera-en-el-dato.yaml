@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comprobar-y-actuar
+- operacion-atomica
+enunciado:
+  es: '`plazas` es `atomic_int`. ¿Es correcto `if (plazas > 0) atomic_fetch_sub(&plazas, 1);`?'
+  en: '`plazas` is an `atomic_int`. Is `if (plazas > 0) atomic_fetch_sub(&plazas, 1);` right?'
+opciones:
+- texto:
+    es: 'No: la comprobación va aparte'
+    en: 'No: the check is separate'
+  correcta: true
+  porque:
+    es: Con una plaza, pueden pasar dos.
+    en: With one place, two may get through.
+- texto:
+    es: 'Sí: la resta es atómica'
+    en: 'Yes: the subtraction is atomic'
+  porque:
+    es: La resta sí; las dos cosas juntas, no.
+    en: The subtraction is; both things together are not.
+- texto:
+    es: 'Sí: `plazas` no se puede leer mal'
+    en: 'Yes: `plazas` cannot be misread'
+  porque:
+    es: Se lee bien, pero cambia después.
+    en: It is read right, but changes afterwards.
+- texto:
+    es: 'No: falta un `sleep`'
+    en: 'No: a `sleep` is missing'
+  porque:
+    es: No arregla nada.
+    en: It fixes nothing.
+pistas:
+- es: ¿Qué pasa entre el `if` y la resta?
+  en: What happens between the `if` and the subtraction?
+explicacion:
+  es: Ver [[comprobar-y-actuar]].
+  en: See [[comprobar-y-actuar]].

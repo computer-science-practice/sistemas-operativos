@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- exclusion-mutua
+enunciado:
+  es: Ordena lo que hace un hilo que usa un dato compartido.
+  en: Put in order what a thread that uses shared data does.
+pasos:
+- es: Preparar lo suyo, sin el dato
+  en: Prepare its own things, without the data
+- es: Pedir entrar
+  en: Ask to go in
+- es: Cambiar el dato
+  en: Change the data
+- es: Avisar de que sale
+  en: Announce that it is leaving
+pistas:
+- es: Lo propio, fuera de la región.
+  en: Its own things, outside the region.
+explicacion:
+  es: Ver [[exclusion-mutua]].
+  en: See [[exclusion-mutua]].

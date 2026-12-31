@@ -1,0 +1,6 @@
+nombre: { es: "Una variable normal no protege", en: "An ordinary variable does not protect" }
+tipo: regla
+definicion:
+  es: "Dos hilos pueden verla libre a la vez y entrar los dos."
+  en: "Two threads may see it free at once and both get in."
+relacionados: [comprobar-y-actuar, test-and-set]

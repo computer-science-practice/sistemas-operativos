@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- suma-perdida
+enunciado:
+  es: '`x` empieza en 8. Los hilos se mezclan en este orden. Completa lo que tiene en la mano el hilo
+    que actúa y lo que vale `x` después de cada paso.'
+  en: '`x` starts at 8. The threads mix in this order. Fill in what the acting thread holds and what `x`
+    is after each step.'
+columnas:
+- es: Paso
+  en: Step
+- es: Qué pasa
+  en: What happens
+- es: En la mano
+  en: Held
+- '`x`'
+filas:
+- - '1'
+  - es: A lee
+    en: A reads
+  - ?8
+  - ?8
+- - '2'
+  - es: B lee
+    en: B reads
+  - ?8
+  - ?8
+- - '3'
+  - es: A hace +1 y escribe
+    en: A does +1 and writes
+  - ?9
+  - ?9
+- - '4'
+  - es: B hace +1 y escribe
+    en: B does +1 and writes
+  - ?9
+  - ?9
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '"Escribe" usa lo que leyó él, no lo que haya ahora.'
+  en: '"Writes" uses what it read itself, not what is there now.'
+explicacion:
+  es: 'Se pierde una suma: 9, no 10. Ver [[suma-perdida]].'
+  en: 'One addition is lost: 9, not 10. See [[suma-perdida]].'

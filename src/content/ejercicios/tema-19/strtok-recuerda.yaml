@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- funcion-segura-con-hilos
+enunciado:
+  es: '`strtok(NULL, …)` sigue con el último texto que se le dio. ¿Qué escribe este programa?'
+  en: '`strtok(NULL, …)` goes on with the last text it was given. What does this program write?'
+salida: 'uno
+
+  tres
+
+  cuatro'
+figura:
+  codigo:
+    es: 'char a[] = "uno dos", b[] = "tres cuatro";
+
+      printf("%s\n", strtok(a, " "));
+
+      printf("%s\n", strtok(b, " "));
+
+      printf("%s\n", strtok(NULL, " "));'
+    en: 'char a[] = "uno dos", b[] = "tres cuatro";
+
+      printf("%s\n", strtok(a, " "));
+
+      printf("%s\n", strtok(b, " "));
+
+      printf("%s\n", strtok(NULL, " "));'
+pistas:
+- es: Solo recuerda un texto.
+  en: It only remembers one text.
+explicacion:
+  es: El "dos" de `a` se pierde. Con dos hilos pasaría igual. Ver [[funcion-segura-con-hilos]].
+  en: The "dos" in `a` is lost. The same would happen with two threads. See [[funcion-segura-con-hilos]].

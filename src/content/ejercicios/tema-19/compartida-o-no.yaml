@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- condicion-de-carrera
+- dato-compartido
+enunciado:
+  es: Dos **hilos** ejecutan la misma función y cambian esta variable. ¿Hay que protegerla? Escribe 1
+    si hace falta y 0 si no.
+  en: Two **threads** run the same function and change this variable. Does it need protecting? Write 1
+    if so and 0 if not.
+columnas:
+- Variable
+- es: ¿Protegerla?
+  en: Protect it?
+filas:
+- - Global
+  - ?1
+- - es: Local de la función
+    en: Local to the function
+  - ?0
+- - es: '`static` dentro de la función'
+    en: '`static` inside the function'
+  - ?1
+- - es: En memoria de `malloc`, que solo conoce un hilo
+    en: In `malloc` memory only one thread knows about
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿La ven los dos?
+  en: Do both see it?
+explicacion:
+  es: Cada hilo tiene su pila. Lo global y lo `static` es uno solo. Ver [[condicion-de-carrera]].
+  en: Each thread has its own stack. Global and `static` things are just one. See [[condicion-de-carrera]].

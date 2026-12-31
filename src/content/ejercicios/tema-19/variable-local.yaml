@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-segura-con-hilos
+- condicion-de-carrera
+enunciado:
+  es: Una función solo usa sus argumentos y variables locales. ¿Es segura con hilos?
+  en: A function only uses its arguments and local variables. Is it thread-safe?
+opciones:
+- texto:
+    es: Solo si no usa bucles
+    en: Only if it uses no loops
+  porque:
+    es: No influyen.
+    en: They have no influence.
+- texto:
+    es: 'No: le falta un cerrojo'
+    en: 'No: it is missing a lock'
+  porque:
+    es: No hay nada que proteger.
+    en: There is nothing to protect.
+- texto:
+    es: Solo con un procesador
+    en: Only with one processor
+  porque:
+    es: También con varios.
+    en: With several too.
+- texto:
+    es: 'Sí: cada hilo tiene los suyos'
+    en: 'Yes: each thread has its own'
+  correcta: true
+  porque:
+    es: Están en su pila.
+    en: They are on its stack.
+pistas:
+- es: ¿Qué datos comparten dos llamadas?
+  en: What data do two calls share?
+explicacion:
+  es: Ver [[funcion-segura-con-hilos]].
+  en: See [[funcion-segura-con-hilos]].

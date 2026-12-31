@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-segura-con-hilos
+enunciado:
+  es: ¿Qué quiere decir que una función es segura con hilos?
+  en: What does it mean for a function to be thread-safe?
+opciones:
+- texto:
+    es: Que varios pueden usarla a la vez
+    en: Several can use it at once
+  correcta: true
+  porque:
+    es: Sin mezclar sus datos.
+    en: Without mixing their data.
+- texto:
+    es: Que ella crea sus propios hilos
+    en: It creates threads of its own
+  porque:
+    es: No tiene por qué.
+    en: It need not.
+- texto:
+    es: Que nunca da un error
+    en: That it never gives an error
+  porque:
+    es: Puede darlo.
+    en: It may.
+- texto:
+    es: Que solo la usa un hilo
+    en: That only one thread uses it
+  porque:
+    es: Es justo al revés.
+    en: It is just the opposite.
+pistas:
+- es: ¿Quién la usa y cuándo?
+  en: Who uses it and when?
+explicacion:
+  es: Ver [[funcion-segura-con-hilos]].
+  en: See [[funcion-segura-con-hilos]].

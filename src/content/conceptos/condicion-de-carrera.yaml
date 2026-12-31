@@ -1,0 +1,7 @@
+nombre: { es: "Condición de carrera", en: "Race condition" }
+tipo: definicion
+definicion:
+  es: "El resultado depende del orden en que se ejecutan los hilos o procesos."
+  en: "The result depends on the order in which threads or processes run."
+alias: { es: ["carrera"], en: ["race"] }
+relacionados: [suma-perdida, exclusion-mutua, dato-compartido]

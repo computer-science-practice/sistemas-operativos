@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- probar-los-ordenes
+- suma-perdida
+enunciado:
+  es: 'Tres hilos hacen `x++`: cada uno lee y después escribe.'
+  en: 'Three threads do `x++`: each one reads and then writes.'
+casillas:
+- nombre:
+    es: Órdenes posibles
+    en: Possible orders
+  respuesta: 90
+- nombre:
+    es: Órdenes en que no se pierde nada
+    en: Orders in which nothing is lost
+  respuesta: 6
+pistas:
+- es: No se pierde nada si cada uno lee y escribe sin que entre otro.
+  en: Nothing is lost if each reads and writes with nobody coming in between.
+explicacion:
+  es: De 90, solo valen los 6 en que van enteros, uno tras otro. Ver [[probar-los-ordenes]].
+  en: Out of 90, only the 6 in which they go whole, one after another, are right. See [[probar-los-ordenes]].

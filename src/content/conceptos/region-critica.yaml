@@ -1,0 +1,7 @@
+nombre: { es: "Región crítica", en: "Critical region" }
+tipo: definicion
+definicion:
+  es: "Trozo de código que usa un dato compartido."
+  en: "Piece of code that uses shared data."
+alias: { es: ["sección crítica"], en: ["critical section"] }
+relacionados: [exclusion-mutua, region-corta]

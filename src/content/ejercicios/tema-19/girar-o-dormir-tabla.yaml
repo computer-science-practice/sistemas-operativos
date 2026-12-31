@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- dormir-en-lugar-de-girar
+- cerrojo-de-giro
+enunciado:
+  es: Hay varios procesadores y un cambio de contexto cuesta 3 µs. Escribe G si conviene girar y D si
+    conviene dormir.
+  en: There are several processors and a context switch costs 3 µs. Write G if spinning is better and
+    D if sleeping is.
+columnas:
+- es: Espera
+  en: Wait
+- es: ¿Qué conviene?
+  en: Which is better?
+filas:
+- - es: 0,5 µs
+    en: 0.5 µs
+  - ?G
+- - 4 µs
+  - ?G
+- - 50 µs
+  - ?D
+- - 8 ms
+  - ?D
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Dormir y despertar son dos cambios.
+  en: Sleeping and waking are two switches.
+explicacion:
+  es: El límite está en 6 µs. Ver [[dormir-en-lugar-de-girar]].
+  en: The limit is at 6 µs. See [[dormir-en-lugar-de-girar]].

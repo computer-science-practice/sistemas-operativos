@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- operacion-atomica
+enunciado:
+  es: '`oyentes` y `maximo` son atómicos. ¿Hace falta algo más para que `maximo` sea siempre el mayor
+    número de oyentes?'
+  en: '`oyentes` and `maximo` are atomic. Is anything else needed for `maximo` to always be the largest
+    number of listeners?'
+opciones:
+- texto:
+    es: 'Sí: hacer `maximo` más grande'
+    en: 'Yes: make `maximo` larger'
+  porque:
+    es: No es un problema de tamaño.
+    en: It is not a size problem.
+- texto:
+    es: 'No: cada uno está protegido'
+    en: 'No: each one is protected'
+  porque:
+    es: Cada uno sí, los dos juntos no.
+    en: Each one is, both together are not.
+- texto:
+    es: 'Sí: hay que cambiarlos juntos'
+    en: 'Yes: they must be changed together'
+  correcta: true
+  porque:
+    es: Entre uno y otro puede entrar alguien.
+    en: Someone may come in between them.
+- texto:
+    es: No, si solo hay dos hilos
+    en: No, if there are only two threads
+  porque:
+    es: También falla con dos.
+    en: It fails with two as well.
+pistas:
+- es: Atómico es cada dato por separado.
+  en: Atomic is each piece of data on its own.
+explicacion:
+  es: Ver [[operacion-atomica]].
+  en: See [[operacion-atomica]].

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- peterson
+enunciado:
+  es: ¿Espera el hilo 0 en `while (quiere[1] && turno == 1)`? Escribe 1 si espera y 0 si entra.
+  en: Does thread 0 wait in `while (quiere[1] && turno == 1)`? Write 1 if it waits and 0 if it goes in.
+columnas:
+- '`quiere[1]`'
+- '`turno`'
+- es: ¿Espera?
+  en: Waits?
+filas:
+- - '0'
+  - '0'
+  - ?0
+- - '0'
+  - '1'
+  - ?0
+- - '1'
+  - '0'
+  - ?0
+- - '1'
+  - '1'
+  - ?1
+casillas:
+- texto
+- texto
+- bit
+titulos: true
+pistas:
+- es: Tienen que cumplirse las dos cosas.
+  en: Both things must hold.
+explicacion:
+  es: Ver [[peterson]].
+  en: See [[peterson]].

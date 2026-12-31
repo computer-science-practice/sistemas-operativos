@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- probar-los-ordenes
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `z` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `z` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 0;\nint y = 0;\nint z = 0;\n\nvoid *uno(void *arg) {\n    x = 1;\n    z = y;\n    return\
+      \ NULL;\n}\n\nvoid *dos(void *arg) {\n    y = 1;\n    z = z + x;\n    return NULL;\n}"
+    en: "int x = 0;\nint y = 0;\nint z = 0;\n\nvoid *uno(void *arg) {\n    x = 1;\n    z = y;\n    return\
+      \ NULL;\n}\n\nvoid *dos(void *arg) {\n    y = 1;\n    z = z + x;\n    return NULL;\n}"
+columnas:
+- '`z`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '0'
+  - ?1
+- - '1'
+  - ?1
+- - '2'
+  - ?1
+- - '3'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'Sigue `z`: ¿quién escribe la última vez?'
+  en: 'Follow `z`: who writes last?'
+explicacion:
+  es: El 2 hace falta `z = 1` primero y sumar después el 1 de `x`. Ver [[probar-los-ordenes]].
+  en: For 2, `z = 1` is needed first and then adding `x`'s 1. See [[probar-los-ordenes]].

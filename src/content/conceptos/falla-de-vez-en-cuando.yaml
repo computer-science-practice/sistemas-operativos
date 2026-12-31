@@ -1,0 +1,6 @@
+nombre: { es: "Fallos que casi nunca salen", en: "Failures that hardly ever show up" }
+tipo: regla
+definicion:
+  es: "Que las pruebas pasen no demuestra que no haya carreras, y un `sleep` no las quita."
+  en: "The tests passing does not prove there are no races, and a `sleep` does not remove them."
+relacionados: [condicion-de-carrera]

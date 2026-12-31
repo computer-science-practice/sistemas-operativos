@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- suma-perdida
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `x` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `x` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 0;\n\nvoid *uno(void *arg) {\n    int t = x;\n    x = t + 1;\n    t = x;\n    x = t +\
+      \ 1;\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    x = x + 10;\n    return NULL;\n}"
+    en: "int x = 0;\n\nvoid *uno(void *arg) {\n    int t = x;\n    x = t + 1;\n    t = x;\n    x = t +\
+      \ 1;\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    x = x + 10;\n    return NULL;\n}"
+columnas:
+- '`x`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '1'
+  - ?0
+- - '2'
+  - ?1
+- - '10'
+  - ?1
+- - '11'
+  - ?1
+- - '12'
+  - ?1
+- - '13'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`t` es de cada hilo. Busca dónde lee y dónde escribe el segundo.'
+  en: '`t` belongs to each thread. Look at where the second reads and where it writes.'
+explicacion:
+  es: Bien, 12. Si se pierde el 10, 2; si se pierden sumas de 1, 10 u 11. Ver [[suma-perdida]].
+  en: Properly, 12. If the 10 is lost, 2; if additions of 1 are lost, 10 or 11. See [[suma-perdida]].

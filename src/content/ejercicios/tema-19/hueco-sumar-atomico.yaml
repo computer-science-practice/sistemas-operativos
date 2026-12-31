@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operacion-atomica
+enunciado:
+  es: Varios hilos cuentan oyentes. ¿Qué va en el hueco para que no se pierda ninguno?
+  en: Several threads count listeners. What goes in the gap so that none is lost?
+figura:
+  codigo:
+    es: "atomic_int oyentes = 0;\n\nvoid *entra(void *arg) {\n    ____\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    return 0;\n}"
+    en: "atomic_int oyentes = 0;\n\nvoid *entra(void *arg) {\n    ____\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`int t = oyentes; oyentes = t + 1;`'
+    en: '`int t = oyentes; oyentes = t + 1;`'
+  porque:
+    es: Entre las dos puede entrar otro.
+    en: Another may come in between them.
+- texto:
+    es: '`if (oyentes >= 0) oyentes = oyentes + 1;`'
+    en: '`if (oyentes >= 0) oyentes = oyentes + 1;`'
+  porque:
+    es: Comprobar no protege.
+    en: Checking does not protect.
+- texto:
+    es: '`sleep(1); oyentes = oyentes + 1;`'
+    en: '`sleep(1); oyentes = oyentes + 1;`'
+  porque:
+    es: La espera no evita la carrera.
+    en: The wait does not prevent the race.
+- texto:
+    es: '`atomic_fetch_add(&oyentes, 1);`'
+    en: '`atomic_fetch_add(&oyentes, 1);`'
+  correcta: true
+  porque:
+    es: Lee, suma y escribe de una vez.
+    en: It reads, adds and writes in one go.
+pistas:
+- es: Una sola operación.
+  en: A single operation.
+explicacion:
+  es: Ver [[operacion-atomica]].
+  en: See [[operacion-atomica]].

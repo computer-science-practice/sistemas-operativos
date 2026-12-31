@@ -1,0 +1,6 @@
+nombre: { es: "Probar todos los órdenes", en: "Trying all the orders" }
+tipo: metodo
+definicion:
+  es: "Mezclar los pasos de los hilos de todas las formas, sin cambiar el orden dentro de cada uno."
+  en: "Mixing the threads' steps in every way, without changing the order inside each one."
+relacionados: [condicion-de-carrera, orden-no-fijado]

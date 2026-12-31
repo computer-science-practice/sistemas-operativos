@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- suma-perdida
+enunciado:
+  es: Dos hilos hacen 1000 sumas de 1 cada uno, desde 0. Al final hay 1840. ¿Cuántas sumas se han perdido?
+  en: Two threads make 1000 additions of 1 each, from 0. In the end there is 1840. How many additions
+    were lost?
+casillas:
+- respuesta: 160
+pistas:
+- es: ¿Cuánto debería haber?
+  en: How much should there be?
+explicacion:
+  es: 2000 − 1840. Ver [[suma-perdida]].
+  en: 2000 − 1840. See [[suma-perdida]].

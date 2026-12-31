@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- region-corta
+enunciado:
+  es: '4 hilos, cada uno en su procesador, repiten: 9 ms por su cuenta y 1 ms en la región crítica. Sin
+    parar y bien repartidos, ¿cuántas vueltas dan por segundo entre todos?'
+  en: '4 threads, each on its own processor, repeat: 9 ms on their own and 1 ms in the critical region.
+    Non-stop and well spread out, how many rounds per second do they do in total?'
+casillas:
+- respuesta: 400
+pistas:
+- es: 'Dos límites: lo que tarda cada hilo y lo que cabe en la región.'
+  en: 'Two limits: how long each thread takes and what fits in the region.'
+explicacion:
+  es: 'Cada hilo tarda 10 ms por vuelta: 4 hilos piden 4 ms de región cada 10. Caben. Ver [[region-corta]].'
+  en: 'Each thread takes 10 ms per round: 4 threads ask for 4 ms of region every 10. They fit. See [[region-corta]].'

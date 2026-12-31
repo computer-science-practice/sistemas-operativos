@@ -1,0 +1,60 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- suma-perdida
+enunciado:
+  es: '`x` empieza en 100. Los hilos se mezclan en este orden. Completa lo que tiene en la mano el hilo
+    que actúa y lo que vale `x` después de cada paso.'
+  en: '`x` starts at 100. The threads mix in this order. Fill in what the acting thread holds and what
+    `x` is after each step.'
+columnas:
+- es: Paso
+  en: Step
+- es: Qué pasa
+  en: What happens
+- es: En la mano
+  en: Held
+- '`x`'
+filas:
+- - '1'
+  - es: A lee
+    en: A reads
+  - ?100
+  - ?100
+- - '2'
+  - es: B lee
+    en: B reads
+  - ?100
+  - ?100
+- - '3'
+  - es: C lee
+    en: C reads
+  - ?100
+  - ?100
+- - '4'
+  - es: C hace +10 y escribe
+    en: C does +10 and writes
+  - ?110
+  - ?110
+- - '5'
+  - es: A hace +20 y escribe
+    en: A does +20 and writes
+  - ?120
+  - ?120
+- - '6'
+  - es: B hace −30 y escribe
+    en: B does −30 and writes
+  - ?70
+  - ?70
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '"Escribe" usa lo que leyó él, no lo que haya ahora.'
+  en: '"Writes" uses what it read itself, not what is there now.'
+explicacion:
+  es: 'Los tres leyeron 100: solo cuenta la última escritura. Ver [[suma-perdida]].'
+  en: 'All three read 100: only the last write counts. See [[suma-perdida]].'

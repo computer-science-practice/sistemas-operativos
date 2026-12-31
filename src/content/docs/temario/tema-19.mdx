@@ -1,0 +1,327 @@
+---
+title: 'Tema 19. Condiciones de carrera y exclusión mutua'
+description: 'Qué pasa cuando dos hilos cambian el mismo dato a la vez, por qué falla solo de vez en cuando y qué hace falta para evitarlo.'
+sidebar:
+  label: '19. Condiciones de carrera y exclusión mutua'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La web de la emisora cuenta los oyentes. Un hilo suma 1 cuando entra alguien y otro resta 1 cuando se va. En las pruebas todo va bien. A la semana, la web dice que hay −3 oyentes. Nadie ha tocado el programa.
+
+## El problema
+
+<Explica concepto="condicion-de-carrera">
+
+
+Hay una **condición de carrera** cuando el resultado depende de **quién llega antes**: del orden en que se ejecutan los hilos o los procesos, que nadie controla.
+
+Hacen falta tres cosas a la vez:
+
+- un dato compartido;
+- varios que lo usan al mismo tiempo;
+- al menos uno que lo cambia.
+
+Si todos solo leen, no hay problema.
+
+
+</Explica>
+
+<Explica concepto="sumar-no-es-un-paso">
+
+
+`oyentes++` parece una sola cosa, pero son tres:
+
+1. leer `oyentes` de la memoria;
+2. sumar 1;
+3. escribir el resultado.
+
+Entre un paso y otro, puede entrar otro hilo.
+
+
+</Explica>
+
+<Explica concepto="suma-perdida">
+
+
+**Ejemplo.** `oyentes` vale 5 y dos hilos hacen `oyentes++`:
+
+| Paso | Hilo 1 | Hilo 2 | `oyentes` |
+|---|---|---|---|
+| 1 | lee 5 | | 5 |
+| 2 | | lee 5 | 5 |
+| 3 | escribe 6 | | 6 |
+| 4 | | escribe 6 | **6** |
+
+Han entrado dos y solo se ha contado uno. Los dos leyeron el mismo valor, y la segunda escritura pisó la primera.
+
+
+</Explica>
+
+<Explica concepto="probar-los-ordenes">
+
+
+Para saber qué puede salir se prueban **todos los órdenes**. Los pasos de un mismo hilo no cambian de orden entre sí; los de hilos distintos se pueden mezclar.
+
+**Ejemplo.** Dos hilos con 2 pasos cada uno, leer y escribir, se pueden mezclar de 6 formas. En 2 de ellas un hilo acaba antes de que empiece el otro, y sale 7. En las otras 4, sale 6.
+
+Con $a$ pasos en uno y $b$ en otro hay $\frac{(a+b)!}{a! \cdot b!}$ órdenes. Crece muy deprisa: con 10 y 10 son 184 756.
+
+
+
+</Explica>
+
+<Explica concepto="falla-de-vez-en-cuando">
+
+
+Los órdenes malos suelen ser raros. Un programa con una carrera puede ir bien mil veces y fallar un día, con otro ordenador o con más gente. Que las pruebas pasen **no** demuestra que esté bien.
+
+Tampoco vale poner un `sleep`: cambia lo probable, no lo posible.
+
+Hay herramientas que ayudan a encontrarlas:
+
+```bash
+gcc -g -fsanitize=thread oyentes.c -o oyentes  # avisa si dos hilos usan un dato sin protegerlo
+```
+
+
+</Explica>
+
+<Explica concepto="comprobar-y-actuar">
+
+
+Otra carrera muy común es **comprobar** algo y **actuar** después: entre las dos cosas puede cambiar.
+
+```c
+if (plazas > 0)
+    plazas = plazas - 1;
+```
+
+Con una plaza libre, dos hilos pueden ver un 1 y entrar los dos. Queda −1.
+
+Pasa también entre procesos: mirar si existe un archivo y crearlo después. El tema 15 lo arregla con `O_EXCL`, que hace las dos cosas de una vez.
+
+
+</Explica>
+
+## Lo que se busca
+
+<Explica concepto="region-critica">
+
+
+Una **región crítica** es el trozo de código que usa el dato compartido. Son críticas **todas** las que usan el mismo dato, aunque estén en funciones distintas: la que suma, la que resta y la que lo muestra.
+
+
+</Explica>
+
+<Explica concepto="exclusion-mutua">
+
+
+**Exclusión mutua**: mientras un hilo está en su región crítica, ningún otro puede estar en la suya.
+
+El programa queda así:
+
+```c
+entra();      // espera si hay alguien
+oyentes++;    // región crítica
+sale();       // deja pasar al siguiente
+```
+
+El problema es escribir `entra` y `sale`.
+
+
+</Explica>
+
+<Explica concepto="condiciones-de-una-solucion">
+
+
+Una buena solución cumple cuatro condiciones:
+
+| Condición | Qué pide |
+|---|---|
+| Exclusión mutua | Nunca hay dos dentro |
+| Progreso | Quien está fuera de la región no impide entrar a otro |
+| Espera limitada | Nadie espera para siempre mientras otros entran una y otra vez |
+| Sin suponer velocidades | Vale con cualquier orden y cualquier número de procesadores |
+
+
+</Explica>
+
+<Explica concepto="region-corta">
+
+
+La región crítica debe ser **corta**: mientras uno está dentro, los demás esperan. Fuera se deja todo lo que no toque el dato compartido.
+
+**Ejemplo.** Cuatro hilos calculan 9 ms por su cuenta y pasan 1 ms en la región. A la vez, cada segundo pueden pasar por ella 1000 veces como mucho, por muchos procesadores que haya.
+
+
+</Explica>
+
+## Intentos
+
+<Explica concepto="variable-cerrojo">
+
+
+La primera idea es una variable que diga si hay alguien dentro:
+
+```c
+while (ocupado)
+    ;             // espera
+ocupado = 1;
+oyentes++;
+ocupado = 0;
+```
+
+**No funciona.** Dos hilos pueden ver un 0 a la vez y entrar los dos. Es comprobar y actuar: se ha cambiado una carrera por otra.
+
+
+</Explica>
+
+<Explica concepto="turnos-estrictos">
+
+
+La segunda idea es una variable `turno`. El hilo 0 hace esto, y el 1, lo mismo al revés:
+
+```c
+while (turno != 0)
+    ;
+oyentes++;
+turno = 1;
+```
+
+Hay exclusión mutua, pero no **progreso**: los hilos entran por fuerza uno y uno. Si el 1 no quiere entrar, el 0 no puede entrar dos veces seguidas.
+
+
+</Explica>
+
+<Explica concepto="peterson">
+
+
+La solución de **Peterson** junta las dos ideas: cada uno avisa de que quiere entrar y después **cede el turno** al otro. Para el hilo 0:
+
+```c
+quiere[0] = 1;
+turno = 1;
+while (quiere[1] && turno == 1)
+    ;
+oyentes++;
+quiere[0] = 0;
+```
+
+Si los dos llegan a la vez, `turno` acaba con un solo valor: el último en escribirlo es el que espera. Cumple las cuatro condiciones, para dos hilos.
+
+
+</Explica>
+
+<Explica concepto="reordenar">
+
+
+Peterson escrito así, con variables normales de C, **no es fiable** hoy. El compilador y el procesador cambian el orden de algunas lecturas y escrituras para ir más deprisa, y un hilo puede leer `quiere[1]` antes de que se vea su propio aviso.
+
+En C, además, dos hilos que usan una variable normal a la vez, si uno escribe, es un error: el lenguaje no promete nada. Hay que usar las herramientas que sí lo prometen.
+
+
+</Explica>
+
+## Lo que funciona
+
+<Explica concepto="quitar-las-interrupciones">
+
+
+Con un solo procesador, si el núcleo **desactiva las interrupciones**, nadie puede quitarle el procesador a mitad.
+
+Solo lo puede hacer el núcleo, durante muy poco tiempo, y no sirve con varios procesadores: los otros siguen en marcha.
+
+
+</Explica>
+
+<Explica concepto="operacion-atomica">
+
+
+Una operación **atómica** se hace entera o no se hace: nadie la ve a medias. Los procesadores tienen instrucciones que leen y escriben de una sola vez.
+
+En C hay tipos para usarlas:
+
+```c
+#include <stdatomic.h>
+
+atomic_int oyentes = 0;
+
+void *entran(void *arg) {
+    for (int i = 0; i < 100000; i++)
+        atomic_fetch_add(&oyentes, 1);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    pthread_create(&a, NULL, entran, NULL);
+    pthread_create(&b, NULL, entran, NULL);
+    pthread_join(a, NULL);
+    pthread_join(b, NULL);
+    printf("%d\n", oyentes);
+    return 0;
+}
+```
+
+```text
+200000
+```
+
+Con un `int` y `++`, casi siempre saldría menos. Sirven para **un** dato; si hay que cambiar varios a la vez, hace falta una región crítica.
+
+
+</Explica>
+
+<Explica concepto="test-and-set">
+
+
+**Test-and-set** es una instrucción que, de una vez, lee el valor viejo y pone un 1. Con ella sí funciona la variable cerrojo:
+
+```c
+while (atomic_flag_test_and_set(&ocupado))
+    ;                             // ya había un 1: otro está dentro
+oyentes++;
+atomic_flag_clear(&ocupado);
+```
+
+Si dos llegan a la vez, solo uno lee el 0. Otras parecidas son `swap` y `compare-and-swap`.
+
+
+</Explica>
+
+<Explica concepto="cerrojo-de-giro">
+
+
+Esto es un **cerrojo de giro** (*spinlock*): quien espera da vueltas gastando procesador. Es **espera activa**.
+
+- Conviene si la espera es más corta que un cambio de contexto, y con varios procesadores. El núcleo los usa mucho.
+- Con un solo procesador es un desperdicio: mientras uno gira, el que está dentro no puede avanzar.
+
+
+</Explica>
+
+<Explica concepto="dormir-en-lugar-de-girar">
+
+
+La alternativa es **dormir**: el núcleo bloquea a quien no puede entrar y lo despierta cuando queda libre. Cuesta dos cambios de contexto, pero mientras tanto trabaja otro.
+
+Es lo que hacen los semáforos y los mutex de los temas 20 y 21, y lo que se usa en los programas normales.
+
+
+</Explica>
+
+<Explica concepto="funcion-segura-con-hilos">
+
+
+Una función es **segura con hilos** (*thread-safe*) si varios pueden llamarla a la vez. No lo es si guarda algo en una variable global o `static` sin protegerlo.
+
+**Ejemplo.** `strtok` recuerda por dónde va en una variable suya: con dos hilos se mezclan. `strtok_r` recibe ese sitio como argumento, y cada hilo pone el suyo.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 19](../../ejercicios/tema-19/).

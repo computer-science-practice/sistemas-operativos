@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- probar-los-ordenes
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `x` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `x` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 3;\n\nvoid *uno(void *arg) {\n    x = x + 1;\n    return NULL;\n}\n\nvoid *dos(void *arg)\
+      \ {\n    x = x * 2;\n    return NULL;\n}"
+    en: "int x = 3;\n\nvoid *uno(void *arg) {\n    x = x + 1;\n    return NULL;\n}\n\nvoid *dos(void *arg)\
+      \ {\n    x = x * 2;\n    return NULL;\n}"
+columnas:
+- '`x`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '4'
+  - ?1
+- - '5'
+  - ?0
+- - '6'
+  - ?1
+- - '7'
+  - ?1
+- - '8'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Prueba primero uno tras otro, y después con las lecturas a la vez.
+  en: First try one after the other, and then with both reads at once.
+explicacion:
+  es: (3 + 1) · 2 = 8, 3 · 2 + 1 = 7, y leyendo los dos el 3, 4 o 6. Ver [[probar-los-ordenes]].
+  en: (3 + 1) · 2 = 8, 3 · 2 + 1 = 7, and with both reading 3, 4 or 6. See [[probar-los-ordenes]].

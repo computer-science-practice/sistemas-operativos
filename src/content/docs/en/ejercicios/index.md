@@ -42,3 +42,7 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 16. [Directories, links and protection](tema-16/) · [exam](tema-16/examen/)
 17. [How a file is stored on disk](tema-17/) · [exam](tema-17/examen/)
 18. [Pipes from C](tema-18/) · [exam](tema-18/examen/)
+
+## Coordinating processes
+
+19. [Race conditions and mutual exclusion](tema-19/) · [exam](tema-19/examen/)

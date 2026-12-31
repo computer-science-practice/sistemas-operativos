@@ -1,0 +1,6 @@
+nombre: { es: "Qué pide una buena solución", en: "What a good solution asks for" }
+tipo: definicion
+definicion:
+  es: "Exclusión mutua, progreso, espera limitada y no suponer velocidades."
+  en: "Mutual exclusion, progress, bounded waiting and no assumptions about speed."
+relacionados: [exclusion-mutua, turnos-estrictos]

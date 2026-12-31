@@ -1,0 +1,6 @@
+nombre: { es: "Desactivar las interrupciones", en: "Turning interrupts off" }
+tipo: regla
+definicion:
+  es: "Solo puede el núcleo, y solo vale con un procesador."
+  en: "Only the kernel can, and it only works with one processor."
+relacionados: [modo-usuario-y-modo-nucleo]

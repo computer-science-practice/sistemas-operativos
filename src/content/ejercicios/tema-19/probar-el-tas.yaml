@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- test-and-set
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  1
+
+  0'
+figura:
+  codigo:
+    es: "#include <stdatomic.h>\n\nint main(void) {\n    atomic_flag o = ATOMIC_FLAG_INIT;\n    printf(\"\
+      %d\\n\", atomic_flag_test_and_set(&o));\n    printf(\"%d\\n\", atomic_flag_test_and_set(&o));\n\
+      \    atomic_flag_clear(&o);\n    printf(\"%d\\n\", atomic_flag_test_and_set(&o));\n    return 0;\n\
+      }"
+    en: "#include <stdatomic.h>\n\nint main(void) {\n    atomic_flag o = ATOMIC_FLAG_INIT;\n    printf(\"\
+      %d\\n\", atomic_flag_test_and_set(&o));\n    printf(\"%d\\n\", atomic_flag_test_and_set(&o));\n\
+      \    atomic_flag_clear(&o);\n    printf(\"%d\\n\", atomic_flag_test_and_set(&o));\n    return 0;\n\
+      }"
+pistas:
+- es: Da el valor de antes y pone un 1.
+  en: It gives the previous value and sets a 1.
+explicacion:
+  es: Libre (0), ocupado (1) y, tras soltarlo, libre (0). Ver [[test-and-set]].
+  en: Free (0), taken (1) and, after releasing it, free (0). See [[test-and-set]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- falla-de-vez-en-cuando
+enunciado:
+  es: Un programa fallaba 1 de cada 100 veces. Con un `sleep(1)` en un hilo no ha vuelto a fallar. ¿Está
+    arreglado?
+  en: A program failed 1 in 100 times. With a `sleep(1)` in one thread it has not failed again. Is it
+    fixed?
+opciones:
+- texto:
+    es: 'No: el orden malo sigue siendo posible'
+    en: 'No: the bad order is still possible'
+  correcta: true
+  porque:
+    es: Solo es más raro.
+    en: It is just rarer.
+- texto:
+    es: Sí, si el ordenador es rápido
+    en: Yes, if the computer is fast
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: 'No: hacen falta dos segundos'
+    en: 'No: two seconds are needed'
+  porque:
+    es: Ningún tiempo basta.
+    en: No time is enough.
+- texto:
+    es: 'Sí: un segundo es mucho tiempo'
+    en: 'Yes: a second is a long time'
+  porque:
+    es: No es una garantía.
+    en: It is no guarantee.
+pistas:
+- es: ¿Quién decide el orden?
+  en: Who decides the order?
+explicacion:
+  es: Ver [[falla-de-vez-en-cuando]].
+  en: See [[falla-de-vez-en-cuando]].

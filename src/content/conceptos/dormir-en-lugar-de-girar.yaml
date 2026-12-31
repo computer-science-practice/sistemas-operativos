@@ -1,0 +1,6 @@
+nombre: { es: "Dormir en lugar de girar", en: "Sleeping instead of spinning" }
+tipo: regla
+definicion:
+  es: "El núcleo bloquea a quien espera y lo despierta después. Conviene en esperas largas."
+  en: "The kernel blocks whoever waits and wakes them later. It suits long waits."
+relacionados: [cerrojo-de-giro, cambio-de-contexto]

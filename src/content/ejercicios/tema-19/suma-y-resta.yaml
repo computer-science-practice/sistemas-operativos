@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- suma-perdida
+enunciado:
+  es: Los hilos se ejecutan a la vez. Las líneas como `x = x + 1` leen primero y escriben después. Al
+    acabar los 2, ¿puede valer `x` cada uno de estos números? Escribe 1 si puede y 0 si no.
+  en: The threads run at once. Lines like `x = x + 1` read first and write afterwards. When all 2 have
+    ended, can `x` be each of these numbers? Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int x = 0;\n\nvoid *uno(void *arg) {\n    x++;\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    x--;\n    return NULL;\n}"
+    en: "int x = 0;\n\nvoid *uno(void *arg) {\n    x++;\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    x--;\n    return NULL;\n}"
+columnas:
+- '`x`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - −1
+  - ?1
+- - '0'
+  - ?1
+- - '1'
+  - ?1
+- - '2'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Gana la última escritura.
+  en: The last write wins.
+explicacion:
+  es: Uno tras otro, 0. Si los dos leen 0, queda −1 o 1. Ver [[suma-perdida]].
+  en: One after the other, 0. If both read 0, −1 or 1 is left. See [[suma-perdida]].

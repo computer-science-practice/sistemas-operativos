@@ -43,7 +43,7 @@ A condensed version of each topic, for revision.
 
 ## Coordinating processes
 
-19. Race conditions and mutual exclusion
+19. [Race conditions and mutual exclusion](tema-19/)
 20. Semaphores
 21. Mutexes, condition variables and classic problems
 22. Deadlocks

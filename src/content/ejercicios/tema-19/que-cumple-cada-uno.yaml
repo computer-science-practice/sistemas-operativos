@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- condiciones-de-una-solucion
+- variable-cerrojo
+- turnos-estrictos
+- peterson
+enunciado:
+  es: Escribe 1 si lo cumple y 0 si no, para dos hilos y con las lecturas y escrituras en el orden en
+    que están escritas.
+  en: Write 1 if it is met and 0 if not, for two threads and with reads and writes in the order written.
+columnas:
+- es: Intento
+  en: Attempt
+- es: Exclusión mutua
+  en: Mutual exclusion
+- es: Progreso
+  en: Progress
+filas:
+- - es: Variable cerrojo
+    en: Lock variable
+  - ?0
+  - ?1
+- - es: Turnos estrictos
+    en: Strict turns
+  - ?1
+  - ?0
+- - Peterson
+  - ?1
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Con turnos, si uno no quiere entrar, el otro no avanza.
+  en: With turns, if one does not want to enter, the other cannot move on.
+explicacion:
+  es: Ver [[condiciones-de-una-solucion]].
+  en: See [[condiciones-de-una-solucion]].
