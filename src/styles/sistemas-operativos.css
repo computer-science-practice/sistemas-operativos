@@ -1,0 +1,14 @@
+/* Estilos propios de Sistemas Operativos. */
+
+/* Paleta: el violeta de su logo (tono 280). Más claro en modo oscuro y más oscuro en modo claro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(281, 50%, 17%);
+	--sl-color-accent: hsl(281, 80%, 74%);
+	--sl-color-accent-high: hsl(281, 80%, 89%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(281, 75%, 93%);
+	--sl-color-accent: hsl(280, 72%, 40%);
+	--sl-color-accent-high: hsl(280, 70%, 21%);
+}

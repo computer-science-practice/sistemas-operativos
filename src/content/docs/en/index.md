@@ -1,0 +1,75 @@
+---
+title: Operating Systems
+description: Study material for understanding what an operating system does and using it from the terminal and from C (processes, threads, memory, files and synchronisation on Linux) for Computer Science degree students.
+tableOfContents: false
+---
+
+You have the browser, the music and an editor open, and one computer for all of them. Someone decides whose turn it is on the processor, which memory
+belongs to whom and in which disk blocks each file is. That is the operating system, and in this subject you learn what it does and how to ask for it.
+
+It has six parts: **what** an operating system is and how you ask it for something; the **terminal**, from the first command to scripts; **processes**
+and threads; **memory**; **files and devices**; and how several processes are **coordinated** without spoiling each other's work.
+
+The system is Linux and the programs are in C. Commands are written and run on the page itself, in a terminal with made-up files. The same example
+appears in several topics: Radio Marejada, a station that broadcasts over the Internet from a single computer.
+
+You need to be able to program in C, with pointers and dynamic memory, as in
+[Programming Fundamentals II](https://computer-science-practice.github.io/fundamentos-programacion-2/en/), and to know the processor,
+interrupts and virtual memory from [Computer Organisation](https://computer-science-practice.github.io/estructura-computadores/en/). The
+terminal is explained from scratch.
+
+Depending on the university, this subject has other names, such as "Fundamentos de Sistemas Operativos" in Spanish, or is split into two subjects. The
+content may also vary: compare it with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with worked examples, programs and drawings.
+- **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
+  with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+
+Each topic builds on the previous ones, so it is best to follow the order.
+
+## The topics
+
+### Getting to know the system
+
+1. What an operating system is and how it is organised
+2. User mode, kernel mode and system calls
+
+### The terminal
+
+3. Commands, files and permissions
+4. Redirections, pipes and filters
+5. Shell scripts
+
+### Processes
+
+6. What a process is and its states
+7. Creating processes: fork, exec and wait
+8. Sharing the processor: scheduling
+9. Threads
+10. Signals
+
+### Memory
+
+11. The memory of a process
+12. Paging
+13. Virtual memory: page faults and replacement
+
+### Files and devices
+
+14. Input and output
+15. Using files from C
+16. Directories, links and protection
+17. How a file is stored on disk
+18. Pipes from C
+
+### Coordinating processes
+
+19. Race conditions and mutual exclusion
+20. Semaphores
+21. Mutexes, condition variables and classic problems
+22. Deadlocks
+23. Shared memory and messages
+

@@ -1,0 +1,75 @@
+---
+title: Sistemas Operativos
+description: Material de refuerzo para entender qué hace un sistema operativo y usarlo desde la terminal y desde C (procesos, hilos, memoria, archivos y sincronización en Linux) para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Tienes abiertos el navegador, la música y un editor, y un solo ordenador para todos. Alguien decide a quién le toca el procesador, qué memoria es de
+cada cual y en qué bloques del disco está cada archivo. Es el sistema operativo, y en esta asignatura se aprende qué hace y cómo pedírselo.
+
+Tiene seis partes: **qué es** un sistema operativo y cómo se le pide algo; la **terminal**, desde la primera orden hasta los guiones; los **procesos**
+y los hilos; la **memoria**; los **archivos y dispositivos**, y cómo se **coordinan** varios procesos sin estropearse el trabajo.
+
+El sistema es Linux y los programas están en C. Las órdenes se escriben y se ejecutan en la propia página, en una terminal con archivos inventados. Un
+mismo ejemplo aparece en varios temas: Radio Marejada, una emisora que emite por Internet desde un solo ordenador.
+
+Hace falta saber programar en C, con punteros y memoria dinámica, como en
+[Fundamentos de la Programación II](https://computer-science-practice.github.io/fundamentos-programacion-2/), y conocer el procesador, las
+interrupciones y la memoria virtual de [Estructura de Computadores](https://computer-science-practice.github.io/estructura-computadores/). La
+terminal se explica desde cero.
+
+Según la universidad, esta materia tiene otros nombres, como "Fundamentos de Sistemas Operativos", o se reparte en dos asignaturas. El contenido
+también puede variar: compáralo con la guía docente de la tuya.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos resueltos, programas y dibujos.
+- **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
+
+## Los temas
+
+### Conocer el sistema
+
+1. Qué es un sistema operativo y cómo se organiza
+2. Modo usuario, modo núcleo y llamadas al sistema
+
+### La terminal
+
+3. Órdenes, archivos y permisos
+4. Redirecciones, tuberías y filtros
+5. Guiones de shell
+
+### Procesos
+
+6. Qué es un proceso y sus estados
+7. Crear procesos: fork, exec y wait
+8. Repartir el procesador: la planificación
+9. Hilos
+10. Señales
+
+### Memoria
+
+11. La memoria de un proceso
+12. Paginación
+13. Memoria virtual: fallos de página y reemplazo
+
+### Archivos y dispositivos
+
+14. Entrada y salida
+15. Usar archivos desde C
+16. Directorios, enlaces y protección
+17. Cómo se guarda un archivo en el disco
+18. Tuberías desde C
+
+### Coordinar procesos
+
+19. Condiciones de carrera y exclusión mutua
+20. Semáforos
+21. Mutex, variables de condición y problemas clásicos
+22. Interbloqueos
+23. Memoria compartida y mensajes
+
