@@ -1,0 +1,63 @@
+---
+title: 'Projects'
+description: 'Two C programs for Linux, a shell and a radio station with threads, with tests and a solution, which run on your computer with Docker.'
+tableOfContents: false
+---
+
+The exercises check whether you have understood each idea; the projects, whether you can use them together. Here you write programs with processes and threads, which are the ones that cannot be marked on the page.
+
+They are not graded or handed in. Each one can be done separately.
+
+## How to work
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) running, on Windows, Mac or Linux. Inside there is a Linux with gcc and the debugger, so there is nothing else to install. In the `code` folder, type:
+
+```sh
+docker compose run --rm workshop make tests
+```
+
+The code compiles from the start, and the tests say what is missing. The `solution` folder has one way of doing it, to compare with yours at the end.
+
+## Project 1. Your own shell
+
+*Topics 3–18*
+
+A small `bash`: it reads a line, creates the processes needed and waits for them to end. It understands redirections, pipes, `&`, `cd` and `$?`.
+
+**Your work:** the six functions in `run.c`. Splitting the line into words is already done. An order that works:
+
+1. `run_line`, for a single command only: `fork`, `execvp` and `waitpid`.
+2. `launch` and `wait_child`: what happens if the program does not exist, and what status is left if a signal ends it.
+3. `builtin`: why `cd` cannot be a child process.
+4. `redirect`: `<`, `>` and `>>`.
+5. `run_line` again, with several commands at once and the pipes properly closed.
+6. `reap`: background commands must leave no zombies.
+
+**To use it:**
+
+```sh
+docker compose run --rm workshop make shell
+```
+
+**To go further:** add `*` as a wildcard, or `&&` and `||`. Where would you put them: when splitting the line or when running it?
+
+**[Download the project](project-1.zip)** (ZIP, 22 tests)
+
+## Project 2. The station
+
+*Topics 9 and 19–22*
+
+Radio Marejada cannot fall silent. One thread reads the music, another mixes it with the voice and another broadcasts it, joined by two queues. In the end you get a sound file you can listen to.
+
+**Your work:** the queue in `queue.c`, with a mutex and two conditions, and the three threads in `station.c`. The tests look at what cannot be heard: that waiting is done asleep, that closing the queue wakes everyone and that not a single block is lost with eight threads at once.
+
+**To listen to it and to look for race conditions:**
+
+```sh
+docker compose run --rm workshop make broadcast
+docker compose run --rm workshop make races
+```
+
+**To go further:** give the microphone its own thread and its own queue. What happens if the voice arrives late?
+
+**[Download the project](project-2.zip)** (ZIP, 16 tests)

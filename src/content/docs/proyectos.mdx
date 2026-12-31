@@ -1,0 +1,63 @@
+---
+title: 'Proyectos'
+description: 'Dos programas en C para Linux, una terminal y una emisora con hilos, con pruebas y solución, que se ejecutan en tu ordenador con Docker.'
+tableOfContents: false
+---
+
+Los ejercicios comprueban si has entendido cada idea; los proyectos, si sabes usarlas juntas. Aquí escribes programas con procesos e hilos, que son los que en la página no se pueden corregir.
+
+No llevan nota ni se entregan. Cada uno se puede hacer por separado.
+
+## Cómo se trabaja
+
+Hace falta [Docker](https://docs.docker.com/get-started/get-docker/) en marcha, en Windows, Mac o Linux. Dentro va un Linux con gcc y el depurador, así que no hay que instalar nada más. En la carpeta `codigo`, escribe:
+
+```sh
+docker compose run --rm taller make pruebas
+```
+
+El código compila desde el principio, y las pruebas dicen qué falta. La carpeta `solucion` tiene una forma de hacerlo, para compararla con la tuya al final.
+
+## Proyecto 1. Tu propia terminal
+
+*Temas 3–18*
+
+Un `bash` pequeño: lee una línea, crea los procesos que hagan falta y espera a que acaben. Entiende redirecciones, tuberías, `&`, `cd` y `$?`.
+
+**Tu trabajo:** las seis funciones de `ejecutar.c`. Partir la línea en palabras ya está hecho. Un orden que funciona:
+
+1. `ejecuta`, solo para una orden: `fork`, `execvp` y `waitpid`.
+2. `lanza` y `espera`: qué pasa si el programa no existe, y qué estado queda si lo termina una señal.
+3. `interna`: por qué `cd` no puede ser un proceso hijo.
+4. `redirige`: `<`, `>` y `>>`.
+5. `ejecuta` otra vez, con varias órdenes a la vez y las tuberías bien cerradas.
+6. `recoge`: que las órdenes de segundo plano no dejen zombis.
+
+**Para usarla:**
+
+```sh
+docker compose run --rm taller make terminal
+```
+
+**Para seguir:** añade `*` como comodín, o `&&` y `||`. ¿Dónde los pondrías: al partir la línea o al ejecutarla?
+
+**[Descargar el proyecto](proyecto-1.zip)** (ZIP, 22 pruebas)
+
+## Proyecto 2. La emisora
+
+*Temas 9 y 19–22*
+
+Radio Marejada no puede quedarse callada. Un hilo lee la música, otro la mezcla con la voz y otro la emite, unidos por dos colas. Al final sale un archivo de sonido que puedes escuchar.
+
+**Tu trabajo:** la cola de `cola.c`, con un mutex y dos condiciones, y los tres hilos de `emisora.c`. Las pruebas miran lo que no se oye: que se espere durmiendo, que cerrar la cola despierte a todos y que no se pierda ni un bloque con ocho hilos a la vez.
+
+**Para escucharla y para buscar condiciones de carrera:**
+
+```sh
+docker compose run --rm taller make emite
+docker compose run --rm taller make carreras
+```
+
+**Para seguir:** haz que el micrófono tenga su propio hilo y su propia cola. ¿Qué pasa si la voz llega tarde?
+
+**[Descargar el proyecto](proyecto-2.zip)** (ZIP, 16 pruebas)
