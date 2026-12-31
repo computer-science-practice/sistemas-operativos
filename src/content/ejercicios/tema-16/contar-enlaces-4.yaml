@@ -1,0 +1,50 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: Al terminar, ¿cuántos enlaces tiene el archivo de cada nombre?
+  en: At the end, how many links does the file behind each name have?
+casillas:
+- nombre:
+    es: '`a`'
+    en: '`a`'
+  respuesta: 2
+- nombre:
+    es: '`b`'
+    en: '`b`'
+  respuesta: 1
+figura:
+  codigo:
+    es: 'echo a > a
+
+      ln a b
+
+      ln a c
+
+      echo d > d
+
+      ln d e
+
+      mv e b
+
+      rm d'
+    en: 'echo a > a
+
+      ln a b
+
+      ln a c
+
+      echo d > d
+
+      ln d e
+
+      mv e b
+
+      rm d'
+pistas:
+- es: '`mv` sobre un nombre que existe se lo quita al archivo viejo.'
+  en: '`mv` over an existing name takes it away from the old file.'
+explicacion:
+  es: Agrupa los nombres que son el mismo archivo. Ver [[contador-de-enlaces]].
+  en: Group the names that are the same file. See [[contador-de-enlaces]].

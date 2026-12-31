@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- carpeta-por-dentro
+enunciado:
+  es: '`avisos.txt` es de Ana, con permisos `r--r--r--`. Está en una carpeta de Leo, `rwxr-xr-x`. ¿Puede
+    Leo borrarlo?'
+  en: '`avisos.txt` belongs to Ana, with `r--r--r--` permissions. It is in one of Leo''s folders, `rwxr-xr-x`.
+    Can Leo delete it?'
+opciones:
+- texto:
+    es: 'No: el archivo es de solo lectura'
+    en: 'No: the file is read-only'
+  porque:
+    es: No se escribe en el archivo.
+    en: The file is not written to.
+- texto:
+    es: 'No: el archivo no es de Leo'
+    en: 'No: the file is not Leo''s'
+  porque:
+    es: No cuenta el dueño del archivo.
+    en: The file's owner does not count.
+- texto:
+    es: Solo si antes hace `chmod`
+    en: Only after a `chmod`
+  porque:
+    es: No hace falta ni puede.
+    en: It is not needed, nor allowed.
+- texto:
+    es: 'Sí: puede cambiar la carpeta'
+    en: 'Yes: Leo can change the folder'
+  correcta: true
+  porque:
+    es: Borrar es quitar un nombre de la lista.
+    en: Deleting is removing a name from the list.
+pistas:
+- es: ¿Qué se modifica al borrar?
+  en: What is modified on deleting?
+explicacion:
+  es: Ver [[carpeta-por-dentro]].
+  en: See [[carpeta-por-dentro]].

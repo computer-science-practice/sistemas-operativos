@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- matriz-de-acceso
+- quien-soy
+enunciado:
+  es: Un servidor abre como `root` un archivo privado y después pasa a ser un usuario sin permisos. ¿Puede
+    seguir leyéndolo?
+  en: A server opens a private file as `root` and then becomes a user with no permissions. Can it go on
+    reading it?
+opciones:
+- texto:
+    es: 'No: el archivo se cierra solo'
+    en: 'No: the file closes by itself'
+  porque:
+    es: No se cierra.
+    en: It does not close.
+- texto:
+    es: Sí, pero solo para escribir
+    en: Yes, but only to write
+  porque:
+    es: Puede lo que pidió al abrir.
+    en: It can do what it asked for on opening.
+- texto:
+    es: 'No: ya no es `root`'
+    en: 'No: it is no longer `root`'
+  porque:
+    es: Se miró al abrir.
+    en: It was checked on opening.
+- texto:
+    es: 'Sí: tiene el descriptor'
+    en: 'Yes: it has the descriptor'
+  correcta: true
+  porque:
+    es: Se parece a una capacidad.
+    en: It is like a capability.
+pistas:
+- es: Es una forma de aplicar el mínimo privilegio.
+  en: It is a way of applying least privilege.
+explicacion:
+  es: Ver [[matriz-de-acceso]].
+  en: See [[matriz-de-acceso]].

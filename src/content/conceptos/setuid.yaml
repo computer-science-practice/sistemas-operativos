@@ -1,0 +1,6 @@
+nombre: { es: "setuid", en: "setuid" }
+tipo: definicion
+definicion:
+  es: "Bit que hace que un programa se ejecute con los permisos de su dueño."
+  en: "Bit that makes a program run with its owner's permissions."
+relacionados: [permisos-en-octal, minimo-privilegio]

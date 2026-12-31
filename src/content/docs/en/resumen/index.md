@@ -37,7 +37,7 @@ A condensed version of each topic, for revision.
 
 14. [Input and output](tema-14/)
 15. [Using files from C](tema-15/)
-16. Directories, links and protection
+16. [Directories, links and protection](tema-16/)
 17. How a file is stored on disk
 18. Pipes from C
 

@@ -1,0 +1,30 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: '`lista` es un enlace simbólico. Muestra la ruta que guarda.'
+  en: '`lista` is a symbolic link. Show the path it holds.'
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+  lista: -> musica/rock.txt
+solucion: readlink lista
+pistas:
+- es: La orden empieza por *read*.
+  en: The command starts with "read".
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

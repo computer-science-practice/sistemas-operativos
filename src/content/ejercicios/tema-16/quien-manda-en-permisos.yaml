@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-soy
+enunciado:
+  es: ¿Qué usuario mira el núcleo al comprobar los permisos?
+  en: Which user does the kernel look at when checking permissions?
+opciones:
+- texto:
+    es: El dueño del shell
+    en: The shell's owner
+  porque:
+    es: Mira el del proceso.
+    en: It looks at the process's.
+- texto:
+    es: El real
+    en: The real one
+  porque:
+    es: Es quien lanzó el programa.
+    en: It is who launched the program.
+- texto:
+    es: Siempre `root`
+    en: Always `root`
+  porque:
+    es: Entonces no habría permisos.
+    en: Then there would be no permissions.
+- texto:
+    es: El efectivo
+    en: The effective one
+  correcta: true
+  porque:
+    es: Casi siempre es igual que el real.
+    en: It is almost always the same as the real one.
+pistas:
+- es: '`geteuid`.'
+  en: '`geteuid`.'
+explicacion:
+  es: Ver [[quien-soy]].
+  en: See [[quien-soy]].

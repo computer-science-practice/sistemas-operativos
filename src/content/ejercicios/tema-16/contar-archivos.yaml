@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- leer-una-carpeta
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4'
+figura:
+  codigo:
+    es: "mkdir(\"caja\", 0755);\nclose(open(\"caja/x\", O_WRONLY | O_CREAT, 0644));\nclose(open(\"caja/y\"\
+      , O_WRONLY | O_CREAT, 0644));\nint n = 0;\nDIR *d = opendir(\"caja\");\nwhile (readdir(d) != NULL)\n\
+      \    n++;\nclosedir(d);\nprintf(\"%d\\n\", n);"
+    en: "mkdir(\"caja\", 0755);\nclose(open(\"caja/x\", O_WRONLY | O_CREAT, 0644));\nclose(open(\"caja/y\"\
+      , O_WRONLY | O_CREAT, 0644));\nint n = 0;\nDIR *d = opendir(\"caja\");\nwhile (readdir(d) != NULL)\n\
+      \    n++;\nclosedir(d);\nprintf(\"%d\\n\", n);"
+pistas:
+- es: Salen dos más de los que se han creado.
+  en: Two more come up than were created.
+explicacion:
+  es: '`x`, `y`, `.` y `..`. Ver [[leer-una-carpeta]].'
+  en: '`x`, `y`, `.` and `..`. See [[leer-una-carpeta]].'

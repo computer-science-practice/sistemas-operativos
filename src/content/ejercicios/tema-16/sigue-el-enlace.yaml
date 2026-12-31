@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- llamadas-de-enlaces
+- enlace-simbolico
+enunciado:
+  es: Se usa cada llamada con el nombre de un enlace simbólico. ¿Trabaja con el destino? Escribe 1 si
+    es así y 0 si trabaja con el propio enlace.
+  en: Each call is used with the name of a symbolic link. Does it work on the target? Write 1 if so and
+    0 if it works on the link itself.
+columnas:
+- es: Llamada
+  en: Call
+- es: ¿Destino?
+  en: Target?
+filas:
+- - '`open`'
+  - ?1
+- - '`stat`'
+  - ?1
+- - '`lstat`'
+  - ?0
+- - '`unlink`'
+  - ?0
+- - '`readlink`'
+  - ?0
+- - '`rename`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Las que tratan el nombre no lo siguen.
+  en: The ones that deal with the name do not follow it.
+explicacion:
+  es: Ver [[llamadas-de-enlaces]].
+  en: See [[llamadas-de-enlaces]].

@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- resolver-una-ruta
+enunciado:
+  es: ¿En cuántas carpetas hay que buscar un nombre para abrir cada ruta? La carpeta actual es `/home/ana`.
+  en: In how many folders does a name have to be looked up to open each path? The current folder is `/home/ana`.
+casillas:
+- nombre:
+    es: '`/home/ana/musica/rock.txt`'
+    en: '`/home/ana/musica/rock.txt`'
+  respuesta: 4
+- nombre:
+    es: '`musica/rock.txt`'
+    en: '`musica/rock.txt`'
+  respuesta: 2
+pistas:
+- es: La raíz también es una carpeta.
+  en: The root is a folder too.
+explicacion:
+  es: En `/`, `home`, `ana` y `musica`; y en `ana` y `musica`. Ver [[resolver-una-ruta]].
+  en: In `/`, `home`, `ana` and `musica`; and in `ana` and `musica`. See [[resolver-una-ruta]].

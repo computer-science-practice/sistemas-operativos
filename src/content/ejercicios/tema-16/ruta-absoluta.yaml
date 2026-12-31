@@ -1,0 +1,31 @@
+tipo: orden
+dificultad: media
+conceptos:
+- ruta-de-un-enlace
+enunciado:
+  es: Crea aquí un enlace simbólico `usuarios` que lleve a `/etc/passwd`, y que siga funcionando si se
+    mueve a otra carpeta.
+  en: Create here a symbolic link `usuarios` that leads to `/etc/passwd`, and that goes on working if
+    it is moved to another folder.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: ln -s /etc/passwd usuarios
+pistas:
+- es: Una ruta que empieza por `/` vale desde cualquier sitio.
+  en: A path that starts with `/` works from anywhere.
+explicacion:
+  es: Ver [[ruta-de-un-enlace]].
+  en: See [[ruta-de-un-enlace]].

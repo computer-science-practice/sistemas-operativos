@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- enlace-duro
+- duro-o-simbolico
+enunciado:
+  es: Una canción ocupa 8 MB. Hace falta en 5 carpetas. ¿Cuántos MB ocupa en total, sin contar los nombres?
+  en: A song takes up 8 MB. It is needed in 5 folders. How many MB does it take up in total, not counting
+    the names?
+casillas:
+- nombre:
+    es: Con copias
+    en: With copies
+  respuesta: 40
+- nombre:
+    es: Con enlaces duros
+    en: With hard links
+  respuesta: 8
+pistas:
+- es: El enlace no copia datos.
+  en: A link copies no data.
+explicacion:
+  es: 5 · 8 = 40; con enlaces, una sola vez. Ver [[enlace-duro]].
+  en: 5 · 8 = 40; with links, just once. See [[enlace-duro]].

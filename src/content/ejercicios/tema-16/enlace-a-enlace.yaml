@@ -1,0 +1,47 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- enlace-simbolico
+- enlace-roto
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'b.txt
+
+  hola
+
+  cat: c.txt: No such file or directory'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      ln -s b.txt c.txt
+
+      readlink c.txt
+
+      cat c.txt
+
+      rm b.txt
+
+      cat c.txt'
+    en: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      ln -s b.txt c.txt
+
+      readlink c.txt
+
+      cat c.txt
+
+      rm b.txt
+
+      cat c.txt'
+pistas:
+- es: Un enlace puede llevar a otro.
+  en: A link may lead to another.
+explicacion:
+  es: '`c.txt` va a `b.txt`, y este a `a.txt`. Sin el de en medio, se rompe. Ver [[enlace-simbolico]].'
+  en: '`c.txt` goes to `b.txt`, and that to `a.txt`. Without the middle one, it breaks. See [[enlace-simbolico]].'

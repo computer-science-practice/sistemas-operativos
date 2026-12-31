@@ -1,0 +1,39 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- llamadas-de-enlaces
+- contador-de-enlaces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      link("a", "b");
+
+      link("a", "c");
+
+      stat("a", &s);
+
+      printf("%lu\n", (unsigned long) s.st_nlink);'
+    en: 'struct stat s;
+
+      close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      link("a", "b");
+
+      link("a", "c");
+
+      stat("a", &s);
+
+      printf("%lu\n", (unsigned long) s.st_nlink);'
+pistas:
+- es: Empieza en 1.
+  en: It starts at 1.
+explicacion:
+  es: 1 + 2 = 3. Ver [[contador-de-enlaces]].
+  en: 1 + 2 = 3. See [[contador-de-enlaces]].

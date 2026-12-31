@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- matriz-de-acceso
+enunciado:
+  es: Un sistema tiene 200 usuarios y 50 000 archivos. ¿Cuántas casillas tendría la matriz de acceso entera?
+  en: A system has 200 users and 50 000 files. How many cells would the whole access matrix have?
+casillas:
+- respuesta: 10000000
+pistas:
+- es: Filas por columnas.
+  en: Rows times columns.
+explicacion:
+  es: '200 · 50 000. Casi todas vacías: por eso no se guarda entera. Ver [[matriz-de-acceso]].'
+  en: '200 · 50 000. Almost all empty: that is why it is not kept whole. See [[matriz-de-acceso]].'

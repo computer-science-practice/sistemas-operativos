@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mover-es-cambiar-de-lista
+enunciado:
+  es: ¿Qué hace `mv` con un archivo cuando el destino está en otro disco?
+  en: What does `mv` do with a file when the destination is on another disk?
+opciones:
+- texto:
+    es: Siempre da un error
+    en: It always gives an error
+  porque:
+    es: Funciona, pero tarda.
+    en: It works, but takes time.
+- texto:
+    es: Lo copia y borra el primero
+    en: It copies it and deletes the first
+  correcta: true
+  porque:
+    es: '`rename` falla entre discos.'
+    en: '`rename` fails across disks.'
+- texto:
+    es: Crea un enlace duro
+    en: It creates a hard link
+  porque:
+    es: No se puede entre discos.
+    en: That is not possible across disks.
+- texto:
+    es: Cambia el nombre de lista
+    en: It moves the name between lists
+  porque:
+    es: Los inodos son de otro disco.
+    en: The inodes belong to another disk.
+pistas:
+- es: Un número de inodo solo vale en su disco.
+  en: An inode number is only valid on its own disk.
+explicacion:
+  es: Ver [[mover-es-cambiar-de-lista]].
+  en: See [[mover-es-cambiar-de-lista]].

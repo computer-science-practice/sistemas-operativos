@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- enlaces-de-una-carpeta
+enunciado:
+  es: En ext4, `radio` tiene 3 subcarpetas. Cada una tiene 4 subcarpetas vacías y 10 archivos. ¿Cuántos
+    enlaces tiene cada carpeta?
+  en: On ext4, `radio` has 3 subfolders. Each has 4 empty subfolders and 10 files. How many links does
+    each folder have?
+casillas:
+- nombre:
+    es: '`radio`'
+    en: '`radio`'
+  respuesta: 5
+- nombre:
+    es: Una de las 3
+    en: One of the 3
+  respuesta: 6
+- nombre:
+    es: Una de las de dentro
+    en: One of the inner ones
+  respuesta: 2
+pistas:
+- es: Solo cuentan las subcarpetas directas.
+  en: Only direct subfolders count.
+explicacion:
+  es: 2 + 3, 2 + 4 y 2 + 0. Ver [[enlaces-de-una-carpeta]].
+  en: 2 + 3, 2 + 4 and 2 + 0. See [[enlaces-de-una-carpeta]].

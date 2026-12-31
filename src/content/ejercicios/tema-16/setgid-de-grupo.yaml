@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- setgid-y-sticky
+enunciado:
+  es: La carpeta `equipo` tiene permisos `rwxrwxr-x`. Ponle además el setgid, para que lo que se cree
+    dentro sea de su grupo. Escríbelo en octal o con letras.
+  en: The folder `equipo` has `rwxrwxr-x` permissions. Give it setgid too, so that whatever is created
+    inside belongs to its group. Write it in octal or with letters.
+archivos:
+  equipo/ 775: ''
+solucion: chmod 2775 equipo
+pistas:
+- es: La primera cifra es un 2.
+  en: The first digit is a 2.
+explicacion:
+  es: Ver [[setgid-y-sticky]].
+  en: See [[setgid-y-sticky]].

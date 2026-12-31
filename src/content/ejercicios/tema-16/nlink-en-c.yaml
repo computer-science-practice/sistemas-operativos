@@ -1,0 +1,49 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- contador-de-enlaces
+- llamadas-de-enlaces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '2
+
+  1'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      link("a", "b");
+
+      symlink("a", "c");
+
+      stat("c", &s);
+
+      printf("%lu\n", (unsigned long) s.st_nlink);
+
+      lstat("c", &s);
+
+      printf("%lu\n", (unsigned long) s.st_nlink);'
+    en: 'struct stat s;
+
+      close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      link("a", "b");
+
+      symlink("a", "c");
+
+      stat("c", &s);
+
+      printf("%lu\n", (unsigned long) s.st_nlink);
+
+      lstat("c", &s);
+
+      printf("%lu\n", (unsigned long) s.st_nlink);'
+pistas:
+- es: '`stat` sigue el enlace; `lstat`, no.'
+  en: '`stat` follows the link; `lstat` does not.'
+explicacion:
+  es: '`stat` mira `a`, con 2 nombres; `lstat`, el propio enlace, con 1. Ver [[contador-de-enlaces]].'
+  en: '`stat` looks at `a`, with 2 names; `lstat`, at the link itself, with 1. See [[contador-de-enlaces]].'

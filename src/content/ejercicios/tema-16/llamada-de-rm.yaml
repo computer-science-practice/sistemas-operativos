@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- llamadas-de-enlaces
+enunciado:
+  es: ¿Qué llamada al sistema quita un nombre de una carpeta?
+  en: Which system call removes a name from a folder?
+respuestas:
+  es:
+  - unlink | unlink()
+  en:
+  - unlink | unlink()
+pistas:
+- es: Lo contrario de `link`.
+  en: The opposite of `link`.
+explicacion:
+  es: Ver [[llamadas-de-enlaces]].
+  en: See [[llamadas-de-enlaces]].

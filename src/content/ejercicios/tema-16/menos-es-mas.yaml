@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- minimo-privilegio
+enunciado:
+  es: El programa de estadísticas solo lee registros. ¿Con qué usuario conviene ejecutarlo?
+  en: The statistics program only reads logs. Which user is it best run as?
+opciones:
+- texto:
+    es: Uno que solo pueda leerlos
+    en: One that can only read them
+  correcta: true
+  porque:
+    es: Si falla, no puede hacer más.
+    en: If it fails, it can do no more.
+- texto:
+    es: '`root`, para que no falle'
+    en: '`root`, so that it does not fail'
+  porque:
+    es: Un fallo podría borrarlo todo.
+    en: A bug could delete everything.
+- texto:
+    es: El de Ana, que es la técnica
+    en: Ana's, as Ana is the technician
+  porque:
+    es: Tendría todos los permisos de Ana.
+    en: It would have all of Ana's permissions.
+- texto:
+    es: Cualquiera, con `chmod 777`
+    en: Any, with `chmod 777`
+  porque:
+    es: Todos podrían cambiar los registros.
+    en: Everyone could change the logs.
+pistas:
+- es: Los permisos justos.
+  en: Just enough permissions.
+explicacion:
+  es: Ver [[minimo-privilegio]].
+  en: See [[minimo-privilegio]].

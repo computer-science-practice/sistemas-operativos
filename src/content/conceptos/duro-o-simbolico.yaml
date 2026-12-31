@@ -1,0 +1,6 @@
+nombre: { es: "Enlace duro o simbólico", en: "Hard or symbolic link" }
+tipo: regla
+definicion:
+  es: "El duro comparte inodo y no se rompe, pero no sale del disco ni va a carpetas. El simbólico sí."
+  en: "The hard one shares the inode and does not break, but cannot leave the disk or go to folders. The symbolic one can."
+relacionados: [enlace-duro, enlace-simbolico]

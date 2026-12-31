@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- enlaces-de-una-carpeta
+enunciado:
+  es: Una carpeta de ext4 tiene 0 subcarpetas y 350 archivos. ¿Cuántos enlaces tiene?
+  en: A folder on ext4 has 0 subfolders and 350 files. How many links does it have?
+casillas:
+- respuesta: 2
+pistas:
+- es: Cada subcarpeta tiene un `..`.
+  en: Each subfolder has a `..`.
+explicacion:
+  es: 2 + 0. Ver [[enlaces-de-una-carpeta]].
+  en: 2 + 0. See [[enlaces-de-una-carpeta]].

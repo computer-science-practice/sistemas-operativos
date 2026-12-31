@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- llamadas-de-enlaces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  -1'
+figura:
+  codigo:
+    es: 'close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      printf("%d\n", unlink("a"));
+
+      printf("%d\n", unlink("a"));'
+    en: 'close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      printf("%d\n", unlink("a"));
+
+      printf("%d\n", unlink("a"));'
+pistas:
+- es: La segunda vez, el nombre ya no está.
+  en: The second time, the name is gone.
+explicacion:
+  es: 0 si va bien; −1 si falla. Ver [[llamadas-de-enlaces]].
+  en: 0 if it goes well; −1 if it fails. See [[llamadas-de-enlaces]].

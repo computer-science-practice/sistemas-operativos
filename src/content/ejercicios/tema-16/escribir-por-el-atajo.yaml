@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'uno
+
+  dos
+
+  l'
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      ln -s a.txt b.txt
+
+      echo dos >> b.txt
+
+      cat a.txt
+
+      ls -l b.txt | cut -c 1'
+    en: 'echo uno > a.txt
+
+      ln -s a.txt b.txt
+
+      echo dos >> b.txt
+
+      cat a.txt
+
+      ls -l b.txt | cut -c 1'
+pistas:
+- es: Escribir en el enlace es escribir en su destino.
+  en: Writing to the link is writing to its target.
+explicacion:
+  es: La línea va a `a.txt`, y `b.txt` sigue siendo un enlace. Ver [[enlace-simbolico]].
+  en: The line goes to `a.txt`, and `b.txt` is still a link. See [[enlace-simbolico]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-soy
+enunciado:
+  es: Leo tiene abierto un archivo y Ana le quita el permiso de lectura. ¿Puede Leo seguir leyendo con
+    ese descriptor?
+  en: Leo has a file open and Ana removes Leo's read permission. Can Leo go on reading with that descriptor?
+opciones:
+- texto:
+    es: 'Sí: se miró al abrir'
+    en: 'Yes: it was checked on opening'
+  correcta: true
+  porque:
+    es: No se vuelve a mirar.
+    en: It is not checked again.
+- texto:
+    es: 'No: falla el siguiente `read`'
+    en: 'No: the next `read` fails'
+  porque:
+    es: '`read` no mira permisos.'
+    en: '`read` does not check permissions.'
+- texto:
+    es: 'No: el núcleo lo cierra'
+    en: 'No: the kernel closes it'
+  porque:
+    es: No lo cierra.
+    en: It does not.
+- texto:
+    es: Solo si es `root`
+    en: Only if Leo is `root`
+  porque:
+    es: Vale para cualquiera.
+    en: It holds for anyone.
+pistas:
+- es: ¿Cuándo se comprueba?
+  en: When is it checked?
+explicacion:
+  es: Ver [[quien-soy]].
+  en: See [[quien-soy]].

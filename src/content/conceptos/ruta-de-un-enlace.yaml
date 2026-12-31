@@ -1,0 +1,6 @@
+nombre: { es: "Desde dónde cuenta la ruta", en: "Where the path counts from" }
+tipo: regla
+definicion:
+  es: "Una ruta relativa se busca desde la carpeta donde está el enlace."
+  en: "A relative path is looked up from the folder where the link is."
+relacionados: [enlace-simbolico, ruta-absoluta-y-relativa]

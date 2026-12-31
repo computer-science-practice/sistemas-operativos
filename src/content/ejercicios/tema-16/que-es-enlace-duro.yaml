@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enlace-duro
+enunciado:
+  es: ¿Qué es un enlace duro?
+  en: What is a hard link?
+opciones:
+- texto:
+    es: Un archivo que no se puede borrar
+    en: A file that cannot be deleted
+  porque:
+    es: Sí se puede.
+    en: It can be.
+- texto:
+    es: Un archivo que guarda una ruta
+    en: A file that holds a path
+  porque:
+    es: Eso es el simbólico.
+    en: That is the symbolic one.
+- texto:
+    es: Una copia del archivo entero
+    en: A copy of the whole file
+  porque:
+    es: No se copian datos.
+    en: No data is copied.
+- texto:
+    es: Otro nombre del mismo archivo
+    en: Another name of the same file
+  correcta: true
+  porque:
+    es: Los dos llevan al mismo inodo.
+    en: Both lead to the same inode.
+pistas:
+- es: Ninguno de los dos es "el original".
+  en: Neither is "the original".
+explicacion:
+  es: Ver [[enlace-duro]].
+  en: See [[enlace-duro]].

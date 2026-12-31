@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- setuid
+enunciado:
+  es: Un programa setuid de `root` lo lanza Leo. ¿Con qué permisos se ejecuta?
+  en: Leo launches a setuid program owned by `root`. With whose permissions does it run?
+opciones:
+- texto:
+    es: Con los de los demás
+    en: With the others'
+  porque:
+    es: No es así.
+    en: That is not how it is.
+- texto:
+    es: Con los de `root`
+    en: With `root`'s
+  correcta: true
+  porque:
+    es: Los de su dueño.
+    en: Its owner's.
+- texto:
+    es: Con los de Leo
+    en: With Leo's
+  porque:
+    es: Eso, sin el bit.
+    en: That is without the bit.
+- texto:
+    es: Con ninguno
+    en: With none
+  porque:
+    es: No podría hacer nada.
+    en: It could do nothing.
+pistas:
+- es: El bit cambia de quién es el proceso.
+  en: The bit changes whose the process is.
+explicacion:
+  es: Ver [[setuid]].
+  en: See [[setuid]].

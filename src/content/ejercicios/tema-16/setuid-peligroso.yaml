@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- setuid
+- minimo-privilegio
+enunciado:
+  es: Ana pone setuid de `root` a un guion que hace `cat "$1"`, para que Leo vea un registro. ¿Qué problema
+    tendría un programa así?
+  en: Ana makes a script that runs `cat "$1"` setuid `root`, so that Leo can see a log. What problem would
+    such a program have?
+opciones:
+- texto:
+    es: 'Ninguno: solo lee'
+    en: 'None: it only reads'
+  porque:
+    es: Leer también puede ser grave.
+    en: Reading can be serious too.
+- texto:
+    es: Solo funcionaría la primera vez
+    en: It would only work once
+  porque:
+    es: El bit no se gasta.
+    en: The bit does not wear out.
+- texto:
+    es: Leo no podría llegar a ejecutarlo
+    en: Leo could not even run it
+  porque:
+    es: Para eso se ha puesto.
+    en: That is what it was set for.
+- texto:
+    es: Leo podría leer cualquier archivo
+    en: Leo could read any file
+  correcta: true
+  porque:
+    es: También el de las contraseñas.
+    en: Including the password one.
+pistas:
+- es: ¿Quién elige `$1`?
+  en: Who chooses `$1`?
+explicacion:
+  es: Ver [[setuid]]. Linux, de hecho, no hace caso de este bit en los guiones.
+  en: See [[setuid]]. In fact, Linux ignores this bit on scripts.

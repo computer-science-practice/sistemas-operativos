@@ -1,0 +1,6 @@
+nombre: { es: "Enlaces de una carpeta", en: "A folder's links" }
+tipo: regla
+definicion:
+  es: "2, más 1 por cada subcarpeta."
+  en: "2, plus 1 for each subfolder."
+relacionados: [contador-de-enlaces, punto-y-dos-puntos]

@@ -1,0 +1,32 @@
+tipo: orden
+dificultad: media
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: '`lista` es un enlace simbólico a `musica/rock.txt`. Haz que lleve a `musica/jazz.txt`.'
+  en: '`lista` is a symbolic link to `musica/rock.txt`. Make it lead to `musica/jazz.txt`.'
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+  lista: -> musica/rock.txt
+solucion: 'rm lista
+
+  ln -s musica/jazz.txt lista'
+pistas:
+- es: Primero hay que quitar el enlace viejo.
+  en: First the old link has to be removed.
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

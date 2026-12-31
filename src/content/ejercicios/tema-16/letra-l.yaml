@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: ¿Con qué letra empieza la línea de un enlace simbólico en `ls -l`?
+  en: Which letter does a symbolic link's line start with in `ls -l`?
+respuestas:
+  es:
+  - l
+  en:
+  - l
+pistas:
+- es: Un archivo empieza por `-` y una carpeta, por `d`.
+  en: A file starts with `-` and a folder with `d`.
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

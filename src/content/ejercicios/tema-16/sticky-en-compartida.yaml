@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- setgid-y-sticky
+enunciado:
+  es: La carpeta `compartida` tiene permisos `rwxrwxrwx`. Sin cambiarlos, haz que cada uno solo pueda
+    borrar lo suyo.
+  en: The folder `compartida` has `rwxrwxrwx` permissions. Without changing them, make each person able
+    to delete only their own files.
+archivos:
+  compartida/ 777: ''
+solucion: chmod +t compartida
+pistas:
+- es: Es el bit de `/tmp`.
+  en: It is the bit `/tmp` has.
+explicacion:
+  es: Ver [[setgid-y-sticky]].
+  en: See [[setgid-y-sticky]].

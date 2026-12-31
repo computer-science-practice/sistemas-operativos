@@ -61,7 +61,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 14. [Input and output](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
 15. [Using files from C](temario/tema-15/) · [summary](resumen/tema-15/) · [exercises](ejercicios/tema-15/) · [exam](ejercicios/tema-15/examen/)
-16. Directories, links and protection
+16. [Directories, links and protection](temario/tema-16/) · [summary](resumen/tema-16/) · [exercises](ejercicios/tema-16/) · [exam](ejercicios/tema-16/examen/)
 17. How a file is stored on disk
 18. Pipes from C
 

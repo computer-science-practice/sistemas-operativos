@@ -1,0 +1,35 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- enlace-roto
+- enlace-simbolico
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: dos
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      ln -s a.txt b.txt
+
+      rm a.txt
+
+      echo dos > a.txt
+
+      cat b.txt'
+    en: 'echo uno > a.txt
+
+      ln -s a.txt b.txt
+
+      rm a.txt
+
+      echo dos > a.txt
+
+      cat b.txt'
+pistas:
+- es: El enlace guarda un nombre, no un inodo.
+  en: The link holds a name, not an inode.
+explicacion:
+  es: Vuelve a haber un `a.txt`, aunque sea otro. Ver [[enlace-roto]].
+  en: There is an `a.txt` again, even if it is another one. See [[enlace-roto]].

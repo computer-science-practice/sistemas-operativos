@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- ruta-de-un-enlace
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: hola
+figura:
+  codigo:
+    es: 'mkdir caja
+
+      echo hola > caja/a.txt
+
+      ln -s a.txt caja/b.txt
+
+      mv caja cofre
+
+      cat cofre/b.txt'
+    en: 'mkdir caja
+
+      echo hola > caja/a.txt
+
+      ln -s a.txt caja/b.txt
+
+      mv caja cofre
+
+      cat cofre/b.txt'
+pistas:
+- es: ¿Qué ruta guarda el enlace?
+  en: Which path does the link hold?
+explicacion:
+  es: La ruta `a.txt` cuenta desde la carpeta del enlace, y las dos cosas se han movido juntas. Ver [[ruta-de-un-enlace]].
+  en: The path `a.txt` counts from the link's folder, and both have moved together. See [[ruta-de-un-enlace]].

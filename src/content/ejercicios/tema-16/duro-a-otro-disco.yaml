@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- duro-o-simbolico
+enunciado:
+  es: ¿Por qué no puede haber un enlace duro a un archivo de otro disco?
+  en: Why can there be no hard link to a file on another disk?
+opciones:
+- texto:
+    es: Cada disco numera sus inodos
+    en: Each disk numbers its own inodes
+  correcta: true
+  porque:
+    es: El 87 de uno no es el 87 del otro.
+    en: One's 87 is not the other's 87.
+- texto:
+    es: Tardaría demasiado en abrirse
+    en: It would take too long to open
+  porque:
+    es: No es por el tiempo.
+    en: It is not about time.
+- texto:
+    es: Solo lo puede hacer `root`
+    en: Only `root` can do it
+  porque:
+    es: '`root` tampoco puede.'
+    en: Not even `root` can.
+- texto:
+    es: El otro disco no tiene inodos
+    en: The other disk has no inodes
+  porque:
+    es: Suele tenerlos.
+    en: It usually does.
+pistas:
+- es: Una carpeta guarda números.
+  en: A folder holds numbers.
+explicacion:
+  es: Ver [[duro-o-simbolico]].
+  en: See [[duro-o-simbolico]].

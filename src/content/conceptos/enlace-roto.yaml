@@ -1,0 +1,6 @@
+nombre: { es: "Enlace roto", en: "Broken link" }
+tipo: regla
+definicion:
+  es: "Enlace simbólico cuyo destino ya no existe."
+  en: "Symbolic link whose target no longer exists."
+relacionados: [enlace-simbolico]

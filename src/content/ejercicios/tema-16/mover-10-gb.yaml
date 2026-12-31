@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mover-es-cambiar-de-lista
+enunciado:
+  es: ¿Por qué `mv` de un archivo de 10 GB a otra carpeta del mismo disco es instantáneo?
+  en: Why is `mv` of a 10 GB file to another folder on the same disk instant?
+opciones:
+- texto:
+    es: Se copia más tarde
+    en: It is copied later
+  porque:
+    es: No se copia.
+    en: It is not copied.
+- texto:
+    es: Los datos están en la memoria
+    en: The data is in memory
+  porque:
+    es: No caben ni hacen falta.
+    en: It does not fit and is not needed.
+- texto:
+    es: Solo cambia de lista
+    en: It only changes lists
+  correcta: true
+  porque:
+    es: Los datos no se mueven.
+    en: The data does not move.
+- texto:
+    es: El disco copia muy deprisa
+    en: The disk copies very fast
+  porque:
+    es: 10 GB llevan segundos.
+    en: 10 GB take seconds.
+pistas:
+- es: ¿Dónde está el nombre?
+  en: Where is the name?
+explicacion:
+  es: Ver [[mover-es-cambiar-de-lista]].
+  en: See [[mover-es-cambiar-de-lista]].

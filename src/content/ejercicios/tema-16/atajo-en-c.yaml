@@ -1,0 +1,41 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- enlace-roto
+- llamadas-de-enlaces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  -1
+
+  0
+
+  0'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      printf("%d\n", symlink("nada", "b"));
+
+      printf("%d\n", stat("b", &s));
+
+      printf("%d\n", lstat("b", &s));
+
+      printf("%d\n", open("b", O_RDONLY) >= 0);'
+    en: 'struct stat s;
+
+      printf("%d\n", symlink("nada", "b"));
+
+      printf("%d\n", stat("b", &s));
+
+      printf("%d\n", lstat("b", &s));
+
+      printf("%d\n", open("b", O_RDONLY) >= 0);'
+pistas:
+- es: Crear un enlace roto está permitido.
+  en: Creating a broken link is allowed.
+explicacion:
+  es: '`symlink` y `lstat` no miran el destino; `stat` y `open`, sí. Ver [[enlace-roto]].'
+  en: '`symlink` and `lstat` do not look at the target; `stat` and `open` do. See [[enlace-roto]].'

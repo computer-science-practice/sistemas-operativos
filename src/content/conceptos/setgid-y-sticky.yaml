@@ -1,0 +1,7 @@
+nombre: { es: "setgid y sticky", en: "setgid and sticky" }
+tipo: definicion
+definicion:
+  es: "setgid: con el grupo del archivo. *Sticky*, en una carpeta: cada uno borra solo lo suyo."
+  en: "setgid: with the file's group. Sticky, on a folder: each one only deletes their own."
+alias: { es: ["sticky bit"], en: ["sticky bit"] }
+relacionados: [setuid, borrar-depende-de-la-carpeta]

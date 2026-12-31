@@ -1,0 +1,32 @@
+tipo: orden
+dificultad: media
+conceptos:
+- ruta-de-un-enlace
+- enlace-simbolico
+enunciado:
+  es: Crea en la carpeta `hoy` un enlace simbólico llamado `lista` que lleve a `musica/rock.txt`, con
+    una ruta relativa que funcione.
+  en: Create in the folder `hoy` a symbolic link called `lista` that leads to `musica/rock.txt`, with
+    a relative path that works.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: ln -s ../musica/rock.txt hoy/lista
+pistas:
+- es: La ruta cuenta desde `hoy`, no desde aquí.
+  en: The path counts from `hoy`, not from here.
+explicacion:
+  es: Ver [[ruta-de-un-enlace]].
+  en: See [[ruta-de-un-enlace]].

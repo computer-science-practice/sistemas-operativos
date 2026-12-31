@@ -1,0 +1,48 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '-1
+
+  hola'
+figura:
+  codigo:
+    es: 'char t[5] = "";
+
+      int fd = open("a", O_RDWR | O_CREAT, 0644);
+
+      write(fd, "hola", 4);
+
+      unlink("a");
+
+      printf("%d\n", access("a", F_OK));
+
+      lseek(fd, 0, SEEK_SET);
+
+      read(fd, t, 4);
+
+      printf("%s\n", t);'
+    en: 'char t[5] = "";
+
+      int fd = open("a", O_RDWR | O_CREAT, 0644);
+
+      write(fd, "hola", 4);
+
+      unlink("a");
+
+      printf("%d\n", access("a", F_OK));
+
+      lseek(fd, 0, SEEK_SET);
+
+      read(fd, t, 4);
+
+      printf("%s\n", t);'
+pistas:
+- es: El nombre desaparece; el archivo sigue abierto.
+  en: The name disappears; the file is still open.
+explicacion:
+  es: '`access` da −1 porque el nombre ya no está. Los datos siguen hasta el `close`. Ver [[contador-de-enlaces]].'
+  en: '`access` gives −1 because the name is gone. The data stays until `close`. See [[contador-de-enlaces]].'

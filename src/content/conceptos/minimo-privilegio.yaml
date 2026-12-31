@@ -1,0 +1,6 @@
+nombre: { es: "Mínimo privilegio", en: "Least privilege" }
+tipo: regla
+definicion:
+  es: "Dar solo los permisos necesarios, para que un fallo haga menos daño."
+  en: "Giving only the permissions needed, so that a failure does less damage."
+relacionados: [setuid]

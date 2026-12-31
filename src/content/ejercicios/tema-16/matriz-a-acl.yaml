@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- matriz-de-acceso
+enunciado:
+  es: Ana puede leer y escribir `caja` y `guion`. Leo solo puede leer `guion`. Eva puede leer los dos.
+    Completa la matriz con `r` (solo leer), `rw` (leer y escribir) o `0` (nada).
+  en: Ana can read and write `caja` and `guion`. Leo can only read `guion`. Eva can read both. Fill in
+    the matrix with `r` (only read), `rw` (read and write) or `0` (nothing).
+columnas:
+- es: Persona
+  en: Person
+- '`caja`'
+- '`guion`'
+filas:
+- - Ana
+  - ?rw
+  - ?rw
+- - Leo
+  - ?0
+  - ?r
+- - Eva
+  - ?r
+  - ?r
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Una fila por persona y una columna por archivo.
+  en: One row per person and one column per file.
+explicacion:
+  es: La columna es la lista de acceso del archivo; la fila, las capacidades de la persona. Ver [[matriz-de-acceso]].
+  en: The column is the file's access list; the row, the person's capabilities. See [[matriz-de-acceso]].

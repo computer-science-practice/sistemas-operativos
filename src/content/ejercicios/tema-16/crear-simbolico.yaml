@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: Crea un enlace simbólico llamado `lista` que lleve a `musica/rock.txt`.
+  en: Create a symbolic link called `lista` that leads to `musica/rock.txt`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: ln -s musica/rock.txt lista
+pistas:
+- es: La misma orden, con una opción.
+  en: The same command, with an option.
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

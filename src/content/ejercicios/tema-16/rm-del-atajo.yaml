@@ -1,0 +1,37 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- enlace-simbolico
+- llamadas-de-enlaces
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'a.txt
+
+  hola'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      rm b.txt
+
+      ls
+
+      cat a.txt'
+    en: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      rm b.txt
+
+      ls
+
+      cat a.txt'
+pistas:
+- es: '`rm` no sigue el enlace.'
+  en: '`rm` does not follow the link.'
+explicacion:
+  es: Quita el enlace; el destino queda igual. Ver [[enlace-simbolico]].
+  en: It removes the link; the target stays the same. See [[enlace-simbolico]].

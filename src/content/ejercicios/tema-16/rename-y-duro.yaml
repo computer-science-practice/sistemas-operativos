@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- guardar-sin-romper
+- enlace-duro
+enunciado:
+  es: '`lista.txt` tiene otro nombre duro, `copia.txt`. Se guarda con el truco de `rename`. ¿Qué muestra
+    después `copia.txt`?'
+  en: '`lista.txt` has another hard name, `copia.txt`. It is saved with the `rename` trick. What does
+    `copia.txt` show afterwards?'
+opciones:
+- texto:
+    es: Un error de permisos
+    en: A permission error
+  porque:
+    es: No cambian.
+    en: They do not change.
+- texto:
+    es: 'Nada: está roto'
+    en: 'Nothing: it is broken'
+  porque:
+    es: Un enlace duro no se rompe.
+    en: A hard link does not break.
+- texto:
+    es: Lo nuevo
+    en: The new contents
+  porque:
+    es: Solo si se escribiera en el mismo inodo.
+    en: Only if the same inode were written to.
+- texto:
+    es: Lo viejo
+    en: The old contents
+  correcta: true
+  porque:
+    es: '`lista.txt` es ahora otro inodo.'
+    en: '`lista.txt` is now another inode.'
+pistas:
+- es: ¿Qué inodo tiene cada nombre?
+  en: Which inode does each name have?
+explicacion:
+  es: Ver [[guardar-sin-romper]].
+  en: See [[guardar-sin-romper]].

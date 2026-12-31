@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- leer-una-carpeta
+enunciado:
+  es: ¿Qué función da el siguiente nombre de una carpeta abierta?
+  en: Which function gives the next name in an open folder?
+respuestas:
+  es:
+  - readdir | readdir()
+  en:
+  - readdir | readdir()
+pistas:
+- es: '*read* y *dir*.'
+  en: '"read" and "dir".'
+explicacion:
+  es: Ver [[leer-una-carpeta]].
+  en: See [[leer-una-carpeta]].

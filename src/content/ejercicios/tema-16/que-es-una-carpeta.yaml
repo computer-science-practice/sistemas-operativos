@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- carpeta-por-dentro
+enunciado:
+  es: ¿Qué guarda una carpeta?
+  en: What does a folder hold?
+opciones:
+- texto:
+    es: Nombres con su número de inodo
+    en: Names with their inode number
+  correcta: true
+  porque:
+    es: Los datos están aparte.
+    en: The data is elsewhere.
+- texto:
+    es: Copias de los archivos que tiene
+    en: Copies of the files it has
+  porque:
+    es: No copia nada.
+    en: It copies nothing.
+- texto:
+    es: Solo el tamaño total
+    en: Only the total size
+  porque:
+    es: No lo guarda.
+    en: It does not hold it.
+- texto:
+    es: Los datos de sus archivos
+    en: Its files' data
+  porque:
+    es: Están en otros sitios del disco.
+    en: It is elsewhere on the disk.
+pistas:
+- es: Es una lista.
+  en: It is a list.
+explicacion:
+  es: Ver [[carpeta-por-dentro]].
+  en: See [[carpeta-por-dentro]].

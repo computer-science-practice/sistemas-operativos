@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: media
+conceptos:
+- enlace-duro
+enunciado:
+  es: 'Haz que `notas.txt` tenga en total tres nombres: `notas.txt`, `uno.txt` y `dos.txt`, sin copiar
+    los datos.'
+  en: 'Make `notas.txt` have three names in total: `notas.txt`, `uno.txt` and `dos.txt`, without copying
+    the data.'
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: 'ln notas.txt uno.txt
+
+  ln notas.txt dos.txt'
+pistas:
+- es: Dos enlaces duros.
+  en: Two hard links.
+explicacion:
+  es: Ver [[enlace-duro]].
+  en: See [[enlace-duro]].

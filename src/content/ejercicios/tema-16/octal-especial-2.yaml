@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- setgid-y-sticky
+- setuid
+enunciado:
+  es: Escribe en octal, con cuatro cifras, estos permisos.
+  en: Write these permissions in octal, with four digits.
+columnas:
+- es: Letras
+  en: Letters
+- Octal
+filas:
+- - '`rws--x--x`'
+  - ?4711
+- - '`rwxrws---`'
+  - ?2770
+- - '`rwxrwxr-t`'
+  - ?1775
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'La primera cifra: 4 setuid, 2 setgid, 1 *sticky*. Bajo la `s` o la `t` minúsculas hay una `x`.'
+  en: 'The first digit: 4 setuid, 2 setgid, 1 sticky. Under a lowercase `s` or `t` there is an `x`.'
+explicacion:
+  es: Ver [[setgid-y-sticky]].
+  en: See [[setgid-y-sticky]].

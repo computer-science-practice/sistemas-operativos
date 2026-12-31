@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- setuid
+- setgid-y-sticky
+enunciado:
+  es: Escribe en octal, con cuatro cifras, estos permisos.
+  en: Write these permissions in octal, with four digits.
+columnas:
+- es: Letras
+  en: Letters
+- Octal
+filas:
+- - '`rwsr-x---`'
+  - ?4750
+- - '`rwsr-sr-x`'
+  - ?6755
+- - '`rwxrwsr-t`'
+  - ?3775
+- - '`rwSr--r--`'
+  - ?4644
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'La primera cifra: 4 setuid, 2 setgid, 1 *sticky*. Bajo la `s` o la `t` minúsculas hay una `x`.'
+  en: 'The first digit: 4 setuid, 2 setgid, 1 sticky. Under a lowercase `s` or `t` there is an `x`.'
+explicacion:
+  es: Una `S` mayúscula quiere decir que falta la `x`. Ver [[setgid-y-sticky]].
+  en: An uppercase `S` means the `x` is missing. See [[setgid-y-sticky]].

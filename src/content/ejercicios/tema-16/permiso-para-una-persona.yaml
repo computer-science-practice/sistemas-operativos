@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- listas-de-acceso-en-linux
+enunciado:
+  es: Hay que dar permiso a Leo, y solo a Leo, sin tocar el grupo. ¿Con qué orden?
+  en: Leo, and only Leo, has to be given permission, without touching the group. With which command?
+respuestas:
+  es:
+  - setfacl
+  en:
+  - setfacl
+pistas:
+- es: Pone (*set*) una ACL de archivo.
+  en: It sets a file's ACL.
+explicacion:
+  es: Ver [[listas-de-acceso-en-linux]].
+  en: See [[listas-de-acceso-en-linux]].

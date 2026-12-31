@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- resolver-una-ruta
+enunciado:
+  es: Ordena lo que hace el núcleo para abrir `/musica/rock.txt`.
+  en: Put in order what the kernel does to open `/musica/rock.txt`.
+pasos:
+- es: Va al inodo de `/`
+  en: It goes to `/`'s inode
+- es: Busca `musica` en la raíz
+  en: It looks up `musica` in the root
+- es: Busca `rock.txt` en `musica`
+  en: It looks up `rock.txt` in `musica`
+- es: Mira los permisos de `rock.txt`
+  en: It checks `rock.txt`'s permissions
+- es: Da un descriptor
+  en: It gives a descriptor
+pistas:
+- es: De arriba abajo.
+  en: From top to bottom.
+explicacion:
+  es: Ver [[resolver-una-ruta]].
+  en: See [[resolver-una-ruta]].

@@ -1,0 +1,41 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- ruta-de-un-enlace
+- enlace-roto
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'cat: caja/b.txt: No such file or directory
+
+  hola'
+figura:
+  codigo:
+    es: 'mkdir caja
+
+      echo hola > a.txt
+
+      ln -s a.txt caja/b.txt
+
+      cat caja/b.txt
+
+      ln -s ../a.txt caja/c.txt
+
+      cat caja/c.txt'
+    en: 'mkdir caja
+
+      echo hola > a.txt
+
+      ln -s a.txt caja/b.txt
+
+      cat caja/b.txt
+
+      ln -s ../a.txt caja/c.txt
+
+      cat caja/c.txt'
+pistas:
+- es: La ruta cuenta desde `caja`.
+  en: The path counts from `caja`.
+explicacion:
+  es: El primero busca `caja/a.txt`, que no existe. Ver [[ruta-de-un-enlace]].
+  en: The first looks for `caja/a.txt`, which does not exist. See [[ruta-de-un-enlace]].

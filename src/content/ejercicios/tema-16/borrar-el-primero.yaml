@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: hola
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln a.txt b.txt
+
+      rm a.txt
+
+      cat b.txt'
+    en: 'echo hola > a.txt
+
+      ln a.txt b.txt
+
+      rm a.txt
+
+      cat b.txt'
+pistas:
+- es: '`rm` quita un nombre.'
+  en: '`rm` removes one name.'
+explicacion:
+  es: Queda el otro nombre, con los datos. Ver [[contador-de-enlaces]].
+  en: The other name is left, with the data. See [[contador-de-enlaces]].

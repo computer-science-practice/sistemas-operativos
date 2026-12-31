@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: ¿Qué guarda un enlace simbólico?
+  en: What does a symbolic link hold?
+opciones:
+- texto:
+    es: Una ruta
+    en: A path
+  correcta: true
+  porque:
+    es: Se sigue al abrirlo.
+    en: It is followed on opening.
+- texto:
+    es: Los permisos del destino
+    en: The target's permissions
+  porque:
+    es: Se miran en el destino.
+    en: They are looked at in the target.
+- texto:
+    es: Un número de inodo
+    en: An inode number
+  porque:
+    es: Eso está en la carpeta.
+    en: That is in the folder.
+- texto:
+    es: Una copia
+    en: A copy
+  porque:
+    es: No copia nada.
+    en: It copies nothing.
+pistas:
+- es: '`readlink` la muestra.'
+  en: '`readlink` shows it.'
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

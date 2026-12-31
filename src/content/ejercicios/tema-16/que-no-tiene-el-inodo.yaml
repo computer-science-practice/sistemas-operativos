@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inodo
+enunciado:
+  es: ¿Qué **no** está en el inodo?
+  en: What is **not** in the inode?
+opciones:
+- texto:
+    es: El nombre
+    en: The name
+  correcta: true
+  porque:
+    es: Está en la carpeta.
+    en: It is in the folder.
+- texto:
+    es: Los permisos
+    en: The permissions
+  porque:
+    es: Sí están.
+    en: They are there.
+- texto:
+    es: El tamaño
+    en: The size
+  porque:
+    es: Sí está.
+    en: It is there.
+- texto:
+    es: El dueño
+    en: The owner
+  porque:
+    es: Sí está.
+    en: It is there.
+pistas:
+- es: Un archivo puede tener varios.
+  en: A file can have several.
+explicacion:
+  es: Ver [[inodo]].
+  en: See [[inodo]].

@@ -61,7 +61,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 14. [Entrada y salida](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. [Usar archivos desde C](temario/tema-15/) · [resumen](resumen/tema-15/) · [ejercicios](ejercicios/tema-15/) · [examen](ejercicios/tema-15/examen/)
-16. Directorios, enlaces y protección
+16. [Directorios, enlaces y protección](temario/tema-16/) · [resumen](resumen/tema-16/) · [ejercicios](ejercicios/tema-16/) · [examen](ejercicios/tema-16/examen/)
 17. Cómo se guarda un archivo en el disco
 18. Tuberías desde C
 

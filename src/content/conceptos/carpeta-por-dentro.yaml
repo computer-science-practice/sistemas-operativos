@@ -1,0 +1,6 @@
+nombre: { es: "Una carpeta por dentro", en: "A folder from the inside" }
+tipo: definicion
+definicion:
+  es: "Una lista de nombres, cada uno con su número de inodo."
+  en: "A list of names, each with its inode number."
+relacionados: [inodo, resolver-una-ruta]

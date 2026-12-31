@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- enlace-duro
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: " 1 b.txt\n 2 c.txt\n 3 total"
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      cp a.txt b.txt
+
+      ln a.txt c.txt
+
+      echo dos >> a.txt
+
+      wc -l b.txt c.txt'
+    en: 'echo uno > a.txt
+
+      cp a.txt b.txt
+
+      ln a.txt c.txt
+
+      echo dos >> a.txt
+
+      wc -l b.txt c.txt'
+pistas:
+- es: La copia es otro archivo.
+  en: The copy is another file.
+explicacion:
+  es: '`c.txt` es `a.txt`, con 2 líneas; la copia se quedó con 1. Ver [[enlace-duro]].'
+  en: '`c.txt` is `a.txt`, with 2 lines; the copy stayed at 1. See [[enlace-duro]].'

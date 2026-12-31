@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '-rw-r-----
+
+  lrwxrwxrwx'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      chmod 640 b.txt
+
+      ls -l a.txt b.txt | cut -d '' '' -f 1'
+    en: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      chmod 640 b.txt
+
+      ls -l a.txt b.txt | cut -d '' '' -f 1'
+pistas:
+- es: '`chmod` sigue el enlace.'
+  en: '`chmod` follows the link.'
+explicacion:
+  es: Cambia `a.txt`; el enlace muestra siempre `rwxrwxrwx`. Ver [[enlace-simbolico]].
+  en: It changes `a.txt`; the link always shows `rwxrwxrwx`. See [[enlace-simbolico]].

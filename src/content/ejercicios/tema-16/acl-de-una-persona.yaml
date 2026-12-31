@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- listas-de-acceso-en-linux
+enunciado:
+  es: '`guion.txt` tiene permisos `rw-r-----`. Es de Ana, y su grupo, `tecnica`. Se añade `setfacl -m
+    u:leo:rw guion.txt`. Escribe 1 si puede y 0 si no.'
+  en: '`guion.txt` has `rw-r-----` permissions. It belongs to Ana, and its group is `tecnica`. `setfacl
+    -m u:leo:rw guion.txt` is added. Write 1 if possible and 0 if not.'
+columnas:
+- es: Quién
+  en: Who
+- es: ¿Lee?
+  en: Reads?
+- es: ¿Escribe?
+  en: Writes?
+filas:
+- - Ana
+  - ?1
+  - ?1
+- - es: Leo, que no es del grupo
+    en: Leo, not in the group
+  - ?1
+  - ?1
+- - es: Eva, que es del grupo
+    en: Eva, in the group
+  - ?1
+  - ?0
+- - es: Alguien de fuera
+    en: Someone else
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: La ACL añade una línea para Leo; lo demás no cambia.
+  en: The ACL adds a line for Leo; the rest does not change.
+explicacion:
+  es: Ver [[listas-de-acceso-en-linux]].
+  en: See [[listas-de-acceso-en-linux]].

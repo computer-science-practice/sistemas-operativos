@@ -1,0 +1,319 @@
+---
+title: 'Topic 16. Directories, links and protection'
+description: 'What a folder really is, how a file can have several names and how the system decides who can do what.'
+sidebar:
+  label: '16. Directories, links and protection'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+At the station there is a file, `sintonia.mp3`, that has to be in three folders. Copying it three times takes up three times the space and, if one is changed, the others are out of date. A file can have several names without being copied. To understand it you need to see what a folder is.
+
+## Folders
+
+<Explica concepto="inodo">
+
+
+Each file has an **inode**: a record with everything known about it, **except the name**. It holds the type, the owner, the permissions, the size, the dates and where its data is on the disk.
+
+Inodes are numbered. `ls -i` shows the number. Topic 17 looks inside them.
+
+
+</Explica>
+
+<Explica concepto="carpeta-por-dentro">
+
+
+A **folder** is a list of pairs: a name and an inode number.
+
+| Name | Inode |
+|---|---|
+| `.` | 40 |
+| `..` | 12 |
+| `sintonia.mp3` | 87 |
+| `notas.txt` | 91 |
+
+`.` is the folder itself and `..`, the one above. The name is **in the folder**, not in the file.
+
+
+</Explica>
+
+<Explica concepto="resolver-una-ruta">
+
+
+To open `/home/ana/notas.txt`, the kernel:
+
+1. starts at the inode of the root, `/`;
+2. looks up `home` in that folder, which gives it an inode;
+3. looks up `ana` in `home`;
+4. looks up `notas.txt` in `ana`, and now it has the file's inode.
+
+In each folder it checks for `x` permission. A relative path starts at the current folder.
+
+
+</Explica>
+
+## Several names for one file
+
+<Explica concepto="enlace-duro">
+
+
+A **hard link** is another name for the same inode. It is created with `ln`:
+
+```text
+$ echo "Ponemos la sintonia" > uno.txt
+$ ln uno.txt dos.txt
+$ echo "a las ocho" >> dos.txt
+$ cat uno.txt
+Ponemos la sintonia
+a las ocho
+```
+
+Both names are worth the same: there is no original and copy.
+
+
+</Explica>
+
+<Explica concepto="contador-de-enlaces">
+
+
+The inode notes **how many names** it has. It is the number `ls -l` shows after the permissions.
+
+`rm` removes **one name** and subtracts 1. The file is really deleted when the counter reaches 0 and no process has it open.
+
+```text
+$ echo hola > uno.txt
+$ ln uno.txt dos.txt
+$ ls -l uno.txt | cut -d ' ' -f 1,2
+-rw-r--r-- 2
+$ rm uno.txt
+$ cat dos.txt
+hola
+$ ls -l dos.txt | cut -d ' ' -f 1,2
+-rw-r--r-- 1
+```
+
+
+</Explica>
+
+<Explica concepto="enlace-simbolico">
+
+
+A **symbolic link** is a small file that holds **a path**. When it is used, the system goes to that path. It is created with `ln -s`:
+
+```text
+$ ln -s musica/rock.txt lista
+$ head -n 1 lista
+Faro;Marea alta;240
+$ readlink lista
+musica/rock.txt
+$ ls -l lista | cut -c 1
+l
+```
+
+In `ls -l` it starts with `l`. It is similar to a Windows shortcut, but every program understands it.
+
+
+</Explica>
+
+<Explica concepto="enlace-roto">
+
+
+If the target file is deleted or moved, the symbolic link is left pointing at nothing: it is **broken**.
+
+```text
+$ echo hola > uno.txt
+$ ln -s uno.txt atajo
+$ rm uno.txt
+$ cat atajo
+cat: atajo: No such file or directory
+```
+
+If another `uno.txt` is created later, the link works again, with the new one.
+
+
+</Explica>
+
+<Explica concepto="ruta-de-un-enlace">
+
+
+The path a symbolic link holds, if relative, counts from the folder **where the link is**, not from where it is created.
+
+**Example.** `ln -s musica/rock.txt copias/lista` creates a link that looks for `copias/musica/rock.txt`: it is broken. The right way is `ln -s ../musica/rock.txt copias/lista`.
+
+
+</Explica>
+
+<Explica concepto="duro-o-simbolico">
+
+
+| | Hard | Symbolic |
+|---|---|---|
+| What it is | Another name for the same inode | A file with a path |
+| Inode | The same | One of its own |
+| Adds to the counter | Yes | No |
+| If the first is deleted | The file goes on | It is broken |
+| To another disk | Not possible | Yes |
+| To a folder | Not allowed | Yes |
+
+Hard links cannot go to another disk because each disk numbers its inodes on its own.
+
+
+</Explica>
+
+<Explica concepto="enlaces-de-una-carpeta">
+
+
+A new folder has 2 links: its name and its `.`. Each folder created inside adds 1, because of its `..`.
+
+**Example.** A folder with 3 subfolders has 5 links. The files inside do not count. On some file systems, such as Btrfs, it is always 1.
+
+
+</Explica>
+
+<Explica concepto="mover-es-cambiar-de-lista">
+
+
+Within the same disk, `mv` copies nothing: it removes a pair from one folder and puts it in another. It takes the same with 1 KB as with 10 GB, and the inode is the same. To another disk, the data does have to be copied and the previous one deleted.
+
+
+</Explica>
+
+## From C
+
+<Explica concepto="leer-una-carpeta">
+
+
+`opendir`, `readdir` and `closedir` go through a folder:
+
+```c
+DIR *d = opendir(".");
+struct dirent *e;
+while ((e = readdir(d)) != NULL)
+    printf("%s\n", e->d_name);
+closedir(d);
+```
+
+`.` and `..` come up too, and the order is not fixed: `ls` sorts them afterwards.
+
+
+</Explica>
+
+<Explica concepto="llamadas-de-enlaces">
+
+
+| Call | Similar command |
+|---|---|
+| `link(old, new)` | `ln` |
+| `symlink(path, new)` | `ln -s` |
+| `unlink(name)` | `rm` |
+| `rename(old, new)` | `mv` |
+| `mkdir`, `rmdir` | `mkdir`, `rmdir` |
+
+`stat` follows symbolic links; `lstat` gives the details of the link itself.
+
+
+</Explica>
+
+<Explica concepto="guardar-sin-romper">
+
+
+`rename` changes one name for another **in one go**: nobody sees a half-done state. That is why, to save an important file:
+
+1. it is written in full to a new one, `lista.tmp`;
+2. `fsync`;
+3. `rename("lista.tmp", "lista.txt")`.
+
+If the power goes out, either the whole old one or the whole new one is left.
+
+
+</Explica>
+
+## Protection
+
+<Explica concepto="quien-soy">
+
+
+A process has a note of whose it is: the user and the groups. It inherits them from its parent. The kernel compares them with the file's permissions on each `open`, **not** on each `read`: if permission is removed after opening, whoever already had it open goes on.
+
+The administrator, `root`, is user 0 and bypasses read and write permissions.
+
+
+</Explica>
+
+<Explica concepto="setuid">
+
+
+A user has to be able to change their password, but cannot write to the file where they all are. The solution is the **setuid** bit: a program with that bit runs with the permissions of its **owner**, not of whoever launches it.
+
+In `ls -l` there is an `s` instead of the owner's `x`: `-rwsr-xr-x`. In octal it is a 4 in front: 4755.
+
+It is dangerous: a flaw in a setuid program owned by `root` gives control of everything.
+
+
+</Explica>
+
+<Explica concepto="setgid-y-sticky">
+
+
+| Bit | Octal | On a file | On a folder |
+|---|---|---|---|
+| setgid | 2000 | It runs with the file's group | What is created inside inherits the group |
+| ***sticky*** | 1000 | — | Each one can only delete their own |
+
+`/tmp` belongs to everyone and has the sticky bit: `drwxrwxrwt`. Without it, anyone could delete other people's files.
+
+
+</Explica>
+
+<Explica concepto="matriz-de-acceso">
+
+
+Protection can be seen as a table: one row per user, one column per file and, in each cell, what they can do.
+
+| | `emision.log` | `cuentas.txt` |
+|---|---|---|
+| Ana | read, write | read, write |
+| Leo | read | — |
+
+In full it would be huge and almost empty. It is stored in two ways:
+
+- **By columns**: each file carries its list of who can. It is the **access control list** (ACL).
+- **By rows**: each process carries what it can do. They are **capabilities**.
+
+The `rwx` permissions are a very short list: owner, group and others. An open descriptor is like a capability: whoever has it can use it.
+
+
+</Explica>
+
+<Explica concepto="listas-de-acceso-en-linux">
+
+
+With `rwx` you cannot give permission to **one** more person. With Linux ACLs, you can:
+
+```bash
+setfacl -m u:leo:rw notas.txt   # # Leo reads and writes too
+getfacl notas.txt               # # see the list
+```
+
+In `ls -l` there is a `+` after the permissions.
+
+
+</Explica>
+
+<Explica concepto="minimo-privilegio">
+
+
+**Least privilege**: each program and each person, with just the permissions needed for their job. If something fails or is attacked, the damage is smaller.
+
+- Do not work as `root`; use `sudo` only for the command that needs it.
+- The station's web server, with a user of its own that only reads what it publishes.
+- Never `chmod 777` "to make it work".
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 16](../../ejercicios/tema-16/).

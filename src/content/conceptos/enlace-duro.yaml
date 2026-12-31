@@ -1,0 +1,7 @@
+nombre: { es: "Enlace duro", en: "Hard link" }
+tipo: definicion
+definicion:
+  es: "Otro nombre para el mismo inodo. Se crea con `ln`."
+  en: "Another name for the same inode. It is created with `ln`."
+alias: { es: ["ln"], en: ["ln"] }
+relacionados: [contador-de-enlaces, duro-o-simbolico]

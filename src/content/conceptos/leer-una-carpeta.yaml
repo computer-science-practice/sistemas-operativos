@@ -1,0 +1,6 @@
+nombre: { es: "Leer una carpeta en C", en: "Reading a folder in C" }
+tipo: metodo
+definicion:
+  es: "Con `opendir`, `readdir` hasta `NULL` y `closedir`. Salen también `.` y `..`."
+  en: "With `opendir`, `readdir` until `NULL` and `closedir`. `.` and `..` come up too."
+relacionados: [carpeta-por-dentro]

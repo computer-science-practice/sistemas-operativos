@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: Un archivo recién creado recibe 4 enlaces duros más y 2 simbólicos. Después se borra uno de los
+    duros. ¿Qué número sale en `ls -l`?
+  en: A newly created file gets 4 more hard links and 2 symbolic ones. Then one of the hard ones is deleted.
+    What number does `ls -l` show?
+casillas:
+- respuesta: 4
+pistas:
+- es: Los simbólicos no suman.
+  en: Symbolic ones do not add.
+explicacion:
+  es: 1 + 4 − 1 = 4. Ver [[contador-de-enlaces]].
+  en: 1 + 4 − 1 = 4. See [[contador-de-enlaces]].

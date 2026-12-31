@@ -1,0 +1,6 @@
+nombre: { es: "Guardar sin dejar nada a medias", en: "Saving without leaving things half done" }
+tipo: metodo
+definicion:
+  es: "Escribir en un archivo nuevo, `fsync` y `rename` sobre el viejo."
+  en: "Writing to a new file, `fsync` and `rename` over the old one."
+relacionados: [escribir-de-verdad, llamadas-de-enlaces]

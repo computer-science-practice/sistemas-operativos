@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: ¿Cuándo se borran de verdad los datos de un archivo?
+  en: When is a file's data really deleted?
+opciones:
+- texto:
+    es: Al cerrar el shell
+    en: When the shell is closed
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Al apagar el ordenador
+    en: When the computer is turned off
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Sin nombres y sin nadie que lo tenga abierto
+    en: With no names and nobody holding it open
+  correcta: true
+  porque:
+    es: Hacen falta las dos cosas.
+    en: Both are needed.
+- texto:
+    es: Siempre que se hace `rm` de uno de sus nombres
+    en: Whenever `rm` is run on one of its names
+  porque:
+    es: Puede tener otros.
+    en: It may have others.
+pistas:
+- es: Se cuentan los nombres y los descriptores.
+  en: Names and descriptors are counted.
+explicacion:
+  es: Ver [[contador-de-enlaces]].
+  en: See [[contador-de-enlaces]].

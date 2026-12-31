@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- listas-de-acceso-en-linux
+enunciado:
+  es: ¿Qué orden muestra la lista de acceso de un archivo?
+  en: Which command shows a file's access list?
+respuestas:
+  es:
+  - getfacl
+  en:
+  - getfacl
+pistas:
+- es: La pareja de `setfacl`.
+  en: '`setfacl`''s partner.'
+explicacion:
+  es: Ver [[listas-de-acceso-en-linux]].
+  en: See [[listas-de-acceso-en-linux]].

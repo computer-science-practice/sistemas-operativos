@@ -1,0 +1,7 @@
+nombre: { es: "Inodo", en: "Inode" }
+tipo: definicion
+definicion:
+  es: "Ficha de un archivo: tipo, dueño, permisos, tamaño, fechas y dónde están sus datos. No lleva el nombre."
+  en: "A file's record: type, owner, permissions, size, dates and where its data is. It does not hold the name."
+alias: { es: ["inode"], en: ["inode"] }
+relacionados: [carpeta-por-dentro, enlace-duro]

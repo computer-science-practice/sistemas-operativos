@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- setuid
+- setgid-y-sticky
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '-rwsr-xr-x
+
+  -rwxr-s---
+
+  drwxrwxrwt'
+figura:
+  codigo:
+    es: 'touch a b
+
+      mkdir c
+
+      chmod 4755 a
+
+      chmod 2750 b
+
+      chmod 1777 c
+
+      ls -ld a b c | cut -d '' '' -f 1'
+    en: 'touch a b
+
+      mkdir c
+
+      chmod 4755 a
+
+      chmod 2750 b
+
+      chmod 1777 c
+
+      ls -ld a b c | cut -d '' '' -f 1'
+pistas:
+- es: La `s` y la `t` ocupan el sitio de una `x`.
+  en: The `s` and the `t` take the place of an `x`.
+explicacion:
+  es: 4 es setuid, 2 es setgid y 1, *sticky*. Ver [[setuid]].
+  en: 4 is setuid, 2 is setgid and 1, sticky. See [[setuid]].

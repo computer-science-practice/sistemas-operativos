@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- mover-es-cambiar-de-lista
+- contador-de-enlaces
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'a.txt
+
+  caja
+
+  2'
+figura:
+  codigo:
+    es: 'mkdir caja
+
+      echo hola > a.txt
+
+      ln a.txt b.txt
+
+      mv b.txt caja
+
+      ls
+
+      ls -l caja/b.txt | cut -d '' '' -f 2'
+    en: 'mkdir caja
+
+      echo hola > a.txt
+
+      ln a.txt b.txt
+
+      mv b.txt caja
+
+      ls
+
+      ls -l caja/b.txt | cut -d '' '' -f 2'
+pistas:
+- es: Mover no cambia cuántos nombres hay.
+  en: Moving does not change how many names there are.
+explicacion:
+  es: 'El nombre pasa a otra lista: siguen siendo 2. Ver [[mover-es-cambiar-de-lista]].'
+  en: 'The name goes to another list: there are still 2. See [[mover-es-cambiar-de-lista]].'

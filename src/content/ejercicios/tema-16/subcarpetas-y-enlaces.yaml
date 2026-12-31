@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- enlaces-de-una-carpeta
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '4'
+figura:
+  codigo:
+    es: 'mkdir -p caja/a caja/b
+
+      touch caja/x caja/y
+
+      ls -ld caja | cut -d '' '' -f 2'
+    en: 'mkdir -p caja/a caja/b
+
+      touch caja/x caja/y
+
+      ls -ld caja | cut -d '' '' -f 2'
+pistas:
+- es: Cuenta las subcarpetas, no los archivos.
+  en: Count the subfolders, not the files.
+explicacion:
+  es: 2 + 2 subcarpetas. Ver [[enlaces-de-una-carpeta]].
+  en: 2 + 2 subfolders. See [[enlaces-de-una-carpeta]].

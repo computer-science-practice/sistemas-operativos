@@ -1,0 +1,36 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- enlace-simbolico
+- ruta-de-un-enlace
+enunciado:
+  es: Crea en la carpeta `hoy` un enlace simbólico a cada `.txt` de `musica`, con el mismo nombre. Tiene
+    que servir aunque haya otros archivos.
+  en: Create in the folder `hoy` a symbolic link to each `.txt` in `musica`, with the same name. It has
+    to work even with other files.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+otros:
+- musica/blues.txt: 'Delta;Barro;301
+
+    '
+solucion: "cd hoy\nfor f in ../musica/*.txt; do\n    ln -s \"$f\" .\ndone"
+pistas:
+- es: 'Entra antes en `hoy`: así las rutas salen bien.'
+  en: 'Go into `hoy` first: that way the paths come out right.'
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

@@ -1,0 +1,47 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- inodo
+- enlace-duro
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 1 0
+figura:
+  codigo:
+    es: 'struct stat x, y, z;
+
+      close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      close(open("c", O_WRONLY | O_CREAT, 0644));
+
+      link("a", "b");
+
+      stat("a", &x);
+
+      stat("b", &y);
+
+      stat("c", &z);
+
+      printf("%d %d\n", x.st_ino == y.st_ino, x.st_ino == z.st_ino);'
+    en: 'struct stat x, y, z;
+
+      close(open("a", O_WRONLY | O_CREAT, 0644));
+
+      close(open("c", O_WRONLY | O_CREAT, 0644));
+
+      link("a", "b");
+
+      stat("a", &x);
+
+      stat("b", &y);
+
+      stat("c", &z);
+
+      printf("%d %d\n", x.st_ino == y.st_ino, x.st_ino == z.st_ino);'
+pistas:
+- es: Un enlace duro es otro nombre del mismo inodo.
+  en: A hard link is another name of the same inode.
+explicacion:
+  es: '`a` y `b` tienen el mismo inodo; `c`, otro. Ver [[enlace-duro]].'
+  en: '`a` and `b` have the same inode; `c`, another. See [[enlace-duro]].'

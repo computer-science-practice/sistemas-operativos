@@ -1,0 +1,31 @@
+tipo: orden
+dificultad: media
+conceptos:
+- enlace-duro
+enunciado:
+  es: Pon `musica/rock.txt` también en la carpeta `hoy`, con el mismo nombre y sin copiar los datos. Usa
+    un enlace duro.
+  en: Put `musica/rock.txt` in the folder `hoy` too, with the same name and without copying the data.
+    Use a hard link.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: ln musica/rock.txt hoy/rock.txt
+pistas:
+- es: El destino puede ser la carpeta.
+  en: The destination can be the folder.
+explicacion:
+  es: Ver [[enlace-duro]].
+  en: See [[enlace-duro]].

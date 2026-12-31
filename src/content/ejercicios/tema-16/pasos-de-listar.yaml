@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- leer-una-carpeta
+enunciado:
+  es: Ordena los pasos de un programa que muestra los nombres de una carpeta.
+  en: Put in order the steps of a program that shows a folder's names.
+pasos:
+- es: '`opendir`'
+  en: '`opendir`'
+- es: '`readdir`'
+  en: '`readdir`'
+- es: Mirar que no sea `NULL`
+  en: Check that it is not `NULL`
+- es: Mostrar `d_name`
+  en: Show `d_name`
+- es: '`closedir`'
+  en: '`closedir`'
+pistas:
+- es: Los de en medio se repiten.
+  en: The middle ones are repeated.
+explicacion:
+  es: Ver [[leer-una-carpeta]].
+  en: See [[leer-una-carpeta]].

@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- enlace-roto
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'cat: b.txt: No such file or directory'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      mv a.txt c.txt
+
+      cat b.txt'
+    en: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      mv a.txt c.txt
+
+      cat b.txt'
+pistas:
+- es: '`b.txt` guarda la ruta `a.txt`.'
+  en: '`b.txt` holds the path `a.txt`.'
+explicacion:
+  es: 'Ya no hay ningún `a.txt`: el enlace está roto. Ver [[enlace-roto]].'
+  en: 'There is no `a.txt` any more: the link is broken. See [[enlace-roto]].'

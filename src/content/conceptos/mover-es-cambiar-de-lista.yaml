@@ -1,0 +1,6 @@
+nombre: { es: "Mover es cambiar de lista", en: "Moving is changing lists" }
+tipo: regla
+definicion:
+  es: "En el mismo disco, `mv` no copia los datos: solo cambia la carpeta que lo nombra."
+  en: "On the same disk, `mv` does not copy the data: it only changes the folder that names it."
+relacionados: [mover-y-cambiar-el-nombre, carpeta-por-dentro]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-una-carpeta
+enunciado:
+  es: ¿Qué dos nombres aparecen siempre al leer una carpeta, aunque esté vacía?
+  en: Which two names always come up on reading a folder, even an empty one?
+opciones:
+- texto:
+    es: '`*` y `?`'
+    en: '`*` and `?`'
+  porque:
+    es: Son comodines del shell.
+    en: They are shell wildcards.
+- texto:
+    es: '`/` y `~`'
+    en: '`/` and `~`'
+  porque:
+    es: No son nombres de la lista.
+    en: They are not names in the list.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Hay dos.
+    en: There are two.
+- texto:
+    es: '`.` y `..`'
+    en: '`.` and `..`'
+  correcta: true
+  porque:
+    es: Ella misma y la de arriba.
+    en: Itself and the one above.
+pistas:
+- es: Se ven con `ls -a`.
+  en: They are seen with `ls -a`.
+explicacion:
+  es: Ver [[leer-una-carpeta]].
+  en: See [[leer-una-carpeta]].

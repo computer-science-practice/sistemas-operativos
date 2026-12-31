@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- contador-de-enlaces
+- mover-es-cambiar-de-lista
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: 'dos
+
+  uno
+
+  1'
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      ln a.txt b.txt
+
+      echo dos > c.txt
+
+      mv c.txt a.txt
+
+      cat a.txt b.txt
+
+      ls -l b.txt | cut -d '' '' -f 2'
+    en: 'echo uno > a.txt
+
+      ln a.txt b.txt
+
+      echo dos > c.txt
+
+      mv c.txt a.txt
+
+      cat a.txt b.txt
+
+      ls -l b.txt | cut -d '' '' -f 2'
+pistas:
+- es: '`mv` quita el nombre `a.txt` y lo da a otro inodo.'
+  en: '`mv` removes the name `a.txt` and gives it to another inode.'
+explicacion:
+  es: '`b.txt` conserva el viejo, que ahora tiene un solo nombre. Ver [[contador-de-enlaces]].'
+  en: '`b.txt` keeps the old one, which now has a single name. See [[contador-de-enlaces]].'

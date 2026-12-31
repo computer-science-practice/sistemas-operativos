@@ -1,0 +1,6 @@
+nombre: { es: "link, symlink, unlink y rename", en: "link, symlink, unlink and rename" }
+tipo: definicion
+definicion:
+  es: "Las llamadas que hay debajo de `ln`, `ln -s`, `rm` y `mv`. `lstat` mira el propio enlace."
+  en: "The calls underneath `ln`, `ln -s`, `rm` and `mv`. `lstat` looks at the link itself."
+relacionados: [stat, guardar-sin-romper]

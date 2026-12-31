@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- resolver-una-ruta
+- quien-soy
+enunciado:
+  es: Leo no es dueño de nada ni está en el grupo. ¿Puede leer `/radio/caja/cuentas.txt`? Escribe 1 si
+    puede y 0 si no.
+  en: Leo owns nothing and is not in the group. Can Leo read `/radio/caja/cuentas.txt`? Write 1 if so
+    and 0 if not.
+columnas:
+- '`/radio`'
+- '`caja`'
+- '`cuentas.txt`'
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - '`rwxr-xr-x`'
+  - '`rwxr-xr-x`'
+  - '`rw-r--r--`'
+  - ?1
+- - '`rwxr-xr-x`'
+  - '`rwxr-x---`'
+  - '`rw-r--r--`'
+  - ?0
+- - '`rwx--x--x`'
+  - '`rwx--x--x`'
+  - '`rw-r--r--`'
+  - ?1
+- - '`rwxr-xr-x`'
+  - '`rwxr-xr-x`'
+  - '`rw-r-----`'
+  - ?0
+- - '`rwxr--r--`'
+  - '`rwxr-xr-x`'
+  - '`rw-r--r--`'
+  - ?0
+casillas:
+- texto
+- texto
+- texto
+- bit
+titulos: true
+pistas:
+- es: Hace falta `x` en las carpetas y `r` en el archivo, siempre en las tres últimas letras.
+  en: '`x` is needed on the folders and `r` on the file, always in the last three letters.'
+explicacion:
+  es: Para atravesar una carpeta basta `x`; `r` solo hace falta para ver la lista. Ver [[resolver-una-ruta]].
+  en: To go through a folder `x` is enough; `r` is only needed to see the list. See [[resolver-una-ruta]].

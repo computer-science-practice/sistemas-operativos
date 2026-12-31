@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- setuid
+enunciado:
+  es: Pon a `medidor` los permisos `rwsr-xr-x` (setuid), en octal.
+  en: Give `medidor` the permissions `rwsr-xr-x` (setuid), in octal.
+archivos:
+  medidor 755: '#!/bin/bash
+
+    '
+solucion: chmod 4755 medidor
+pistas:
+- es: 'Cuatro cifras: la primera es la del bit especial.'
+  en: 'Four digits: the first is for the special bit.'
+explicacion:
+  es: Ver [[setuid]].
+  en: See [[setuid]].

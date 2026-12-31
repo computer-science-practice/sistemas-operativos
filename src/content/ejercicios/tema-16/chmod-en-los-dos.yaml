@@ -1,0 +1,37 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- enlace-duro
+- inodo
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '-rw-------
+
+  -rw-r--r--'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln a.txt b.txt
+
+      cp a.txt c.txt
+
+      chmod 600 b.txt
+
+      ls -l a.txt c.txt | cut -d '' '' -f 1'
+    en: 'echo hola > a.txt
+
+      ln a.txt b.txt
+
+      cp a.txt c.txt
+
+      chmod 600 b.txt
+
+      ls -l a.txt c.txt | cut -d '' '' -f 1'
+pistas:
+- es: Los permisos están en el inodo.
+  en: Permissions are in the inode.
+explicacion:
+  es: '`a.txt` y `b.txt` comparten inodo; la copia, no. Ver [[enlace-duro]].'
+  en: '`a.txt` and `b.txt` share the inode; the copy does not. See [[enlace-duro]].'

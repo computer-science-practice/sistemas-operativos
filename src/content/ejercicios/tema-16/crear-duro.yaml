@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- enlace-duro
+enunciado:
+  es: Haz que `notas.txt` tenga también el nombre `avisos.txt`, con un enlace duro.
+  en: Make `notas.txt` also have the name `avisos.txt`, with a hard link.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: ln notas.txt avisos.txt
+pistas:
+- es: Primero el que existe; después, el nuevo.
+  en: First the existing one; then, the new one.
+explicacion:
+  es: Ver [[enlace-duro]].
+  en: See [[enlace-duro]].

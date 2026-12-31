@@ -1,0 +1,6 @@
+nombre: { es: "Seguir una ruta", en: "Following a path" }
+tipo: metodo
+definicion:
+  es: "Ir de carpeta en carpeta buscando cada nombre, con permiso `x` en todas."
+  en: "Going from folder to folder looking up each name, with `x` permission in all of them."
+relacionados: [carpeta-por-dentro, ruta-absoluta-y-relativa]

@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- enlace-duro
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: dos
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      ln a.txt b.txt
+
+      echo dos > b.txt
+
+      cat a.txt'
+    en: 'echo uno > a.txt
+
+      ln a.txt b.txt
+
+      echo dos > b.txt
+
+      cat a.txt'
+pistas:
+- es: '`a.txt` y `b.txt` son el mismo archivo.'
+  en: '`a.txt` and `b.txt` are the same file.'
+explicacion:
+  es: '`>` cambia el contenido del único archivo que hay. Ver [[enlace-duro]].'
+  en: '`>` changes the contents of the only file there is. See [[enlace-duro]].'

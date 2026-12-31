@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- setgid-y-sticky
+enunciado:
+  es: ¿Para qué sirve la `t` de `drwxrwxrwt` en `/tmp`?
+  en: What is the `t` in `/tmp`'s `drwxrwxrwt` for?
+opciones:
+- texto:
+    es: Nadie puede entrar
+    en: Nobody can enter
+  porque:
+    es: Todos tienen `x`.
+    en: Everyone has `x`.
+- texto:
+    es: Cada uno borra solo lo suyo
+    en: Each one only deletes their own
+  correcta: true
+  porque:
+    es: Aunque todos puedan crear.
+    en: Even though everyone can create.
+- texto:
+    es: Es una carpeta de texto
+    en: It is a text folder
+  porque:
+    es: No existe eso.
+    en: There is no such thing.
+- texto:
+    es: La carpeta se vacía sola
+    en: The folder empties itself
+  porque:
+    es: Eso no lo hace el bit.
+    en: The bit does not do that.
+pistas:
+- es: Es el bit *sticky*.
+  en: It is the sticky bit.
+explicacion:
+  es: Ver [[setgid-y-sticky]].
+  en: See [[setgid-y-sticky]].

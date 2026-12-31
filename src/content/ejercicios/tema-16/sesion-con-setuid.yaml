@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- quien-soy
+- setuid
+enunciado:
+  es: Leo (usuario 1001) lanza dos programas que son de `root` (usuario 0). Escribe el usuario real y
+    el efectivo de cada proceso.
+  en: Leo (user 1001) launches two programs owned by `root` (user 0). Write the real and the effective
+    user of each process.
+columnas:
+- es: Permisos
+  en: Permissions
+- Real
+- es: Efectivo
+  en: Effective
+filas:
+- - '`rwxr-xr-x`'
+  - ?1001
+  - ?1001
+- - '`rwsr-xr-x`'
+  - ?1001
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: El real es quien lo lanza. El efectivo, el que cuenta para los permisos.
+  en: The real one is who launches it. The effective one is what counts for permissions.
+explicacion:
+  es: Ver [[quien-soy]].
+  en: See [[quien-soy]].

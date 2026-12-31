@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- setuid
+enunciado:
+  es: Muestra la ruta de los archivos con permisos exactos `4755` que haya aquí y dentro de las carpetas,
+    en el orden que sea.
+  en: Show the path of the files with the exact permissions `4755` here and inside the folders, in any
+    order.
+archivos:
+  medidor 4755: 'a
+
+    '
+  bin/ver 755: 'b
+
+    '
+  bin/clave 4755: 'c
+
+    '
+solucion: find . -type f -perm 4755
+enorden: false
+pistas:
+- es: '`find` tiene la opción `-perm`.'
+  en: '`find` has the option `-perm`.'
+explicacion:
+  es: Ver [[setuid]].
+  en: See [[setuid]].

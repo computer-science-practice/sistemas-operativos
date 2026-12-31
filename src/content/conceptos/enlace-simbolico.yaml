@@ -1,0 +1,7 @@
+nombre: { es: "Enlace simbólico", en: "Symbolic link" }
+tipo: definicion
+definicion:
+  es: "Archivo que guarda una ruta. Al usarlo se va a esa ruta. Se crea con `ln -s`."
+  en: "File that holds a path. Using it leads to that path. It is created with `ln -s`."
+alias: { es: ["ln -s, symlink"], en: ["ln -s, symlink"] }
+relacionados: [enlace-roto, duro-o-simbolico, ruta-de-un-enlace]

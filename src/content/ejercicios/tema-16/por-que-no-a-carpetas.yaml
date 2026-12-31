@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- duro-o-simbolico
+enunciado:
+  es: ¿Por qué no se permiten enlaces duros a carpetas?
+  en: Why are hard links to folders not allowed?
+opciones:
+- texto:
+    es: Habría vueltas sin fin
+    en: There would be endless loops
+  correcta: true
+  porque:
+    es: Una carpeta podría estar dentro de sí misma.
+    en: A folder could be inside itself.
+- texto:
+    es: Solo lo puede hacer su dueño
+    en: Only the owner can do it
+  porque:
+    es: Tampoco puede.
+    en: Not even the owner can.
+- texto:
+    es: Ocuparían demasiado disco
+    en: They would take too much disk
+  porque:
+    es: No copian nada.
+    en: They copy nothing.
+- texto:
+    es: Las carpetas no tienen inodo
+    en: Folders have no inode
+  porque:
+    es: Sí tienen.
+    en: They do.
+pistas:
+- es: Piensa en `find` recorriendo las carpetas.
+  en: Think of `find` going through the folders.
+explicacion:
+  es: Ver [[duro-o-simbolico]].
+  en: See [[duro-o-simbolico]].

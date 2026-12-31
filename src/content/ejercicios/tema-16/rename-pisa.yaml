@@ -1,0 +1,60 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- guardar-sin-romper
+- llamadas-de-enlaces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  viejo
+
+  nuevo'
+figura:
+  codigo:
+    es: 'char t[10] = "";
+
+      int a = open("a", O_RDWR | O_CREAT, 0644), b = open("b", O_RDWR | O_CREAT, 0644);
+
+      write(a, "viejo", 5);
+
+      write(b, "nuevo", 5);
+
+      printf("%d\n", rename("b", "a"));
+
+      lseek(a, 0, SEEK_SET);
+
+      read(a, t, 5);
+
+      printf("%s\n", t);
+
+      read(open("a", O_RDONLY), t, 5);
+
+      printf("%s\n", t);'
+    en: 'char t[10] = "";
+
+      int a = open("a", O_RDWR | O_CREAT, 0644), b = open("b", O_RDWR | O_CREAT, 0644);
+
+      write(a, "viejo", 5);
+
+      write(b, "nuevo", 5);
+
+      printf("%d\n", rename("b", "a"));
+
+      lseek(a, 0, SEEK_SET);
+
+      read(a, t, 5);
+
+      printf("%s\n", t);
+
+      read(open("a", O_RDONLY), t, 5);
+
+      printf("%s\n", t);'
+pistas:
+- es: Quien tenía abierto el viejo lo sigue viendo.
+  en: Whoever had the old one open still sees it.
+explicacion:
+  es: '`rename` va bien (0). El descriptor `a` es el inodo viejo; el nombre `a`, ya es el nuevo. Ver [[guardar-sin-romper]].'
+  en: '`rename` goes well (0). The descriptor `a` is the old inode; the name `a` is now the new one. See
+    [[guardar-sin-romper]].'

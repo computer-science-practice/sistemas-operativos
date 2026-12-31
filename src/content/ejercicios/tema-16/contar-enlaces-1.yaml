@@ -1,0 +1,38 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: Al terminar, ¿cuántos enlaces tiene el archivo de cada nombre?
+  en: At the end, how many links does the file behind each name have?
+casillas:
+- nombre:
+    es: '`b`'
+    en: '`b`'
+  respuesta: 2
+- nombre:
+    es: '`c`'
+    en: '`c`'
+  respuesta: 2
+figura:
+  codigo:
+    es: 'echo a > a
+
+      ln a b
+
+      ln b c
+
+      rm a'
+    en: 'echo a > a
+
+      ln a b
+
+      ln b c
+
+      rm a'
+pistas:
+- es: Cada `ln` suma 1 y cada `rm` resta 1.
+  en: Each `ln` adds 1 and each `rm` takes 1 away.
+explicacion:
+  es: Agrupa los nombres que son el mismo archivo. Ver [[contador-de-enlaces]].
+  en: Group the names that are the same file. See [[contador-de-enlaces]].

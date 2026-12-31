@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: Ana borra un registro de 20 GB, pero el disco sigue lleno. El servidor aún lo está usando. ¿Por
+    qué?
+  en: Ana deletes a 20 GB log, but the disk is still full. The server is still using it. Why?
+opciones:
+- texto:
+    es: '`rm` lo mueve a la papelera'
+    en: '`rm` moves it to the bin'
+  porque:
+    es: '`rm` no usa papelera.'
+    en: '`rm` uses no bin.'
+- texto:
+    es: '`rm` tarda varias horas'
+    en: '`rm` takes several hours'
+  porque:
+    es: Es casi instantáneo.
+    en: It is almost instant.
+- texto:
+    es: Un proceso lo tiene abierto
+    en: A process has it open
+  correcta: true
+  porque:
+    es: Se libera cuando lo cierre.
+    en: It is freed when it closes it.
+- texto:
+    es: Los permisos no dejan
+    en: Permissions do not allow it
+  porque:
+    es: El nombre se ha borrado.
+    en: The name was deleted.
+pistas:
+- es: Hacen falta dos cosas para que se borre de verdad.
+  en: Two things are needed for it to really be deleted.
+explicacion:
+  es: Ver [[contador-de-enlaces]].
+  en: See [[contador-de-enlaces]].

@@ -1,0 +1,7 @@
+nombre: { es: "Matriz de acceso", en: "Access matrix" }
+tipo: definicion
+definicion:
+  es: "Tabla de quién puede hacer qué. Por columnas son listas de acceso; por filas, capacidades."
+  en: "Table of who can do what. By columns, access lists; by rows, capabilities."
+alias: { es: ["ACL, capacidades"], en: ["ACL, capabilities"] }
+relacionados: [listas-de-acceso-en-linux]

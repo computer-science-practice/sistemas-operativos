@@ -1,0 +1,320 @@
+---
+title: 'Tema 16. Directorios, enlaces y protección'
+description: 'Qué es de verdad una carpeta, cómo puede un archivo tener varios nombres y cómo decide el sistema quién puede hacer qué.'
+sidebar:
+  label: '16. Directorios, enlaces y protección'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En la emisora hay un archivo, `sintonia.mp3`, que tiene que estar en tres carpetas. Copiarlo tres veces ocupa el triple y, si se cambia uno, los otros se quedan viejos. Un archivo puede tener varios nombres sin copiarse. Para entenderlo hay que ver qué es una carpeta.
+
+## Carpetas
+
+<Explica concepto="inodo">
+
+
+Cada archivo tiene un **inodo**: una ficha con todo lo que se sabe de él, **menos el nombre**. Lleva el tipo, el dueño, los permisos, el tamaño, las fechas y dónde están sus datos en el disco.
+
+Los inodos van numerados. `ls -i` muestra el número. El tema 17 los ve por dentro.
+
+
+</Explica>
+
+<Explica concepto="carpeta-por-dentro">
+
+
+Una **carpeta** es una lista de parejas: un nombre y un número de inodo.
+
+| Nombre | Inodo |
+|---|---|
+| `.` | 40 |
+| `..` | 12 |
+| `sintonia.mp3` | 87 |
+| `notas.txt` | 91 |
+
+`.` es la propia carpeta y `..`, la de encima. El nombre está **en la carpeta**, no en el archivo.
+
+
+</Explica>
+
+<Explica concepto="resolver-una-ruta">
+
+
+Para abrir `/home/ana/notas.txt`, el núcleo:
+
+1. empieza en el inodo de la raíz, `/`;
+2. busca `home` en esa carpeta, que le da un inodo;
+3. busca `ana` en `home`;
+4. busca `notas.txt` en `ana`, y ya tiene el inodo del archivo.
+
+En cada carpeta comprueba que haya permiso `x`. Una ruta relativa empieza en la carpeta actual.
+
+
+</Explica>
+
+## Varios nombres para un archivo
+
+<Explica concepto="enlace-duro">
+
+
+Un **enlace duro** es otro nombre para el mismo inodo. Se crea con `ln`:
+
+```text
+$ echo "Ponemos la sintonia" > uno.txt
+$ ln uno.txt dos.txt
+$ echo "a las ocho" >> dos.txt
+$ cat uno.txt
+Ponemos la sintonia
+a las ocho
+```
+
+Los dos nombres valen lo mismo: no hay un original y una copia.
+
+
+</Explica>
+
+<Explica concepto="contador-de-enlaces">
+
+
+El inodo apunta **cuántos nombres** tiene. Es el número que sale en `ls -l` detrás de los permisos.
+
+`rm` quita **un nombre** y resta 1. El archivo se borra de verdad cuando el contador llega a 0 y ningún proceso lo tiene abierto.
+
+```text
+$ echo hola > uno.txt
+$ ln uno.txt dos.txt
+$ ls -l uno.txt | cut -d ' ' -f 1,2
+-rw-r--r-- 2
+$ rm uno.txt
+$ cat dos.txt
+hola
+$ ls -l dos.txt | cut -d ' ' -f 1,2
+-rw-r--r-- 1
+```
+
+
+</Explica>
+
+<Explica concepto="enlace-simbolico">
+
+
+Un **enlace simbólico** es un archivo pequeño que guarda **una ruta**. Al usarlo, el sistema va a esa ruta. Se crea con `ln -s`:
+
+```text
+$ ln -s musica/rock.txt lista
+$ head -n 1 lista
+Faro;Marea alta;240
+$ readlink lista
+musica/rock.txt
+$ ls -l lista | cut -c 1
+l
+```
+
+En `ls -l` empieza por `l`. Es parecido al acceso directo de Windows, pero lo entienden todos los programas.
+
+
+</Explica>
+
+<Explica concepto="enlace-roto">
+
+
+Si se borra o se mueve el archivo de destino, el enlace simbólico se queda apuntando a nada: está **roto**.
+
+```text
+$ echo hola > uno.txt
+$ ln -s uno.txt atajo
+$ rm uno.txt
+$ cat atajo
+cat: atajo: No such file or directory
+```
+
+Si más tarde se crea otro `uno.txt`, el enlace vuelve a funcionar, con el nuevo.
+
+
+</Explica>
+
+<Explica concepto="ruta-de-un-enlace">
+
+
+La ruta que guarda un enlace simbólico, si es relativa, cuenta desde la carpeta **donde está el enlace**, no desde donde se crea.
+
+**Ejemplo.** `ln -s musica/rock.txt copias/lista` crea un enlace que busca `copias/musica/rock.txt`: está roto. Lo correcto es `ln -s ../musica/rock.txt copias/lista`.
+
+
+</Explica>
+
+<Explica concepto="duro-o-simbolico">
+
+
+| | Duro | Simbólico |
+|---|---|---|
+| Qué es | Otro nombre del mismo inodo | Un archivo con una ruta |
+| Inodo | El mismo | Uno propio |
+| Suma en el contador | Sí | No |
+| Si se borra el primero | El archivo sigue | Queda roto |
+| A otro disco | No se puede | Sí |
+| A una carpeta | No se permite | Sí |
+
+Los enlaces duros no pueden ir a otro disco porque cada disco numera sus inodos por su cuenta.
+
+
+</Explica>
+
+<Explica concepto="enlaces-de-una-carpeta">
+
+
+Una carpeta nueva tiene 2 enlaces: su nombre y su `.`. Cada carpeta que se crea dentro suma 1, por su `..`.
+
+**Ejemplo.** Una carpeta con 3 subcarpetas tiene 5 enlaces. Los archivos de dentro no cuentan. En algunos sistemas de archivos, como Btrfs, siempre pone 1.
+
+
+
+</Explica>
+
+<Explica concepto="mover-es-cambiar-de-lista">
+
+
+Dentro del mismo disco, `mv` no copia nada: quita una pareja de una carpeta y la pone en otra. Tarda igual con 1 KB que con 10 GB, y el inodo es el mismo. A otro disco sí hay que copiar los datos y borrar los de antes.
+
+
+</Explica>
+
+## Desde C
+
+<Explica concepto="leer-una-carpeta">
+
+
+`opendir`, `readdir` y `closedir` recorren una carpeta:
+
+```c
+DIR *d = opendir(".");
+struct dirent *e;
+while ((e = readdir(d)) != NULL)
+    printf("%s\n", e->d_name);
+closedir(d);
+```
+
+Salen también `.` y `..`, y el orden no está fijado: `ls` los ordena después.
+
+
+</Explica>
+
+<Explica concepto="llamadas-de-enlaces">
+
+
+| Llamada | Orden parecida |
+|---|---|
+| `link(viejo, nuevo)` | `ln` |
+| `symlink(ruta, nuevo)` | `ln -s` |
+| `unlink(nombre)` | `rm` |
+| `rename(viejo, nuevo)` | `mv` |
+| `mkdir`, `rmdir` | `mkdir`, `rmdir` |
+
+`stat` sigue los enlaces simbólicos; `lstat` da los datos del propio enlace.
+
+
+</Explica>
+
+<Explica concepto="guardar-sin-romper">
+
+
+`rename` cambia un nombre por otro **de una sola vez**: nadie ve un estado a medias. Por eso, para guardar un archivo importante:
+
+1. se escribe entero en uno nuevo, `lista.tmp`;
+2. `fsync`;
+3. `rename("lista.tmp", "lista.txt")`.
+
+Si se va la luz, queda el viejo entero o el nuevo entero.
+
+
+</Explica>
+
+## Protección
+
+<Explica concepto="quien-soy">
+
+
+Un proceso lleva apuntado de quién es: el usuario y los grupos. Los hereda de su padre. El núcleo los compara con los permisos del archivo en cada `open`, **no** en cada `read`: si se quita el permiso después de abrir, el que ya lo tenía abierto sigue.
+
+El administrador, `root`, es el usuario 0 y se salta los permisos de lectura y escritura.
+
+
+</Explica>
+
+<Explica concepto="setuid">
+
+
+Un usuario tiene que poder cambiar su contraseña, pero no puede escribir en el archivo donde están todas. La solución es el bit **setuid**: un programa con ese bit se ejecuta con los permisos de su **dueño**, no de quien lo lanza.
+
+En `ls -l` sale una `s` en lugar de la `x` del dueño: `-rwsr-xr-x`. En octal es un 4 delante: 4755.
+
+Es peligroso: un fallo en un programa setuid de `root` da el control de todo.
+
+
+</Explica>
+
+<Explica concepto="setgid-y-sticky">
+
+
+| Bit | Octal | En un archivo | En una carpeta |
+|---|---|---|---|
+| setgid | 2000 | Se ejecuta con el grupo del archivo | Lo que se crea dentro hereda el grupo |
+| ***sticky*** | 1000 | — | Cada uno solo borra lo suyo |
+
+`/tmp` es de todos y lleva el *sticky*: `drwxrwxrwt`. Sin él, cualquiera podría borrar los archivos de los demás.
+
+
+</Explica>
+
+<Explica concepto="matriz-de-acceso">
+
+
+La protección se puede ver como una tabla: una fila por usuario, una columna por archivo y, en cada casilla, lo que puede hacer.
+
+| | `emision.log` | `cuentas.txt` |
+|---|---|---|
+| Ana | leer, escribir | leer, escribir |
+| Leo | leer | — |
+
+Entera sería enorme y casi vacía. Se guarda de dos formas:
+
+- **Por columnas**: cada archivo lleva su lista de quién puede. Es la **lista de control de acceso** (ACL).
+- **Por filas**: cada proceso lleva lo que puede hacer. Son las **capacidades**.
+
+Los permisos `rwx` son una lista muy corta: dueño, grupo y demás. Un descriptor abierto se parece a una capacidad: quien lo tiene puede usarlo.
+
+
+</Explica>
+
+<Explica concepto="listas-de-acceso-en-linux">
+
+
+Con `rwx` no se puede dar permiso a **una** persona más. Con las ACL de Linux, sí:
+
+```bash
+setfacl -m u:leo:rw notas.txt   # Leo también lee y escribe
+getfacl notas.txt               # ver la lista
+```
+
+En `ls -l` sale un `+` detrás de los permisos.
+
+
+</Explica>
+
+<Explica concepto="minimo-privilegio">
+
+
+**Mínimo privilegio**: cada programa y cada persona, con los permisos justos para su trabajo. Si algo falla o lo atacan, el daño es menor.
+
+- No trabajar como `root`; usar `sudo` solo para la orden que lo necesite.
+- El servidor web de la emisora, con un usuario propio que solo lee lo que publica.
+- Nunca `chmod 777` "para que funcione".
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 16](../../ejercicios/tema-16/).

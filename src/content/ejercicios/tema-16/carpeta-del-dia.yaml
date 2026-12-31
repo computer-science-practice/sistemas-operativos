@@ -1,0 +1,30 @@
+tipo: orden
+dificultad: media
+conceptos:
+- enlace-simbolico
+- duro-o-simbolico
+enunciado:
+  es: Crea un enlace llamado `actual` que lleve a la carpeta `hoy`.
+  en: Create a link called `actual` that leads to the folder `hoy`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+solucion: ln -s hoy actual
+pistas:
+- es: A una carpeta solo se puede con uno de los dos tipos.
+  en: Only one of the two kinds can go to a folder.
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

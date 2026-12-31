@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- duro-o-simbolico
+enunciado:
+  es: Escribe 1 si se puede y 0 si no.
+  en: Write 1 if it can be done and 0 if not.
+columnas:
+- es: Qué
+  en: What
+- es: Duro
+  en: Hard
+- es: Simbólico
+  en: Symbolic
+filas:
+- - es: Llevar a un archivo de otro disco
+    en: Lead to a file on another disk
+  - ?0
+  - ?1
+- - es: Llevar a una carpeta
+    en: Lead to a folder
+  - ?0
+  - ?1
+- - es: Seguir sirviendo si se borra el primer nombre
+    en: Still work if the first name is deleted
+  - ?1
+  - ?0
+- - es: Llevar a algo que no existe
+    en: Lead to something that does not exist
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Uno comparte inodo; el otro guarda una ruta.
+  en: One shares the inode; the other holds a path.
+explicacion:
+  es: Ver [[duro-o-simbolico]].
+  en: See [[duro-o-simbolico]].

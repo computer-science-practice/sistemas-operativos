@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo se miran los permisos", en: "When permissions are checked" }
+tipo: regla
+definicion:
+  es: "Al abrir, con el usuario y los grupos del proceso. Después ya no."
+  en: "On opening, with the process's user and groups. Not afterwards."
+relacionados: [usuarios-y-grupos, que-permisos-se-miran]

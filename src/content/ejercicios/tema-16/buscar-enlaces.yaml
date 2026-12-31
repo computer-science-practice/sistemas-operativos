@@ -1,0 +1,35 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- enlace-simbolico
+enunciado:
+  es: Muestra la ruta de todos los enlaces simbólicos que haya aquí y dentro de las carpetas, en el orden
+    que sea.
+  en: Show the path of every symbolic link here and inside the folders, in any order.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+  hoy/leeme.txt: 'x
+
+    '
+  lista: -> musica/rock.txt
+  hoy/viejo: -> nada.txt
+otros:
+- musica/otro: -> jazz.txt
+solucion: find . -type l
+enorden: false
+pistas:
+- es: '`find` busca por tipo: la letra es la de `ls -l`.'
+  en: '`find` searches by type: the letter is the one in `ls -l`.'
+explicacion:
+  es: Ver [[enlace-simbolico]].
+  en: See [[enlace-simbolico]].

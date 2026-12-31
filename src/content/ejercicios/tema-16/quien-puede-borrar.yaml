@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- setgid-y-sticky
+enunciado:
+  es: La carpeta es de `root` y todos pueden escribir en ella. Escribe 1 si puede y 0 si no.
+  en: The folder belongs to `root` and everyone can write in it. Write 1 if possible and 0 if not.
+columnas:
+- es: Qué
+  en: What
+- '`rwxrwxrwx`'
+- '`rwxrwxrwt`'
+filas:
+- - es: Leo borra un archivo de Leo
+    en: Leo deletes one of Leo's files
+  - ?1
+  - ?1
+- - es: Leo borra un archivo de Eva
+    en: Leo deletes one of Eva's files
+  - ?1
+  - ?0
+- - es: Leo crea un archivo
+    en: Leo creates a file
+  - ?1
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: La `t` solo afecta a borrar y cambiar nombres.
+  en: The `t` only affects deleting and renaming.
+explicacion:
+  es: Ver [[setgid-y-sticky]].
+  en: See [[setgid-y-sticky]].

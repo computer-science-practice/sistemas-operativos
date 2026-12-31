@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- contador-de-enlaces
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '2'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln a.txt b.txt
+
+      ln b.txt c.txt
+
+      ln -s a.txt d.txt
+
+      rm b.txt
+
+      ls -l a.txt | cut -d '' '' -f 2'
+    en: 'echo hola > a.txt
+
+      ln a.txt b.txt
+
+      ln b.txt c.txt
+
+      ln -s a.txt d.txt
+
+      rm b.txt
+
+      ls -l a.txt | cut -d '' '' -f 2'
+pistas:
+- es: Los simbólicos no cuentan.
+  en: Symbolic ones do not count.
+explicacion:
+  es: Llegó a 3 y `rm` quitó uno. Ver [[contador-de-enlaces]].
+  en: It got to 3 and `rm` took one away. See [[contador-de-enlaces]].

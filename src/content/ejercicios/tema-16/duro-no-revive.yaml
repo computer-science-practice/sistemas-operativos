@@ -1,0 +1,35 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- contador-de-enlaces
+- duro-o-simbolico
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: uno
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      ln a.txt b.txt
+
+      rm a.txt
+
+      echo dos > a.txt
+
+      cat b.txt'
+    en: 'echo uno > a.txt
+
+      ln a.txt b.txt
+
+      rm a.txt
+
+      echo dos > a.txt
+
+      cat b.txt'
+pistas:
+- es: El nuevo `a.txt` es otro inodo.
+  en: The new `a.txt` is another inode.
+explicacion:
+  es: '`b.txt` sigue siendo el archivo viejo. Ver [[contador-de-enlaces]].'
+  en: '`b.txt` is still the old file. See [[contador-de-enlaces]].'

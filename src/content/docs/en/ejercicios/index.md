@@ -39,3 +39,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 
 14. [Input and output](tema-14/) · [exam](tema-14/examen/)
 15. [Using files from C](tema-15/) · [exam](tema-15/examen/)
+16. [Directories, links and protection](tema-16/) · [exam](tema-16/examen/)

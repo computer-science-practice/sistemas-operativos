@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: media
+conceptos:
+- minimo-privilegio
+enunciado:
+  es: '`cuentas.txt` lo puede leer y escribir cualquiera. Déjalo para que solo su dueño lo lea y lo escriba.'
+  en: Anyone can read and write `cuentas.txt`. Leave it so that only its owner can read and write it.
+archivos:
+  cuentas.txt 666: 'agua;30
+
+    '
+solucion: chmod 600 cuentas.txt
+pistas:
+- es: Grupo y demás, sin nada.
+  en: Group and others, with nothing.
+explicacion:
+  es: Ver [[minimo-privilegio]].
+  en: See [[minimo-privilegio]].

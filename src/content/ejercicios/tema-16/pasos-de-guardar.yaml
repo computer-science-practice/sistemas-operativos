@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- guardar-sin-romper
+enunciado:
+  es: Ordena los pasos para guardar `lista.txt` sin que quede nunca a medias.
+  en: Put in order the steps to save `lista.txt` without it ever being half done.
+pasos:
+- es: Crear `lista.tmp`
+  en: Create `lista.tmp`
+- es: Escribir todo en ella
+  en: Write everything to it
+- es: '`fsync`'
+  en: '`fsync`'
+- es: '`rename` de `lista.tmp` a `lista.txt`'
+  en: '`rename` `lista.tmp` to `lista.txt`'
+pistas:
+- es: El cambio de nombre, cuando todo está guardado.
+  en: The rename, once everything is saved.
+explicacion:
+  es: Ver [[guardar-sin-romper]].
+  en: See [[guardar-sin-romper]].

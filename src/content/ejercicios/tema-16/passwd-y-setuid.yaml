@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- setuid
+enunciado:
+  es: ¿Por qué `passwd` es setuid de `root`?
+  en: Why is `passwd` setuid `root`?
+opciones:
+- texto:
+    es: Escribe en un archivo que solo puede cambiar `root`
+    en: It writes to a file only `root` can change
+  correcta: true
+  porque:
+    es: '`/etc/shadow`.'
+    en: '`/etc/shadow`.'
+- texto:
+    es: Para que tarde menos en ejecutarse
+    en: So that it takes less time to run
+  porque:
+    es: No cambia el tiempo.
+    en: It does not change the time.
+- texto:
+    es: Para que solo `root` pueda cambiar contraseñas
+    en: So that only `root` can change passwords
+  porque:
+    es: Cada uno puede cambiar la suya.
+    en: Everyone can change their own.
+- texto:
+    es: Para que nadie pueda leer el programa
+    en: So that nobody can read the program
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: ¿Dónde están las contraseñas?
+  en: Where are the passwords?
+explicacion:
+  es: Ver [[setuid]].
+  en: See [[setuid]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- enlaces-de-una-carpeta
+enunciado:
+  es: '`ls -ld musica` muestra un 9 como número de enlaces, en ext4. ¿Cuántas subcarpetas tiene?'
+  en: '`ls -ld musica` shows a 9 as the number of links, on ext4. How many subfolders does it have?'
+casillas:
+- respuesta: 7
+pistas:
+- es: 'Dos son suyos: su nombre y su `.`.'
+  en: 'Two are its own: its name and its `.`.'
+explicacion:
+  es: 9 − 2 = 7. Ver [[enlaces-de-una-carpeta]].
+  en: 9 − 2 = 7. See [[enlaces-de-una-carpeta]].

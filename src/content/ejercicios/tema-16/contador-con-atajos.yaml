@@ -1,0 +1,45 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- contador-de-enlaces
+- enlace-simbolico
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '-rw-r--r-- 1
+
+  lrwxrwxrwx 2
+
+  b.txt
+
+  c.txt'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      ln b.txt c.txt
+
+      ls -l a.txt b.txt | cut -d '' '' -f 1,2
+
+      rm a.txt
+
+      ls'
+    en: 'echo hola > a.txt
+
+      ln -s a.txt b.txt
+
+      ln b.txt c.txt
+
+      ls -l a.txt b.txt | cut -d '' '' -f 1,2
+
+      rm a.txt
+
+      ls'
+pistas:
+- es: '`ln` sobre un enlace simbólico da otro nombre al propio enlace.'
+  en: '`ln` on a symbolic link gives another name to the link itself.'
+explicacion:
+  es: En Linux, `c.txt` y `b.txt` son el mismo enlace simbólico, con 2 nombres. Ver [[contador-de-enlaces]].
+  en: On Linux, `c.txt` and `b.txt` are the same symbolic link, with 2 names. See [[contador-de-enlaces]].

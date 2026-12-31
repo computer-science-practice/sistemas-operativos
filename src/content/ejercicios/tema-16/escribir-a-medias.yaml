@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- guardar-sin-romper
+enunciado:
+  es: Un programa abre `lista.txt` con `O_TRUNC` y la escribe de nuevo. ¿Qué riesgo tiene?
+  en: A program opens `lista.txt` with `O_TRUNC` and writes it again. What is the risk?
+opciones:
+- texto:
+    es: Que el enlace simbólico se rompa
+    en: The symbolic link breaking
+  porque:
+    es: El nombre sigue.
+    en: The name is still there.
+- texto:
+    es: Que se gaste el doble de disco
+    en: Using twice the disk space
+  porque:
+    es: Eso, con el archivo nuevo, y un rato.
+    en: That is with the new file, for a while.
+- texto:
+    es: Si se corta, se pierde todo
+    en: If it is cut short, all is lost
+  correcta: true
+  porque:
+    es: Con otro archivo y `rename`, siempre queda una entera.
+    en: With another file and `rename`, a whole one is always left.
+- texto:
+    es: Que cambie el dueño del archivo
+    en: The file's owner changing
+  porque:
+    es: No cambia.
+    en: It does not change.
+pistas:
+- es: ¿Qué hay en el disco a mitad de la escritura?
+  en: What is on disk halfway through the writing?
+explicacion:
+  es: Ver [[guardar-sin-romper]].
+  en: See [[guardar-sin-romper]].

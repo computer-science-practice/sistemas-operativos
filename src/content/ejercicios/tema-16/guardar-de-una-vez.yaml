@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: media
+conceptos:
+- guardar-sin-romper
+- mover-es-cambiar-de-lista
+enunciado:
+  es: Ordena `lista.txt` y guarda el resultado en ella misma, pasando por `lista.tmp`, que al final no
+    debe quedar.
+  en: Sort `lista.txt` and save the result in the same file, going through `lista.tmp`, which must not
+    be left at the end.
+archivos:
+  lista.txt: 'Norte
+
+    Boya
+
+    Faro
+
+    '
+solucion: 'sort lista.txt > lista.tmp
+
+  mv lista.tmp lista.txt'
+pistas:
+- es: '`sort lista.txt > lista.txt` la vaciaría.'
+  en: '`sort lista.txt > lista.txt` would empty it.'
+explicacion:
+  es: Ver [[guardar-sin-romper]].
+  en: See [[guardar-sin-romper]].

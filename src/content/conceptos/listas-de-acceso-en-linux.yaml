@@ -1,0 +1,6 @@
+nombre: { es: "setfacl y getfacl", en: "setfacl and getfacl" }
+tipo: definicion
+definicion:
+  es: "Dan permisos a personas o grupos concretos, además de `rwx`."
+  en: "They give permissions to particular people or groups, besides `rwx`."
+relacionados: [matriz-de-acceso]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- matriz-de-acceso
+enunciado:
+  es: Cada archivo lleva una lista de quién puede usarlo. ¿Qué es?
+  en: Each file carries a list of who can use it. What is it?
+opciones:
+- texto:
+    es: Una lista de capacidades
+    en: A capability list
+  porque:
+    es: Esas van con el proceso.
+    en: Those go with the process.
+- texto:
+    es: Un inodo
+    en: An inode
+  porque:
+    es: El inodo la puede guardar, pero no es eso.
+    en: The inode may hold it, but it is not that.
+- texto:
+    es: Un bit setuid
+    en: A setuid bit
+  porque:
+    es: Es un bit, no una lista.
+    en: It is a bit, not a list.
+- texto:
+    es: Una lista de acceso
+    en: An access list
+  correcta: true
+  porque:
+    es: Es una columna de la matriz.
+    en: It is a column of the matrix.
+pistas:
+- es: ¿La lista va con el archivo o con quien lo usa?
+  en: Does the list go with the file or with whoever uses it?
+explicacion:
+  es: Ver [[matriz-de-acceso]].
+  en: See [[matriz-de-acceso]].

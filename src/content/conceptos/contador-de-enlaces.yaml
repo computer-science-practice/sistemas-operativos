@@ -1,0 +1,6 @@
+nombre: { es: "Cuántos nombres tiene un archivo", en: "How many names a file has" }
+tipo: regla
+definicion:
+  es: "Lo apunta el inodo. `rm` resta uno; el archivo se borra al llegar a 0 si nadie lo tiene abierto."
+  en: "The inode notes it. `rm` subtracts one; the file is deleted on reaching 0 if nobody has it open."
+relacionados: [enlace-duro, borrar]
