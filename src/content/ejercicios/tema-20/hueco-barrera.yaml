@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- barrera
+enunciado:
+  es: Es una barrera para `N` hilos. ¿Qué va en el hueco?
+  en: It is a barrier for `N` threads. What goes in the gap?
+figura:
+  codigo:
+    es: "enum { N = 5 };\nsem_t m, puerta;\nint llegados;\n\nvoid *f(void *arg) {\n    sem_wait(&m);\n\
+      \    llegados++;\n    if (llegados == N)\n        for (int i = 0; i < N; i++)\n            sem_post(&puerta);\n\
+      \    ____\n    return NULL;\n}"
+    en: "enum { N = 5 };\nsem_t m, puerta;\nint llegados;\n\nvoid *f(void *arg) {\n    sem_wait(&m);\n\
+      \    llegados++;\n    if (llegados == N)\n        for (int i = 0; i < N; i++)\n            sem_post(&puerta);\n\
+      \    ____\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_post(&m); sem_wait(&puerta);`'
+    en: '`sem_post(&m); sem_wait(&puerta);`'
+  correcta: true
+  porque:
+    es: Deja entrar al siguiente y después espera.
+    en: It lets the next one in and then waits.
+- texto:
+    es: '`sem_wait(&m); sem_wait(&puerta);`'
+    en: '`sem_wait(&m); sem_wait(&puerta);`'
+  porque:
+    es: Se dormiría en `m`, que ya tiene.
+    en: It would sleep on `m`, which it already holds.
+- texto:
+    es: '`sem_wait(&puerta); sem_post(&m);`'
+    en: '`sem_wait(&puerta); sem_post(&m);`'
+  porque:
+    es: El primero se duerme con `m`, y no llega nadie más.
+    en: The first falls asleep holding `m`, and nobody else arrives.
+- texto:
+    es: '`sem_post(&m); sem_post(&puerta);`'
+    en: '`sem_post(&m); sem_post(&puerta);`'
+  porque:
+    es: Nadie espera.
+    en: Nobody waits.
+pistas:
+- es: Nadie puede dormirse teniendo `m`.
+  en: Nobody can fall asleep holding `m`.
+explicacion:
+  es: Ver [[barrera]].
+  en: See [[barrera]].

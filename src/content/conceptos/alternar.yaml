@@ -1,0 +1,6 @@
+nombre: { es: "Ir uno y uno", en: "Taking turns" }
+tipo: metodo
+definicion:
+  es: "Un semáforo por hilo. Cada uno espera en el suyo y avisa en el del siguiente."
+  en: "One semaphore per thread. Each waits on its own and signals the next one's."
+relacionados: [semaforo-para-avisar]

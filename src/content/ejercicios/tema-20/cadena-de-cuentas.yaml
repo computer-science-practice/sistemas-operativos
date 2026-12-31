@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '49'
+figura:
+  codigo:
+    es: "int x = 2;\nsem_t s, t;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    x = x * 10;\n    sem_post(&t);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    x = x + 3;\n    sem_post(&s);\n    return NULL;\n\
+      }\n\nvoid *tres(void *arg) {\n    sem_wait(&t);\n    x = x - 1;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h1, h2, h3;\n    sem_init(&s, 0, 0);\n    sem_init(&t, 0, 0);\n    pthread_create(&h1,\
+      \ NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres,\
+      \ NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "int x = 2;\nsem_t s, t;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    x = x * 10;\n    sem_post(&t);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    x = x + 3;\n    sem_post(&s);\n    return NULL;\n\
+      }\n\nvoid *tres(void *arg) {\n    sem_wait(&t);\n    x = x - 1;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h1, h2, h3;\n    sem_init(&s, 0, 0);\n    sem_init(&t, 0, 0);\n    pthread_create(&h1,\
+      \ NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres,\
+      \ NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: Ordena los hilos y después haz las cuentas.
+  en: Put the threads in order and then do the sums.
+explicacion:
+  es: (2 + 3) · 10 − 1. Ver [[semaforo-para-avisar]].
+  en: (2 + 3) · 10 − 1. See [[semaforo-para-avisar]].

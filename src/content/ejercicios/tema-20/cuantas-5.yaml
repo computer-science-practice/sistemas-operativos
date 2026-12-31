@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- semaforo-para-contar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 6
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 2\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"C\\n\");\n    printf(\"D\\n\");\n    sem_post(&s);\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 2\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"C\\n\");\n    printf(\"D\\n\");\n    sem_post(&s);\n    return NULL;\n}"
+pistas:
+- es: 'Caben los dos: es como si no hubiera semáforo.'
+  en: 'Both fit: it is as if there were no semaphore.'
+explicacion:
+  es: 4! / (2! · 2!). Ver [[semaforo-para-contar]].
+  en: 4! / (2! · 2!). See [[semaforo-para-contar]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- semaforo-con-nombre
+- olvidar-avisar
+enunciado:
+  es: Un proceso coge un semáforo con nombre y alguien lo mata antes de avisar. ¿Qué pasa?
+  en: A process takes a named semaphore and someone kills it before it signals. What happens?
+opciones:
+- texto:
+    es: El semáforo se borra solo
+    en: The semaphore deletes itself
+  porque:
+    es: Sigue hasta `sem_unlink`.
+    en: It stays until `sem_unlink`.
+- texto:
+    es: El núcleo avisa en su lugar
+    en: The kernel signals in its place
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: El contador se queda con uno menos
+    en: The counter is left one short
+  correcta: true
+  porque:
+    es: Nadie lo devuelve por él.
+    en: Nobody gives it back for it.
+- texto:
+    es: Los demás reciben una señal
+    en: The others receive a signal
+  porque:
+    es: No se enteran.
+    en: They do not find out.
+pistas:
+- es: ¿Quién sabe que lo tenía?
+  en: Who knows it held it?
+explicacion:
+  es: Ver [[semaforo-con-nombre]].
+  en: See [[semaforo-con-nombre]].

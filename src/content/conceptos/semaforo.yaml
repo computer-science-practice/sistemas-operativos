@@ -1,0 +1,7 @@
+nombre: { es: "Semáforo", en: "Semaphore" }
+tipo: definicion
+definicion:
+  es: "Contador que no baja de 0, con dos operaciones atómicas: esperar y avisar."
+  en: "Counter that does not go below 0, with two atomic operations: waiting and signalling."
+alias: { es: ["P y V, wait y signal, down y up"], en: ["P and V, wait and signal, down and up"] }
+relacionados: [semaforos-en-c, con-que-valor-empieza]

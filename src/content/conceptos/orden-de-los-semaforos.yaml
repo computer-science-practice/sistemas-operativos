@@ -1,0 +1,6 @@
+nombre: { es: "Primero el que cuenta", en: "The counting one first" }
+tipo: regla
+definicion:
+  es: "No hay que dormirse en un semáforo teniendo el de la exclusión mutua."
+  en: "Do not fall asleep on a semaphore while holding the one for mutual exclusion."
+relacionados: [semaforo-para-exclusion, semaforo-para-contar]

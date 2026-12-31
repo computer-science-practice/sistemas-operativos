@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- semaforos-en-c
+enunciado:
+  es: ¿Qué función de C suma 1 a un semáforo?
+  en: Which C function adds 1 to a semaphore?
+respuestas:
+  es:
+  - sem_post | sem_post()
+  en:
+  - sem_post | sem_post()
+pistas:
+- es: Empieza por `sem_`.
+  en: It starts with `sem_`.
+explicacion:
+  es: Ver [[semaforos-en-c]].
+  en: See [[semaforos-en-c]].

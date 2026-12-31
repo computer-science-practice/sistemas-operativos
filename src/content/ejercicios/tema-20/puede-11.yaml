@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 0\nsem_t t;  // empieza en 0\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"A\\n\");\n    sem_post(&t);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    printf(\"\
+      B\\n\");\n    sem_post(&s);\n    sem_wait(&t);\n    printf(\"C\\n\");\n    return NULL;\n}\n\nvoid\
+      \ *tres(void *arg) {\n    printf(\"D\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 0\nsem_t t;  // starts at 0\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"A\\n\");\n    sem_post(&t);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    printf(\"\
+      B\\n\");\n    sem_post(&s);\n    sem_wait(&t);\n    printf(\"C\\n\");\n    return NULL;\n}\n\nvoid\
+      \ *tres(void *arg) {\n    printf(\"D\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABCD
+  - ?0
+- - BACD
+  - ?1
+- - BADC
+  - ?1
+- - BCAD
+  - ?0
+- - BDAC
+  - ?1
+- - CDAB
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: B, A y C van en ese orden; D está suelta.
+  en: B, A and C go in that order; D is loose.
+explicacion:
+  es: D puede ir en 4 sitios. Ver [[semaforo-para-avisar]].
+  en: D can go in 4 places. See [[semaforo-para-avisar]].

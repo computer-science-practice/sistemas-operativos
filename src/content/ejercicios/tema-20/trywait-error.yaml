@@ -1,0 +1,55 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- no-se-puede-mirar-antes
+- semaforos-en-c
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '-1 1
+
+  0
+
+  0'
+figura:
+  codigo:
+    es: 'sem_t s;
+
+      sem_init(&s, 0, 0);
+
+      int r = sem_trywait(&s);
+
+      printf("%d %d\n", r, errno == EAGAIN);
+
+      sem_post(&s);
+
+      printf("%d\n", sem_trywait(&s));
+
+      int v;
+
+      sem_getvalue(&s, &v);
+
+      printf("%d\n", v);'
+    en: 'sem_t s;
+
+      sem_init(&s, 0, 0);
+
+      int r = sem_trywait(&s);
+
+      printf("%d %d\n", r, errno == EAGAIN);
+
+      sem_post(&s);
+
+      printf("%d\n", sem_trywait(&s));
+
+      int v;
+
+      sem_getvalue(&s, &v);
+
+      printf("%d\n", v);'
+pistas:
+- es: Primero no hay ninguno; después se avisa uno.
+  en: First there are none; then one is signalled.
+explicacion:
+  es: Falla con `EAGAIN`; después pasa, y vuelve a quedar 0. Ver [[no-se-puede-mirar-antes]].
+  en: It fails with `EAGAIN`; then it gets through, and 0 is left again. See [[no-se-puede-mirar-antes]].

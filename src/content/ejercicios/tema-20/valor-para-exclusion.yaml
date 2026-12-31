@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- con-que-valor-empieza
+enunciado:
+  es: ¿Con qué valor empieza un semáforo que protege una región crítica?
+  en: Which value does a semaphore protecting a critical region start at?
+respuestas:
+  es:
+  - 1 | uno
+  en:
+  - 1 | one
+pistas:
+- es: ¿Cuántos pueden estar dentro?
+  en: How many can be inside?
+explicacion:
+  es: Ver [[con-que-valor-empieza]].
+  en: See [[con-que-valor-empieza]].

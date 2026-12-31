@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- con-que-valor-empieza
+enunciado:
+  es: Hay 5 conexiones para repartir entre los hilos. ¿Qué va en el hueco?
+  en: There are 5 connections to share among the threads. What goes in the gap?
+figura:
+  codigo:
+    es: "sem_t conexiones;\n\nint main(void) {\n    ____\n    return 0;\n}"
+    en: "sem_t conexiones;\n\nint main(void) {\n    ____\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`sem_init(&conexiones, 5, 0);`'
+    en: '`sem_init(&conexiones, 5, 0);`'
+  porque:
+    es: Empezaría en 0.
+    en: It would start at 0.
+- texto:
+    es: '`sem_init(&conexiones, 0, 5);`'
+    en: '`sem_init(&conexiones, 0, 5);`'
+  correcta: true
+  porque:
+    es: El tercer dato es el valor inicial.
+    en: The third argument is the starting value.
+- texto:
+    es: '`sem_init(&conexiones, 0, 0);`'
+    en: '`sem_init(&conexiones, 0, 0);`'
+  porque:
+    es: No pasaría nadie.
+    en: Nobody would get through.
+- texto:
+    es: '`sem_init(&conexiones, 0, 1);`'
+    en: '`sem_init(&conexiones, 0, 1);`'
+  porque:
+    es: Solo pasaría uno.
+    en: Only one would get through.
+pistas:
+- es: El 0 dice que es entre hilos.
+  en: The 0 says that it is between threads.
+explicacion:
+  es: Ver [[con-que-valor-empieza]].
+  en: See [[con-que-valor-empieza]].

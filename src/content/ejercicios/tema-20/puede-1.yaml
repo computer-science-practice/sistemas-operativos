@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"B\\n\");\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"B\\n\");\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABC
+  - ?1
+- - ACB
+  - ?0
+- - BAC
+  - ?0
+- - CAB
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: B va detrás de A.
+  en: B goes after A.
+explicacion:
+  es: 'Solo ABC: no hay nada suelto. Ver [[semaforo-para-avisar]].'
+  en: 'Only ABC: nothing is loose. See [[semaforo-para-avisar]].'

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- no-se-puede-mirar-antes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  0
+
+  -1
+
+  -1'
+figura:
+  codigo:
+    es: "sem_t s;\nsem_init(&s, 0, 2);\nfor (int i = 0; i < 4; i++)\n    printf(\"%d\\n\", sem_trywait(&s));"
+    en: "sem_t s;\nsem_init(&s, 0, 2);\nfor (int i = 0; i < 4; i++)\n    printf(\"%d\\n\", sem_trywait(&s));"
+pistas:
+- es: Da 0 si pasa y −1 si tendría que esperar.
+  en: It gives 0 if it gets through and −1 if it would have to wait.
+explicacion:
+  es: Pasan dos; las otras dos veces está a 0. Ver [[no-se-puede-mirar-antes]].
+  en: Two get through; the other two times it is at 0. See [[no-se-puede-mirar-antes]].

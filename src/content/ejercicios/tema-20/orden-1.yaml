@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'B
+
+  A'
+figura:
+  codigo:
+    es: "sem_t s;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h1, h2;\n    sem_init(&s, 0, 0);\n    pthread_create(&h1, NULL, uno,\
+      \ NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+    en: "sem_t s;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h1, h2;\n    sem_init(&s, 0, 0);\n    pthread_create(&h1, NULL, uno,\
+      \ NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+pistas:
+- es: ¿Quién no puede empezar hasta que le avisen?
+  en: Who cannot start until signalled?
+explicacion:
+  es: '`dos` escribe y avisa; entonces sigue `uno`. Ver [[semaforo-para-avisar]].'
+  en: '`dos` writes and signals; then `uno` goes on. See [[semaforo-para-avisar]].'

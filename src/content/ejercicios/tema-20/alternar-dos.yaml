@@ -1,0 +1,36 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- alternar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  B
+
+  A
+
+  B'
+figura:
+  codigo:
+    es: "sem_t a, b;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"A\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&b);\n        printf(\"B\\n\");\n\
+      \        sem_post(&a);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    sem_init(&a, 0, 1);\n    sem_init(&b, 0, 0);\n    pthread_create(&h1, NULL, uno, NULL);\n \
+      \   pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n\
+      \    return 0;\n}"
+    en: "sem_t a, b;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"A\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&b);\n        printf(\"B\\n\");\n\
+      \        sem_post(&a);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    sem_init(&a, 0, 1);\n    sem_init(&b, 0, 0);\n    pthread_create(&h1, NULL, uno, NULL);\n \
+      \   pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n\
+      \    return 0;\n}"
+pistas:
+- es: Cada uno avisa al otro.
+  en: Each signals the other.
+explicacion:
+  es: Uno y uno, empezando por el que tiene un 1. Ver [[alternar]].
+  en: One and one, starting with the one that has a 1. See [[alternar]].

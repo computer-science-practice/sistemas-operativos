@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- barrera
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 12
+figura:
+  codigo:
+    es: "sem_t m;  // empieza en 0\nsem_t p;  // empieza en 0\n\nvoid *uno(void *arg) {\n    printf(\"\
+      A\\n\");\n    sem_post(&m);\n    sem_wait(&p);\n    printf(\"D\\n\");\n    return NULL;\n}\n\nvoid\
+      \ *dos(void *arg) {\n    printf(\"B\\n\");\n    sem_post(&m);\n    sem_wait(&p);\n    printf(\"\
+      E\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n    sem_wait(&m);\n\
+      \    sem_wait(&m);\n    sem_post(&p);\n    sem_post(&p);\n    return NULL;\n}"
+    en: "sem_t m;  // starts at 0\nsem_t p;  // starts at 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\\
+      n\");\n    sem_post(&m);\n    sem_wait(&p);\n    printf(\"D\\n\");\n    return NULL;\n}\n\nvoid\
+      \ *dos(void *arg) {\n    printf(\"B\\n\");\n    sem_post(&m);\n    sem_wait(&p);\n    printf(\"\
+      E\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n    sem_wait(&m);\n\
+      \    sem_wait(&m);\n    sem_post(&p);\n    sem_post(&p);\n    return NULL;\n}"
+pistas:
+- es: A, B y C van antes que D y E.
+  en: A, B and C go before D and E.
+explicacion:
+  es: 3! · 2! Ver [[barrera]].
+  en: 3! · 2! See [[barrera]].

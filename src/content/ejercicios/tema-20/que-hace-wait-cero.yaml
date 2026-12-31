@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- semaforo
+enunciado:
+  es: Un semáforo vale 0 y un hilo hace `sem_wait`. ¿Qué pasa?
+  en: A semaphore is at 0 and a thread calls `sem_wait`. What happens?
+opciones:
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Eso lo hace `sem_trywait`.
+    en: '`sem_trywait` does that.'
+- texto:
+    es: El hilo se duerme
+    en: The thread falls asleep
+  correcta: true
+  porque:
+    es: Hasta que alguien avise.
+    en: Until someone signals.
+- texto:
+    es: Pasa igual
+    en: It gets through anyway
+  porque:
+    es: Solo si es mayor que 0.
+    en: Only if it is greater than 0.
+- texto:
+    es: El valor pasa a −1
+    en: The value becomes −1
+  porque:
+    es: Nunca baja de 0.
+    en: It never goes below 0.
+pistas:
+- es: El contador no baja de 0.
+  en: The counter does not go below 0.
+explicacion:
+  es: Ver [[semaforo]].
+  en: See [[semaforo]].

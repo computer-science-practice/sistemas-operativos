@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 2
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 0\nsem_t t;  // empieza en 0\n\nvoid *uno(void *arg) {\n    printf(\"\
+      A\\n\");\n    sem_post(&s);\n    sem_post(&t);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    sem_wait(&s);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    sem_wait(&t);\n\
+      \    printf(\"C\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 0\nsem_t t;  // starts at 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\\
+      n\");\n    sem_post(&s);\n    sem_post(&t);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n   \
+      \ sem_wait(&s);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    sem_wait(&t);\n\
+      \    printf(\"C\\n\");\n    return NULL;\n}"
+pistas:
+- es: ¿Qué queda fijado?
+  en: What is fixed?
+explicacion:
+  es: A la primera; B y C, de 2 formas. Ver [[semaforo-para-avisar]].
+  en: A first; B and C, in 2 ways. See [[semaforo-para-avisar]].

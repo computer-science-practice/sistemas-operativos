@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '12'
+figura:
+  codigo:
+    es: "int x = 0;\nsem_t s;\n\nvoid *hilo(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&s);\n\
+      \        x = x + 2;\n        sem_post(&s);\n    }\n    return NULL;\n}\n\nint main(void) {\n   \
+      \ pthread_t h1, h2;\n    sem_init(&s, 0, 1);\n    pthread_create(&h1, NULL, hilo, NULL);\n    pthread_create(&h2,\
+      \ NULL, hilo, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\\
+      n\", x);\n    return 0;\n}"
+    en: "int x = 0;\nsem_t s;\n\nvoid *hilo(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&s);\n\
+      \        x = x + 2;\n        sem_post(&s);\n    }\n    return NULL;\n}\n\nint main(void) {\n   \
+      \ pthread_t h1, h2;\n    sem_init(&s, 0, 1);\n    pthread_create(&h1, NULL, hilo, NULL);\n    pthread_create(&h2,\
+      \ NULL, hilo, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\\
+      n\", x);\n    return 0;\n}"
+pistas:
+- es: No se pierde ninguna suma.
+  en: No addition is lost.
+explicacion:
+  es: 2 · 3 · 2. Ver [[semaforo-para-exclusion]].
+  en: 2 · 3 · 2. See [[semaforo-para-exclusion]].

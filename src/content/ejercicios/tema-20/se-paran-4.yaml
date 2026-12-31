@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- semaforo-para-contar
+- orden-de-los-semaforos
+enunciado:
+  es: ¿Pueden quedarse todos los hilos parados para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can all the threads get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: '`s` empieza en 2'
+    en: '`s` starts at 2'
+  - ?1
+- - es: '`s` empieza en 3'
+    en: '`s` starts at 3'
+  - ?0
+- - es: '`s` empieza en 4'
+    en: '`s` starts at 4'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Dos hilos cogen dos copias cada uno, de una en una.
+  en: Two threads take two copies each, one at a time.
+explicacion:
+  es: Con 2, cada uno puede coger una y esperar la otra. Con 3, siempre hay uno que consigue las dos.
+    Ver [[semaforo-para-contar]].
+  en: With 2, each may take one and wait for the other. With 3, one always gets both. See [[semaforo-para-contar]].

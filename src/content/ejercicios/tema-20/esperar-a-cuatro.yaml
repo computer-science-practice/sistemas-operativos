@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- esperar-a-todos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '30'
+figura:
+  codigo:
+    es: "sem_t fin;\nint x[4];\n\nvoid *f(void *arg) {\n    int *p = arg;\n    *p = *p * *p;\n    sem_post(&fin);\n\
+      \    return NULL;\n}\n\nint main(void) {\n    pthread_t h[4];\n    int s = 0;\n    sem_init(&fin,\
+      \ 0, 0);\n    for (int i = 0; i < 4; i++) {\n        x[i] = i + 1;\n        pthread_create(&h[i],\
+      \ NULL, f, &x[i]);\n    }\n    for (int i = 0; i < 4; i++)\n        sem_wait(&fin);\n    for (int\
+      \ i = 0; i < 4; i++)\n        s += x[i];\n    printf(\"%d\\n\", s);\n    for (int i = 0; i < 4;\
+      \ i++)\n        pthread_join(h[i], NULL);\n    return 0;\n}"
+    en: "sem_t fin;\nint x[4];\n\nvoid *f(void *arg) {\n    int *p = arg;\n    *p = *p * *p;\n    sem_post(&fin);\n\
+      \    return NULL;\n}\n\nint main(void) {\n    pthread_t h[4];\n    int s = 0;\n    sem_init(&fin,\
+      \ 0, 0);\n    for (int i = 0; i < 4; i++) {\n        x[i] = i + 1;\n        pthread_create(&h[i],\
+      \ NULL, f, &x[i]);\n    }\n    for (int i = 0; i < 4; i++)\n        sem_wait(&fin);\n    for (int\
+      \ i = 0; i < 4; i++)\n        s += x[i];\n    printf(\"%d\\n\", s);\n    for (int i = 0; i < 4;\
+      \ i++)\n        pthread_join(h[i], NULL);\n    return 0;\n}"
+pistas:
+- es: Se espera un aviso por hilo antes de sumar.
+  en: One signal per thread is waited for before adding.
+explicacion:
+  es: 1 + 4 + 9 + 16. Ver [[esperar-a-todos]].
+  en: 1 + 4 + 9 + 16. See [[esperar-a-todos]].

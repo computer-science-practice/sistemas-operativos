@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 6
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 1\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"C\\n\");\n    printf(\"D\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *tres(void\
+      \ *arg) {\n    sem_wait(&s);\n    printf(\"E\\n\");\n    sem_post(&s);\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 1\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"C\\n\");\n    printf(\"D\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *tres(void\
+      \ *arg) {\n    sem_wait(&s);\n    printf(\"E\\n\");\n    sem_post(&s);\n    return NULL;\n}"
+pistas:
+- es: Tres bloques que no se mezclan.
+  en: Three blocks that do not mix.
+explicacion:
+  es: 3 · 2 · 1. Ver [[semaforo-para-exclusion]].
+  en: 3 · 2 · 1. See [[semaforo-para-exclusion]].

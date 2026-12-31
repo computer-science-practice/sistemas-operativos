@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- semaforo-para-contar
+enunciado:
+  es: Un semáforo a 3 reparte tres cabinas. Un hilo pasa. ¿Qué le falta todavía?
+  en: A semaphore at 3 shares out three booths. A thread gets through. What does it still need?
+opciones:
+- texto:
+    es: 'Nada: ya tiene la suya'
+    en: 'Nothing: it has its own'
+  porque:
+    es: El semáforo solo cuenta.
+    en: The semaphore only counts.
+- texto:
+    es: Volver a esperar en él
+    en: To wait on it again
+  porque:
+    es: Cogería dos.
+    en: It would take two.
+- texto:
+    es: Avisar a los otros dos
+    en: To signal the other two
+  porque:
+    es: Avisa al salir.
+    en: It signals on leaving.
+- texto:
+    es: Saber cuál está libre
+    en: To know which is free
+  correcta: true
+  porque:
+    es: Hay que mirarlo y marcarla con exclusión mutua.
+    en: It has to look and mark it with mutual exclusion.
+pistas:
+- es: ¿Qué dice un contador?
+  en: What does a counter say?
+explicacion:
+  es: Ver [[semaforo-para-contar]].
+  en: See [[semaforo-para-contar]].

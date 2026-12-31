@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: Ordena lo que hace falta para proteger un contador.
+  en: Put in order what is needed to protect a counter.
+pasos:
+- es: '`sem_init(&s, 0, 1)`'
+  en: '`sem_init(&s, 0, 1)`'
+- es: '`sem_wait(&s)`'
+  en: '`sem_wait(&s)`'
+- es: '`oyentes++`'
+  en: '`oyentes++`'
+- es: '`sem_post(&s)`'
+  en: '`sem_post(&s)`'
+pistas:
+- es: Se crea antes que los hilos.
+  en: It is created before the threads.
+explicacion:
+  es: Ver [[semaforo-para-exclusion]].
+  en: See [[semaforo-para-exclusion]].

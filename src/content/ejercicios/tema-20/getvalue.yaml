@@ -1,0 +1,50 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- semaforos-en-c
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '2'
+figura:
+  codigo:
+    es: 'sem_t s;
+
+      int v;
+
+      sem_init(&s, 0, 4);
+
+      sem_wait(&s);
+
+      sem_wait(&s);
+
+      sem_wait(&s);
+
+      sem_post(&s);
+
+      sem_getvalue(&s, &v);
+
+      printf("%d\n", v);'
+    en: 'sem_t s;
+
+      int v;
+
+      sem_init(&s, 0, 4);
+
+      sem_wait(&s);
+
+      sem_wait(&s);
+
+      sem_wait(&s);
+
+      sem_post(&s);
+
+      sem_getvalue(&s, &v);
+
+      printf("%d\n", v);'
+pistas:
+- es: Cada `sem_wait` resta 1 y cada `sem_post` suma 1.
+  en: Each `sem_wait` takes 1 away and each `sem_post` adds 1.
+explicacion:
+  es: 4 − 3 + 1. Ver [[semaforos-en-c]].
+  en: 4 − 3 + 1. See [[semaforos-en-c]].

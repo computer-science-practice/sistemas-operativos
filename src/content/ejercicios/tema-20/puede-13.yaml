@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cita
+- barrera
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t a;  // empieza en 0\nsem_t b;  // empieza en 0\nsem_t c;  // empieza en 0\n\nvoid *uno(void\
+      \ *arg) {\n    printf(\"A\\n\");\n    sem_post(&a);\n    sem_wait(&b);\n    sem_wait(&c);\n    printf(\"\
+      D\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&a);\n    printf(\"B\\n\"\
+      );\n    sem_post(&b);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n \
+      \   sem_post(&c);\n    return NULL;\n}"
+    en: "sem_t a;  // starts at 0\nsem_t b;  // starts at 0\nsem_t c;  // starts at 0\n\nvoid *uno(void\
+      \ *arg) {\n    printf(\"A\\n\");\n    sem_post(&a);\n    sem_wait(&b);\n    sem_wait(&c);\n    printf(\"\
+      D\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&a);\n    printf(\"B\\n\"\
+      );\n    sem_post(&b);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n \
+      \   sem_post(&c);\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABCD
+  - ?1
+- - ABDC
+  - ?0
+- - ACBD
+  - ?1
+- - BCDA
+  - ?0
+- - CABD
+  - ?1
+- - CDBA
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: D espera a B y a C.
+  en: D waits for B and for C.
+explicacion:
+  es: A antes que B; C, donde sea, pero antes que D. Ver [[cita]].
+  en: A before B; C, anywhere, but before D. See [[cita]].

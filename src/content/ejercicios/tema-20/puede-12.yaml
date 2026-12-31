@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- alternar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t a;  // empieza en 2\nsem_t b;  // empieza en 0\n\nvoid *uno(void *arg) {\n    for (int\
+      \ i = 0; i < 2; i++) {\n        sem_wait(&a);\n        printf(\"A\\n\");\n        sem_post(&b);\n\
+      \    }\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 2; i++) {\n     \
+      \   sem_wait(&b);\n        printf(\"B\\n\");\n    }\n    return NULL;\n}"
+    en: "sem_t a;  // starts at 2\nsem_t b;  // starts at 0\n\nvoid *uno(void *arg) {\n    for (int i\
+      \ = 0; i < 2; i++) {\n        sem_wait(&a);\n        printf(\"A\\n\");\n        sem_post(&b);\n\
+      \    }\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 2; i++) {\n     \
+      \   sem_wait(&b);\n        printf(\"B\\n\");\n    }\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - AABB
+  - ?1
+- - ABAB
+  - ?1
+- - ABBA
+  - ?0
+- - BAAB
+  - ?0
+- - BABA
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'El primero no espera al segundo: hay dos fichas en `a`.'
+  en: 'The first does not wait for the second: there are two tokens in `a`.'
+explicacion:
+  es: Nunca hay más B que A, pero no van uno y uno. Ver [[alternar]].
+  en: There are never more Bs than As, but they do not go one and one. See [[alternar]].

@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- barrera
+enunciado:
+  es: 'En la barrera del temario, con 6 hilos:'
+  en: 'In the text''s barrier, with 6 threads:'
+casillas:
+- nombre:
+    es: Avisos en `puerta`
+    en: Signals on `puerta`
+  respuesta: 6
+- nombre:
+    es: Esperas en `puerta`
+    en: Waits on `puerta`
+  respuesta: 6
+- nombre:
+    es: Hilos que abren
+    en: Threads that open
+  respuesta: 1
+pistas:
+- es: Abre el último en llegar.
+  en: The last to arrive opens.
+explicacion:
+  es: Ver [[barrera]].
+  en: See [[barrera]].

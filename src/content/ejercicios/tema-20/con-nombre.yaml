@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- semaforo-con-nombre
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1'
+figura:
+  codigo:
+    es: "sem_unlink(\"/cabinas\");\nsem_t *s = sem_open(\"/cabinas\", O_CREAT, 0600, 2);\nif (fork() ==\
+      \ 0) {\n    sem_wait(s);\n    exit(0);\n}\nwait(NULL);\nint v;\nsem_getvalue(s, &v);\nprintf(\"\
+      %d\\n\", v);\nsem_unlink(\"/cabinas\");"
+    en: "sem_unlink(\"/cabinas\");\nsem_t *s = sem_open(\"/cabinas\", O_CREAT, 0600, 2);\nif (fork() ==\
+      \ 0) {\n    sem_wait(s);\n    exit(0);\n}\nwait(NULL);\nint v;\nsem_getvalue(s, &v);\nprintf(\"\
+      %d\\n\", v);\nsem_unlink(\"/cabinas\");"
+pistas:
+- es: El hijo coge una y termina sin devolverla.
+  en: The child takes one and ends without giving it back.
+explicacion:
+  es: Es el mismo semáforo para los dos, y nadie devuelve lo que cogió el hijo. Ver [[semaforo-con-nombre]].
+  en: It is the same semaphore for both, and nobody gives back what the child took. See [[semaforo-con-nombre]].

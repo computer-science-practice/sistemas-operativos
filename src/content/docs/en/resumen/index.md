@@ -44,7 +44,7 @@ A condensed version of each topic, for revision.
 ## Coordinating processes
 
 19. [Race conditions and mutual exclusion](tema-19/)
-20. Semaphores
+20. [Semaphores](tema-20/)
 21. Mutexes, condition variables and classic problems
 22. Deadlocks
 23. Shared memory and messages

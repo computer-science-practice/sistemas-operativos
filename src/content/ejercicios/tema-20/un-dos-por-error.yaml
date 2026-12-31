@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: Alguien crea con valor 2 el semáforo que protege una lista. ¿Qué pasa?
+  en: Someone creates the semaphore protecting a list with value 2. What happens?
+opciones:
+- texto:
+    es: A veces hay dos dentro
+    en: Sometimes there are two inside
+  correcta: true
+  porque:
+    es: Vuelve la carrera.
+    en: The race is back.
+- texto:
+    es: El segundo recibe un error
+    en: The second gets an error
+  porque:
+    es: Pasa sin problema.
+    en: It gets through with no trouble.
+- texto:
+    es: No entra nadie nunca
+    en: Nobody ever gets in
+  porque:
+    es: Eso, con un 0.
+    en: That is with a 0.
+- texto:
+    es: Todo va bien, y más rápido
+    en: All is well, and faster
+  porque:
+    es: La lista se puede estropear.
+    en: The list may be corrupted.
+pistas:
+- es: ¿Cuántos `sem_wait` pasan antes de esperar?
+  en: How many `sem_wait`s get through before waiting?
+explicacion:
+  es: Ver [[semaforo-para-exclusion]].
+  en: See [[semaforo-para-exclusion]].

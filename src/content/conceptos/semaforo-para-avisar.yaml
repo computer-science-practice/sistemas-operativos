@@ -1,0 +1,6 @@
+nombre: { es: "Semáforo para poner orden", en: "Semaphore for putting things in order" }
+tipo: metodo
+definicion:
+  es: "Empieza en 0. Quien va después espera y quien va antes avisa."
+  en: "It starts at 0. Whoever goes after waits and whoever goes before signals."
+relacionados: [cita, con-que-valor-empieza]

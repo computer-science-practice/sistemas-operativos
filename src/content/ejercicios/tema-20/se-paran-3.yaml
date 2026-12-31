@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- olvidar-avisar
+enunciado:
+  es: ¿Puede quedarse algún hilo parado para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can any thread get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: 'Los dos: espera `s`, avisa `s`'
+    en: 'Both: waits `s`, signals `s`'
+  - ?0
+- - es: 'Los dos: espera `s`'
+    en: 'Both: waits `s`'
+  - ?1
+- - es: 'Los dos: espera `s`, espera `s`, avisa `s`, avisa `s`'
+    en: 'Both: waits `s`, waits `s`, signals `s`, signals `s`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`s` empieza en 1. Cuenta esperas y avisos.'
+  en: '`s` starts at 1. Count waits and signals.'
+explicacion:
+  es: Si falta un aviso, el segundo no pasa. Y nadie puede coger dos si solo hay uno. Ver [[olvidar-avisar]].
+  en: If a signal is missing, the second does not get through. And nobody can take two if there is only
+    one. See [[olvidar-avisar]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: '`s` empieza en 1. ¿Qué va en el hueco?'
+  en: '`s` starts at 1. What goes in the gap?'
+figura:
+  codigo:
+    es: "sem_t s, t;\nint x;\n\nvoid *f(void *arg) {\n    ____\n    x++;\n    sem_post(&s);\n    return\
+      \ NULL;\n}"
+    en: "sem_t s, t;\nint x;\n\nvoid *f(void *arg) {\n    ____\n    x++;\n    sem_post(&s);\n    return\
+      \ NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_getvalue(&s, &x);`'
+    en: '`sem_getvalue(&s, &x);`'
+  porque:
+    es: Solo mira el valor.
+    en: It only looks at the value.
+- texto:
+    es: '`sem_wait(&s);`'
+    en: '`sem_wait(&s);`'
+  correcta: true
+  porque:
+    es: Coge la única ficha.
+    en: It takes the only token.
+- texto:
+    es: '`sem_post(&s);`'
+    en: '`sem_post(&s);`'
+  porque:
+    es: 'Eso avisa: entrarían más.'
+    en: 'That signals: more would get in.'
+- texto:
+    es: '`sem_init(&s, 0, 1);`'
+    en: '`sem_init(&s, 0, 1);`'
+  porque:
+    es: Se crea una sola vez, en `main`.
+    en: It is created just once, in `main`.
+pistas:
+- es: Antes de tocar `x` hay que esperar.
+  en: You have to wait before touching `x`.
+explicacion:
+  es: Ver [[semaforo-para-exclusion]].
+  en: See [[semaforo-para-exclusion]].

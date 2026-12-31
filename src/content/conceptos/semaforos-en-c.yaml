@@ -1,0 +1,7 @@
+nombre: { es: "sem_init, sem_wait y sem_post", en: "sem_init, sem_wait and sem_post" }
+tipo: definicion
+definicion:
+  es: "Crear un semáforo con un valor, esperar en él y avisar."
+  en: "Creating a semaphore with a value, waiting on it and signalling."
+alias: { es: ["sem_init, sem_wait, sem_post"], en: ["sem_init, sem_wait, sem_post"] }
+relacionados: [semaforo, semaforo-con-nombre]

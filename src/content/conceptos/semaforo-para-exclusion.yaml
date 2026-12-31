@@ -1,0 +1,6 @@
+nombre: { es: "Semáforo para exclusión mutua", en: "Semaphore for mutual exclusion" }
+tipo: metodo
+definicion:
+  es: "Empieza en 1. Se espera al entrar y se avisa al salir."
+  en: "It starts at 1. You wait on entering and signal on leaving."
+relacionados: [exclusion-mutua, con-que-valor-empieza]

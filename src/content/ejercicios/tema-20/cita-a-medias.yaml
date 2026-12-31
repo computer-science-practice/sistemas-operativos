@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cita
+enunciado:
+  es: En una cita, los dos hilos avisan y esperan, pero en el **mismo** semáforo, que empieza en 0. ¿Funciona?
+  en: In a rendezvous, both threads signal and wait, but on the **same** semaphore, which starts at 0.
+    Does it work?
+opciones:
+- texto:
+    es: Sí, si empieza en 1
+    en: Yes, if it starts at 1
+  porque:
+    es: Sería aún peor.
+    en: That would be even worse.
+- texto:
+    es: 'No: uno puede gastar su propio aviso'
+    en: 'No: one may use up its own signal'
+  correcta: true
+  porque:
+    es: Y seguir sin que el otro haya llegado.
+    en: And go on without the other having arrived.
+- texto:
+    es: 'No: los dos se duermen siempre'
+    en: 'No: both always fall asleep'
+  porque:
+    es: Hay avisos de sobra.
+    en: There are enough signals.
+- texto:
+    es: 'Sí: dos avisos para dos esperas'
+    en: 'Yes: two signals for two waits'
+  porque:
+    es: Las cuentas salen, pero no se esperan.
+    en: The sums add up, but they do not wait for each other.
+pistas:
+- es: ¿Quién recibe el aviso del primero?
+  en: Who receives the first one's signal?
+explicacion:
+  es: Ver [[cita]].
+  en: See [[cita]].

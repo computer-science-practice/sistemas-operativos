@@ -1,0 +1,60 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- semaforo-para-contar
+enunciado:
+  es: Un semáforo empieza en 3. Completa su valor y cuántos hilos hay dormidos después de cada operación.
+    Quien es despertado ya ha pasado.
+  en: A semaphore starts at 3. Fill in its value and how many threads are asleep after each operation.
+    Whoever is woken has already got through.
+columnas:
+- es: Operación
+  en: Operation
+- es: Valor
+  en: Value
+- es: Dormidos
+  en: Asleep
+filas:
+- - es: A espera
+    en: A waits
+  - ?2
+  - ?0
+- - es: B espera
+    en: B waits
+  - ?1
+  - ?0
+- - es: C espera
+    en: C waits
+  - ?0
+  - ?0
+- - es: D espera
+    en: D waits
+  - ?0
+  - ?1
+- - es: E espera
+    en: E waits
+  - ?0
+  - ?2
+- - es: B avisa
+    en: B signals
+  - ?0
+  - ?1
+- - es: A avisa
+    en: A signals
+  - ?0
+  - ?0
+- - es: C avisa
+    en: C signals
+  - ?1
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Nunca baja de 0. Si hay alguien dormido, avisar lo despierta y el valor no cambia.
+  en: It never goes below 0. If anyone is asleep, signalling wakes them and the value does not change.
+explicacion:
+  es: Con las tres cabinas llenas, D y E esperan su turno. Ver [[semaforo-para-contar]].
+  en: With all three booths full, D and E wait their turn. See [[semaforo-para-contar]].

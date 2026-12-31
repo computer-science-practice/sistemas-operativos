@@ -1,0 +1,6 @@
+nombre: { es: "Con qué valor empieza", en: "Which value it starts at" }
+tipo: regla
+definicion:
+  es: "1 para exclusión, n para n copias y 0 para que uno vaya detrás de otro."
+  en: "1 for exclusion, n for n copies and 0 for one to go after another."
+relacionados: [semaforo-para-exclusion, semaforo-para-contar, semaforo-para-avisar]

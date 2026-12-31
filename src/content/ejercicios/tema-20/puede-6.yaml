@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 1\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"C\\n\");\n    sem_post(&s);\n    printf(\"D\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 1\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n\
+      \    printf(\"C\\n\");\n    sem_post(&s);\n    printf(\"D\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABCD
+  - ?1
+- - ABDC
+  - ?0
+- - BADC
+  - ?0
+- - CABD
+  - ?1
+- - CADB
+  - ?1
+- - CDBA
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: D está fuera de la región.
+  en: D is outside the region.
+explicacion:
+  es: A y B van juntas respecto a C, pero D puede caer entre ellas. Ver [[semaforo-para-exclusion]].
+  en: A and B go together with respect to C, but D may fall between them. See [[semaforo-para-exclusion]].

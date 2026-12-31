@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-garantia-de-orden
+enunciado:
+  es: Se quiere atender a los hilos por orden de llegada. ¿Basta un semáforo a 1?
+  en: Threads must be served in order of arrival. Is a semaphore at 1 enough?
+opciones:
+- texto:
+    es: Sí, si son pocos hilos
+    en: Yes, with few threads
+  porque:
+    es: Tampoco.
+    en: Not then either.
+- texto:
+    es: 'No: hay que ponerlo a 0'
+    en: 'No: it has to be set to 0'
+  porque:
+    es: No entraría nadie.
+    en: Nobody would get in.
+- texto:
+    es: 'No: no promete el orden'
+    en: 'No: it does not promise the order'
+  correcta: true
+  porque:
+    es: Hay que llevar una cola aparte.
+    en: A separate queue has to be kept.
+- texto:
+    es: 'Sí: despierta al primero'
+    en: 'Yes: it wakes the first'
+  porque:
+    es: No está garantizado.
+    en: It is not guaranteed.
+pistas:
+- es: ¿A quién despierta `sem_post`?
+  en: Whom does `sem_post` wake?
+explicacion:
+  es: Ver [[sin-garantia-de-orden]].
+  en: See [[sin-garantia-de-orden]].

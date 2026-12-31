@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- semaforo-para-contar
+enunciado:
+  es: 10 programas llegan a la vez para grabar. Hay 4 cabinas, con un semáforo, y cada uno graba 5 minutos.
+    ¿A los cuántos minutos acaba el último?
+  en: 10 programmes arrive at once to record. There are 4 booths, with a semaphore, and each records for
+    5 minutes. After how many minutes does the last one finish?
+casillas:
+- respuesta: 15
+pistas:
+- es: Van en grupos de 4.
+  en: They go in groups of 4.
+explicacion:
+  es: 3 tandas de 5 minutos. Ver [[semaforo-para-contar]].
+  en: 3 rounds of 5 minutes. See [[semaforo-para-contar]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: ¿Puede quedarse algún hilo parado para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can any thread get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: '`dos`: avisa `s`, avisa `s`'
+    en: '`dos`: signals `s`, signals `s`'
+  - ?0
+- - es: '`dos`: avisa `s`'
+    en: '`dos`: signals `s`'
+  - ?1
+- - es: '`dos`: espera `t`, avisa `s`, avisa `s`'
+    en: '`dos`: waits `t`, signals `s`, signals `s`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`uno` espera dos veces en `s`. `s` y `t` empiezan en 0.'
+  en: '`uno` waits twice on `s`. `s` and `t` start at 0.'
+explicacion:
+  es: Hacen falta dos avisos, y que quien avisa pueda llegar a hacerlo. Ver [[semaforo-para-avisar]].
+  en: Two signals are needed, and whoever signals must be able to get to do it. See [[semaforo-para-avisar]].

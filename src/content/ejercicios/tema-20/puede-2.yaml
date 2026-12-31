@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n\
+      \    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n\
+      \    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABC
+  - ?1
+- - ACB
+  - ?1
+- - BAC
+  - ?0
+- - BCA
+  - ?0
+- - CAB
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Tras el aviso, los dos siguen a la vez.
+  en: After the signal, both go on at once.
+explicacion:
+  es: A va la primera; B y C, en cualquier orden. Ver [[semaforo-para-avisar]].
+  en: A goes first; B and C, in any order. See [[semaforo-para-avisar]].

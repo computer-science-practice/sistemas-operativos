@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-los-semaforos
+enunciado:
+  es: '`hay` cuenta canciones y `m` protege la lista. ¿Qué va en el hueco para sacar una sin parar a los
+    demás?'
+  en: '`hay` counts songs and `m` protects the list. What goes in the gap to take one out without stopping
+    the others?'
+figura:
+  codigo:
+    es: "sem_t hay, m;\nint lista[10], n;\n\nvoid *saca(void *arg) {\n    ____\n    n--;\n    sem_post(&m);\n\
+      \    return NULL;\n}"
+    en: "sem_t hay, m;\nint lista[10], n;\n\nvoid *saca(void *arg) {\n    ____\n    n--;\n    sem_post(&m);\n\
+      \    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_wait(&hay); sem_post(&m);`'
+    en: '`sem_wait(&hay); sem_post(&m);`'
+  porque:
+    es: 'No entra en la región: la abre a otro.'
+    en: 'It does not enter the region: it opens it to another.'
+- texto:
+    es: '`sem_wait(&hay); sem_wait(&m);`'
+    en: '`sem_wait(&hay); sem_wait(&m);`'
+  correcta: true
+  porque:
+    es: Si no hay, se duerme sin tener la lista.
+    en: If there are none, it sleeps without holding the list.
+- texto:
+    es: '`sem_wait(&m); sem_wait(&hay);`'
+    en: '`sem_wait(&m); sem_wait(&hay);`'
+  porque:
+    es: Se dormiría con la lista cogida.
+    en: It would fall asleep holding the list.
+- texto:
+    es: '`sem_wait(&m); if (n == 0) return NULL;`'
+    en: '`sem_wait(&m); if (n == 0) return NULL;`'
+  porque:
+    es: Saldría sin soltar `m`.
+    en: It would leave without releasing `m`.
+pistas:
+- es: Primero el que cuenta.
+  en: The counting one first.
+explicacion:
+  es: Ver [[orden-de-los-semaforos]].
+  en: See [[orden-de-los-semaforos]].

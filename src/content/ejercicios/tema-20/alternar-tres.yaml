@@ -1,0 +1,44 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- alternar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'C
+
+  A
+
+  B
+
+  C
+
+  A
+
+  B'
+figura:
+  codigo:
+    es: "sem_t a, b, c;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"A\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&b);\n        printf(\"B\\n\");\n\
+      \        sem_post(&c);\n    }\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    for (int i =\
+      \ 0; i < 2; i++) {\n        sem_wait(&c);\n        printf(\"C\\n\");\n        sem_post(&a);\n  \
+      \  }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2, h3;\n    sem_init(&a, 0, 0);\n\
+      \    sem_init(&b, 0, 0);\n    sem_init(&c, 0, 1);\n    pthread_create(&h1, NULL, uno, NULL);\n \
+      \   pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n    return 0;\n}"
+    en: "sem_t a, b, c;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"A\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&b);\n        printf(\"B\\n\");\n\
+      \        sem_post(&c);\n    }\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    for (int i =\
+      \ 0; i < 2; i++) {\n        sem_wait(&c);\n        printf(\"C\\n\");\n        sem_post(&a);\n  \
+      \  }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2, h3;\n    sem_init(&a, 0, 0);\n\
+      \    sem_init(&b, 0, 0);\n    sem_init(&c, 0, 1);\n    pthread_create(&h1, NULL, uno, NULL);\n \
+      \   pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n    return 0;\n}"
+pistas:
+- es: Es una rueda. ¿Quién empieza?
+  en: It is a wheel. Who starts?
+explicacion:
+  es: Empieza C, que avisa a A, que avisa a B. Ver [[alternar]].
+  en: C starts, which signals A, which signals B. See [[alternar]].

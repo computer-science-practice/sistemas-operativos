@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'C
+
+  B
+
+  A'
+figura:
+  codigo:
+    es: "sem_t b, c;\n\nvoid *uno(void *arg) {\n    sem_wait(&b);\n    printf(\"A\\n\");\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    sem_wait(&c);\n    printf(\"B\\n\");\n    sem_post(&b);\n    return\
+      \ NULL;\n}\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n    sem_post(&c);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h1, h2, h3;\n    sem_init(&b, 0, 0);\n    sem_init(&c, 0, 0);\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3,\
+      \ NULL, tres, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3,\
+      \ NULL);\n    return 0;\n}"
+    en: "sem_t b, c;\n\nvoid *uno(void *arg) {\n    sem_wait(&b);\n    printf(\"A\\n\");\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    sem_wait(&c);\n    printf(\"B\\n\");\n    sem_post(&b);\n    return\
+      \ NULL;\n}\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n    sem_post(&c);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h1, h2, h3;\n    sem_init(&b, 0, 0);\n    sem_init(&c, 0, 0);\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3,\
+      \ NULL, tres, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3,\
+      \ NULL);\n    return 0;\n}"
+pistas:
+- es: Empieza por el que no espera.
+  en: Start with the one that does not wait.
+explicacion:
+  es: C, después B y por último A. Ver [[semaforo-para-avisar]].
+  en: C, then B and finally A. See [[semaforo-para-avisar]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-se-puede-mirar-antes
+enunciado:
+  es: Si no hay cabina libre, el programa debe decirlo en lugar de esperar. ¿Qué va en el hueco?
+  en: If no booth is free, the program must say so instead of waiting. What goes in the gap?
+figura:
+  codigo:
+    es: "sem_t cabinas;\n\nvoid *f(void *arg) {\n    if (____) {\n        printf(\"ocupado\\n\");\n  \
+      \      return NULL;\n    }\n    sem_post(&cabinas);\n    return NULL;\n}"
+    en: "sem_t cabinas;\n\nvoid *f(void *arg) {\n    if (____) {\n        printf(\"ocupado\\n\");\n  \
+      \      return NULL;\n    }\n    sem_post(&cabinas);\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_post(&cabinas) == -1`'
+    en: '`sem_post(&cabinas) == -1`'
+  porque:
+    es: Eso avisa.
+    en: That signals.
+- texto:
+    es: '`sem_wait(&cabinas) == -1`'
+    en: '`sem_wait(&cabinas) == -1`'
+  porque:
+    es: Se dormiría.
+    en: It would sleep.
+- texto:
+    es: '`sem_trywait(&cabinas) == -1`'
+    en: '`sem_trywait(&cabinas) == -1`'
+  correcta: true
+  porque:
+    es: Lo intenta una vez y vuelve.
+    en: It tries once and returns.
+- texto:
+    es: '`cabinas == 0`'
+    en: '`cabinas == 0`'
+  porque:
+    es: Un semáforo no se compara así.
+    en: A semaphore is not compared like that.
+pistas:
+- es: '*Try*: probar.'
+  en: Try.
+explicacion:
+  es: Ver [[no-se-puede-mirar-antes]].
+  en: See [[no-se-puede-mirar-antes]].

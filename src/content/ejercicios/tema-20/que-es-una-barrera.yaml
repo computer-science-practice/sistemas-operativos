@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- barrera
+enunciado:
+  es: ¿Qué hace una barrera?
+  en: What does a barrier do?
+opciones:
+- texto:
+    es: Solo deja pasar al primero
+    en: It only lets the first one pass
+  porque:
+    es: Pasan todos.
+    en: They all pass.
+- texto:
+    es: Deja pasar de uno en uno
+    en: It lets them pass one by one
+  porque:
+    es: Eso es exclusión mutua.
+    en: That is mutual exclusion.
+- texto:
+    es: Nadie pasa hasta que llegan todos
+    en: Nobody passes until all arrive
+  correcta: true
+  porque:
+    es: El último abre.
+    en: The last one opens.
+- texto:
+    es: Para a los hilos más rápidos
+    en: It stops the fastest threads
+  porque:
+    es: Los hace esperar un rato.
+    en: It makes them wait a while.
+pistas:
+- es: Como quedar en la puerta para entrar juntos.
+  en: Like meeting at the door to go in together.
+explicacion:
+  es: Ver [[barrera]].
+  en: See [[barrera]].

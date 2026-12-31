@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-se-puede-mirar-antes
+enunciado:
+  es: '`sem_getvalue(&s, &v); if (v > 0) sem_wait(&s);` quiere no esperar nunca. ¿Lo consigue?'
+  en: '`sem_getvalue(&s, &v); if (v > 0) sem_wait(&s);` wants never to wait. Does it manage?'
+opciones:
+- texto:
+    es: Sí, siempre que haya un solo procesador
+    en: Yes, as long as there is one processor
+  porque:
+    es: También puede cortarse ahí.
+    en: It can be interrupted there too.
+- texto:
+    es: 'No: `sem_getvalue` también espera'
+    en: 'No: `sem_getvalue` waits too'
+  porque:
+    es: Solo mira.
+    en: It only looks.
+- texto:
+    es: 'Sí: solo espera cuando hay fichas libres'
+    en: 'Yes: it only waits when tokens are free'
+  porque:
+    es: Otro puede cogerlas antes.
+    en: Another may take them first.
+- texto:
+    es: 'No: el valor puede cambiar entre medias'
+    en: 'No: the value may change in between'
+  correcta: true
+  porque:
+    es: Es comprobar y actuar. Para eso está `sem_trywait`.
+    en: It is checking and acting. `sem_trywait` is for that.
+pistas:
+- es: ¿Qué pasa entre las dos llamadas?
+  en: What happens between the two calls?
+explicacion:
+  es: Ver [[no-se-puede-mirar-antes]].
+  en: See [[no-se-puede-mirar-antes]].

@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- semaforo
+enunciado:
+  es: B espera en un semáforo que vale 0. Ordena lo que pasa.
+  en: B waits on a semaphore at 0. Put in order what happens.
+pasos:
+- es: B llama a `sem_wait`
+  en: B calls `sem_wait`
+- es: El núcleo bloquea a B
+  en: The kernel blocks B
+- es: A llama a `sem_post`
+  en: A calls `sem_post`
+- es: B pasa a estar listo
+  en: B becomes ready
+- es: B sigue detrás de `sem_wait`
+  en: B goes on after `sem_wait`
+pistas:
+- es: Despertar no es ejecutarse enseguida.
+  en: Waking up is not running at once.
+explicacion:
+  es: Ver [[semaforo]].
+  en: See [[semaforo]].

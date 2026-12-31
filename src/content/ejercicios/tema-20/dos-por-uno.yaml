@@ -1,0 +1,41 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- alternar
+- esperar-a-todos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  A
+
+  B
+
+  A
+
+  A
+
+  B'
+figura:
+  codigo:
+    es: "sem_t a, b;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 4; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"A\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&b);\n        sem_wait(&b);\n   \
+      \     printf(\"B\\n\");\n        sem_post(&a);\n        sem_post(&a);\n    }\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h1, h2;\n    sem_init(&a, 0, 2);\n    sem_init(&b, 0, 0);\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+    en: "sem_t a, b;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 4; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"A\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 2; i++) {\n        sem_wait(&b);\n        sem_wait(&b);\n   \
+      \     printf(\"B\\n\");\n        sem_post(&a);\n        sem_post(&a);\n    }\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h1, h2;\n    sem_init(&a, 0, 2);\n    sem_init(&b, 0, 0);\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+pistas:
+- es: El segundo necesita dos avisos para seguir y da dos.
+  en: The second needs two signals to go on and gives two.
+explicacion:
+  es: Dos A por cada B. Ver [[alternar]].
+  en: Two As for each B. See [[alternar]].

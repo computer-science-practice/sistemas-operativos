@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- contar-con-un-semaforo
+enunciado:
+  es: Un semáforo empieza en 1. Lo esperan 7 hilos, una vez cada uno, y se han hecho 2 avisos. ¿Cuántos
+    avisos más hacen falta para que pasen todos?
+  en: A semaphore starts at 1. 7 threads wait on it, once each, and 2 signals have been made. How many
+    more signals are needed for them all to get through?
+casillas:
+- respuesta: 4
+pistas:
+- es: Valor inicial + avisos = 7.
+  en: Starting value + signals = 7.
+explicacion:
+  es: 7 − 1 − 2. Ver [[contar-con-un-semaforo]].
+  en: 7 − 1 − 2. See [[contar-con-un-semaforo]].

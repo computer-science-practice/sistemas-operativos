@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 2
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n\
+      \    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 0\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n\
+      \    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+pistas:
+- es: A va la primera.
+  en: A goes first.
+explicacion:
+  es: ABC y ACB. Ver [[semaforo-para-avisar]].
+  en: ABC and ACB. See [[semaforo-para-avisar]].

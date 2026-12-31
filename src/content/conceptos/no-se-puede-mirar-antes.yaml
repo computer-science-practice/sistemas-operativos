@@ -1,0 +1,7 @@
+nombre: { es: "No mirar el valor para decidir", en: "Do not look at the value to decide" }
+tipo: regla
+definicion:
+  es: "Puede cambiar enseguida. Para no esperar está `sem_trywait`."
+  en: "It may change at once. To avoid waiting there is `sem_trywait`."
+alias: { es: ["sem_trywait"], en: ["sem_trywait"] }
+relacionados: [comprobar-y-actuar, semaforo]

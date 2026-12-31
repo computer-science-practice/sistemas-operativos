@@ -1,0 +1,6 @@
+nombre: { es: "Cuántos pasan", en: "How many get through" }
+tipo: metodo
+definicion:
+  es: "Como mucho, el valor inicial más los avisos."
+  en: "At most, the starting value plus the signals."
+relacionados: [semaforo]

@@ -1,0 +1,6 @@
+nombre: { es: "Salir sin avisar", en: "Leaving without signalling" }
+tipo: regla
+definicion:
+  es: "El siguiente espera para siempre. Cuidado con los `return` a mitad."
+  en: "The next one waits forever. Beware of a `return` halfway."
+relacionados: [semaforo-para-exclusion]

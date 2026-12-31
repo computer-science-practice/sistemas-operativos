@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  B
+
+  C'
+figura:
+  codigo:
+    es: "sem_t s, t;\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n    sem_wait(&t);\n\
+      \    printf(\"C\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"\
+      B\\n\");\n    sem_post(&t);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n  \
+      \  sem_init(&s, 0, 0);\n    sem_init(&t, 0, 0);\n    pthread_create(&h1, NULL, uno, NULL);\n   \
+      \ pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n\
+      \    return 0;\n}"
+    en: "sem_t s, t;\n\nvoid *uno(void *arg) {\n    printf(\"A\\n\");\n    sem_post(&s);\n    sem_wait(&t);\n\
+      \    printf(\"C\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    printf(\"\
+      B\\n\");\n    sem_post(&t);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n  \
+      \  sem_init(&s, 0, 0);\n    sem_init(&t, 0, 0);\n    pthread_create(&h1, NULL, uno, NULL);\n   \
+      \ pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n\
+      \    return 0;\n}"
+pistas:
+- es: Sigue los avisos.
+  en: Follow the signals.
+explicacion:
+  es: A avisa a B, y B avisa para C. Ver [[semaforo-para-avisar]].
+  en: A signals B, and B signals for C. See [[semaforo-para-avisar]].

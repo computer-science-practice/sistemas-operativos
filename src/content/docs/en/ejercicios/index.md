@@ -46,3 +46,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 ## Coordinating processes
 
 19. [Race conditions and mutual exclusion](tema-19/) · [exam](tema-19/examen/)
+20. [Semaphores](tema-20/) · [exam](tema-20/examen/)

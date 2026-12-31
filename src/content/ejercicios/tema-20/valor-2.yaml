@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- semaforo
+enunciado:
+  es: Un semáforo empieza en 1. Completa su valor y cuántos hilos hay dormidos después de cada operación.
+    Quien es despertado ya ha pasado.
+  en: A semaphore starts at 1. Fill in its value and how many threads are asleep after each operation.
+    Whoever is woken has already got through.
+columnas:
+- es: Operación
+  en: Operation
+- es: Valor
+  en: Value
+- es: Dormidos
+  en: Asleep
+filas:
+- - es: A espera
+    en: A waits
+  - ?0
+  - ?0
+- - es: B espera
+    en: B waits
+  - ?0
+  - ?1
+- - es: A avisa
+    en: A signals
+  - ?0
+  - ?0
+- - es: B avisa
+    en: B signals
+  - ?1
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Nunca baja de 0. Si hay alguien dormido, avisar lo despierta y el valor no cambia.
+  en: It never goes below 0. If anyone is asleep, signalling wakes them and the value does not change.
+explicacion:
+  es: B se duerme y el aviso de A lo deja pasar. Ver [[semaforo]].
+  en: B falls asleep and A's signal lets it through. See [[semaforo]].

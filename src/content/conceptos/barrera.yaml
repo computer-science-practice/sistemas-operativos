@@ -1,0 +1,6 @@
+nombre: { es: "Barrera", en: "Barrier" }
+tipo: definicion
+definicion:
+  es: "Punto que nadie pasa hasta que han llegado todos."
+  en: "Point nobody gets past until everybody has arrived."
+relacionados: [cita, esperar-a-todos]

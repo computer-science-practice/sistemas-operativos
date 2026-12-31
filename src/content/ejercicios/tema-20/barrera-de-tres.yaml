@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- barrera
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 0
+figura:
+  codigo:
+    es: "pthread_barrier_t p;\nsem_t m;\nint antes = 0, mal = 0;\n\nvoid *f(void *arg) {\n    sem_wait(&m);\n\
+      \    antes++;\n    sem_post(&m);\n    pthread_barrier_wait(&p);\n    if (antes != 3)\n        mal\
+      \ = 1;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h[3];\n    sem_init(&m, 0, 1);\n\
+      \    pthread_barrier_init(&p, NULL, 3);\n    for (int i = 0; i < 3; i++)\n        pthread_create(&h[i],\
+      \ NULL, f, NULL);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i], NULL);\n    printf(\"\
+      %d %d\\n\", antes, mal);\n    return 0;\n}"
+    en: "pthread_barrier_t p;\nsem_t m;\nint antes = 0, mal = 0;\n\nvoid *f(void *arg) {\n    sem_wait(&m);\n\
+      \    antes++;\n    sem_post(&m);\n    pthread_barrier_wait(&p);\n    if (antes != 3)\n        mal\
+      \ = 1;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h[3];\n    sem_init(&m, 0, 1);\n\
+      \    pthread_barrier_init(&p, NULL, 3);\n    for (int i = 0; i < 3; i++)\n        pthread_create(&h[i],\
+      \ NULL, f, NULL);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i], NULL);\n    printf(\"\
+      %d %d\\n\", antes, mal);\n    return 0;\n}"
+pistas:
+- es: ¿Puede alguien pasar la barrera antes de que sumen los tres?
+  en: Can anyone get past the barrier before all three have added?
+explicacion:
+  es: Tras la barrera, `antes` ya vale 3 para todos. Ver [[barrera]].
+  en: After the barrier, `antes` is already 3 for everyone. See [[barrera]].

@@ -1,0 +1,6 @@
+nombre: { es: "Semáforo para repartir copias", en: "Semaphore for sharing out copies" }
+tipo: metodo
+definicion:
+  es: "Empieza en el número de copias. Su valor es lo que queda libre."
+  en: "It starts at the number of copies. Its value is what is left free."
+relacionados: [con-que-valor-empieza]

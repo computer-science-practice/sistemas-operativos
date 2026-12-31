@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- alternar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  B
+
+  C
+
+  D'
+figura:
+  codigo:
+    es: "sem_t a, b, c;\n\nvoid *uno(void *arg) {\n    sem_wait(&a);\n    printf(\"A\\n\");\n    sem_post(&b);\n\
+      \    sem_wait(&a);\n    printf(\"D\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&b);\n\
+      \    printf(\"B\\n\");\n    sem_post(&c);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    sem_wait(&c);\n\
+      \    printf(\"C\\n\");\n    sem_post(&a);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h1, h2, h3;\n    sem_init(&a, 0, 1);\n    sem_init(&b, 0, 0);\n    sem_init(&c, 0, 0);\n    pthread_create(&h1,\
+      \ NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres,\
+      \ NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n\
+      \    return 0;\n}"
+    en: "sem_t a, b, c;\n\nvoid *uno(void *arg) {\n    sem_wait(&a);\n    printf(\"A\\n\");\n    sem_post(&b);\n\
+      \    sem_wait(&a);\n    printf(\"D\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&b);\n\
+      \    printf(\"B\\n\");\n    sem_post(&c);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    sem_wait(&c);\n\
+      \    printf(\"C\\n\");\n    sem_post(&a);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h1, h2, h3;\n    sem_init(&a, 0, 1);\n    sem_init(&b, 0, 0);\n    sem_init(&c, 0, 0);\n    pthread_create(&h1,\
+      \ NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres,\
+      \ NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n\
+      \    return 0;\n}"
+pistas:
+- es: El primero espera dos veces en `a`.
+  en: The first waits on `a` twice.
+explicacion:
+  es: A, B, C, y vuelta al primero. Ver [[alternar]].
+  en: A, B, C, and back to the first. See [[alternar]].

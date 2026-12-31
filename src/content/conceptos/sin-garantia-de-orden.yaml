@@ -1,0 +1,6 @@
+nombre: { es: "A quién se despierta", en: "Who is woken" }
+tipo: regla
+definicion:
+  es: "`sem_post` despierta a uno cualquiera de los que esperan."
+  en: "`sem_post` wakes any one of those waiting."
+relacionados: [semaforo, condiciones-de-una-solucion]

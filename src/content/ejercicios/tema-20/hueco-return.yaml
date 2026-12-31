@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- olvidar-avisar
+enunciado:
+  es: ¿Qué va en el hueco para que el siguiente no se quede esperando?
+  en: What goes in the gap so that the next one is not left waiting?
+figura:
+  codigo:
+    es: "sem_t s, t;\nint x;\n\nint resta(void) {\n    sem_wait(&s);\n    if (x == 0) {\n        ____\n\
+      \        return -1;\n    }\n    x--;\n    sem_post(&s);\n    return 0;\n}\n\nvoid *f(void *arg)\
+      \ {\n    resta();\n    return NULL;\n}"
+    en: "sem_t s, t;\nint x;\n\nint resta(void) {\n    sem_wait(&s);\n    if (x == 0) {\n        ____\n\
+      \        return -1;\n    }\n    x--;\n    sem_post(&s);\n    return 0;\n}\n\nvoid *f(void *arg)\
+      \ {\n    resta();\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_post(&s);`'
+    en: '`sem_post(&s);`'
+  correcta: true
+  porque:
+    es: Hay que devolverlo por todos los caminos.
+    en: It must be given back on every path.
+- texto:
+    es: '`x = 1;`'
+    en: '`x = 1;`'
+  porque:
+    es: No devuelve el semáforo.
+    en: It does not give the semaphore back.
+- texto:
+    es: '`sem_wait(&s);`'
+    en: '`sem_wait(&s);`'
+  porque:
+    es: Se dormiría para siempre.
+    en: It would sleep forever.
+- texto:
+    es: '`sem_destroy(&s);`'
+    en: '`sem_destroy(&s);`'
+  porque:
+    es: Los demás lo siguen usando.
+    en: The others still use it.
+pistas:
+- es: Se sale teniendo el semáforo.
+  en: It leaves while holding the semaphore.
+explicacion:
+  es: Ver [[olvidar-avisar]].
+  en: See [[olvidar-avisar]].

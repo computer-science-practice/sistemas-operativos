@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- olvidar-avisar
+- semaforo-para-exclusion
+enunciado:
+  es: En la salida de una región crítica se llama a `sem_post` dos veces por error. ¿Cuándo se nota?
+  en: On leaving a critical region `sem_post` is called twice by mistake. When does it show?
+opciones:
+- texto:
+    es: 'Más tarde: podrán entrar dos'
+    en: 'Later: two will be able to get in'
+  correcta: true
+  porque:
+    es: El contador pasa a 2.
+    en: The counter becomes 2.
+- texto:
+    es: 'Al momento: el hilo se duerme'
+    en: 'At once: the thread sleeps'
+  porque:
+    es: Avisar no duerme.
+    en: Signalling does not sleep.
+- texto:
+    es: 'Nunca: el valor máximo es 1'
+    en: 'Never: the maximum value is 1'
+  porque:
+    es: Puede subir más.
+    en: It can go higher.
+- texto:
+    es: 'Al momento: da un error'
+    en: 'At once: it gives an error'
+  porque:
+    es: El semáforo no sabe que sobra.
+    en: The semaphore does not know it is one too many.
+pistas:
+- es: ¿Cuánto vale después?
+  en: What is its value afterwards?
+explicacion:
+  es: Ver [[olvidar-avisar]].
+  en: See [[olvidar-avisar]].

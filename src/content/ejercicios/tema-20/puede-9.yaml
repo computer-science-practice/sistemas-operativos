@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "sem_t s;  // empieza en 1\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+    en: "sem_t s;  // starts at 1\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    printf(\"A\\n\");\n\
+      \    printf(\"B\\n\");\n    sem_post(&s);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    printf(\"\
+      C\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABC
+  - ?1
+- - ACB
+  - ?1
+- - BAC
+  - ?0
+- - BCA
+  - ?0
+- - CAB
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: C no usa el semáforo.
+  en: C does not use the semaphore.
+explicacion:
+  es: Si un hilo no espera, el semáforo no lo para. Ver [[semaforo-para-exclusion]].
+  en: If a thread does not wait, the semaphore does not stop it. See [[semaforo-para-exclusion]].

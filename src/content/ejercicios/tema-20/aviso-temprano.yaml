@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: Se hace `sem_post` antes de que el otro hilo llegue a `sem_wait`. ¿Qué pasa?
+  en: '`sem_post` is called before the other thread reaches `sem_wait`. What happens?'
+opciones:
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Es lo más normal.
+    en: It is perfectly normal.
+- texto:
+    es: El aviso se pierde
+    en: The signal is lost
+  porque:
+    es: El contador lo recuerda.
+    en: The counter remembers it.
+- texto:
+    es: '`sem_post` espera'
+    en: '`sem_post` waits'
+  porque:
+    es: Avisar nunca espera.
+    en: Signalling never waits.
+- texto:
+    es: El aviso se guarda
+    en: The signal is kept
+  correcta: true
+  porque:
+    es: El contador queda en 1.
+    en: The counter is left at 1.
+pistas:
+- es: Es un contador.
+  en: It is a counter.
+explicacion:
+  es: Ver [[semaforo-para-avisar]].
+  en: See [[semaforo-para-avisar]].

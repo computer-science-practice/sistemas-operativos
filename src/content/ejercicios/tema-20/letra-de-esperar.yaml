@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- semaforo
+enunciado:
+  es: En los libros, ¿con qué letra se escribe la operación de esperar?
+  en: In books, which letter stands for the waiting operation?
+respuestas:
+  es:
+  - P
+  en:
+  - P
+pistas:
+- es: La otra es V.
+  en: The other one is V.
+explicacion:
+  es: Ver [[semaforo]].
+  en: See [[semaforo]].

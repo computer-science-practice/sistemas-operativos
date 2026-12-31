@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- semaforo-con-nombre
+enunciado:
+  es: ¿Qué función abre un semáforo por su nombre?
+  en: Which function opens a semaphore by its name?
+respuestas:
+  es:
+  - sem_open | sem_open()
+  en:
+  - sem_open | sem_open()
+pistas:
+- es: Como los archivos.
+  en: Like files.
+explicacion:
+  es: Ver [[semaforo-con-nombre]].
+  en: See [[semaforo-con-nombre]].

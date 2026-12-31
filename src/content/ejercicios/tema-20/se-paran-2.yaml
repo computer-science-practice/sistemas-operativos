@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- orden-de-los-semaforos
+enunciado:
+  es: ¿Pueden quedarse todos los hilos parados para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can all the threads get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: '`uno`: espera `m`, espera `hay`, avisa `m` · `dos`: espera `m`, avisa `hay`, avisa `m`'
+    en: '`uno`: waits `m`, waits `hay`, signals `m` · `dos`: waits `m`, signals `hay`, signals `m`'
+  - ?1
+- - es: '`uno`: espera `hay`, espera `m`, avisa `m` · `dos`: espera `m`, avisa `hay`, avisa `m`'
+    en: '`uno`: waits `hay`, waits `m`, signals `m` · `dos`: waits `m`, signals `hay`, signals `m`'
+  - ?0
+- - es: '`uno`: espera `hay`, espera `m`, avisa `m` · `dos`: espera `m`, avisa `m`, avisa `hay`'
+    en: '`uno`: waits `hay`, waits `m`, signals `m` · `dos`: waits `m`, signals `m`, signals `hay`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`m` empieza en 1 y `hay`, en 0. ¿Se duerme alguien teniendo `m`?'
+  en: '`m` starts at 1 and `hay`, at 0. Does anyone fall asleep holding `m`?'
+explicacion:
+  es: En el primero, `uno` puede dormirse con `m` cogido y `dos` no entra a avisar. Ver [[orden-de-los-semaforos]].
+  en: In the first, `uno` may fall asleep holding `m` and `dos` cannot get in to signal. See [[orden-de-los-semaforos]].

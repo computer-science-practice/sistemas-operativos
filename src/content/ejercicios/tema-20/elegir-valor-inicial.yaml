@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- con-que-valor-empieza
+enunciado:
+  es: ¿Con qué valor empieza el semáforo en cada caso?
+  en: Which value does the semaphore start at in each case?
+columnas:
+- es: Para qué
+  en: What for
+- es: Valor
+  en: Value
+filas:
+- - es: Que solo uno cambie la lista
+    en: Only one changing the list
+  - ?1
+- - es: 8 conexiones a la base de datos
+    en: 8 database connections
+  - ?8
+- - es: Mezclar después de leer
+    en: Mixing after reading
+  - ?0
+- - es: Dejar que graben 3 a la vez
+    en: Letting 3 record at once
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 1, n o 0.
+  en: 1, n or 0.
+explicacion:
+  es: Ver [[con-que-valor-empieza]].
+  en: See [[con-que-valor-empieza]].

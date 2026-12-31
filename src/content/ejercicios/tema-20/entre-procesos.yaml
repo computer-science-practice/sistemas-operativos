@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- semaforos-en-c
+- semaforo-para-avisar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'carga
+
+  emite'
+figura:
+  codigo:
+    es: "sem_t *s = mmap(NULL, sizeof *s, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\n\
+      sem_init(s, 1, 0);\nif (fork() == 0) {\n    printf(\"carga\\n\");\n    fflush(stdout);\n    sem_post(s);\n\
+      \    exit(0);\n}\nsem_wait(s);\nprintf(\"emite\\n\");\nwait(NULL);"
+    en: "sem_t *s = mmap(NULL, sizeof *s, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\n\
+      sem_init(s, 1, 0);\nif (fork() == 0) {\n    printf(\"carga\\n\");\n    fflush(stdout);\n    sem_post(s);\n\
+      \    exit(0);\n}\nsem_wait(s);\nprintf(\"emite\\n\");\nwait(NULL);"
+pistas:
+- es: '`mmap` da memoria que comparten padre e hijo; el 1 de `sem_init` es para procesos.'
+  en: '`mmap` gives memory shared by parent and child; `sem_init`''s 1 is for processes.'
+explicacion:
+  es: El padre espera el aviso del hijo. Ver [[semaforos-en-c]].
+  en: The parent waits for the child's signal. See [[semaforos-en-c]].

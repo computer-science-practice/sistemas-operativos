@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- alternar
+enunciado:
+  es: '`tic` y `tac` van uno y uno. ¿Qué va en el hueco?'
+  en: '`tic` and `tac` go one and one. What goes in the gap?'
+figura:
+  codigo:
+    es: "sem_t a, b;\n\nvoid *tac(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        ____\n    }\n\
+      \    return NULL;\n}\n\nvoid *tic(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"tic\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}"
+    en: "sem_t a, b;\n\nvoid *tac(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        ____\n    }\n\
+      \    return NULL;\n}\n\nvoid *tic(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&a);\n\
+      \        printf(\"tic\\n\");\n        sem_post(&b);\n    }\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_wait(&b); printf("tac\n"); sem_post(&b);`'
+    en: '`sem_wait(&b); printf("tac\n"); sem_post(&b);`'
+  porque:
+    es: '`tic` no recibiría avisos.'
+    en: '`tic` would receive no signals.'
+- texto:
+    es: '`sem_wait(&b); printf("tac\n"); sem_post(&a);`'
+    en: '`sem_wait(&b); printf("tac\n"); sem_post(&a);`'
+  correcta: true
+  porque:
+    es: Espera en el suyo y avisa en el del otro.
+    en: It waits on its own and signals the other's.
+- texto:
+    es: '`sem_post(&a); printf("tac\n"); sem_wait(&b);`'
+    en: '`sem_post(&a); printf("tac\n"); sem_wait(&b);`'
+  porque:
+    es: Avisa antes de su turno.
+    en: It signals before its turn.
+- texto:
+    es: '`sem_wait(&a); printf("tac\n"); sem_post(&b);`'
+    en: '`sem_wait(&a); printf("tac\n"); sem_post(&b);`'
+  porque:
+    es: Hace lo mismo que `tic`.
+    en: It does the same as `tic`.
+pistas:
+- es: '`tic` avisa en `b`.'
+  en: '`tic` signals on `b`.'
+explicacion:
+  es: Ver [[alternar]].
+  en: See [[alternar]].

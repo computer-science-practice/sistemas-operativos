@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- semaforo-con-nombre
+enunciado:
+  es: Un programa crea `sem_open("/cabinas", O_CREAT, 0600, 3)`, lo usa mal y termina. Al lanzarlo otra
+    vez, el valor no es 3. ¿Por qué?
+  en: A program creates `sem_open("/cabinas", O_CREAT, 0600, 3)`, misuses it and ends. On launching it
+    again, the value is not 3. Why?
+opciones:
+- texto:
+    es: El 3 solo vale para hilos
+    en: The 3 only works for threads
+  porque:
+    es: También entre procesos.
+    en: Between processes too.
+- texto:
+    es: '`sem_open` no admite un valor'
+    en: '`sem_open` takes no value'
+  porque:
+    es: Es el último argumento.
+    en: It is the last argument.
+- texto:
+    es: Los valores se eligen al azar
+    en: Values are chosen at random
+  porque:
+    es: No es así.
+    en: They are not.
+- texto:
+    es: 'Ya existía: se abre el de antes'
+    en: 'It already existed: the old one is opened'
+  correcta: true
+  porque:
+    es: Falta `sem_unlink`.
+    en: '`sem_unlink` is missing.'
+pistas:
+- es: El valor solo se usa al crearlo.
+  en: The value is only used on creating it.
+explicacion:
+  es: Ver [[semaforo-con-nombre]].
+  en: See [[semaforo-con-nombre]].

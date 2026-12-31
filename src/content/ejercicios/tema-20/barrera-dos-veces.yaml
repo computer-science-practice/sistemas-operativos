@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- barrera
+enunciado:
+  es: La barrera del temario se usa dos veces seguidas en un bucle, sin poner `llegados` a 0. ¿Qué pasa
+    en la segunda?
+  en: The barrier in the text is used twice in a row in a loop, without setting `llegados` back to 0.
+    What happens the second time?
+opciones:
+- texto:
+    es: Pasa solo el primero
+    en: Only the first passes
+  porque:
+    es: Tampoco hay aviso para él.
+    en: There is no signal for it either.
+- texto:
+    es: Todos pasan sin esperar
+    en: They all pass without waiting
+  porque:
+    es: Se han gastado los avisos.
+    en: The signals have been used up.
+- texto:
+    es: Todos se quedan esperando
+    en: They are all left waiting
+  correcta: true
+  porque:
+    es: '`llegados` ya no vuelve a valer `N`.'
+    en: '`llegados` is never `N` again.'
+- texto:
+    es: Funciona igual
+    en: It works the same
+  porque:
+    es: Había que reiniciar el contador.
+    en: The counter had to be reset.
+pistas:
+- es: ¿Cuánto vale `llegados` al empezar la segunda?
+  en: What is `llegados` at the start of the second?
+explicacion:
+  es: Ver [[barrera]].
+  en: See [[barrera]].

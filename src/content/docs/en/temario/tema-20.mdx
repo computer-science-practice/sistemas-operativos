@@ -1,0 +1,312 @@
+---
+title: 'Topic 20. Semaphores'
+description: 'A counter that makes you wait: how it is used to let one in, share out several copies of something and put threads in order.'
+sidebar:
+  label: '20. Semaphores'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The station's studio has three recording booths. At the door there is a box with three tokens. Whoever goes in takes one; if none are left, they wait. On leaving, they give it back. Nobody has to look at who is inside: the box is enough. That is a semaphore.
+
+## What it is
+
+<Explica concepto="semaforo">
+
+
+A **semaphore** is a counter that never goes below 0, with two operations that are atomic:
+
+| Operation | What it does |
+|---|---|
+| **Wait** (`sem_wait`) | If it is greater than 0, it subtracts 1 and goes on. If it is 0, it **sleeps** until someone signals |
+| **Signal** (`sem_post`) | It adds 1. If anyone is asleep, it wakes one |
+
+Dijkstra invented it. In books, waiting is called **P**, wait or down; signalling, **V**, signal or up.
+
+
+</Explica>
+
+<Explica concepto="semaforos-en-c">
+
+
+```c
+sem_t s;
+sem_init(&s, 0, 2);     // starts at 2
+sem_wait(&s);           // 1
+sem_wait(&s);           // 0
+sem_post(&s);           // 1
+int v;
+sem_getvalue(&s, &v);
+printf("%d\n", v);
+sem_destroy(&s);
+```
+
+```text
+1
+```
+
+The 0 in the middle means that it is used by the **threads** of this process. With a 1 and in shared memory, it works between processes.
+
+
+</Explica>
+
+<Explica concepto="contar-con-un-semaforo">
+
+
+A rule for not getting lost: the number of times a `sem_wait` has been passed is never more than **the starting value plus the `sem_post`s** made.
+
+**Example.** A semaphore starts at 2. Six threads wait on it and it is signalled 3 times. 5 get through and 1 is left asleep.
+
+
+</Explica>
+
+<Explica concepto="no-se-puede-mirar-antes">
+
+
+A semaphore's value is not looked at to decide: between looking and acting it may change. You call `sem_wait` and it does the waiting.
+
+If you do not want to wait, there is `sem_trywait`: either it gets through, or it returns at once with an error.
+
+
+</Explica>
+
+## Three uses
+
+<Explica concepto="semaforo-para-exclusion">
+
+
+**1. Letting one in.** The semaphore starts at **1** and surrounds the critical region:
+
+```c
+sem_t s;
+int oyentes = 0;
+
+void *entran(void *arg) {
+    for (int i = 0; i < 100000; i++) {
+        sem_wait(&s);
+        oyentes++;
+        sem_post(&s);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    sem_init(&s, 0, 1);
+    pthread_create(&a, NULL, entran, NULL);
+    pthread_create(&b, NULL, entran, NULL);
+    pthread_join(a, NULL);
+    pthread_join(b, NULL);
+    printf("%d\n", oyentes);
+    return 0;
+}
+```
+
+```text
+200000
+```
+
+If it started at 0, nobody would get in. If it started at 2, two could get in.
+
+
+</Explica>
+
+<Explica concepto="semaforo-para-contar">
+
+
+**2. Sharing out copies.** If there are **n** identical copies of something, it starts at **n**: the three booths, ten connections, five slots. The value is always what is left free.
+
+The semaphore says that a booth is free, but not **which**. To choose it, mutual exclusion is needed as well.
+
+
+</Explica>
+
+<Explica concepto="semaforo-para-avisar">
+
+
+**3. Putting things in order.** The semaphore starts at **0**. Whoever goes after waits, and whoever goes before signals on finishing:
+
+```c
+sem_t lista;
+
+void *carga(void *arg) {
+    printf("lista cargada\n");
+    sem_post(&lista);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    sem_init(&lista, 0, 0);
+    pthread_create(&h, NULL, carga, NULL);
+    sem_wait(&lista);
+    printf("empieza la emision\n");
+    pthread_join(h, NULL);
+    return 0;
+}
+```
+
+```text
+lista cargada
+empieza la emision
+```
+
+It does not matter who arrives first. If the signal comes earlier, it is kept in the counter and the one waiting does not stop.
+
+
+</Explica>
+
+<Explica concepto="con-que-valor-empieza">
+
+
+| What for | Starting value | Who waits and who signals |
+|---|---|---|
+| Mutual exclusion | 1 | The same thread: it waits on entering and signals on leaving |
+| n copies | n | The same thread: it waits on taking and signals on giving back |
+| B to go after A | 0 | B waits and A signals |
+
+
+</Explica>
+
+## Putting several in order
+
+<Explica concepto="cita">
+
+
+In a **rendezvous**, two threads wait for each other: neither goes on until both have arrived. Two semaphores are needed, starting at 0:
+
+| Thread 1 | Thread 2 |
+|---|---|
+| signals `a` | signals `b` |
+| waits for `b` | waits for `a` |
+
+First you **signal** and then you **wait**. If both waited first, nobody would signal.
+
+
+</Explica>
+
+<Explica concepto="alternar">
+
+
+For two threads to go one and one, each has its own semaphore: the first's starts at 1 and the second's, at 0. Each waits on **its own** and signals **the other's**.
+
+```c
+void *tic(void *arg) {
+    for (int i = 0; i < 3; i++) {
+        sem_wait(&a);          // starts at 1
+        printf("tic\n");
+        sem_post(&b);
+    }
+    return NULL;
+}
+
+void *tac(void *arg) {
+    for (int i = 0; i < 3; i++) {
+        sem_wait(&b);          // starts at 0
+        printf("tac\n");
+        sem_post(&a);
+    }
+    return NULL;
+}
+```
+
+With three threads it is the same: a semaphore for each one and each signals the next.
+
+
+</Explica>
+
+<Explica concepto="esperar-a-todos">
+
+
+To wait for **n** threads to end: a semaphore at 0, each thread signals once on finishing and whoever waits calls `sem_wait` **n** times.
+
+
+</Explica>
+
+<Explica concepto="barrera">
+
+
+A **barrier** lets nobody through until everybody has arrived. Those arriving are counted, with mutual exclusion, and the last one opens:
+
+```c
+sem_wait(&m);
+llegados++;
+if (llegados == N)
+    for (int i = 0; i < N; i++)
+        sem_post(&puerta);     // starts at 0
+sem_post(&m);
+sem_wait(&puerta);
+```
+
+`pthread` already has one made: `pthread_barrier_wait`.
+
+
+</Explica>
+
+## What goes wrong
+
+<Explica concepto="olvidar-avisar">
+
+
+If the region is left without `sem_post`, the next one waits forever. It happens above all with a `return` halfway:
+
+```c
+sem_wait(&s);
+if (oyentes == 0)
+    return NULL;       // the semaphore stays at 0
+oyentes--;
+sem_post(&s);
+```
+
+Signalling too much is bad too: the counter goes up and two get in.
+
+
+</Explica>
+
+<Explica concepto="orden-de-los-semaforos">
+
+
+When two are used, the order in which you **wait** matters. If a thread falls asleep on one while **holding** the one for mutual exclusion, nobody else can get in to signal it:
+
+```c
+sem_wait(&m);          // it has the region
+sem_wait(&hay);        // and falls asleep inside
+```
+
+You wait first on the one that counts and then on the one for exclusion. When signalling, the order makes no difference.
+
+
+</Explica>
+
+<Explica concepto="sin-garantia-de-orden">
+
+
+`sem_post` wakes **one**, but does not promise which. You cannot rely on it being the one that has waited longest.
+
+
+</Explica>
+
+## Between processes
+
+<Explica concepto="semaforo-con-nombre">
+
+
+A **named** semaphore works between processes that are not related. They all open it by its name:
+
+```c
+sem_t *s = sem_open("/cabinas", O_CREAT, 0600, 3);
+sem_wait(s);
+// records
+sem_post(s);
+sem_close(s);
+```
+
+It goes on existing even when they have all ended, until someone calls `sem_unlink("/cabinas")`. If a process ends without signalling, the counter falls short.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 20](../../ejercicios/tema-20/).

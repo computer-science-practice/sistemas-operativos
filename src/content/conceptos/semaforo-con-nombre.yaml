@@ -1,0 +1,7 @@
+nombre: { es: "Semáforo con nombre", en: "Named semaphore" }
+tipo: definicion
+definicion:
+  es: "Lo abren varios procesos con `sem_open` y dura hasta `sem_unlink`."
+  en: "Several processes open it with `sem_open` and it lasts until `sem_unlink`."
+alias: { es: ["sem_open, sem_unlink"], en: ["sem_open, sem_unlink"] }
+relacionados: [semaforos-en-c]

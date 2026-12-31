@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- semaforo-para-contar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 0 0
+figura:
+  codigo:
+    es: "sem_t cabinas, m;\nint dentro = 0, malo = 0;\n\nvoid *f(void *arg) {\n    sem_wait(&cabinas);\n\
+      \    sem_wait(&m);\n    dentro++;\n    if (dentro > 2)\n        malo = 1;\n    sem_post(&m);\n \
+      \   usleep(500);\n    sem_wait(&m);\n    dentro--;\n    sem_post(&m);\n    sem_post(&cabinas);\n\
+      \    return NULL;\n}\n\nint main(void) {\n    pthread_t h[6];\n    sem_init(&cabinas, 0, 2);\n \
+      \   sem_init(&m, 0, 1);\n    for (int i = 0; i < 6; i++)\n        pthread_create(&h[i], NULL, f,\
+      \ NULL);\n    for (int i = 0; i < 6; i++)\n        pthread_join(h[i], NULL);\n    printf(\"%d %d\\\
+      n\", dentro, malo);\n    return 0;\n}"
+    en: "sem_t cabinas, m;\nint dentro = 0, malo = 0;\n\nvoid *f(void *arg) {\n    sem_wait(&cabinas);\n\
+      \    sem_wait(&m);\n    dentro++;\n    if (dentro > 2)\n        malo = 1;\n    sem_post(&m);\n \
+      \   usleep(500);\n    sem_wait(&m);\n    dentro--;\n    sem_post(&m);\n    sem_post(&cabinas);\n\
+      \    return NULL;\n}\n\nint main(void) {\n    pthread_t h[6];\n    sem_init(&cabinas, 0, 2);\n \
+      \   sem_init(&m, 0, 1);\n    for (int i = 0; i < 6; i++)\n        pthread_create(&h[i], NULL, f,\
+      \ NULL);\n    for (int i = 0; i < 6; i++)\n        pthread_join(h[i], NULL);\n    printf(\"%d %d\\\
+      n\", dentro, malo);\n    return 0;\n}"
+pistas:
+- es: ¿Pueden pasar tres por `cabinas`?
+  en: Can three get through `cabinas`?
+explicacion:
+  es: Nunca hay más de 2 dentro, y al final no queda nadie. Ver [[semaforo-para-contar]].
+  en: There are never more than 2 inside, and nobody is left in the end. See [[semaforo-para-contar]].

@@ -46,3 +46,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 ## Coordinar procesos
 
 19. [Condiciones de carrera y exclusión mutua](tema-19/) · [examen](tema-19/examen/)
+20. [Semáforos](tema-20/) · [examen](tema-20/examen/)

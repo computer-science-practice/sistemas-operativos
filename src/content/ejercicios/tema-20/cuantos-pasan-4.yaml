@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- contar-con-un-semaforo
+enunciado:
+  es: Un semáforo empieza en 5. 6 hilos hacen `sem_wait` una vez cada uno y se hacen 4 `sem_post`.
+  en: A semaphore starts at 5. 6 threads call `sem_wait` once each and 4 `sem_post`s are made.
+casillas:
+- nombre:
+    es: Hilos que pasan
+    en: Threads that get through
+  respuesta: 6
+- nombre:
+    es: Hilos dormidos al final
+    en: Threads asleep at the end
+  respuesta: 0
+- nombre:
+    es: Valor final
+    en: Final value
+  respuesta: 3
+pistas:
+- es: Pasan, como mucho, el valor inicial más los avisos.
+  en: At most the starting value plus the signals get through.
+explicacion:
+  es: 5 + 4 = 9, y hay 6 hilos. Ver [[contar-con-un-semaforo]].
+  en: 5 + 4 = 9, and there are 6 threads. See [[contar-con-un-semaforo]].

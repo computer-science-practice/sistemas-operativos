@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- semaforo-para-contar
+- orden-de-los-semaforos
+enunciado:
+  es: 4 hilos necesitan 3 copias cada uno y las cogen de una en una, sin soltar ninguna hasta tener las
+    3. ¿Cuántas copias hacen falta, como mínimo, para que nunca se queden todos parados?
+  en: 4 threads need 3 copies each and take them one at a time, releasing none until they have all 3.
+    At least how many copies are needed so that they never all get stuck?
+casillas:
+- respuesta: 9
+pistas:
+- es: 'El peor caso: todos tienen 2 y les falta 1.'
+  en: 'The worst case: they all have 2 and are missing 1.'
+explicacion:
+  es: 4 · 2 = 8, y una más para que uno pueda acabar. Ver [[semaforo-para-contar]].
+  en: 4 · 2 = 8, and one more so that one can finish. See [[semaforo-para-contar]].

@@ -1,0 +1,313 @@
+---
+title: 'Tema 20. Semáforos'
+description: 'Un contador que hace esperar: cómo se usa para dejar entrar a uno, repartir varias copias de algo y poner orden entre hilos.'
+sidebar:
+  label: '20. Semáforos'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El estudio de la emisora tiene tres cabinas para grabar. En la puerta hay una caja con tres fichas. Quien entra coge una; si no quedan, espera. Al salir, la devuelve. Nadie tiene que mirar quién hay dentro: basta con la caja. Eso es un semáforo.
+
+## Qué es
+
+<Explica concepto="semaforo">
+
+
+Un **semáforo** es un contador que nunca baja de 0, con dos operaciones que son atómicas:
+
+| Operación | Qué hace |
+|---|---|
+| **Esperar** (`sem_wait`) | Si es mayor que 0, resta 1 y sigue. Si es 0, **duerme** hasta que alguien avise |
+| **Avisar** (`sem_post`) | Suma 1. Si hay alguien dormido, despierta a uno |
+
+Lo inventó Dijkstra. En los libros, esperar se llama **P**, *wait* o *down*; avisar, **V**, *signal* o *up*.
+
+
+</Explica>
+
+<Explica concepto="semaforos-en-c">
+
+
+```c
+sem_t s;
+sem_init(&s, 0, 2);     // empieza en 2
+sem_wait(&s);           // 1
+sem_wait(&s);           // 0
+sem_post(&s);           // 1
+int v;
+sem_getvalue(&s, &v);
+printf("%d\n", v);
+sem_destroy(&s);
+```
+
+```text
+1
+```
+
+El 0 del centro quiere decir que lo usan los **hilos** de este proceso. Con un 1 y en memoria compartida, sirve entre procesos.
+
+
+</Explica>
+
+<Explica concepto="contar-con-un-semaforo">
+
+
+Una regla para no perderse: las veces que se ha pasado un `sem_wait` nunca superan **el valor inicial más los `sem_post`** hechos.
+
+**Ejemplo.** Un semáforo empieza en 2. Seis hilos esperan en él y se avisa 3 veces. Pasan 5 y queda 1 dormido.
+
+
+
+</Explica>
+
+<Explica concepto="no-se-puede-mirar-antes">
+
+
+El valor de un semáforo no se consulta para decidir: entre mirar y actuar puede cambiar. Se llama a `sem_wait` y ya espera ella.
+
+Si no se quiere esperar, está `sem_trywait`: o pasa, o vuelve enseguida con un error.
+
+
+</Explica>
+
+## Tres usos
+
+<Explica concepto="semaforo-para-exclusion">
+
+
+**1. Dejar entrar a uno.** El semáforo empieza en **1** y rodea la región crítica:
+
+```c
+sem_t s;
+int oyentes = 0;
+
+void *entran(void *arg) {
+    for (int i = 0; i < 100000; i++) {
+        sem_wait(&s);
+        oyentes++;
+        sem_post(&s);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    sem_init(&s, 0, 1);
+    pthread_create(&a, NULL, entran, NULL);
+    pthread_create(&b, NULL, entran, NULL);
+    pthread_join(a, NULL);
+    pthread_join(b, NULL);
+    printf("%d\n", oyentes);
+    return 0;
+}
+```
+
+```text
+200000
+```
+
+Si empezara en 0, no entraría nadie. Si empezara en 2, podrían entrar dos.
+
+
+</Explica>
+
+<Explica concepto="semaforo-para-contar">
+
+
+**2. Repartir copias.** Si hay **n** copias iguales de algo, empieza en **n**: las tres cabinas, diez conexiones, cinco huecos. El valor es siempre lo que queda libre.
+
+El semáforo dice que hay una cabina libre, pero no **cuál**. Para elegirla hace falta, además, exclusión mutua.
+
+
+</Explica>
+
+<Explica concepto="semaforo-para-avisar">
+
+
+**3. Poner orden.** El semáforo empieza en **0**. Quien va después espera, y quien va antes avisa al acabar:
+
+```c
+sem_t lista;
+
+void *carga(void *arg) {
+    printf("lista cargada\n");
+    sem_post(&lista);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    sem_init(&lista, 0, 0);
+    pthread_create(&h, NULL, carga, NULL);
+    sem_wait(&lista);
+    printf("empieza la emision\n");
+    pthread_join(h, NULL);
+    return 0;
+}
+```
+
+```text
+lista cargada
+empieza la emision
+```
+
+Da igual quién llegue primero. Si el aviso se da antes, queda guardado en el contador y el que espera no se para.
+
+
+</Explica>
+
+<Explica concepto="con-que-valor-empieza">
+
+
+| Para qué | Valor inicial | Quién espera y quién avisa |
+|---|---|---|
+| Exclusión mutua | 1 | El mismo hilo: espera al entrar y avisa al salir |
+| n copias | n | El mismo hilo: espera al coger y avisa al devolver |
+| Que B vaya detrás de A | 0 | B espera y A avisa |
+
+
+</Explica>
+
+## Poner orden a varios
+
+<Explica concepto="cita">
+
+
+En una **cita** (*rendezvous*), dos hilos se esperan el uno al otro: ninguno sigue hasta que han llegado los dos. Hacen falta dos semáforos, que empiezan en 0:
+
+| Hilo 1 | Hilo 2 |
+|---|---|
+| avisa `a` | avisa `b` |
+| espera `b` | espera `a` |
+
+Primero se **avisa** y después se **espera**. Si los dos esperaran primero, no avisaría nadie.
+
+
+</Explica>
+
+<Explica concepto="alternar">
+
+
+Para que dos hilos vayan uno y uno, cada uno tiene su semáforo: el del primero empieza en 1 y el del segundo, en 0. Cada uno espera en **el suyo** y avisa en el **del otro**.
+
+```c
+void *tic(void *arg) {
+    for (int i = 0; i < 3; i++) {
+        sem_wait(&a);          // empieza en 1
+        printf("tic\n");
+        sem_post(&b);
+    }
+    return NULL;
+}
+
+void *tac(void *arg) {
+    for (int i = 0; i < 3; i++) {
+        sem_wait(&b);          // empieza en 0
+        printf("tac\n");
+        sem_post(&a);
+    }
+    return NULL;
+}
+```
+
+Con tres hilos es igual: un semáforo para cada uno y cada uno avisa al siguiente.
+
+
+</Explica>
+
+<Explica concepto="esperar-a-todos">
+
+
+Para esperar a que acaben **n** hilos: un semáforo en 0, cada hilo avisa una vez al terminar y quien espera hace `sem_wait` **n** veces.
+
+
+</Explica>
+
+<Explica concepto="barrera">
+
+
+Una **barrera** hace que nadie pase hasta que lleguen todos. Se cuentan los que llegan, con exclusión mutua, y el último abre:
+
+```c
+sem_wait(&m);
+llegados++;
+if (llegados == N)
+    for (int i = 0; i < N; i++)
+        sem_post(&puerta);     // empieza en 0
+sem_post(&m);
+sem_wait(&puerta);
+```
+
+En `pthread` ya hay una hecha: `pthread_barrier_wait`.
+
+
+</Explica>
+
+## Lo que sale mal
+
+<Explica concepto="olvidar-avisar">
+
+
+Si se sale de la región sin `sem_post`, el siguiente espera para siempre. Pasa sobre todo con un `return` a mitad:
+
+```c
+sem_wait(&s);
+if (oyentes == 0)
+    return NULL;       // el semáforo se queda en 0
+oyentes--;
+sem_post(&s);
+```
+
+También es malo avisar de más: el contador sube y entran dos.
+
+
+</Explica>
+
+<Explica concepto="orden-de-los-semaforos">
+
+
+Cuando se usan dos, importa en qué orden se **espera**. Si un hilo se duerme en uno **teniendo** el de la exclusión mutua, nadie más puede entrar a avisarle:
+
+```c
+sem_wait(&m);          // tiene la región
+sem_wait(&hay);        // y se duerme dentro
+```
+
+Se espera primero en el que cuenta y después en el de la exclusión. Al avisar, el orden da igual.
+
+
+</Explica>
+
+<Explica concepto="sin-garantia-de-orden">
+
+
+`sem_post` despierta a **uno**, pero no promete a cuál. No se puede contar con que sea el que más lleva esperando.
+
+
+</Explica>
+
+## Entre procesos
+
+<Explica concepto="semaforo-con-nombre">
+
+
+Un semáforo **con nombre** sirve entre procesos que no son parientes. Todos lo abren por su nombre:
+
+```c
+sem_t *s = sem_open("/cabinas", O_CREAT, 0600, 3);
+sem_wait(s);
+// graba
+sem_post(s);
+sem_close(s);
+```
+
+Sigue existiendo aunque acaben todos, hasta que alguien llama a `sem_unlink("/cabinas")`. Si un proceso termina sin avisar, el contador se queda corto.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 20](../../ejercicios/tema-20/).

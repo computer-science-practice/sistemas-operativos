@@ -44,7 +44,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Coordinar procesos
 
 19. [Condiciones de carrera y exclusión mutua](tema-19/)
-20. Semáforos
+20. [Semáforos](tema-20/)
 21. Mutex, variables de condición y problemas clásicos
 22. Interbloqueos
 23. Memoria compartida y mensajes

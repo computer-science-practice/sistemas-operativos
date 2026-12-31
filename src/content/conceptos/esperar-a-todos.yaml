@@ -1,0 +1,6 @@
+nombre: { es: "Esperar a n hilos", en: "Waiting for n threads" }
+tipo: metodo
+definicion:
+  es: "Un semáforo en 0: cada hilo avisa una vez y se espera n veces."
+  en: "A semaphore at 0: each thread signals once and the wait is done n times."
+relacionados: [barrera, pthread-join]

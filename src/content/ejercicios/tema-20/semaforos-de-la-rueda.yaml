@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- alternar
+enunciado:
+  es: 5 hilos tienen que ir por turnos, siempre en el mismo orden.
+  en: 5 threads have to take turns, always in the same order.
+casillas:
+- nombre:
+    es: Semáforos
+    en: Semaphores
+  respuesta: 5
+- nombre:
+    es: Cuántos empiezan en 1
+    en: How many start at 1
+  respuesta: 1
+pistas:
+- es: Uno para cada hilo.
+  en: One for each thread.
+explicacion:
+  es: Ver [[alternar]].
+  en: See [[alternar]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- semaforo-para-contar
+enunciado:
+  es: 3 hilos necesitan 2 micrófonos cada uno y los cogen de uno en uno, sin soltar. ¿Cuántos micrófonos
+    hacen falta, como mínimo, para que nunca se queden todos parados?
+  en: 3 threads need 2 microphones each and take them one at a time, without letting go. At least how
+    many microphones are needed so that they never all get stuck?
+casillas:
+- respuesta: 4
+pistas:
+- es: 'El peor caso: cada uno tiene 1.'
+  en: 'The worst case: each has 1.'
+explicacion:
+  es: 3 · 1 + 1. Ver [[semaforo-para-contar]].
+  en: 3 · 1 + 1. See [[semaforo-para-contar]].

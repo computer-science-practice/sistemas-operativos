@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- con-que-valor-empieza
+- semaforo-para-avisar
+enunciado:
+  es: El hilo A lee la canción, B la mezcla y C la emite, en ese orden. `leida` y `mezclada` empiezan
+    en 0. Escribe el semáforo en el que espera y el que avisa cada uno, o `0` si no lo hace.
+  en: Thread A reads the song, B mixes it and C broadcasts it, in that order. `leida` and `mezclada` start
+    at 0. Write the semaphore each waits on and the one it signals, or `0` if it does not.
+columnas:
+- es: Hilo
+  en: Thread
+- es: Espera en
+  en: Waits on
+- es: Avisa
+  en: Signals
+filas:
+- - A
+  - ?0
+  - ?leida
+- - B
+  - ?leida
+  - ?mezclada
+- - C
+  - ?mezclada
+  - ?0
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Quien va después espera.
+  en: Whoever goes after waits.
+explicacion:
+  es: Ver [[semaforo-para-avisar]].
+  en: See [[semaforo-para-avisar]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- semaforo-para-avisar
+enunciado:
+  es: '`mezcla` tiene que ir detrás de `lee`. `s` empieza en 0. ¿Qué va en el hueco?'
+  en: '`mezcla` has to go after `lee`. `s` starts at 0. What goes in the gap?'
+figura:
+  codigo:
+    es: "sem_t s, t;\nint x;\n\nvoid *lee(void *arg) {\n    x = 7;\n    ____\n    return NULL;\n}\n\n\
+      void *mezcla(void *arg) {\n    sem_wait(&s);\n    printf(\"%d\\n\", x);\n    return NULL;\n}"
+    en: "sem_t s, t;\nint x;\n\nvoid *lee(void *arg) {\n    x = 7;\n    ____\n    return NULL;\n}\n\n\
+      void *mezcla(void *arg) {\n    sem_wait(&s);\n    printf(\"%d\\n\", x);\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sem_wait(&s);`'
+    en: '`sem_wait(&s);`'
+  porque:
+    es: Los dos esperarían.
+    en: Both would wait.
+- texto:
+    es: '`sem_destroy(&s);`'
+    en: '`sem_destroy(&s);`'
+  porque:
+    es: Lo quita, y el otro aún lo usa.
+    en: It removes it, and the other still uses it.
+- texto:
+    es: '`sem_post(&s);`'
+    en: '`sem_post(&s);`'
+  correcta: true
+  porque:
+    es: Avisa cuando ya está leído.
+    en: It signals once it has been read.
+- texto:
+    es: '`sem_init(&s, 0, 1);`'
+    en: '`sem_init(&s, 0, 1);`'
+  porque:
+    es: No se vuelve a crear para avisar.
+    en: You do not create it again to signal.
+pistas:
+- es: Quien va antes avisa.
+  en: Whoever goes before signals.
+explicacion:
+  es: Ver [[semaforo-para-avisar]].
+  en: See [[semaforo-para-avisar]].

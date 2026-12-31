@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sin-garantia-de-orden
+enunciado:
+  es: Hay tres hilos dormidos en un semáforo. ¿A cuál despierta `sem_post`?
+  en: Three threads are asleep on a semaphore. Which does `sem_post` wake?
+opciones:
+- texto:
+    es: Al que más tiempo lleva
+    en: The one waiting longest
+  porque:
+    es: No se garantiza.
+    en: It is not guaranteed.
+- texto:
+    es: Al de menor número
+    en: The lowest-numbered one
+  porque:
+    es: No mira el número.
+    en: It does not look at the number.
+- texto:
+    es: A los tres
+    en: All three
+  porque:
+    es: Solo a uno.
+    en: Only one.
+- texto:
+    es: A uno, sin promesa de cuál
+    en: One, with no promise of which
+  correcta: true
+  porque:
+    es: No cuentes con el orden.
+    en: Do not rely on the order.
+pistas:
+- es: Avisar suma 1.
+  en: Signalling adds 1.
+explicacion:
+  es: Ver [[sin-garantia-de-orden]].
+  en: See [[sin-garantia-de-orden]].

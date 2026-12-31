@@ -1,0 +1,7 @@
+nombre: { es: "Cita", en: "Rendezvous" }
+tipo: metodo
+definicion:
+  es: "Dos hilos se esperan: cada uno avisa primero y espera después."
+  en: "Two threads wait for each other: each signals first and waits afterwards."
+alias: { es: ["rendezvous"], en: ["rendezvous"] }
+relacionados: [semaforo-para-avisar, barrera]

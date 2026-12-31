@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- esperar-a-todos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '30'
+figura:
+  codigo:
+    es: "int x = 0;\nsem_t s, fin;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    x = x + 1;\n    sem_post(&s);\n\
+      \    sem_post(&fin);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    x =\
+      \ x + 2;\n    sem_post(&s);\n    sem_post(&fin);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n\
+      \    sem_wait(&fin);\n    sem_wait(&fin);\n    x = x * 10;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h1, h2, h3;\n    sem_init(&s, 0, 1);\n    sem_init(&fin, 0, 0);\n    pthread_create(&h1,\
+      \ NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres,\
+      \ NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "int x = 0;\nsem_t s, fin;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    x = x + 1;\n    sem_post(&s);\n\
+      \    sem_post(&fin);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&s);\n    x =\
+      \ x + 2;\n    sem_post(&s);\n    sem_post(&fin);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n\
+      \    sem_wait(&fin);\n    sem_wait(&fin);\n    x = x * 10;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h1, h2, h3;\n    sem_init(&s, 0, 1);\n    sem_init(&fin, 0, 0);\n    pthread_create(&h1,\
+      \ NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres,\
+      \ NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: El tercero espera a los otros dos.
+  en: The third waits for the other two.
+explicacion:
+  es: (1 + 2) · 10. Ver [[esperar-a-todos]].
+  en: (1 + 2) · 10. See [[esperar-a-todos]].

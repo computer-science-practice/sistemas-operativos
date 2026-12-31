@@ -68,7 +68,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 ### Coordinating processes
 
 19. [Race conditions and mutual exclusion](temario/tema-19/) · [summary](resumen/tema-19/) · [exercises](ejercicios/tema-19/) · [exam](ejercicios/tema-19/examen/)
-20. Semaphores
+20. [Semaphores](temario/tema-20/) · [summary](resumen/tema-20/) · [exercises](ejercicios/tema-20/) · [exam](ejercicios/tema-20/examen/)
 21. Mutexes, condition variables and classic problems
 22. Deadlocks
 23. Shared memory and messages

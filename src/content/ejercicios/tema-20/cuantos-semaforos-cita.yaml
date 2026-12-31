@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cita
+enunciado:
+  es: ¿Cuántos semáforos hacen falta para que dos hilos se esperen el uno al otro?
+  en: How many semaphores are needed for two threads to wait for each other?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Uno por cada aviso.
+  en: One for each signal.
+explicacion:
+  es: Ver [[cita]].
+  en: See [[cita]].

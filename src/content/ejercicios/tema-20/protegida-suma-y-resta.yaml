@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- semaforo-para-exclusion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '13'
+figura:
+  codigo:
+    es: "int x = 4;\nsem_t s, t;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    x = x * 2;\n    sem_post(&s);\n\
+      \    sem_post(&t);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&t);\n    sem_wait(&s);\n\
+      \    x = x + 5;\n    sem_post(&s);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    sem_init(&s, 0, 1);\n    sem_init(&t, 0, 0);\n    pthread_create(&h1, NULL, uno, NULL);\n \
+      \   pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "int x = 4;\nsem_t s, t;\n\nvoid *uno(void *arg) {\n    sem_wait(&s);\n    x = x * 2;\n    sem_post(&s);\n\
+      \    sem_post(&t);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    sem_wait(&t);\n    sem_wait(&s);\n\
+      \    x = x + 5;\n    sem_post(&s);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    sem_init(&s, 0, 1);\n    sem_init(&t, 0, 0);\n    pthread_create(&h1, NULL, uno, NULL);\n \
+      \   pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n\
+      \    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: '`t` decide quién va antes.'
+  en: '`t` decides who goes first.'
+explicacion:
+  es: 'Primero el doble y después la suma: 4 · 2 + 5. Ver [[semaforo-para-exclusion]].'
+  en: 'First the double and then the addition: 4 · 2 + 5. See [[semaforo-para-exclusion]].'

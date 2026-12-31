@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sin-garantia-de-orden
+- contar-con-un-semaforo
+enunciado:
+  es: Con un semáforo a 1, un hilo hace en bucle `sem_wait`, algo corto y `sem_post`. Otro lleva un rato
+    dormido en `sem_wait`. ¿Tiene asegurado entrar en la próxima vuelta?
+  en: With a semaphore at 1, a thread loops over `sem_wait`, something short and `sem_post`. Another has
+    been asleep in `sem_wait` for a while. Is it guaranteed to get in on the next round?
+opciones:
+- texto:
+    es: 'Sí: el semáforo atiende por orden de llegada'
+    en: 'Yes: the semaphore serves in order of arrival'
+  porque:
+    es: No lo garantiza.
+    en: It does not guarantee it.
+- texto:
+    es: 'Sí: el aviso es para el que está dormido'
+    en: 'Yes: the signal is for the sleeping one'
+  porque:
+    es: Solo lo pone en la lista de listos.
+    en: It only puts it on the ready list.
+- texto:
+    es: 'No: un hilo dormido no puede despertar'
+    en: 'No: a sleeping thread cannot wake up'
+  porque:
+    es: Sí, con un aviso.
+    en: It can, with a signal.
+- texto:
+    es: 'No: el primero puede volver a cogerlo antes'
+    en: 'No: the first may take it again before'
+  correcta: true
+  porque:
+    es: Despertar no es entrar.
+    en: Waking up is not getting in.
+pistas:
+- es: ¿Cuándo se ejecuta el que despierta?
+  en: When does the woken one run?
+explicacion:
+  es: Ver [[sin-garantia-de-orden]].
+  en: See [[sin-garantia-de-orden]].
