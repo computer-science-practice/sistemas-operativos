@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- carga-bajo-demanda
+enunciado:
+  es: La primera vez que Leo abre el programa de edición tarda 4 s; la segunda, 1 s. ¿Por qué?
+  en: The first time Leo opens the editing program it takes 4 s; the second, 1 s. Why?
+opciones:
+- texto:
+    es: La TLB guarda el programa entero
+    en: The TLB holds the whole program
+  porque:
+    es: Solo guarda traducciones.
+    en: It only holds translations.
+- texto:
+    es: Sus páginas siguen en memoria
+    en: Its pages are still in memory
+  correcta: true
+  porque:
+    es: Los fallos son leves.
+    en: The faults are minor.
+- texto:
+    es: El disco aprende
+    en: The disk learns
+  porque:
+    es: No se usa apenas.
+    en: It is hardly used.
+- texto:
+    es: El programa se ha hecho más pequeño
+    en: The program has become smaller
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+pistas:
+- es: ¿Qué hizo Linux con lo que leyó?
+  en: What did Linux do with what it read?
+explicacion:
+  es: Ver [[carga-bajo-demanda]].
+  en: See [[carga-bajo-demanda]].

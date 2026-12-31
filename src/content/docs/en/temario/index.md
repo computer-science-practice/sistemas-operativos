@@ -31,7 +31,7 @@ A full explanation of each topic in the subject.
 
 11. [The memory of a process](tema-11/)
 12. [Paging](tema-12/)
-13. Virtual memory: page faults and replacement
+13. [Virtual memory: page faults and replacement](tema-13/)
 
 ## Files and devices
 

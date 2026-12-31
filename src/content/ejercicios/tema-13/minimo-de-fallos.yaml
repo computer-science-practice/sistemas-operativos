@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reemplazo-de-paginas
+- fallo-de-pagina
+enunciado:
+  es: Un programa pide las páginas 1, 2, 3, 1, 2, 4, 3, 1. Hay marcos de sobra, vacíos al empezar. ¿Cuántos
+    fallos hay?
+  en: A program requests pages 1, 2, 3, 1, 2, 4, 3, 1. There are plenty of frames, empty at the start.
+    How many faults are there?
+casillas:
+- respuesta: 4
+pistas:
+- es: Cada página se trae una vez.
+  en: Each page is brought in once.
+explicacion:
+  es: 'Un fallo por página distinta: menos no puede haber. Ver [[fallo-de-pagina]].'
+  en: 'One fault per different page: there cannot be fewer. See [[fallo-de-pagina]].'

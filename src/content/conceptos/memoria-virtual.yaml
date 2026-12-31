@@ -1,0 +1,6 @@
+nombre: { es: "Memoria virtual", en: "Virtual memory" }
+tipo: definicion
+definicion:
+  es: "Ejecutar programas con parte de sus páginas en el disco, que se traen al usarlas."
+  en: "Running programs with part of their pages on disk, brought in when used."
+relacionados: [fallo-de-pagina, carga-bajo-demanda, direccion-virtual]

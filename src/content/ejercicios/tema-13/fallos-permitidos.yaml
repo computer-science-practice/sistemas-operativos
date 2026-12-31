@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-de-los-fallos
+enunciado:
+  es: Un acceso normal tarda 100 ns y un fallo, 1 ms. Se admite que la media sea un 10 % más lenta. ¿Cada
+    cuántos accesos puede haber un fallo, más o menos?
+  en: A normal access takes 100 ns and a fault, 1 ms. The average may be 10% slower. Roughly every how
+    many accesses can there be a fault?
+casillas:
+- respuesta: 100000
+pistas:
+- es: Los fallos pueden añadir 10 ns.
+  en: Faults may add 10 ns.
+explicacion:
+  es: 1 000 000 / 10 = 100 000. Ver [[coste-de-los-fallos]].
+  en: 1,000,000 / 10 = 100,000. See [[coste-de-los-fallos]].

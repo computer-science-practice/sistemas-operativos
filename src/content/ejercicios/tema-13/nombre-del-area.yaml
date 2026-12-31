@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- area-de-intercambio
+enunciado:
+  es: ¿Cómo se llama en inglés el sitio del disco para las páginas echadas?
+  en: What is the place on disk for thrown-out pages called?
+respuestas:
+  es:
+  - swap | área de intercambio | area de intercambio
+  en:
+  - swap | swap area | swap space
+pistas:
+- es: Significa "intercambiar".
+  en: It also means "exchange".
+explicacion:
+  es: Ver [[area-de-intercambio]].
+  en: See [[area-de-intercambio]].

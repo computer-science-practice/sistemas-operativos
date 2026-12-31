@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-un-fallo
+enunciado:
+  es: Cuando la página ya está en memoria, ¿qué instrucción se ejecuta?
+  en: Once the page is in memory, which instruction is executed?
+opciones:
+- texto:
+    es: 'Ninguna: el programa acaba'
+    en: 'None: the program ends'
+  porque:
+    es: Sigue.
+    en: It goes on.
+- texto:
+    es: La siguiente
+    en: The next one
+  porque:
+    es: La que falló no llegó a hacerse.
+    en: The one that faulted never got done.
+- texto:
+    es: La misma que falló
+    en: The same one that faulted
+  correcta: true
+  porque:
+    es: Ahora va bien.
+    en: Now it goes well.
+- texto:
+    es: La primera del programa
+    en: The program's first
+  porque:
+    es: No empieza de nuevo.
+    en: It does not start again.
+pistas:
+- es: La que falló no ha hecho su trabajo.
+  en: The one that faulted has not done its job.
+explicacion:
+  es: Ver [[pasos-de-un-fallo]].
+  en: See [[pasos-de-un-fallo]].

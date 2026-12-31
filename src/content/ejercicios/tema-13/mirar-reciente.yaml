@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- fifo-o-lru
+enunciado:
+  es: ¿Qué forma de elegir mira cuándo se usó cada página por última vez?
+  en: Which method looks at when each page was last used?
+respuestas:
+  es:
+  - LRU
+  en:
+  - LRU
+pistas:
+- es: '*Recently used*.'
+  en: '"Recently used".'
+explicacion:
+  es: Ver [[lru]].
+  en: See [[lru]].

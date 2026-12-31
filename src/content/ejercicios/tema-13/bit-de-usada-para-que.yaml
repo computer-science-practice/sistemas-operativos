@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- lru-aproximado
+enunciado:
+  es: ¿Qué sabe el núcleo de una página con el bit de usada a 1?
+  en: What does the kernel know about a page with the accessed bit at 1?
+opciones:
+- texto:
+    es: Que se ha modificado
+    en: That it was modified
+  porque:
+    es: Eso es otro bit.
+    en: That is another bit.
+- texto:
+    es: Cuántas veces se ha usado
+    en: How many times it was used
+  porque:
+    es: Es un solo bit.
+    en: It is a single bit.
+- texto:
+    es: Que se ha tocado hace poco
+    en: That it was touched recently
+  correcta: true
+  porque:
+    es: Desde la última vez que él lo puso a 0.
+    en: Since the last time it set it to 0.
+- texto:
+    es: A qué hora se usó
+    en: At what time it was used
+  porque:
+    es: No guarda la hora.
+    en: It does not keep the time.
+pistas:
+- es: Un bit dice sí o no.
+  en: A bit says yes or no.
+explicacion:
+  es: Ver [[lru-aproximado]].
+  en: See [[lru-aproximado]].

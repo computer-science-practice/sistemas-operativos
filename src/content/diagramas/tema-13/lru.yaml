@@ -1,0 +1,8 @@
+tipo: ciclos
+cabeceras: '1 2 3 1 4 1 2 3'
+filas:
+  - { nombre: 'Marco 0|Frame 0', v: '1 1 1 1 1 1 1 1' }
+  - { nombre: 'Marco 1|Frame 1', v: '. 2 2 2 4 4 4 3' }
+  - { nombre: 'Marco 2|Frame 2', v: '. . 3 3 3 3 2 2' }
+  - { nombre: 'Fallo|Fault', v: 'F F F . F . F F' }
+descripcion: 'Con LRU y tres marcos hay 6 fallos en 8 accesos. Al llegar la 4 sale la 2, la que hace más que no se usa, y la 1 se queda|With LRU and three frames there are 6 faults in 8 accesses. When 4 arrives 2 leaves, the one unused for longest, and 1 stays'

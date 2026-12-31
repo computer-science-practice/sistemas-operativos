@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- lru
+- hiperpaginacion
+enunciado:
+  es: 'Un programa recorre en bucle 5 páginas: 1, 2, 3, 4, 5, 1, 2, 3, 4, 5… Da 10 vueltas, con LRU y
+    los marcos vacíos al empezar. ¿Cuántos fallos hay?'
+  en: 'A program loops over 5 pages: 1, 2, 3, 4, 5, 1, 2, 3, 4, 5… It goes round 10 times, with LRU and
+    the frames empty at the start. How many faults are there?'
+casillas:
+- nombre:
+    es: Con 4 marcos
+    en: With 4 frames
+  respuesta: 50
+- nombre:
+    es: Con 5 marcos
+    en: With 5 frames
+  respuesta: 5
+pistas:
+- es: LRU echa justo la que toca después.
+  en: LRU throws out exactly the one that comes next.
+explicacion:
+  es: Con un marco de menos, falla siempre. Ver [[lru]].
+  en: With one frame too few, it always faults. See [[lru]].

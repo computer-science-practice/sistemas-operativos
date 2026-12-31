@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- pasos-de-un-fallo
+enunciado:
+  es: Ordena lo que pasa en un fallo de página grave, con marcos libres.
+  en: Put in order what happens on a major page fault, with free frames.
+pasos:
+- es: Salta la excepción
+  en: The exception goes off
+- es: El núcleo comprueba que la página es suya
+  en: The kernel checks that the page is its own
+- es: Elige un marco libre
+  en: It chooses a free frame
+- es: Pide la página al disco y bloquea el proceso
+  en: It requests the page from disk and blocks the process
+- es: Apunta el marco en la tabla
+  en: It notes the frame in the table
+- es: Se repite la instrucción
+  en: The instruction is repeated
+pistas:
+- es: La tabla se cambia cuando la página ya está.
+  en: The table is changed once the page is there.
+explicacion:
+  es: Ver [[pasos-de-un-fallo]].
+  en: See [[pasos-de-un-fallo]].

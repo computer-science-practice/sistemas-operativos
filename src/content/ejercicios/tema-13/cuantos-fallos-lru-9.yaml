@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lru
+- reemplazo-de-paginas
+enunciado:
+  es: 'Páginas pedidas: 3, 1, 4, 1, 5, 9, 2, 6, 5. Hay 4 marcos. Los marcos empiezan vacíos. ¿Cuántos
+    fallos hay con LRU?'
+  en: 'Pages requested: 3, 1, 4, 1, 5, 9, 2, 6, 5. There are 4 frames. The frames start empty. How many
+    faults are there with LRU?'
+casillas:
+- respuesta: 7
+pistas:
+- es: Llenar los marcos también cuenta.
+  en: Filling the frames also counts.
+explicacion:
+  es: Fallan los accesos 1, 2, 3, 5, 6, 7, 8. Ver [[lru]].
+  en: Accesses 1, 2, 3, 5, 6, 7, 8 fault. See [[lru]].

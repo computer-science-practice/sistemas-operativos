@@ -1,0 +1,6 @@
+nombre: { es: "Reemplazo de páginas", en: "Page replacement" }
+tipo: definicion
+definicion:
+  es: "Elegir qué página se echa, la víctima, cuando no quedan marcos libres."
+  en: "Choosing which page is thrown out, the victim, when no free frames are left."
+relacionados: [fifo, lru]

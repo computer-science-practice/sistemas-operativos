@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pasos-de-un-fallo
+enunciado:
+  es: ¿Qué hace el procesador mientras llega del disco la página de un fallo?
+  en: What does the processor do while a fault's page is arriving from the disk?
+opciones:
+- texto:
+    es: Espera sin hacer nada
+    en: It waits doing nothing
+  porque:
+    es: Serían millones de instrucciones perdidas.
+    en: That would be millions of wasted instructions.
+- texto:
+    es: Repite la instrucción sin parar
+    en: It repeats the instruction non-stop
+  porque:
+    es: La repite una vez, al final.
+    en: It repeats it once, at the end.
+- texto:
+    es: Ejecuta otro proceso
+    en: It runs another process
+  correcta: true
+  porque:
+    es: El que falló está bloqueado.
+    en: The one that faulted is blocked.
+- texto:
+    es: Sigue con la instrucción siguiente
+    en: It goes on with the next instruction
+  porque:
+    es: La que falló no se ha hecho.
+    en: The one that faulted has not been done.
+pistas:
+- es: El disco es muy lento.
+  en: The disk is very slow.
+explicacion:
+  es: Ver [[pasos-de-un-fallo]].
+  en: See [[pasos-de-un-fallo]].

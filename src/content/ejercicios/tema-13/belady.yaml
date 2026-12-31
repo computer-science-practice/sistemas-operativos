@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- anomalia-de-belady
+- fifo
+enunciado:
+  es: 'Páginas pedidas: 3, 2, 1, 0, 3, 2, 4, 3, 2, 1, 0, 4, con FIFO. Los marcos empiezan vacíos. ¿Cuántos
+    fallos hay?'
+  en: 'Pages requested: 3, 2, 1, 0, 3, 2, 4, 3, 2, 1, 0, 4, with FIFO. The frames start empty. How many
+    faults are there?'
+casillas:
+- nombre:
+    es: Con 3 marcos
+    en: With 3 frames
+  respuesta: 9
+- nombre:
+    es: Con 4 marcos
+    en: With 4 frames
+  respuesta: 10
+pistas:
+- es: El resultado sorprende.
+  en: The result is surprising.
+explicacion:
+  es: Con un marco más hay un fallo más. Ver [[anomalia-de-belady]].
+  en: With one more frame there is one more fault. See [[anomalia-de-belady]].

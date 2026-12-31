@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lru
+- fifo-o-lru
+enunciado:
+  es: Con 2 marcos, vacíos al empezar, se han pedido 6, 2, 6. Ahora se pide la 3. ¿Qué página sale con
+    LRU?
+  en: With 2 frames, empty at the start, 6, 2, 6 have been requested. Now 3 is requested. Which page leaves
+    with LRU?
+opciones:
+- texto:
+    es: La 6
+    en: '6'
+  porque:
+    es: Esa saldría con FIFO.
+    en: That one would leave with FIFO.
+- texto:
+    es: La 2
+    en: '2'
+  correcta: true
+  porque:
+    es: Es la que lleva más sin usarse.
+    en: It has gone longest without being used.
+pistas:
+- es: Lee la lista hacia atrás.
+  en: Read the list backwards.
+explicacion:
+  es: Ver [[lru]].
+  en: See [[lru]].

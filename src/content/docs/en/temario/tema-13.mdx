@@ -1,0 +1,211 @@
+---
+title: 'Topic 13. Virtual memory: page faults and replacement'
+description: 'How a program works with part of its memory on disk, what happens on a page fault and which page is thrown out when there is no room left.'
+sidebar:
+  label: '13. Virtual memory: page faults and replacement'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The station's computer has 8 GB of memory and the open programs request 12. And they work. The trick is that not everything has to be in memory at once: what is being used is enough.
+
+## Having in memory only what is needed
+
+<Explica concepto="memoria-virtual">
+
+
+**Virtual memory** makes it possible to run a program with **part** of its pages out of memory. The missing ones are on the disk and are brought in when used.
+
+That way more programs fit, and a single one can be larger than memory.
+
+
+</Explica>
+
+<Explica concepto="carga-bajo-demanda">
+
+
+When a program starts, Linux does not read its whole file. It brings in each page **the first time it is touched**. This is **demand** loading.
+
+What is never used, such as a program's help, never gets loaded.
+
+Something similar happens with `malloc`: the kernel notes that those addresses belong to the program, but does not give them physical memory until they are written to.
+
+
+</Explica>
+
+<Explica concepto="area-de-intercambio">
+
+
+Pages that do not come from any file, such as those of the heap and the stack, need another place on the disk when they are thrown out: the **swap** area.
+
+Those that come from a file and have not been changed, such as code, are not saved: if they are needed, they are read again from the file.
+
+
+</Explica>
+
+## The page fault
+
+<Explica concepto="fallo-de-pagina">
+
+
+A **page fault** happens when a program touches a page of its own that is not in memory: the present bit is 0.
+
+It is not a mistake in the program. The kernel brings in the page, and the program goes on without noticing.
+
+
+</Explica>
+
+<Explica concepto="pasos-de-un-fallo">
+
+
+1. The program touches the page. The MMU sees that it is not present and an exception goes off.
+2. The kernel checks that the page belongs to the process. If not, it sends `SIGSEGV`.
+3. It looks for a free frame. If there is none, it throws out another page.
+4. It requests the page from the disk. The process **blocks**, and meanwhile another goes on.
+5. When it arrives, it notes the frame in the table and sets the present bit to 1.
+6. The process becomes ready and **repeats** the instruction, which now goes well.
+
+
+</Explica>
+
+<Explica concepto="fallo-leve-o-grave">
+
+
+- **Major**: the disk has to be read. It costs from about 100 µs, with an SSD, to 10 ms, with a spinning disk.
+- **Minor**: the disk is not needed. The page was already in memory because of another process, or giving a frame set to 0 is enough. It costs about 1 µs.
+
+
+</Explica>
+
+<Explica concepto="coste-de-los-fallos">
+
+
+With a fault ratio $f$, a normal access of $m$ and a fault that costs $d$:
+
+$$\text{average time} = (1 - f) \cdot m + f \cdot d$$
+
+**Example.** With 100 ns accesses and 1 ms faults (1,000,000 ns), one fault every 10,000 accesses gives almost 200 ns on average: the program is twice as slow. There must be **very few** faults.
+
+
+</Explica>
+
+## Which page is thrown out
+
+<Explica concepto="reemplazo-de-paginas">
+
+
+If there are no free frames left, a **victim** has to be chosen: a page that is thrown out to make room. The best thing is to throw out one that is not going to be used soon.
+
+To compare ways of choosing, the list of pages a program requests is used, in order, and the faults are counted. In this topic the frames start **empty**, and filling them also counts as a fault.
+
+
+</Explica>
+
+<Explica concepto="fifo">
+
+
+**FIFO** (first in, first out) throws out the one that **came in first**, whether it is used or not.
+
+**Example.** Pages 1, 2, 3, 1, 4, 1, 2, 3 with 3 frames:
+
+<Diagrama nombre="tema-13/fifo" />
+
+There are 7 faults. Throwing out 1 was a bad idea: it had just been used.
+
+
+</Explica>
+
+<Explica concepto="lru">
+
+
+**LRU** (least recently used) throws out the one that has gone **longest without being used**. It relies on locality: what was used recently will be used again.
+
+With the same pages:
+
+<Diagrama nombre="tema-13/lru" />
+
+There are 6 faults: when 4 arrives 2 leaves, and 1 stays.
+
+
+</Explica>
+
+<Explica concepto="fifo-o-lru">
+
+
+| | FIFO | LRU |
+|---|---|---|
+| Looks at | When it came in | When it was last used |
+| A hit | Changes nothing | The page becomes the most recent |
+| Cost | Minimal: a queue | High: every access must be noted |
+
+The typical mistake when doing LRU by hand is forgetting that a **hit** also counts as a use.
+
+
+</Explica>
+
+<Explica concepto="lru-aproximado">
+
+
+Noting the time of each access would be extremely slow. Real systems settle for getting close to LRU using the **accessed** bit set by the processor: those that have it at 1 are spared this time, and it is set to 0.
+
+
+</Explica>
+
+<Explica concepto="anomalia-de-belady">
+
+
+With more frames there are usually fewer faults. But with FIFO there are sometimes **more**: it is **Belady's anomaly**.
+
+**Example.** With 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5, FIFO has 9 faults with 3 frames and 10 with 4. It never happens with LRU.
+
+
+</Explica>
+
+<Explica concepto="pagina-modificada">
+
+
+If the victim has been **modified**, it has to be saved to disk before being thrown out. The fault then costs two trips: writing one and reading another.
+
+That is why it is better to throw out unmodified pages. Besides, the kernel saves the modified ones little by little in its spare time.
+
+
+</Explica>
+
+## When memory runs short
+
+<Explica concepto="hiperpaginacion">
+
+
+If programs do not even have room for what they are using, each one throws out pages another needs straight away. The computer spends its time moving pages and hardly works. This is **thrashing**.
+
+It shows because the disk never stops and the processor is almost idle. Opening more programs makes it worse. The solution is closing one or adding more memory.
+
+
+</Explica>
+
+<Explica concepto="sin-memoria">
+
+
+Linux promises more memory than it has, because hardly anyone uses all they request. If in the end there is not enough, the kernel chooses a process and ends it with `SIGKILL`. It is the **OOM killer** (out of memory).
+
+From outside, one sees a program that ends by itself, with code 137.
+
+
+</Explica>
+
+<Explica concepto="mirar-la-memoria">
+
+
+- `free -h`: how much memory there is, how much is used and how much swap.
+- `ps`: the `VSZ` column is what the process has requested; `RSS`, what it really has in memory.
+
+Little "free" memory is normal: Linux uses what is left over to keep recently read files, and lets go of it when needed. What counts is the `available` column.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 13](../../ejercicios/tema-13/). Always draw the frames, one access per column.

@@ -1,0 +1,6 @@
+nombre: { es: "Pasos de un fallo de página", en: "Steps of a page fault" }
+tipo: metodo
+definicion:
+  es: "Excepción, comprobar, marco libre o víctima, leer del disco, apuntar en la tabla y repetir la instrucción."
+  en: "Exception, check, free frame or victim, read from disk, note in the table and repeat the instruction."
+relacionados: [fallo-de-pagina, reemplazo-de-paginas]

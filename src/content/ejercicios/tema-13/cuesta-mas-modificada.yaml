@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- pagina-modificada
+- coste-de-los-fallos
+enunciado:
+  es: Leer o escribir una página en el disco cuesta 8 ms. El 25 % de las víctimas están modificadas. ¿Cuántos
+    ms cuesta un fallo, de media, si siempre hay que echar una?
+  en: Reading or writing a page on the disk takes 8 ms. 25% of the victims are modified. How many ms does
+    a fault cost, on average, if one always has to be thrown out?
+casillas:
+- respuesta: 10
+pistas:
+- es: Todas se leen; solo algunas se escriben.
+  en: All are read; only some are written.
+explicacion:
+  es: 8 + 0,25 · 8 = 10. Ver [[pagina-modificada]].
+  en: 8 + 0.25 · 8 = 10. See [[pagina-modificada]].

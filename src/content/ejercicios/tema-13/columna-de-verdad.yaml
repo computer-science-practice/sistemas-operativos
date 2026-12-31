@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- mirar-la-memoria
+enunciado:
+  es: ¿Qué columna de `ps` dice la memoria física que tiene un proceso?
+  en: Which `ps` column says how much physical memory a process has?
+respuestas:
+  es:
+  - RSS
+  en:
+  - RSS
+pistas:
+- es: La otra, `VSZ`, es la pedida.
+  en: The other, `VSZ`, is what was requested.
+explicacion:
+  es: Ver [[mirar-la-memoria]].
+  en: See [[mirar-la-memoria]].

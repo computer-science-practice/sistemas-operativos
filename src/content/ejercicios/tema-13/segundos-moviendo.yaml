@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- hiperpaginacion
+- coste-de-los-fallos
+enunciado:
+  es: Un programa que tarda 20 s tiene además 3000 fallos graves de 10 ms, uno detrás de otro. ¿Cuántos
+    segundos tarda en total?
+  en: A program that takes 20 s also has 3000 major faults of 10 ms, one after another. How many seconds
+    does it take in total?
+casillas:
+- respuesta: 50
+pistas:
+- es: 3000 · 10 ms.
+  en: 3000 · 10 ms.
+explicacion:
+  es: '20 + 30 = 50: pasa más tiempo esperando que trabajando. Ver [[coste-de-los-fallos]].'
+  en: '20 + 30 = 50: it spends more time waiting than working. See [[coste-de-los-fallos]].'

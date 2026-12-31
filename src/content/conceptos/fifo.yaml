@@ -1,0 +1,6 @@
+nombre: { es: "FIFO", en: "FIFO" }
+tipo: metodo
+definicion:
+  es: "Se echa la página que entró antes, aunque se use mucho."
+  en: "The page that came in first is thrown out, even if it is used a lot."
+relacionados: [anomalia-de-belady, fifo-o-lru]

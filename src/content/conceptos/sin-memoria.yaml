@@ -1,0 +1,7 @@
+nombre: { es: "Cuando no queda memoria", en: "When no memory is left" }
+tipo: regla
+definicion:
+  es: "Linux promete más de la que tiene. Si se acaba, el OOM killer termina un proceso con `SIGKILL`."
+  en: "Linux promises more than it has. If it runs out, the OOM killer ends a process with `SIGKILL`."
+alias: { es: ["OOM killer"], en: ["OOM killer"] }
+relacionados: [estado-por-senal, hiperpaginacion]

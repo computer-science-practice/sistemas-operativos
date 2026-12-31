@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo medio con fallos", en: "Average time with faults" }
+tipo: metodo
+definicion:
+  es: "$(1 - f) \\cdot m + f \\cdot d$."
+  en: "$(1 - f) \\cdot m + f \\cdot d$."
+relacionados: [fallo-leve-o-grave, tiempo-medio-de-acceso]

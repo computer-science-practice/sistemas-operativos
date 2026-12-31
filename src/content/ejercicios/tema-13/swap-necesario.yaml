@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- area-de-intercambio
+enunciado:
+  es: Hay 8 GB de memoria y 4 GB de *swap*. Los programas usan de verdad 11 GB, sin contar archivos.
+  en: There are 8 GB of memory and 4 GB of swap. Programs really use 11 GB, not counting files.
+casillas:
+- nombre:
+    es: ¿Cuántos GB tienen que estar en el swap?
+    en: How many GB have to be in swap?
+  respuesta: 3
+- nombre:
+    es: ¿Cuántos GB más se pueden usar antes de que actúe el OOM killer?
+    en: How many more GB can be used before the OOM killer acts?
+  respuesta: 1
+pistas:
+- es: Suma las dos cosas.
+  en: Add the two things.
+explicacion:
+  es: 11 − 8 = 3 y 8 + 4 − 11 = 1. Ver [[area-de-intercambio]].
+  en: 11 − 8 = 3 and 8 + 4 − 11 = 1. See [[area-de-intercambio]].

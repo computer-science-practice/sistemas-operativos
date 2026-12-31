@@ -1,0 +1,6 @@
+nombre: { es: "free, VSZ y RSS", en: "free, VSZ and RSS" }
+tipo: definicion
+definicion:
+  es: "`free -h` da la memoria del ordenador. En `ps`, `VSZ` es lo pedido y `RSS`, lo que está en memoria."
+  en: "`free -h` gives the computer's memory. In `ps`, `VSZ` is what was requested and `RSS`, what is in memory."
+relacionados: [ps, carga-bajo-demanda]

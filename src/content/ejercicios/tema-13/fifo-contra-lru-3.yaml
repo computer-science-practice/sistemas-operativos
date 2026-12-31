@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- fifo-o-lru
+enunciado:
+  es: 'Páginas pedidas: 1, 2, 3, 4, 5, 3, 4, 1, 6, 7, 8, 7. Hay 4 marcos. Los marcos empiezan vacíos.
+    ¿Cuántos fallos hay con cada forma?'
+  en: 'Pages requested: 1, 2, 3, 4, 5, 3, 4, 1, 6, 7, 8, 7. There are 4 frames. The frames start empty.
+    How many faults are there with each method?'
+casillas:
+- nombre:
+    es: FIFO
+    en: FIFO
+  respuesta: 9
+- nombre:
+    es: LRU
+    en: LRU
+  respuesta: 9
+pistas:
+- es: Haz las dos tablas.
+  en: Draw both tables.
+explicacion:
+  es: FIFO, 9; LRU, 9. Ver [[fifo-o-lru]].
+  en: FIFO, 9; LRU, 9. See [[fifo-o-lru]].

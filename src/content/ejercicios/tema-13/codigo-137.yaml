@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-memoria
+enunciado:
+  es: Un programa de la emisora desaparece de noche con el código 137 y sin mensajes. ¿Qué se mira primero?
+  en: One of the station's programs disappears at night with code 137 and no messages. What is checked
+    first?
+opciones:
+- texto:
+    es: Si falta un permiso
+    en: Whether a permission is missing
+  porque:
+    es: No acaba con una señal.
+    en: It does not end with a signal.
+- texto:
+    es: Si faltó memoria
+    en: Whether memory ran out
+  correcta: true
+  porque:
+    es: 137 es `SIGKILL`, lo que envía el OOM killer.
+    en: 137 is `SIGKILL`, which is what the OOM killer sends.
+- texto:
+    es: Si usó un puntero `NULL`
+    en: Whether it used a `NULL` pointer
+  porque:
+    es: Eso da 139.
+    en: That gives 139.
+- texto:
+    es: Si alguien pulsó Ctrl + C
+    en: Whether someone pressed Ctrl + C
+  porque:
+    es: Eso da 130.
+    en: That gives 130.
+pistas:
+- es: 137 − 128 = 9.
+  en: 137 − 128 = 9.
+explicacion:
+  es: Ver [[sin-memoria]].
+  en: See [[sin-memoria]].

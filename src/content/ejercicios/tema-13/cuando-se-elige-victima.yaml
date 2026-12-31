@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reemplazo-de-paginas
+enunciado:
+  es: ¿Cuándo hay que elegir una víctima?
+  en: When does a victim have to be chosen?
+opciones:
+- texto:
+    es: En todos los accesos a memoria
+    en: On every memory access
+  porque:
+    es: Si la página está, no.
+    en: Not if the page is there.
+- texto:
+    es: Hay un fallo y ningún marco libre
+    en: There is a fault and no free frame
+  correcta: true
+  porque:
+    es: Hay que hacer sitio.
+    en: Room has to be made.
+- texto:
+    es: Cada vez que falla la TLB
+    en: Each time the TLB misses
+  porque:
+    es: La página puede estar en memoria.
+    en: The page may be in memory.
+- texto:
+    es: Cuando acaba un proceso
+    en: When a process ends
+  porque:
+    es: Entonces quedan marcos libres.
+    en: Then frames become free.
+pistas:
+- es: ¿Cuándo falta sitio?
+  en: When is there no room?
+explicacion:
+  es: Ver [[reemplazo-de-paginas]].
+  en: See [[reemplazo-de-paginas]].

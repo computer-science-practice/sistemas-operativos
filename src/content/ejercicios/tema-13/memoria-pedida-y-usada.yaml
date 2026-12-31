@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- carga-bajo-demanda
+- mirar-la-memoria
+enunciado:
+  es: Un programa pide 400 MiB con `malloc` y solo escribe en 100 páginas de 4 KiB. ¿Cuántos KiB de memoria
+    física le ha costado, como mínimo?
+  en: A program requests 400 MiB with `malloc` and writes to only 100 pages of 4 KiB. How many KiB of
+    physical memory has that cost it, at least?
+casillas:
+- respuesta: 400
+pistas:
+- es: La memoria se da al escribir.
+  en: Memory is given on writing.
+explicacion:
+  es: 100 · 4 = 400 KiB. `VSZ` crece 400 MiB y `RSS`, mucho menos. Ver [[carga-bajo-demanda]].
+  en: 100 · 4 = 400 KiB. `VSZ` grows by 400 MiB and `RSS`, by much less. See [[carga-bajo-demanda]].

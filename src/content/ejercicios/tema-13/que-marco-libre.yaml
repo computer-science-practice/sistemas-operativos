@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reemplazo-de-paginas
+enunciado:
+  es: Hay un fallo y quedan 20 marcos libres. ¿Qué página se echa?
+  en: There is a fault and 20 frames are free. Which page is thrown out?
+opciones:
+- texto:
+    es: La del proceso que falla
+    en: The faulting process's
+  porque:
+    es: Hay sitio de sobra.
+    en: There is plenty of room.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Se usa un marco libre.
+    en: A free frame is used.
+- texto:
+    es: La que entró antes
+    en: The one that came in first
+  porque:
+    es: Solo si no hay sitio.
+    en: Only if there is no room.
+- texto:
+    es: La menos usada
+    en: The least used
+  porque:
+    es: No hace falta echar nada.
+    en: Nothing need be thrown out.
+pistas:
+- es: ¿Hace falta sitio?
+  en: Is room needed?
+explicacion:
+  es: Ver [[reemplazo-de-paginas]].
+  en: See [[reemplazo-de-paginas]].

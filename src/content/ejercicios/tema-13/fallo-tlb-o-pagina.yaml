@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fallo-de-pagina
+enunciado:
+  es: Falla la TLB, pero la página está en memoria. ¿Hay fallo de página?
+  en: The TLB misses, but the page is in memory. Is there a page fault?
+opciones:
+- texto:
+    es: Depende del proceso
+    en: It depends on the process
+  porque:
+    es: Depende del bit de presente.
+    en: It depends on the present bit.
+- texto:
+    es: 'No: se lee la tabla'
+    en: 'No: the table is read'
+  correcta: true
+  porque:
+    es: El bit de presente vale 1.
+    en: The present bit is 1.
+- texto:
+    es: Sí, y grave
+    en: Yes, a major one
+  porque:
+    es: No hace falta el disco.
+    en: The disk is not needed.
+- texto:
+    es: Sí, y leve
+    en: Yes, a minor one
+  porque:
+    es: No interviene el núcleo.
+    en: The kernel is not involved.
+pistas:
+- es: Son dos cosas distintas.
+  en: They are two different things.
+explicacion:
+  es: Ver [[fallo-de-pagina]].
+  en: See [[fallo-de-pagina]].

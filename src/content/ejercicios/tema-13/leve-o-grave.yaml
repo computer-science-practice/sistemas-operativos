@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- fallo-leve-o-grave
+enunciado:
+  es: Escribe G si el fallo es grave, L si es leve y E si no es un fallo de página sino un error del programa.
+  en: Write G if the fault is major (from "grave"), L if it is minor (from "leve") and E if it is not
+    a page fault but a program error.
+columnas:
+- es: Qué pasa
+  en: What happens
+- es: Tipo
+  en: Type
+filas:
+- - es: La página está en el *swap*
+    en: The page is in swap
+  - ?G
+- - es: Primera escritura en memoria de `malloc`
+    en: First write to `malloc` memory
+  - ?L
+- - es: Se usa un puntero `NULL`
+    en: A `NULL` pointer is used
+  - ?E
+- - es: Código que ya ha cargado otro proceso
+    en: Code another process has already loaded
+  - ?L
+- - es: Código que nadie ha cargado aún
+    en: Code nobody has loaded yet
+  - ?G
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Hace falta el disco?
+  en: Is the disk needed?
+explicacion:
+  es: Ver [[fallo-leve-o-grave]].
+  en: See [[fallo-leve-o-grave]].

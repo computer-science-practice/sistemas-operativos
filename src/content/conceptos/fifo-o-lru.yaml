@@ -1,0 +1,9 @@
+nombre: { es: "FIFO o LRU", en: "FIFO or LRU" }
+tipo: regla
+definicion:
+  es: "FIFO mira cuándo entró; LRU, cuándo se usó por última vez."
+  en: "FIFO looks at when it came in; LRU, at when it was last used."
+relacionados: [fifo, lru]
+errores:
+  - es: "Olvidar en LRU que un acierto también cuenta como uso."
+    en: "Forgetting in LRU that a hit also counts as a use."

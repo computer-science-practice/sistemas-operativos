@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hiperpaginacion
+enunciado:
+  es: El ordenador va lentísimo, el disco no para y el procesador está casi libre. ¿Qué pasa?
+  en: The computer is extremely slow, the disk never stops and the processor is almost idle. What is going
+    on?
+opciones:
+- texto:
+    es: Hiperpaginación
+    en: Thrashing
+  correcta: true
+  porque:
+    es: Falta memoria y todo es mover páginas.
+    en: Memory is short and it is all moving pages.
+- texto:
+    es: Un interbloqueo
+    en: A deadlock
+  porque:
+    es: El disco no trabajaría.
+    en: The disk would not be working.
+- texto:
+    es: Fragmentación interna
+    en: Internal fragmentation
+  porque:
+    es: Eso no mueve páginas.
+    en: That does not move pages.
+- texto:
+    es: Demasiado procesador
+    en: Too much processor
+  porque:
+    es: Sobra porque todos esperan.
+    en: It is idle because everyone is waiting.
+pistas:
+- es: ¿Qué está haciendo el disco?
+  en: What is the disk doing?
+explicacion:
+  es: Ver [[hiperpaginacion]].
+  en: See [[hiperpaginacion]].

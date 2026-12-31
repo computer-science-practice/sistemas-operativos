@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-de-los-fallos
+enunciado:
+  es: Un acceso normal tarda 100 ns y un fallo de página, 100 µs. Hay un fallo cada 1000 accesos. ¿Cuántos
+    ns tarda un acceso, de media?
+  en: A normal access takes 100 ns and a page fault, 100 µs. There is one fault every 1000 accesses. How
+    many ns does an access take, on average?
+casillas:
+- respuesta: 199.9
+pistas:
+- es: Pasa todo a ns.
+  en: Turn everything into ns.
+explicacion:
+  es: Los fallos añaden 100000 / 1000 = 100 ns, casi exactos. Ver [[coste-de-los-fallos]].
+  en: The faults add 100000 / 1000 = 100 ns, almost exactly. See [[coste-de-los-fallos]].

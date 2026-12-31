@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-de-los-fallos
+- fallo-leve-o-grave
+enunciado:
+  es: La emisión da un corte cuando el programa toca una página que está en el *swap*. ¿Qué lo evita?
+  en: The broadcast cuts out when the program touches a page that is in swap. What prevents it?
+opciones:
+- texto:
+    es: Que sus páginas no se puedan echar
+    en: Its pages not being allowed to be thrown out
+  correcta: true
+  porque:
+    es: Linux lo permite, con `mlock`.
+    en: Linux allows it, with `mlock`.
+- texto:
+    es: Usar FIFO en lugar de LRU
+    en: Using FIFO instead of LRU
+  porque:
+    es: También podría echarla.
+    en: It could throw it out too.
+- texto:
+    es: Hacer el *swap* más grande
+    en: Making the swap larger
+  porque:
+    es: La página seguiría en el disco.
+    en: The page would still be on disk.
+- texto:
+    es: Pedir más memoria con `malloc`
+    en: Requesting more memory with `malloc`
+  porque:
+    es: Faltarían más marcos.
+    en: Even more frames would be missing.
+pistas:
+- es: El problema es que esté en el disco.
+  en: The problem is that it is on disk.
+explicacion:
+  es: Ver [[coste-de-los-fallos]].
+  en: See [[coste-de-los-fallos]].

@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- pasos-de-un-fallo
+- pagina-modificada
+enunciado:
+  es: No hay marcos libres y la víctima está modificada. Ordena lo que hace el núcleo.
+  en: There are no free frames and the victim is modified. Put in order what the kernel does.
+pasos:
+- es: Elige la víctima
+  en: It chooses the victim
+- es: Marca la víctima como no presente
+  en: It marks the victim as not present
+- es: Guarda la víctima en el disco
+  en: It saves the victim to disk
+- es: Lee la página pedida en ese marco
+  en: It reads the requested page into that frame
+- es: Marca la página pedida como presente
+  en: It marks the requested page as present
+pistas:
+- es: Mientras se guarda, nadie debe seguir escribiendo en ella.
+  en: While it is being saved, nobody must go on writing to it.
+explicacion:
+  es: Ver [[pagina-modificada]].
+  en: See [[pagina-modificada]].

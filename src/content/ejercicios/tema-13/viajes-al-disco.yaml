@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- pagina-modificada
+enunciado:
+  es: Hay 200 fallos graves, y en todos hay que echar una página. 60 de las echadas estaban modificadas.
+    ¿Cuántas páginas se leen y se escriben en el disco, en total?
+  en: There are 200 major faults, and in all of them a page has to be thrown out. 60 of those thrown out
+    were modified. How many pages are read from and written to the disk, in total?
+casillas:
+- respuesta: 260
+pistas:
+- es: Las que no se han cambiado no se guardan.
+  en: Unchanged ones are not saved.
+explicacion:
+  es: 200 lecturas y 60 escrituras. Ver [[pagina-modificada]].
+  en: 200 reads and 60 writes. See [[pagina-modificada]].

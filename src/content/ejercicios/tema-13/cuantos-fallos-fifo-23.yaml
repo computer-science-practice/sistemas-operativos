@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- fifo
+- reemplazo-de-paginas
+enunciado:
+  es: 'Páginas pedidas: 1, 2, 1, 3, 4, 1, 2, 4. Hay 3 marcos. Los marcos empiezan vacíos. Con FIFO, ¿cuántos
+    fallos y cuántos aciertos hay?'
+  en: 'Pages requested: 1, 2, 1, 3, 4, 1, 2, 4. There are 3 frames. The frames start empty. With FIFO,
+    how many faults and how many hits are there?'
+casillas:
+- nombre:
+    es: Fallos
+    en: Faults
+  respuesta: 6
+- nombre:
+    es: Aciertos
+    en: Hits
+  respuesta: 2
+pistas:
+- es: Entre los dos suman los accesos.
+  en: Together they add up to the accesses.
+explicacion:
+  es: Fallan los accesos 1, 2, 4, 5, 6, 7. Ver [[fifo]].
+  en: Accesses 1, 2, 4, 5, 6, 7 fault. See [[fifo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fifo-o-lru
+enunciado:
+  es: Alguien hace LRU a mano y le sale siempre lo mismo que con FIFO. ¿Qué olvida?
+  en: Someone does LRU by hand and always gets the same as with FIFO. What are they forgetting?
+opciones:
+- texto:
+    es: Que los marcos empiezan vacíos
+    en: That the frames start empty
+  porque:
+    es: Afecta igual a los dos.
+    en: It affects both equally.
+- texto:
+    es: Que los aciertos cuentan como uso
+    en: That hits count as a use
+  correcta: true
+  porque:
+    es: Así solo mira cuándo entró cada una.
+    en: That way they only look at when each came in.
+- texto:
+    es: Que hay que guardar las modificadas
+    en: That modified ones must be saved
+  porque:
+    es: No cambia quién sale.
+    en: It does not change who leaves.
+- texto:
+    es: Que hay páginas repetidas
+    en: That there are repeated pages
+  porque:
+    es: Eso son los aciertos, y hay que apuntarlos.
+    en: Those are the hits, and they must be noted.
+pistas:
+- es: ¿En qué se diferencian?
+  en: How do they differ?
+explicacion:
+  es: Ver [[fifo-o-lru]].
+  en: See [[fifo-o-lru]].

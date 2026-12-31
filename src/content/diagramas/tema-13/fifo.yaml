@@ -1,0 +1,8 @@
+tipo: ciclos
+cabeceras: '1 2 3 1 4 1 2 3'
+filas:
+  - { nombre: 'Marco 0|Frame 0', v: '1 1 1 1 4 4 4 3' }
+  - { nombre: 'Marco 1|Frame 1', v: '. 2 2 2 2 1 1 1' }
+  - { nombre: 'Marco 2|Frame 2', v: '. . 3 3 3 3 2 2' }
+  - { nombre: 'Fallo|Fault', v: 'F F F . F F F F' }
+descripcion: 'Con FIFO y tres marcos hay 7 fallos en 8 accesos. Al llegar la 4 sale la 1, que entró primero; la 1 vuelve a pedirse y echa a la 2; la 2 echa a la 3, y la 3 echa a la 4|With FIFO and three frames there are 7 faults in 8 accesses. When 4 arrives 1 leaves, as it came in first; 1 is requested again and throws out 2; 2 throws out 3, and 3 throws out 4'

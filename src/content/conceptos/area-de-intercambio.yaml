@@ -1,0 +1,7 @@
+nombre: { es: "Área de intercambio", en: "Swap area" }
+tipo: definicion
+definicion:
+  es: "Sitio del disco para las páginas echadas que no vienen de un archivo."
+  en: "Place on the disk for thrown-out pages that do not come from a file."
+alias: { es: ["swap"], en: ["swap"] }
+relacionados: [pagina-modificada]

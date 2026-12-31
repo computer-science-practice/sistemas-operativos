@@ -1,0 +1,6 @@
+nombre: { es: "LRU", en: "LRU" }
+tipo: metodo
+definicion:
+  es: "Se echa la página que lleva más tiempo sin usarse."
+  en: "The page unused for longest is thrown out."
+relacionados: [fifo-o-lru, lru-aproximado]

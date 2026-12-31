@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sin-memoria
+- carga-bajo-demanda
+enunciado:
+  es: Un `malloc` de 50 GB va bien en un ordenador de 8 GB. ¿Cuándo llega el problema?
+  en: A 50 GB `malloc` goes well on an 8 GB computer. When does the trouble come?
+opciones:
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Los marcos se acaban.
+    en: Frames run out.
+- texto:
+    es: Al escribir en más de la que hay
+    en: On writing to more than there is
+  correcta: true
+  porque:
+    es: Hasta entonces solo era una promesa.
+    en: Until then it was only a promise.
+- texto:
+    es: Al compilar el programa entero
+    en: On compiling the whole program
+  porque:
+    es: El compilador no lo sabe.
+    en: The compiler does not know.
+- texto:
+    es: Al devolverla con `free`
+    en: On giving it back with `free`
+  porque:
+    es: No necesita memoria.
+    en: It needs no memory.
+pistas:
+- es: ¿Cuándo se da la memoria física?
+  en: When is physical memory given?
+explicacion:
+  es: Ver [[sin-memoria]].
+  en: See [[sin-memoria]].

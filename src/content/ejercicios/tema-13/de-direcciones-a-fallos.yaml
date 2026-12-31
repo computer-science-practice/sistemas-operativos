@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- fallo-de-pagina
+- lru
+enunciado:
+  es: Páginas de 1000 bytes y 2 marcos vacíos, con LRU. Se leen las direcciones 150, 990, 2100, 40, 3500,
+    2999, 3001. ¿Cuántos fallos hay?
+  en: 1000-byte pages and 2 empty frames, with LRU. Addresses 150, 990, 2100, 40, 3500, 2999, 3001 are
+    read. How many faults are there?
+casillas:
+- respuesta: 4
+pistas:
+- es: Pasa cada dirección a su página.
+  en: Turn each address into its page.
+explicacion:
+  es: Páginas 0, 0, 2, 0, 3, 2, 3. Ver [[lru]].
+  en: Pages 0, 0, 2, 0, 3, 2, 3. See [[lru]].

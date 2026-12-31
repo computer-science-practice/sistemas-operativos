@@ -1,0 +1,36 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fifo
+- fifo-o-lru
+enunciado:
+  es: Con 3 marcos, vacíos al empezar, se han pedido 7, 4, 9, 7, 7. Ahora se pide la 2. ¿Qué página sale
+    con FIFO?
+  en: With 3 frames, empty at the start, 7, 4, 9, 7, 7 have been requested. Now 2 is requested. Which
+    page leaves with FIFO?
+opciones:
+- texto:
+    es: La 4
+    en: '4'
+  porque:
+    es: Esa saldría con LRU.
+    en: That one would leave with LRU.
+- texto:
+    es: La 7
+    en: '7'
+  correcta: true
+  porque:
+    es: Es la que entró antes.
+    en: It came in first.
+- texto:
+    es: La 9
+    en: '9'
+  porque:
+    es: Entró después.
+    en: It came in later.
+pistas:
+- es: Mira cuándo entró cada una.
+  en: See when each came in.
+explicacion:
+  es: Ver [[fifo]].
+  en: See [[fifo]].

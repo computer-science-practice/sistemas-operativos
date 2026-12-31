@@ -1,0 +1,6 @@
+nombre: { es: "Carga bajo demanda", en: "Demand loading" }
+tipo: definicion
+definicion:
+  es: "Cada página se trae la primera vez que se toca."
+  en: "Each page is brought in the first time it is touched."
+relacionados: [fallo-de-pagina, memoria-virtual]

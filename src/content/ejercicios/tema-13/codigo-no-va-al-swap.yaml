@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- area-de-intercambio
+enunciado:
+  es: ¿Por qué el código de un programa no se guarda en el *swap* al echarlo?
+  en: Why is a program's code not saved in swap when thrown out?
+opciones:
+- texto:
+    es: Es demasiado grande
+    en: It is too large
+  porque:
+    es: El tamaño no importa.
+    en: Size does not matter.
+- texto:
+    es: No se echa nunca
+    en: It is never thrown out
+  porque:
+    es: Sí se echa.
+    en: It is.
+- texto:
+    es: Ya está en su archivo
+    en: It is already in its file
+  correcta: true
+  porque:
+    es: Y no cambia, así que se lee de ahí otra vez.
+    en: And it does not change, so it is read from there again.
+- texto:
+    es: Está en la TLB
+    en: It is in the TLB
+  porque:
+    es: La TLB solo guarda traducciones.
+    en: The TLB only holds translations.
+pistas:
+- es: ¿Hay otra copia?
+  en: Is there another copy?
+explicacion:
+  es: Ver [[area-de-intercambio]].
+  en: See [[area-de-intercambio]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-virtual
+enunciado:
+  es: ¿Qué permite la memoria virtual?
+  en: What does virtual memory make possible?
+opciones:
+- texto:
+    es: Usar programas más grandes que la memoria
+    en: Using programs larger than memory
+  correcta: true
+  porque:
+    es: Solo está dentro lo que se usa.
+    en: Only what is used is inside.
+- texto:
+    es: Apagar el ordenador sin perder datos
+    en: Turning the computer off without losing data
+  porque:
+    es: No sirve para eso.
+    en: It is not for that.
+- texto:
+    es: No necesitar memoria física
+    en: Not needing physical memory
+  porque:
+    es: Se necesita para lo que se usa.
+    en: It is needed for what is used.
+- texto:
+    es: Que la memoria vaya más deprisa
+    en: Memory going faster
+  porque:
+    es: Un fallo es muy lento.
+    en: A fault is very slow.
+pistas:
+- es: No todo está dentro a la vez.
+  en: Not everything is inside at once.
+explicacion:
+  es: Ver [[memoria-virtual]].
+  en: See [[memoria-virtual]].

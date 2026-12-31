@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- mirar-la-memoria
+enunciado:
+  es: '`free -h` dice que solo hay 200 MB libres de 8 GB, pero 5 GB disponibles (`available`). ¿Qué hay
+    que hacer?'
+  en: '`free -h` says only 200 MB out of 8 GB are free, but 5 GB available. What should be done?'
+opciones:
+- texto:
+    es: Comprar memoria ya
+    en: Buy memory at once
+  porque:
+    es: Hay 5 GB disponibles.
+    en: There are 5 GB available.
+- texto:
+    es: Cerrar programas
+    en: Close programs
+  porque:
+    es: No falta memoria.
+    en: Memory is not short.
+- texto:
+    es: Nada
+    en: Nothing
+  correcta: true
+  porque:
+    es: Linux guarda en ella archivos leídos hace poco, y la soltará.
+    en: Linux keeps recently read files in it, and will let go of it.
+- texto:
+    es: Borrar el *swap*
+    en: Delete the swap
+  porque:
+    es: No arregla nada.
+    en: It fixes nothing.
+pistas:
+- es: ¿Qué columna cuenta?
+  en: Which column counts?
+explicacion:
+  es: Ver [[mirar-la-memoria]].
+  en: See [[mirar-la-memoria]].

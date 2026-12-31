@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- carga-bajo-demanda
+- fallo-de-pagina
+enunciado:
+  es: Un vector global de 1 MiB, sin valor inicial y al principio de una página, se rellena entero dos
+    veces. Páginas de 4 KiB, memoria de sobra y sin trucos para dar varias a la vez.
+  en: A 1 MiB global array, with no initial value and at the start of a page, is filled in full twice.
+    4 KiB pages, plenty of memory and no tricks for giving out several at once.
+casillas:
+- nombre:
+    es: Fallos la primera vez
+    en: Faults the first time
+  respuesta: 256
+- nombre:
+    es: Fallos la segunda
+    en: Faults the second
+  respuesta: 0
+pistas:
+- es: Una página se trae la primera vez que se toca.
+  en: A page is brought in the first time it is touched.
+explicacion:
+  es: 1024 / 4 = 256, y luego ya están. Ver [[carga-bajo-demanda]].
+  en: 1024 / 4 = 256, and then they are there. See [[carga-bajo-demanda]].

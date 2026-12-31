@@ -33,3 +33,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 
 11. [La memoria de un proceso](tema-11/) · [examen](tema-11/examen/)
 12. [Paginación](tema-12/) · [examen](tema-12/examen/)
+13. [Memoria virtual: fallos de página y reemplazo](tema-13/) · [examen](tema-13/examen/)

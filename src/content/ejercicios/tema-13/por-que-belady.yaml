@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- anomalia-de-belady
+- fifo-o-lru
+enunciado:
+  es: ¿Por qué LRU nunca tiene la anomalía de Belady?
+  en: Why does LRU never have Belady's anomaly?
+opciones:
+- texto:
+    es: Con más marcos conserva todo lo que tenía con menos
+    en: With more frames it keeps all it had with fewer
+  correcta: true
+  porque:
+    es: 'Siempre guarda las últimas páginas distintas: 4 incluyen a las 3.'
+    en: 'It always keeps the latest different pages: 4 include the 3.'
+- texto:
+    es: Porque lleva las páginas en una cola, como FIFO
+    en: Because it keeps pages in a queue, like FIFO
+  porque:
+    es: FIFO es justo el que la tiene.
+    en: FIFO is precisely the one that has it.
+- texto:
+    es: Porque nunca echa páginas que estén modificadas
+    en: Because it never throws out modified pages
+  porque:
+    es: Puede echarlas.
+    en: It can throw them out.
+- texto:
+    es: Porque cuenta cuántas veces se usa cada página
+    en: Because it counts how many times each page is used
+  porque:
+    es: No cuenta usos.
+    en: It does not count uses.
+pistas:
+- es: Compara qué guardan 3 y 4 marcos.
+  en: Compare what 3 and 4 frames hold.
+explicacion:
+  es: Ver [[anomalia-de-belady]].
+  en: See [[anomalia-de-belady]].

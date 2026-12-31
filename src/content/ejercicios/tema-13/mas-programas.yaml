@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- hiperpaginacion
+enunciado:
+  es: Con hiperpaginación, el procesador está casi libre. ¿Ayuda abrir más programas?
+  en: With thrashing, the processor is almost idle. Does opening more programs help?
+opciones:
+- texto:
+    es: Da igual
+    en: It makes no difference
+  porque:
+    es: Falta memoria, y piden más.
+    en: Memory is short, and they request more.
+- texto:
+    es: Sí, si son pequeños
+    en: Yes, if they are small
+  porque:
+    es: También quitan marcos.
+    en: They take frames too.
+- texto:
+    es: 'Sí: usan el procesador libre'
+    en: 'Yes: they use the idle processor'
+  porque:
+    es: También esperarían al disco.
+    en: They would wait for the disk too.
+- texto:
+    es: 'No: lo empeora'
+    en: 'No: it makes it worse'
+  correcta: true
+  porque:
+    es: Cada uno tendría aún menos marcos.
+    en: Each would have even fewer frames.
+pistas:
+- es: ¿Qué es lo que falta?
+  en: What is in short supply?
+explicacion:
+  es: Ver [[hiperpaginacion]].
+  en: See [[hiperpaginacion]].

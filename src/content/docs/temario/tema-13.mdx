@@ -1,0 +1,214 @@
+---
+title: 'Tema 13. Memoria virtual: fallos de página y reemplazo'
+description: 'Cómo trabaja un programa con parte de su memoria en el disco, qué pasa en un fallo de página y qué página se echa cuando no queda sitio.'
+sidebar:
+  label: '13. Memoria virtual: fallos de página y reemplazo'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En el ordenador de la emisora hay 8 GB de memoria y los programas abiertos piden 12. Y funcionan. El truco es que no todo tiene que estar en memoria a la vez: basta con lo que se está usando.
+
+## Tener en memoria solo lo que hace falta
+
+<Explica concepto="memoria-virtual">
+
+
+La **memoria virtual** permite ejecutar un programa con **parte** de sus páginas fuera de la memoria. Las que faltan están en el disco y se traen al usarlas.
+
+Así caben más programas, y uno solo puede ser más grande que la memoria.
+
+
+</Explica>
+
+<Explica concepto="carga-bajo-demanda">
+
+
+Al empezar un programa, Linux no lee entero su archivo. Trae cada página **la primera vez que se toca**. Es la carga **bajo demanda**.
+
+Lo que no se usa nunca, como la ayuda de un programa, no llega a cargarse.
+
+Con `malloc` pasa algo parecido: el núcleo apunta que esas direcciones son del programa, pero no les da memoria física hasta que se escribe en ellas.
+
+
+</Explica>
+
+<Explica concepto="area-de-intercambio">
+
+
+Las páginas que no vienen de ningún archivo, como las del montón y la pila, necesitan otro sitio en el disco cuando se echan: el **área de intercambio**, o ***swap***.
+
+Las que vienen de un archivo y no se han cambiado, como el código, no se guardan: si hacen falta, se leen otra vez del archivo.
+
+
+</Explica>
+
+## El fallo de página
+
+<Explica concepto="fallo-de-pagina">
+
+
+Un **fallo de página** ocurre cuando un programa toca una página suya que no está en memoria: el bit de presente vale 0.
+
+No es un error del programa. El núcleo trae la página, y el programa sigue sin enterarse.
+
+
+</Explica>
+
+<Explica concepto="pasos-de-un-fallo">
+
+
+1. El programa toca la página. La MMU ve que no está presente y salta una excepción.
+2. El núcleo comprueba que la página es del proceso. Si no lo es, envía `SIGSEGV`.
+3. Busca un marco libre. Si no hay, echa otra página.
+4. Pide la página al disco. El proceso se **bloquea**, y mientras sigue otro.
+5. Al llegar, apunta el marco en la tabla y pone el bit de presente a 1.
+6. El proceso pasa a listo y **repite** la instrucción, que ahora va bien.
+
+
+</Explica>
+
+<Explica concepto="fallo-leve-o-grave">
+
+
+- **Grave** (*major*): hay que leer del disco. Cuesta desde unos 100 µs, con un SSD, hasta 10 ms, con un disco de platos.
+- **Leve** (*minor*): no hace falta el disco. La página ya estaba en memoria por otro proceso, o basta con dar un marco puesto a 0. Cuesta alrededor de 1 µs.
+
+
+</Explica>
+
+<Explica concepto="coste-de-los-fallos">
+
+
+Con una proporción de fallos $f$, un acceso normal de $m$ y un fallo que cuesta $d$:
+
+$$\text{tiempo medio} = (1 - f) \cdot m + f \cdot d$$
+
+**Ejemplo.** Con accesos de 100 ns y fallos de 1 ms (1 000 000 ns), un fallo cada 10 000 accesos da casi 200 ns de media: el programa va el doble de lento. Tiene que haber **poquísimos** fallos.
+
+
+
+</Explica>
+
+## Qué página se echa
+
+<Explica concepto="reemplazo-de-paginas">
+
+
+Si no quedan marcos libres, hay que elegir una **víctima**: una página que se echa para dejar sitio. Lo mejor es echar una que no se vaya a usar pronto.
+
+Para comparar formas de elegir se usa la lista de páginas que pide un programa, en orden, y se cuentan los fallos. En este tema los marcos empiezan **vacíos**, y llenarlos también cuenta como fallo.
+
+
+</Explica>
+
+<Explica concepto="fifo">
+
+
+**FIFO** (*first in, first out*) echa la que **entró antes**, se use o no.
+
+**Ejemplo.** Páginas 1, 2, 3, 1, 4, 1, 2, 3 con 3 marcos:
+
+<Diagrama nombre="tema-13/fifo" />
+
+Son 7 fallos. Echar la 1 fue mala idea: se acababa de usar.
+
+
+</Explica>
+
+<Explica concepto="lru">
+
+
+**LRU** (*least recently used*) echa la que lleva **más tiempo sin usarse**. Confía en la localidad: lo usado hace poco se volverá a usar.
+
+Con las mismas páginas:
+
+<Diagrama nombre="tema-13/lru" />
+
+Son 6 fallos: al llegar la 4 sale la 2, y la 1 se queda.
+
+
+</Explica>
+
+<Explica concepto="fifo-o-lru">
+
+
+| | FIFO | LRU |
+|---|---|---|
+| Mira | Cuándo entró | Cuándo se usó por última vez |
+| Un acierto | No cambia nada | La página pasa a ser la más reciente |
+| Coste | Mínimo: una cola | Alto: hay que apuntar cada acceso |
+
+El fallo típico al hacer LRU a mano es olvidar que un **acierto** también cuenta como uso.
+
+
+</Explica>
+
+<Explica concepto="lru-aproximado">
+
+
+Apuntar la hora de cada acceso sería lentísimo. Los sistemas reales se conforman con acercarse a LRU usando el bit de **usada** que pone el procesador: las que lo tienen a 1 se salvan por esta vez, y se les pone a 0.
+
+
+</Explica>
+
+<Explica concepto="anomalia-de-belady">
+
+
+Con más marcos suele haber menos fallos. Pero con FIFO, a veces, hay **más**: es la **anomalía de Belady**.
+
+**Ejemplo.** Con 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5, FIFO tiene 9 fallos con 3 marcos y 10 con 4. Con LRU nunca pasa.
+
+
+
+</Explica>
+
+<Explica concepto="pagina-modificada">
+
+
+Si la víctima se ha **modificado**, antes de echarla hay que guardarla en el disco. El fallo cuesta entonces dos viajes: escribir una y leer otra.
+
+Por eso conviene echar páginas sin modificar. El núcleo, además, va guardando las modificadas en los ratos libres.
+
+
+</Explica>
+
+## Cuando falta memoria
+
+<Explica concepto="hiperpaginacion">
+
+
+Si los programas no tienen sitio ni para lo que están usando, cada uno echa páginas que otro necesita enseguida. El ordenador se pasa el rato moviendo páginas y apenas trabaja. Es la **hiperpaginación** (*thrashing*).
+
+Se nota porque el disco no para y el procesador está casi libre. Abrir más programas lo empeora. La solución es cerrar alguno o poner más memoria.
+
+
+</Explica>
+
+<Explica concepto="sin-memoria">
+
+
+Linux promete más memoria de la que tiene, porque casi nadie usa toda la que pide. Si al final no la hay, el núcleo elige un proceso y lo acaba con `SIGKILL`. Es el **OOM killer** (*out of memory*).
+
+Desde fuera se ve un programa que acaba solo, con el código 137.
+
+
+
+</Explica>
+
+<Explica concepto="mirar-la-memoria">
+
+
+- `free -h`: cuánta memoria hay, cuánta se usa y cuánto *swap*.
+- `ps`: la columna `VSZ` es lo que el proceso ha pedido; `RSS`, lo que tiene de verdad en memoria.
+
+Que quede poca memoria "libre" es normal: Linux usa la que sobra para guardar archivos leídos hace poco, y la suelta cuando hace falta. Lo que cuenta es la columna `available`.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 13](../../ejercicios/tema-13/). Dibuja siempre los marcos, un acceso por columna.

@@ -1,0 +1,7 @@
+nombre: { es: "Hiperpaginación", en: "Thrashing" }
+tipo: definicion
+definicion:
+  es: "Falta tanta memoria que el ordenador se dedica a mover páginas y apenas trabaja."
+  en: "Memory is so short that the computer spends its time moving pages and hardly works."
+alias: { es: ["thrashing"], en: ["thrashing"] }
+relacionados: [reemplazo-de-paginas]

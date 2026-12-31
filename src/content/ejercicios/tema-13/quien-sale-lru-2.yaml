@@ -1,0 +1,36 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lru
+- fifo-o-lru
+enunciado:
+  es: Con 3 marcos, vacíos al empezar, se han pedido 1, 2, 3, 1. Ahora se pide la 4. ¿Qué página sale
+    con LRU?
+  en: With 3 frames, empty at the start, 1, 2, 3, 1 have been requested. Now 4 is requested. Which page
+    leaves with LRU?
+opciones:
+- texto:
+    es: La 1
+    en: '1'
+  porque:
+    es: Esa saldría con FIFO.
+    en: That one would leave with FIFO.
+- texto:
+    es: La 2
+    en: '2'
+  correcta: true
+  porque:
+    es: Es la que lleva más sin usarse.
+    en: It has gone longest without being used.
+- texto:
+    es: La 3
+    en: '3'
+  porque:
+    es: Se ha usado después.
+    en: It was used later.
+pistas:
+- es: Lee la lista hacia atrás.
+  en: Read the list backwards.
+explicacion:
+  es: Ver [[lru]].
+  en: See [[lru]].

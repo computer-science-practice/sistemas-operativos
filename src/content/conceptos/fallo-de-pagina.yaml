@@ -1,0 +1,7 @@
+nombre: { es: "Fallo de página", en: "Page fault" }
+tipo: definicion
+definicion:
+  es: "Tocar una página propia que no está en memoria. El núcleo la trae y el programa sigue."
+  en: "Touching a page of one's own that is not in memory. The kernel brings it in and the program goes on."
+alias: { es: ["page fault"], en: ["page fault"] }
+relacionados: [pasos-de-un-fallo, excepcion-de-pagina]

@@ -1,0 +1,6 @@
+nombre: { es: "Acercarse a LRU", en: "Getting close to LRU" }
+tipo: regla
+definicion:
+  es: "Con el bit de usada: las que lo tienen a 1 se salvan por esta vez."
+  en: "With the accessed bit: those that have it at 1 are spared this time."
+relacionados: [lru, bits-de-la-entrada]

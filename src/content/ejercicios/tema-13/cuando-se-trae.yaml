@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- carga-bajo-demanda
+enunciado:
+  es: Con carga bajo demanda, ¿cuándo se trae una página del programa?
+  en: With demand loading, when is one of the program's pages brought in?
+opciones:
+- texto:
+    es: Cuando el disco está libre
+    en: When the disk is free
+  porque:
+    es: Espera a que haga falta.
+    en: It waits until it is needed.
+- texto:
+    es: La primera vez que se toca
+    en: The first time it is touched
+  correcta: true
+  porque:
+    es: Lo que no se usa no se trae.
+    en: What is not used is not brought in.
+- texto:
+    es: Al arrancar el programa
+    en: When the program starts
+  porque:
+    es: Entonces se traería todo.
+    en: Then everything would be brought in.
+- texto:
+    es: Al compilar
+    en: On compiling
+  porque:
+    es: No se ha ejecutado aún.
+    en: It has not run yet.
+pistas:
+- es: '"Demanda" es petición.'
+  en: '"Demand" means request.'
+explicacion:
+  es: Ver [[carga-bajo-demanda]].
+  en: See [[carga-bajo-demanda]].

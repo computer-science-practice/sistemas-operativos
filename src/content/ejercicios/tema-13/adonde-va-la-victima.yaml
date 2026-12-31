@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- area-de-intercambio
+- pagina-modificada
+enunciado:
+  es: Se echa una página. Escribe 1 si hay que guardarla antes en el disco y 0 si no.
+  en: A page is thrown out. Write 1 if it has to be saved to disk first and 0 if not.
+columnas:
+- es: Página
+  en: Page
+- es: ¿Se guarda?
+  en: Saved?
+filas:
+- - es: Código del programa
+    en: Program code
+  - ?0
+- - es: Montón, recién escrita
+    en: Heap, just written
+  - ?1
+- - es: Leída de un archivo y sin cambiar
+    en: Read from a file and unchanged
+  - ?0
+- - es: Pila, cambiada desde la última vez
+    en: Stack, changed since last time
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Hay ya una copia igual en el disco?
+  en: Is there already an identical copy on disk?
+explicacion:
+  es: Ver [[area-de-intercambio]].
+  en: See [[area-de-intercambio]].

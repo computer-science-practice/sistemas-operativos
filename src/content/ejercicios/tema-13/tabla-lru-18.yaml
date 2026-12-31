@@ -1,0 +1,87 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lru
+- reemplazo-de-paginas
+enunciado:
+  es: Un proceso con 3 marcos pide estas páginas, en orden. Los marcos empiezan vacíos. Con LRU, escribe
+    qué hay en cada marco tras cada acceso (- si está vacío) y si hay fallo (1) o no (0). La página nueva
+    entra en el marco vacío de número más bajo o en el de la que sale.
+  en: A process with 3 frames requests these pages, in order. The frames start empty. With LRU, write
+    what is in each frame after each access (- if it is empty) and whether there is a fault (1) or not
+    (0). The new page goes into the lowest-numbered empty frame or into that of the one leaving.
+columnas:
+- es: Acceso
+  en: Access
+- '2'
+- '7'
+- '2'
+- '1'
+- '7'
+- '6'
+- '2'
+- '1'
+- '7'
+filas:
+- - es: Marco 0
+    en: Frame 0
+  - ?2
+  - ?2
+  - ?2
+  - ?2
+  - ?2
+  - ?6
+  - ?6
+  - ?6
+  - ?7
+- - es: Marco 1
+    en: Frame 1
+  - ?-
+  - ?7
+  - ?7
+  - ?7
+  - ?7
+  - ?7
+  - ?7
+  - ?1
+  - ?1
+- - es: Marco 2
+    en: Frame 2
+  - ?-
+  - ?-
+  - ?-
+  - ?1
+  - ?1
+  - ?1
+  - ?2
+  - ?2
+  - ?2
+- - es: ¿Fallo?
+    en: Fault?
+  - ?1
+  - ?1
+  - ?0
+  - ?1
+  - ?0
+  - ?1
+  - ?1
+  - ?1
+  - ?1
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Un acierto también cuenta como uso.
+  en: A hit also counts as a use.
+explicacion:
+  es: Hay 7 fallos. Ver [[lru]].
+  en: There are 7 faults. See [[lru]].

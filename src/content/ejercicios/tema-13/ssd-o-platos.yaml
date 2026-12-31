@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- fallo-leve-o-grave
+- coste-de-los-fallos
+enunciado:
+  es: Un programa tiene 2000 fallos leves de 1 µs y 500 graves. ¿Cuántos milisegundos cuestan todos?
+  en: A program has 2000 minor faults of 1 µs and 500 major ones. How many milliseconds do they all take?
+casillas:
+- nombre:
+    es: Con un SSD, a 100 µs por fallo grave
+    en: With an SSD, at 100 µs per major fault
+  respuesta: 52
+- nombre:
+    es: Con un disco de platos, a 10 ms
+    en: With a spinning disk, at 10 ms
+  respuesta: 5002
+pistas:
+- es: Los leves suman 2 ms.
+  en: The minor ones add up to 2 ms.
+explicacion:
+  es: 2 + 50 y 2 + 5000. Ver [[fallo-leve-o-grave]].
+  en: 2 + 50 and 2 + 5000. See [[fallo-leve-o-grave]].

@@ -1,0 +1,6 @@
+nombre: { es: "Anomalía de Belady", en: "Belady's anomaly" }
+tipo: regla
+definicion:
+  es: "Con FIFO, dar más marcos puede causar más fallos."
+  en: "With FIFO, giving more frames may cause more faults."
+relacionados: [fifo]

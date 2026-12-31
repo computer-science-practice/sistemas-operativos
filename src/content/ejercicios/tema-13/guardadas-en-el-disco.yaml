@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- pagina-modificada
+- fifo
+enunciado:
+  es: 'Hay 2 marcos vacíos y se usa FIFO. L es leer y E, escribir: L1, E2, L3, E1, L2, L4. ¿Cuántas páginas
+    hay que leer del disco y cuántas guardar en él?'
+  en: 'There are 2 empty frames and FIFO is used. L is read and E, write: L1, E2, L3, E1, L2, L4. How
+    many pages have to be read from disk and how many saved to it?'
+casillas:
+- nombre:
+    es: Leer
+    en: Read
+  respuesta: 6
+- nombre:
+    es: Guardar
+    en: Save
+  respuesta: 2
+pistas:
+- es: Guarda solo las víctimas que se habían escrito.
+  en: Save only the victims that had been written to.
+explicacion:
+  es: Salen 1 (sin cambiar), 2 (cambiada), 3 (sin cambiar) y 1 (cambiada). Ver [[pagina-modificada]].
+  en: 1 (unchanged), 2 (changed), 3 (unchanged) and 1 (changed) leave. See [[pagina-modificada]].

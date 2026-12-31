@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fallo-de-pagina
+enunciado:
+  es: ¿Es un fallo de página un error del programa?
+  en: Is a page fault a mistake in the program?
+opciones:
+- texto:
+    es: 'No: la página es suya y se trae'
+    en: 'No: the page is its own and is brought in'
+  correcta: true
+  porque:
+    es: El programa no se entera.
+    en: The program does not notice.
+- texto:
+    es: 'No: lo provoca el disco al fallar'
+    en: 'No: the disk causes it by failing'
+  porque:
+    es: El disco funciona bien.
+    en: The disk works fine.
+- texto:
+    es: Sí, y el programa acaba siempre
+    en: Yes, and the program always ends
+  porque:
+    es: Eso pasa si la página no es suya.
+    en: That happens if the page is not its own.
+- texto:
+    es: Sí, por falta de `free`
+    en: Yes, for want of `free`
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: '"Fallo" significa que falta.'
+  en: Here "fault" means it is missing.
+explicacion:
+  es: Ver [[fallo-de-pagina]].
+  en: See [[fallo-de-pagina]].

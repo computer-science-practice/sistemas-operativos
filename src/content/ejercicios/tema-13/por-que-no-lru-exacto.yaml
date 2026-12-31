@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- lru-aproximado
+enunciado:
+  es: ¿Por qué los sistemas reales no usan LRU exacto?
+  en: Why do real systems not use exact LRU?
+opciones:
+- texto:
+    es: Da más fallos que FIFO
+    en: It gives more faults than FIFO
+  porque:
+    es: Suele dar menos.
+    en: It usually gives fewer.
+- texto:
+    es: Necesita saber el futuro
+    en: It needs to know the future
+  porque:
+    es: Solo mira el pasado.
+    en: It only looks at the past.
+- texto:
+    es: Habría que apuntar cada acceso
+    en: Every access would have to be noted
+  correcta: true
+  porque:
+    es: Son miles de millones por segundo.
+    en: There are billions per second.
+- texto:
+    es: Tiene la anomalía de Belady
+    en: It has Belady's anomaly
+  porque:
+    es: Esa es de FIFO.
+    en: That one is FIFO's.
+pistas:
+- es: ¿Qué tiene que saber LRU de cada página?
+  en: What does LRU have to know about each page?
+explicacion:
+  es: Ver [[lru-aproximado]].
+  en: See [[lru-aproximado]].

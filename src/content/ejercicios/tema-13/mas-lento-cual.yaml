@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fallo-leve-o-grave
+enunciado:
+  es: ¿Qué fallo de página cuesta más?
+  en: Which page fault costs more?
+opciones:
+- texto:
+    es: El de la TLB
+    en: The TLB one
+  porque:
+    es: Eso no es un fallo de página.
+    en: That is not a page fault.
+- texto:
+    es: Cuestan lo mismo
+    en: They cost the same
+  porque:
+    es: El disco es miles de veces más lento.
+    en: The disk is thousands of times slower.
+- texto:
+    es: El grave
+    en: The major one
+  correcta: true
+  porque:
+    es: Hay que leer del disco.
+    en: The disk has to be read.
+- texto:
+    es: El leve
+    en: The minor one
+  porque:
+    es: No usa el disco.
+    en: It does not use the disk.
+pistas:
+- es: ¿Cuál usa el disco?
+  en: Which one uses the disk?
+explicacion:
+  es: Ver [[fallo-leve-o-grave]].
+  en: See [[fallo-leve-o-grave]].

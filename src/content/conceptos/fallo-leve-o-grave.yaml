@@ -1,0 +1,6 @@
+nombre: { es: "Fallo leve o grave", en: "Minor or major fault" }
+tipo: regla
+definicion:
+  es: "Leve: no hace falta el disco. Grave: hay que leer de él, y cuesta cientos o miles de veces más."
+  en: "Minor: the disk is not needed. Major: it has to be read, and costs hundreds or thousands of times more."
+relacionados: [coste-de-los-fallos]

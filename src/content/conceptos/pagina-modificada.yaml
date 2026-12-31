@@ -1,0 +1,6 @@
+nombre: { es: "Echar una página modificada", en: "Throwing out a modified page" }
+tipo: regla
+definicion:
+  es: "Antes hay que guardarla en el disco: el fallo cuesta dos viajes."
+  en: "It has to be saved to disk first: the fault costs two trips."
+relacionados: [area-de-intercambio, bits-de-la-entrada]

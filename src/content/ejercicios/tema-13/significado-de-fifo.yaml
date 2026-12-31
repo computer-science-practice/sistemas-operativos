@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fifo
+enunciado:
+  es: Con FIFO, ¿qué página sale?
+  en: With FIFO, which page leaves?
+opciones:
+- texto:
+    es: La que se usa menos veces
+    en: The one used the fewest times
+  porque:
+    es: FIFO no cuenta usos.
+    en: FIFO does not count uses.
+- texto:
+    es: La que se usó hace más
+    en: The one used longest ago
+  porque:
+    es: Eso es LRU.
+    en: That is LRU.
+- texto:
+    es: La de número más bajo
+    en: The one with the lowest number
+  porque:
+    es: El número da igual.
+    en: The number does not matter.
+- texto:
+    es: La que entró antes
+    en: The one that came in first
+  correcta: true
+  porque:
+    es: Aunque se acabe de usar.
+    en: Even if it has just been used.
+pistas:
+- es: Es una cola.
+  en: It is a queue.
+explicacion:
+  es: Ver [[fifo]].
+  en: See [[fifo]].

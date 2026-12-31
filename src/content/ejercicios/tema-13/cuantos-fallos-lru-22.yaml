@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lru
+- reemplazo-de-paginas
+enunciado:
+  es: 'Páginas pedidas: 9, 8, 7, 9, 6, 9, 8. Hay 3 marcos. Los marcos empiezan vacíos. Con LRU, ¿cuántos
+    fallos y cuántos aciertos hay?'
+  en: 'Pages requested: 9, 8, 7, 9, 6, 9, 8. There are 3 frames. The frames start empty. With LRU, how
+    many faults and how many hits are there?'
+casillas:
+- nombre:
+    es: Fallos
+    en: Faults
+  respuesta: 5
+- nombre:
+    es: Aciertos
+    en: Hits
+  respuesta: 2
+pistas:
+- es: Entre los dos suman los accesos.
+  en: Together they add up to the accesses.
+explicacion:
+  es: Fallan los accesos 1, 2, 3, 5, 7. Ver [[lru]].
+  en: Accesses 1, 2, 3, 5, 7 fault. See [[lru]].
