@@ -40,14 +40,14 @@ Llega en cualquier momento. El proceso deja lo que hacía, atiende la señal y, 
 |---|---|---|---|
 | `SIGHUP` | 1 | Se cierra la terminal | Acaba |
 | `SIGINT` | 2 | Ctrl + C | Acaba |
-| `SIGKILL` | 9 | Alguien quiere acabarlo a la fuerza | Acaba siempre |
+| `SIGKILL` | 9 | Alguien quiere acabarlo a la fuerza | Siempre acaba |
 | `SIGSEGV` | 11 | Toca memoria que no debe | Acaba |
 | `SIGPIPE` | 13 | Escribe en una tubería que nadie lee | Acaba |
 | `SIGALRM` | 14 | Suena su alarma | Acaba |
 | `SIGTERM` | 15 | Alguien le pide que acabe | Acaba |
 | `SIGCHLD` | 17 | Un hijo ha acabado | Nada |
 | `SIGCONT` | 18 | Le dejan seguir | Sigue |
-| `SIGSTOP` | 19 | Alguien lo para | Se para siempre |
+| `SIGSTOP` | 19 | Alguien lo para | Siempre se para |
 | `SIGTSTP` | 20 | Ctrl + Z | Se para |
 
 `SIGUSR1` (10) y `SIGUSR2` (12) no significan nada: cada programa les da el uso que quiera. Los números son los de Linux en un PC; en el código se escriben los nombres.
