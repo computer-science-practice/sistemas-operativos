@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- contar-procesos
+- pid
+enunciado:
+  es: ¿Cuántos hijos directos tiene el primer proceso? No falla ninguna llamada.
+  en: How many direct children does the first process have? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 3; i++) {\n        if (fork() == 0) {\n           \
+      \ printf(\"A\\n\");\n            exit(0);\n        }\n    }\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 3; i++) {\n        if (fork() == 0) {\n           \
+      \ printf(\"A\\n\");\n            exit(0);\n        }\n    }\n    return 0;\n}"
+base: 10
+solucion: '3'
+pistas:
+- es: 'Dibuja el árbol: cada `fork` cuelga un hijo de quien lo ejecuta.'
+  en: 'Draw the tree: each `fork` hangs a child from whoever runs it.'
+explicacion:
+  es: Hay 4 procesos en total. Ver [[contar-procesos]].
+  en: There are 4 processes in all. See [[contar-procesos]].

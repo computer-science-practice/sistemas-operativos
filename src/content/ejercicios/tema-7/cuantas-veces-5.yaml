@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: media
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántas veces se escribe A en total? No falla ninguna llamada.
+  en: How many times is A written in total? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 3; i++) {\n        if (fork() == 0) {\n           \
+      \ printf(\"A\\n\");\n            exit(0);\n        }\n    }\n    printf(\"B\\n\");\n    fork();\n\
+      \    printf(\"A\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 3; i++) {\n        if (fork() == 0) {\n           \
+      \ printf(\"A\\n\");\n            exit(0);\n        }\n    }\n    printf(\"B\\n\");\n    fork();\n\
+      \    printf(\"A\\n\");\n    return 0;\n}"
+base: 10
+solucion: '5'
+pistas:
+- es: Los hijos del bucle acaban dentro.
+  en: The children in the loop end inside it.
+explicacion:
+  es: 3 los hijos del bucle y 2 al final. Ver [[contar-procesos]].
+  en: 3 by the children in the loop and 2 at the end. See [[contar-procesos]].

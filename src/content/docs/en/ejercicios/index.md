@@ -24,3 +24,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 ## Processes
 
 6. [What a process is and its states](tema-6/) · [exam](tema-6/examen/)
+7. [Creating processes: fork, exec and wait](tema-7/) · [exam](tema-7/examen/)

@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- waitpid
+enunciado:
+  es: Un programa quiere saber si el hijo `p` ha acabado sin quedarse esperando. ¿Qué va en el hueco?
+  en: A program wants to know whether the child `p` has ended without staying to wait. What goes in the
+    gap?
+figura:
+  codigo:
+    es: "int main(void) {\n    int e;\n    pid_t p = fork();\n    if (p == 0)\n        exit(0);\n    if\
+      \ (____ == 0)\n        printf(\"sigue\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int e;\n    pid_t p = fork();\n    if (p == 0)\n        exit(0);\n    if\
+      \ (____ == 0)\n        printf(\"sigue\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`waitpid(p, &e, WNOHANG)`'
+    en: '`waitpid(p, &e, WNOHANG)`'
+  correcta: true
+  porque:
+    es: Da 0 si aún no ha acabado.
+    en: It gives 0 if it has not ended yet.
+- texto:
+    es: '`getpid()`'
+    en: '`getpid()`'
+  porque:
+    es: Es el PID propio.
+    en: That is its own PID.
+- texto:
+    es: '`wait(&e)`'
+    en: '`wait(&e)`'
+  porque:
+    es: Se queda esperando a cualquiera.
+    en: It stays waiting for any.
+- texto:
+    es: '`waitpid(p, &e, 0)`'
+    en: '`waitpid(p, &e, 0)`'
+  porque:
+    es: Se queda esperando.
+    en: It stays waiting.
+pistas:
+- es: La opción se llama "no te quedes colgado".
+  en: The option is called "no hang".
+explicacion:
+  es: Ver [[waitpid]].
+  en: See [[waitpid]].

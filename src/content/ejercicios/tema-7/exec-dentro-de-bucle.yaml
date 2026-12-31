@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: vuelta
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 3; i++)\n        execlp(\"echo\", \"echo\", \"vuelta\"\
+      , NULL);\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 3; i++)\n        execlp(\"echo\", \"echo\", \"vuelta\"\
+      , NULL);\n    return 0;\n}"
+pistas:
+- es: ¿Qué queda del bucle tras el primer `exec`?
+  en: What is left of the loop after the first `exec`?
+explicacion:
+  es: El programa, con su bucle, desaparece en el primero. Ver [[exec]].
+  en: The program, with its loop, disappears at the first one. See [[exec]].

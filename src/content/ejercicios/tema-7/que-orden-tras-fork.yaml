@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-no-fijado
+enunciado:
+  es: Tras `fork`, ¿quién se ejecuta antes?
+  en: After `fork`, who runs first?
+opciones:
+- texto:
+    es: El hijo
+    en: The child
+  porque:
+    es: A veces sí, pero no se puede contar con ello.
+    en: Sometimes, but it cannot be relied on.
+- texto:
+    es: No se sabe
+    en: It is not known
+  correcta: true
+  porque:
+    es: Depende del núcleo y del momento.
+    en: It depends on the kernel and the moment.
+- texto:
+    es: El padre
+    en: The parent
+  porque:
+    es: A veces sí, pero no se puede contar con ello.
+    en: Sometimes, but it cannot be relied on.
+- texto:
+    es: El de PID menor
+    en: The one with the lower PID
+  porque:
+    es: El PID no decide nada.
+    en: The PID decides nothing.
+pistas:
+- es: ¿Lo dice alguna norma?
+  en: Does any rule say?
+explicacion:
+  es: Ver [[orden-no-fijado]].
+  en: See [[orden-no-fijado]].

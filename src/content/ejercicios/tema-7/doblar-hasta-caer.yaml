@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contar-procesos
+enunciado:
+  es: Un programa hace `while (1) fork();`. ¿Qué pasa?
+  en: A program does `while (1) fork();`. What happens?
+opciones:
+- texto:
+    es: Solo gasta un proceso, porque se copian
+    en: It only uses one process, because they are copied
+  porque:
+    es: Cada copia es un proceso.
+    en: Each copy is a process.
+- texto:
+    es: Los procesos se doblan hasta que `fork` falla
+    en: Processes double until `fork` fails
+  correcta: true
+  porque:
+    es: El límite por usuario evita que caiga todo el sistema.
+    en: The per-user limit stops the whole system from falling.
+- texto:
+    es: Se crea un hijo y se para
+    en: One child is created and it stops
+  porque:
+    es: El bucle no acaba.
+    en: The loop does not end.
+- texto:
+    es: El núcleo lo prohíbe desde el principio
+    en: The kernel forbids it from the start
+  porque:
+    es: Cada `fork` por separado es correcto.
+    en: Each `fork` on its own is correct.
+pistas:
+- es: ¿Cuántos hay tras 20 vueltas?
+  en: How many are there after 20 passes?
+explicacion:
+  es: Ver [[contar-procesos]].
+  en: See [[contar-procesos]].

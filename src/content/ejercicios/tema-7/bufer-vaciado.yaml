@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bufer-y-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: ABC
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\");\n    fflush(stdout);\n    if (fork() == 0) {\n        printf(\"\
+      B\");\n        exit(0);\n    }\n    wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\");\n    fflush(stdout);\n    if (fork() == 0) {\n        printf(\"\
+      B\");\n        exit(0);\n    }\n    wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+pistas:
+- es: '`fflush` saca la A antes de copiar.'
+  en: '`fflush` gets A out before copying.'
+explicacion:
+  es: Al hacer `fork` el búfer está vacío, y la A sale una vez. Ver [[bufer-y-fork]].
+  en: When `fork` is called the buffer is empty, and A comes out once. See [[bufer-y-fork]].

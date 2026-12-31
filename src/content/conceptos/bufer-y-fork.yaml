@@ -1,0 +1,6 @@
+nombre: { es: "El búfer y fork", en: "The buffer and fork" }
+tipo: regla
+definicion:
+  es: "Lo que queda en el búfer de `printf` se copia al hijo y sale dos veces. Se evita con `fflush(stdout)`."
+  en: "What is left in `printf`'s buffer is copied to the child and comes out twice. It is avoided with `fflush(stdout)`."
+relacionados: [bufer-de-la-biblioteca, que-se-copia]

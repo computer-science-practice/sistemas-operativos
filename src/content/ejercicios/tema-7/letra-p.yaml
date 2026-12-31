@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- familia-exec
+enunciado:
+  es: ¿Qué significa la `p` de `execvp`?
+  en: What does the `p` in `execvp` mean?
+opciones:
+- texto:
+    es: Que va en segundo plano
+    en: That it runs in the background
+  porque:
+    es: Eso depende de `wait`.
+    en: That depends on `wait`.
+- texto:
+    es: Que muestra el resultado
+    en: That it prints the result
+  porque:
+    es: Eso depende del programa.
+    en: That depends on the program.
+- texto:
+    es: Que lo ejecuta el padre
+    en: That the parent runs it
+  porque:
+    es: Lo ejecuta quien llama.
+    en: Whoever calls runs it.
+- texto:
+    es: Busca el programa en `PATH`
+    en: It looks for the program in `PATH`
+  correcta: true
+  porque:
+    es: Basta con escribir `ls`.
+    en: Writing `ls` is enough.
+pistas:
+- es: Es una variable de entorno.
+  en: It is an environment variable.
+explicacion:
+  es: Ver [[familia-exec]].
+  en: See [[familia-exec]].

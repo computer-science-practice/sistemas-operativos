@@ -1,0 +1,33 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- wait
+- contar-procesos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  B
+
+  D
+
+  C
+
+  D'
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        if (fork() == 0) {\n            printf(\"A\\\
+      n\");\n            exit(0);\n        }\n        wait(NULL);\n        printf(\"B\\n\");\n    } else\
+      \ {\n        wait(NULL);\n        printf(\"C\\n\");\n    }\n    printf(\"D\\n\");\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    if (fork() == 0) {\n        if (fork() == 0) {\n            printf(\"A\\\
+      n\");\n            exit(0);\n        }\n        wait(NULL);\n        printf(\"B\\n\");\n    } else\
+      \ {\n        wait(NULL);\n        printf(\"C\\n\");\n    }\n    printf(\"D\\n\");\n    return 0;\n\
+      }"
+pistas:
+- es: El hijo también escribe D.
+  en: The child writes D too.
+explicacion:
+  es: El nieto escribe A; el hijo, B y D; después el padre, C y D. Ver [[wait]].
+  en: The grandchild writes A; the child, B and D; then the parent, C and D. See [[wait]].

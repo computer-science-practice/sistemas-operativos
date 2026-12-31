@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- copia-al-escribir
+enunciado:
+  es: Un proceso que usa 8 GiB hace `fork` y el hijo hace `exec` enseguida. ¿Cuánta memoria se copia,
+    más o menos?
+  en: A process that uses 8 GiB calls `fork` and the child calls `exec` straight away. How much memory
+    is copied, roughly?
+opciones:
+- texto:
+    es: 16 GiB
+    en: 16 GiB
+  porque:
+    es: No se copia dos veces.
+    en: It is not copied twice.
+- texto:
+    es: Casi nada
+    en: Almost none
+  correcta: true
+  porque:
+    es: Solo las páginas en las que alguien escribe.
+    en: Only the pages someone writes to.
+- texto:
+    es: 8 GiB
+    en: 8 GiB
+  porque:
+    es: Se comparte hasta que se escribe.
+    en: It is shared until something is written.
+- texto:
+    es: La mitad
+    en: Half
+  porque:
+    es: No se reparte así.
+    en: It is not split like that.
+pistas:
+- es: ¿Cuándo copia Linux una página?
+  en: When does Linux copy a page?
+explicacion:
+  es: Ver [[copia-al-escribir]].
+  en: See [[copia-al-escribir]].

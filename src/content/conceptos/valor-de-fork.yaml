@@ -1,0 +1,9 @@
+nombre: { es: "Qué devuelve fork", en: "What fork returns" }
+tipo: definicion
+definicion:
+  es: "0 en el hijo, el PID del hijo en el padre y −1 si falla."
+  en: "0 in the child, the child's PID in the parent and −1 if it fails."
+relacionados: [fork]
+errores:
+  - es: "Creer que 0 es un error."
+    en: "Thinking that 0 is an error."

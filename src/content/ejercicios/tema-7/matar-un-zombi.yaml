@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- zombi
+enunciado:
+  es: ¿Cómo desaparece un zombi? Marca todas.
+  en: How does a zombie disappear? Mark all.
+opciones:
+- texto:
+    es: Solo, pasado un rato
+    en: By itself, after a while
+  porque:
+    es: Puede quedarse para siempre.
+    en: It may stay for ever.
+- texto:
+    es: Cuando su padre hace `wait`
+    en: When its parent calls `wait`
+  correcta: true
+  porque:
+    es: Recoge su estado.
+    en: It picks up its status.
+- texto:
+    es: Cuando su padre acaba
+    en: When its parent ends
+  correcta: true
+  porque:
+    es: Lo adopta el proceso 1, que lo espera.
+    en: Process 1 adopts it and waits for it.
+- texto:
+    es: Al matarlo
+    en: By killing it
+  porque:
+    es: Ya ha acabado.
+    en: It has already ended.
+pistas:
+- es: Falta que alguien lea su estado.
+  en: Someone has yet to read its status.
+explicacion:
+  es: Ver [[zombi]].
+  en: See [[zombi]].

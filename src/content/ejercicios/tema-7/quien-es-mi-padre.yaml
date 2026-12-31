@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pid
+- valor-de-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  0'
+figura:
+  codigo:
+    es: "int main(void) {\n    pid_t yo = getpid();\n    if (fork() == 0) {\n        printf(\"%d\\n\"\
+      , getppid() == yo);\n        printf(\"%d\\n\", getpid() == yo);\n        exit(0);\n    }\n    wait(NULL);\n\
+      \    return 0;\n}"
+    en: "int main(void) {\n    pid_t yo = getpid();\n    if (fork() == 0) {\n        printf(\"%d\\n\"\
+      , getppid() == yo);\n        printf(\"%d\\n\", getpid() == yo);\n        exit(0);\n    }\n    wait(NULL);\n\
+      \    return 0;\n}"
+pistas:
+- es: El hijo hereda la variable `yo`.
+  en: The child inherits the variable `yo`.
+explicacion:
+  es: '`yo` es el PID del padre: coincide con `getppid()` del hijo, y no con su `getpid()`. Ver [[pid]].'
+  en: '`yo` is the parent''s PID: it matches the child''s `getppid()`, not its `getpid()`. See [[pid]].'

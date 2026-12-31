@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántas veces se escribe A en total? No falla ninguna llamada.
+  en: How many times is A written in total? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    printf(\"A\\n\");\n    fork();\n    printf(\"A\\n\");\n  \
+      \  return 0;\n}"
+    en: "int main(void) {\n    fork();\n    printf(\"A\\n\");\n    fork();\n    printf(\"A\\n\");\n  \
+      \  return 0;\n}"
+base: 10
+solucion: '6'
+pistas:
+- es: Suma lo que se escribe en cada `printf`.
+  en: Add up what each `printf` writes.
+explicacion:
+  es: 2 en el primero y 4 en el segundo. Ver [[contar-procesos]].
+  en: 2 in the first and 4 in the second. See [[contar-procesos]].

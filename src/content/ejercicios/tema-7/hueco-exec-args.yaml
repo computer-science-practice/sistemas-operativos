@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- familia-exec
+enunciado:
+  es: ¿Qué va en el hueco para ejecutar `ls -l notas.txt`?
+  en: What goes in the gap to run `ls -l notas.txt`?
+figura:
+  codigo:
+    es: "int main(void) {\n    ____\n    perror(\"exec\");\n    return 1;\n}"
+    en: "int main(void) {\n    ____\n    perror(\"exec\");\n    return 1;\n}"
+opciones:
+- texto:
+    es: '`execlp("ls", "ls", "-l", "notas.txt", NULL);`'
+    en: '`execlp("ls", "ls", "-l", "notas.txt", NULL);`'
+  correcta: true
+  porque:
+    es: El nombre, `argv[0]`, los demás y `NULL`.
+    en: The name, `argv[0]`, the rest and `NULL`.
+- texto:
+    es: '`execlp("ls", "-l", "notas.txt", NULL);`'
+    en: '`execlp("ls", "-l", "notas.txt", NULL);`'
+  porque:
+    es: '`-l` quedaría como `argv[0]`.'
+    en: '`-l` would become `argv[0]`.'
+- texto:
+    es: '`execlp("ls -l notas.txt", NULL);`'
+    en: '`execlp("ls -l notas.txt", NULL);`'
+  porque:
+    es: Busca un programa con ese nombre tan largo.
+    en: It looks for a program with that long name.
+- texto:
+    es: '`execlp("ls", "ls", "-l", "notas.txt");`'
+    en: '`execlp("ls", "ls", "-l", "notas.txt");`'
+  porque:
+    es: Falta el `NULL` del final.
+    en: The final `NULL` is missing.
+pistas:
+- es: El primer argumento se repite.
+  en: The first argument is repeated.
+explicacion:
+  es: Ver [[familia-exec]].
+  en: See [[familia-exec]].

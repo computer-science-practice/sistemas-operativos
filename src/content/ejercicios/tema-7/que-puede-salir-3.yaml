@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        printf(\"A\\n\");\n        printf(\"B\\n\"\
+      );\n        exit(0);\n    }\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        printf(\"A\\n\");\n        printf(\"B\\n\"\
+      );\n        exit(0);\n    }\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: C A B
+    en: C A B
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: B A C
+    en: B A C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A B C
+    en: A B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: C B A
+    en: C B A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: La A siempre va antes que la B.
+  en: A always comes before B.
+explicacion:
+  es: La C puede ir en cualquier sitio, pero A va antes que B. Ver [[orden-no-fijado]].
+  en: C can go anywhere, but A comes before B. See [[orden-no-fijado]].

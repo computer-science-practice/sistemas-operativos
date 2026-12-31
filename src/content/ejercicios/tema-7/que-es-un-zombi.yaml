@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- zombi
+enunciado:
+  es: ¿Qué es un proceso zombi?
+  en: What is a zombie process?
+opciones:
+- texto:
+    es: Está en un bucle infinito
+    en: It is in an infinite loop
+  porque:
+    es: Eso está en ejecución.
+    en: That one is running.
+- texto:
+    es: No lo puede ver nadie
+    en: Nobody can see it
+  porque:
+    es: Sale en `ps`, con una Z.
+    en: It shows in `ps`, with a Z.
+- texto:
+    es: Acabó y nadie lo esperó
+    en: It ended and nobody waited
+  correcta: true
+  porque:
+    es: Queda su bloque de control.
+    en: Its control block remains.
+- texto:
+    es: Sigue en marcha sin padre
+    en: It is still running without a parent
+  porque:
+    es: Eso es un huérfano.
+    en: That is an orphan.
+pistas:
+- es: Está muerto, pero no enterrado.
+  en: It is dead, but not buried.
+explicacion:
+  es: Ver [[zombi]].
+  en: See [[zombi]].

@@ -1,0 +1,6 @@
+nombre: { es: "Proceso huérfano", en: "Orphan process" }
+tipo: definicion
+definicion:
+  es: "Su padre ha acabado antes. Sigue, y lo adopta el proceso 1."
+  en: "Its parent ended first. It goes on, and process 1 adopts it."
+relacionados: [zombi, primer-proceso]

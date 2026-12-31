@@ -1,0 +1,10 @@
+tipo: procesos
+raiz:
+  nombre: P0
+  tono: 1
+  hijos:
+    - nombre: P1
+      nota: 'primer fork|first fork'
+      hijos: [{ nombre: P3, nota: 'segundo fork|second fork' }]
+    - { nombre: P2, nota: 'segundo fork|second fork' }
+descripcion: 'P0 crea a P1 en el primer fork y a P2 en el segundo; P1 crea a P3 en el segundo|P0 creates P1 in the first fork and P2 in the second; P1 creates P3 in the second'

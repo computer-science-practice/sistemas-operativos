@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántas veces se escribe A en total? No falla ninguna llamada.
+  en: How many times is A written in total? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        fork();\n        printf(\"A\\n\");\n    } else\
+      \ {\n        printf(\"A\\n\");\n        fork();\n    }\n    printf(\"A\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        fork();\n        printf(\"A\\n\");\n    } else\
+      \ {\n        printf(\"A\\n\");\n        fork();\n    }\n    printf(\"A\\n\");\n    return 0;\n}"
+base: 10
+solucion: '7'
+pistas:
+- es: Tras el `if`, los dos lados siguen.
+  en: After the `if`, both sides go on.
+explicacion:
+  es: 'Rama del hijo: 2, y 2 más al final. Rama del padre: 1, y 2 al final. Total, 7. Ver [[contar-procesos]].'
+  en: 'Child''s branch: 2, and 2 more at the end. Parent''s branch: 1, and 2 at the end. In all, 7. See
+    [[contar-procesos]].'

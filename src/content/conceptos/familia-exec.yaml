@@ -1,0 +1,9 @@
+nombre: { es: "La familia exec", en: "The exec family" }
+tipo: definicion
+definicion:
+  es: "`l`, argumentos uno a uno; `v`, en un vector; `p`, busca en `PATH`; `e`, con entorno. Acaban en `NULL`."
+  en: "`l`, arguments one by one; `v`, in an array; `p`, searches `PATH`; `e`, with environment. They end in `NULL`."
+relacionados: [exec]
+errores:
+  - es: "Olvidar el nombre del programa como primer argumento, o el `NULL` del final."
+    en: "Forgetting the program's name as the first argument, or the final `NULL`."

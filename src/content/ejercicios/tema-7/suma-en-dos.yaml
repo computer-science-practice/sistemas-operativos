@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- que-se-copia
+- valor-de-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '6
+
+  4'
+figura:
+  codigo:
+    es: "int main(void) {\n    int x = 3;\n    if (fork() == 0) {\n        x = x * 2;\n        printf(\"\
+      %d\\n\", x);\n    } else {\n        wait(NULL);\n        x = x + 1;\n        printf(\"%d\\n\", x);\n\
+      \    }\n    return 0;\n}"
+    en: "int main(void) {\n    int x = 3;\n    if (fork() == 0) {\n        x = x * 2;\n        printf(\"\
+      %d\\n\", x);\n    } else {\n        wait(NULL);\n        x = x + 1;\n        printf(\"%d\\n\", x);\n\
+      \    }\n    return 0;\n}"
+pistas:
+- es: Los dos empiezan con x = 3.
+  en: Both start with x = 3.
+explicacion:
+  es: El hijo escribe 6 y acaba; el padre, con su propia `x`, 4. Ver [[que-se-copia]].
+  en: The child writes 6 and ends; the parent, with its own `x`, 4. See [[que-se-copia]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- fork-y-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'mar-sal
+
+  fin'
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        execlp(\"printf\", \"printf\", \"%s-%s\\n\"\
+      , \"mar\", \"sal\", NULL);\n        exit(127);\n    }\n    wait(NULL);\n    execlp(\"echo\", \"\
+      echo\", \"fin\", NULL);\n    return 1;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        execlp(\"printf\", \"printf\", \"%s-%s\\n\"\
+      , \"mar\", \"sal\", NULL);\n        exit(127);\n    }\n    wait(NULL);\n    execlp(\"echo\", \"\
+      echo\", \"fin\", NULL);\n    return 1;\n}"
+pistas:
+- es: Primero acaba el hijo; después, el padre cambia de programa.
+  en: First the child ends; then the parent changes program.
+explicacion:
+  es: La orden `printf` pone sus argumentos en los `%s`. Después, el padre pasa a ser `echo`. Ver [[fork-y-exec]].
+  en: The command `printf` puts its arguments in the `%s`. Then the parent becomes `echo`. See [[fork-y-exec]].

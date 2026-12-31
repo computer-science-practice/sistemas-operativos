@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántas veces se escribe A en total? No falla ninguna llamada.
+  en: How many times is A written in total? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    printf(\"A\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    fork();\n    printf(\"A\\n\");\n    return 0;\n}"
+base: 10
+solucion: '2'
+pistas:
+- es: ¿Cuántos procesos llegan a `printf`?
+  en: How many processes reach `printf`?
+explicacion:
+  es: Lo escriben el padre y el hijo. Ver [[contar-procesos]].
+  en: The parent and the child both write it. See [[contar-procesos]].

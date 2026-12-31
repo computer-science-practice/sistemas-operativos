@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- contar-procesos
+- pid
+enunciado:
+  es: ¿Cuántos procesos no tienen ningún hijo? No falla ninguna llamada.
+  en: How many processes have no children? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        fork();\n        fork();\n    } else {\n  \
+      \      fork();\n    }\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        fork();\n        fork();\n    } else {\n  \
+      \      fork();\n    }\n    return 0;\n}"
+base: 10
+solucion: '3'
+pistas:
+- es: 'Dibuja el árbol: cada `fork` cuelga un hijo de quien lo ejecuta.'
+  en: 'Draw the tree: each `fork` hangs a child from whoever runs it.'
+explicacion:
+  es: Hay 6 procesos en total. Ver [[contar-procesos]].
+  en: There are 6 processes in all. See [[contar-procesos]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- valor-de-fork
+enunciado:
+  es: ¿Qué devuelve `fork` en el hijo?
+  en: What does `fork` return in the child?
+respuestas:
+  es:
+  - 0 | cero
+  en:
+  - 0 | zero
+pistas:
+- es: No es su PID.
+  en: It is not its PID.
+explicacion:
+  es: Ver [[valor-de-fork]].
+  en: See [[valor-de-fork]].

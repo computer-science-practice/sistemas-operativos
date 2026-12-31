@@ -1,0 +1,6 @@
+nombre: { es: "Estado de un hijo", en: "A child's status" }
+tipo: metodo
+definicion:
+  es: "`WIFEXITED(e)`: acabó él; `WEXITSTATUS(e)`: su número de `exit`; `WIFSIGNALED(e)`: lo mató una señal."
+  en: "`WIFEXITED(e)`: it ended by itself; `WEXITSTATUS(e)`: its `exit` number; `WIFSIGNALED(e)`: a signal killed it."
+relacionados: [wait, estado-de-salida]

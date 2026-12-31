@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- wait
+- cambios-de-estado
+enunciado:
+  es: ¿En qué estado está un padre que ha llamado a `wait` y cuyo hijo sigue trabajando?
+  en: Which state is a parent in when it has called `wait` and its child is still working?
+opciones:
+- texto:
+    es: Listo
+    en: Ready
+  porque:
+    es: No puede seguir aunque tenga procesador.
+    en: It cannot go on even with a processor.
+- texto:
+    es: Zombi
+    en: Zombie
+  porque:
+    es: No ha acabado.
+    en: It has not ended.
+- texto:
+    es: Bloqueado
+    en: Blocked
+  correcta: true
+  porque:
+    es: 'Espera un aviso: que acabe el hijo.'
+    en: 'It waits for a notice: that the child ends.'
+- texto:
+    es: En ejecución
+    en: Running
+  porque:
+    es: No gasta procesador.
+    en: It uses no processor.
+pistas:
+- es: ¿Qué le falta?
+  en: What does it lack?
+explicacion:
+  es: Ver [[wait]].
+  en: See [[wait]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-de-fork
+enunciado:
+  es: ¿Qué va en el hueco para que B la escriba el hijo?
+  en: What goes in the gap so that the child writes B?
+figura:
+  codigo:
+    es: "int main(void) {\n    pid_t p = fork();\n    if (____)\n        printf(\"B\\n\");\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    pid_t p = fork();\n    if (____)\n        printf(\"B\\n\");\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`p == -1`'
+    en: '`p == -1`'
+  porque:
+    es: Eso es un fallo.
+    en: That is a failure.
+- texto:
+    es: '`p == 0`'
+    en: '`p == 0`'
+  correcta: true
+  porque:
+    es: En el hijo, `fork` da 0.
+    en: In the child, `fork` gives 0.
+- texto:
+    es: '`p == getpid()`'
+    en: '`p == getpid()`'
+  porque:
+    es: Al hijo no le dan su propio PID.
+    en: The child is not given its own PID.
+- texto:
+    es: '`p > 0`'
+    en: '`p > 0`'
+  porque:
+    es: Eso es el padre.
+    en: That is the parent.
+pistas:
+- es: ¿Qué devuelve `fork` en el hijo?
+  en: What does `fork` return in the child?
+explicacion:
+  es: Ver [[valor-de-fork]].
+  en: See [[valor-de-fork]].

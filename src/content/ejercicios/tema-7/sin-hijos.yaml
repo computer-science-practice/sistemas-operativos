@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- wait
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '-1
+
+  fin'
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"%d\\n\", (int) wait(NULL));\n    printf(\"fin\\n\");\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    printf(\"%d\\n\", (int) wait(NULL));\n    printf(\"fin\\n\");\n    return\
+      \ 0;\n}"
+pistas:
+- es: No hay nadie a quien esperar.
+  en: There is nobody to wait for.
+explicacion:
+  es: 'Sin hijos, `wait` falla enseguida: devuelve −1 y el programa sigue. Ver [[wait]].'
+  en: 'With no children, `wait` fails at once: it returns −1 and the program goes on. See [[wait]].'

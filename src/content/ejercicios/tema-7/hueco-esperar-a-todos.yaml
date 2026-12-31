@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- wait
+enunciado:
+  es: Hay 5 hijos. ¿Qué va en el hueco para que `fin` salga cuando hayan acabado todos?
+  en: There are 5 children. What goes in the gap so that `fin` comes out when they have all ended?
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 5; i++)\n        if (fork() == 0)\n            exit(0);\n\
+      \    ____\n    printf(\"fin\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 5; i++)\n        if (fork() == 0)\n            exit(0);\n\
+      \    ____\n    printf(\"fin\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`wait(NULL);`'
+    en: '`wait(NULL);`'
+  porque:
+    es: Espera a uno.
+    en: It waits for one.
+- texto:
+    es: '`while (wait(NULL) > 0);`'
+    en: '`while (wait(NULL) > 0);`'
+  correcta: true
+  porque:
+    es: Repite hasta que no quedan hijos.
+    en: It repeats until no children are left.
+- texto:
+    es: '`sleep(5);`'
+    en: '`sleep(5);`'
+  porque:
+    es: Quizá no hayan acabado.
+    en: They may not have ended.
+- texto:
+    es: '`wait(5);`'
+    en: '`wait(5);`'
+  porque:
+    es: '`wait` recibe una dirección, no un número de hijos.'
+    en: '`wait` receives an address, not a number of children.'
+pistas:
+- es: '`wait` devuelve −1 cuando no quedan hijos.'
+  en: '`wait` returns −1 when no children are left.'
+explicacion:
+  es: Ver [[wait]].
+  en: See [[wait]].

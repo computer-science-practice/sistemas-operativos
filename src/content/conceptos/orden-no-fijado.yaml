@@ -1,0 +1,6 @@
+nombre: { es: "Quién sigue tras fork", en: "Who goes on after fork" }
+tipo: regla
+definicion:
+  es: "No se sabe: puede ser el padre o el hijo. El orden se pone con `wait`."
+  en: "It is not known: it may be the parent or the child. Order is set with `wait`."
+relacionados: [wait]

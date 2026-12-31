@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- exec
+enunciado:
+  es: Un proceso con PID 900 hace `exec` de `ls`. ¿Qué PID tiene `ls`?
+  en: A process with PID 900 calls `exec` to run `ls`. What PID does `ls` have?
+respuestas:
+  es:
+  - '900'
+  en:
+  - '900'
+pistas:
+- es: '`exec` no crea ningún proceso.'
+  en: '`exec` creates no process.'
+explicacion:
+  es: Ver [[exec]].
+  en: See [[exec]].

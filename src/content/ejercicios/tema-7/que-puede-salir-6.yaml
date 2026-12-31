@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-no-fijado
+- fork
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    fork();\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: A A B B
+    en: A A B B
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A B A B
+    en: A B A B
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A B B A
+    en: A B B A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B A A B
+    en: B A A B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: Dos procesos escriben A y después B.
+  en: Two processes write A and then B.
+explicacion:
+  es: 'Cada uno escribe su A antes que su B: no puede empezar por B ni acabar en A. Ver [[orden-no-fijado]].'
+  en: 'Each writes its A before its B: it cannot start with B or end with A. See [[orden-no-fijado]].'

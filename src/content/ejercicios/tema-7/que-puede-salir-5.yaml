@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- wait
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\\n\");\n    if (fork() == 0) {\n        printf(\"B\\n\");\n\
+      \        exit(0);\n    }\n    printf(\"C\\n\");\n    wait(NULL);\n    printf(\"D\\n\");\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    printf(\"A\\n\");\n    if (fork() == 0) {\n        printf(\"B\\n\");\n\
+      \        exit(0);\n    }\n    printf(\"C\\n\");\n    wait(NULL);\n    printf(\"D\\n\");\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: B A D C
+    en: B A D C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A C B D
+    en: A C B D
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: D B C A
+    en: D B C A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A B C D
+    en: A B C D
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+pistas:
+- es: ¿Qué letras no tienen el orden fijado?
+  en: Which letters have no fixed order?
+explicacion:
+  es: A al principio y D al final; B y C, como sea. Ver [[orden-no-fijado]].
+  en: A at the start and D at the end; B and C, either way. See [[orden-no-fijado]].

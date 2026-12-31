@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- estado-de-un-hijo
+- wait
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '30'
+figura:
+  codigo:
+    es: "int main(void) {\n    int e, suma = 0;\n    for (int i = 1; i <= 4; i++)\n        if (fork()\
+      \ == 0)\n            exit(i * i);\n    while (wait(&e) > 0)\n        suma = suma + WEXITSTATUS(e);\n\
+      \    printf(\"%d\\n\", suma);\n    return 0;\n}"
+    en: "int main(void) {\n    int e, suma = 0;\n    for (int i = 1; i <= 4; i++)\n        if (fork()\
+      \ == 0)\n            exit(i * i);\n    while (wait(&e) > 0)\n        suma = suma + WEXITSTATUS(e);\n\
+      \    printf(\"%d\\n\", suma);\n    return 0;\n}"
+pistas:
+- es: El orden en que acaban no cambia la suma.
+  en: The order in which they end does not change the sum.
+explicacion:
+  es: 1 + 4 + 9 + 16 = 30. `wait` da −1 cuando no quedan hijos. Ver [[estado-de-un-hijo]].
+  en: 1 + 4 + 9 + 16 = 30. `wait` gives −1 when no children are left. See [[estado-de-un-hijo]].

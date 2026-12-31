@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- que-se-copia
+- contar-procesos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  11
+
+  22'
+figura:
+  codigo:
+    es: "int main(void) {\n    int n = 0;\n    for (int i = 0; i < 3; i++) {\n        if (fork() == 0)\
+      \ {\n            printf(\"%d\\n\", n + i);\n            exit(0);\n        }\n        wait(NULL);\n\
+      \        n = n + 10;\n    }\n    return 0;\n}"
+    en: "int main(void) {\n    int n = 0;\n    for (int i = 0; i < 3; i++) {\n        if (fork() == 0)\
+      \ {\n            printf(\"%d\\n\", n + i);\n            exit(0);\n        }\n        wait(NULL);\n\
+      \        n = n + 10;\n    }\n    return 0;\n}"
+pistas:
+- es: '`n` la cambia el padre entre un hijo y otro.'
+  en: The parent changes `n` between one child and the next.
+explicacion:
+  es: 'Cada hijo copia la `n` y la `i` del momento: 0 + 0, 10 + 1 y 20 + 2. Ver [[que-se-copia]].'
+  en: 'Each child copies `n` and `i` as they are then: 0 + 0, 10 + 1 and 20 + 2. See [[que-se-copia]].'

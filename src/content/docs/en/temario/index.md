@@ -22,7 +22,7 @@ A full explanation of each topic in the subject.
 ## Processes
 
 6. [What a process is and its states](tema-6/)
-7. Creating processes: fork, exec and wait
+7. [Creating processes: fork, exec and wait](tema-7/)
 8. Sharing the processor: scheduling
 9. Threads
 10. Signals

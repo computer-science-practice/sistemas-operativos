@@ -1,0 +1,6 @@
+nombre: { es: "Acabar un proceso", en: "Ending a process" }
+tipo: definicion
+definicion:
+  es: "Con `exit(n)` o al volver de `main`. El estado de salida es un byte."
+  en: "With `exit(n)` or on returning from `main`. The exit status is one byte."
+relacionados: [estado-de-un-hijo, zombi]

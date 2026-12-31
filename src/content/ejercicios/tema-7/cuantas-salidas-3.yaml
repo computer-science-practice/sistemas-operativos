@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- orden-no-fijado
+enunciado:
+  es: ¿Cuántas salidas distintas puede dar este programa?
+  en: How many different outputs can this program give?
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        printf(\"A\\n\");\n        exit(0);\n    }\n\
+      \    if (fork() == 0) {\n        printf(\"B\\n\");\n        exit(0);\n    }\n    printf(\"C\\n\"\
+      );\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        printf(\"A\\n\");\n        exit(0);\n    }\n\
+      \    if (fork() == 0) {\n        printf(\"B\\n\");\n        exit(0);\n    }\n    printf(\"C\\n\"\
+      );\n    return 0;\n}"
+base: 10
+solucion: '6'
+pistas:
+- es: Tres letras, cada una de un proceso.
+  en: Three letters, each from a different process.
+explicacion:
+  es: 3 · 2 · 1 = 6. Ver [[orden-no-fijado]].
+  en: 3 · 2 · 1 = 6. See [[orden-no-fijado]].

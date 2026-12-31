@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-de-fork
+enunciado:
+  es: ¿Qué devuelve `fork` en el padre, si va bien?
+  en: What does `fork` return in the parent, if it goes well?
+opciones:
+- texto:
+    es: El número de hijos que tiene
+    en: How many children it has
+  porque:
+    es: No los cuenta.
+    en: It does not count them.
+- texto:
+    es: Su propio PID
+    en: Its own PID
+  porque:
+    es: Eso lo da `getpid()`.
+    en: '`getpid()` gives that.'
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Eso es en el hijo.
+    en: That is in the child.
+- texto:
+    es: El PID del hijo
+    en: The child's PID
+  correcta: true
+  porque:
+    es: Así sabe a quién ha creado.
+    en: That way it knows who it has created.
+pistas:
+- es: Es un dato que el padre no podría averiguar de otra forma.
+  en: It is something the parent could not find out otherwise.
+explicacion:
+  es: Ver [[valor-de-fork]].
+  en: See [[valor-de-fork]].

@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- asi-funciona-el-shell
+enunciado:
+  es: Ana escribe `sort lista.txt > orden.txt`. Pon en orden lo que ocurre.
+  en: Ana types `sort lista.txt > orden.txt`. Put in order what happens.
+pasos:
+- es: El shell lee la línea y la parte
+  en: The shell reads the line and splits it
+- es: El shell hace `fork`
+  en: The shell calls `fork`
+- es: El hijo cambia su salida a `orden.txt`
+  en: The child changes its output to `orden.txt`
+- es: El hijo hace `exec` de `sort`
+  en: The child does `exec` of `sort`
+- es: '`sort` acaba'
+  en: '`sort` ends'
+- es: '`wait` vuelve y el shell pide otra orden'
+  en: '`wait` returns and the shell asks for another command'
+pistas:
+- es: La redirección es solo del hijo, y va antes de `exec`.
+  en: The redirection is only the child's, and comes before `exec`.
+explicacion:
+  es: Ver [[asi-funciona-el-shell]].
+  en: See [[asi-funciona-el-shell]].

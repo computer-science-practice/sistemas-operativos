@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estado-de-un-hijo
+enunciado:
+  es: Un hijo toca memoria que no es suya y el sistema lo mata. ¿Qué ve el padre?
+  en: A child touches memory that is not its own and the system kills it. What does the parent see?
+opciones:
+- texto:
+    es: '`WIFSIGNALED` da cierto'
+    en: '`WIFSIGNALED` gives true'
+  correcta: true
+  porque:
+    es: No acabó con `exit`.
+    en: It did not end with `exit`.
+- texto:
+    es: '`WIFEXITED` da cierto'
+    en: '`WIFEXITED` gives true'
+  porque:
+    es: No acabó él.
+    en: It did not end by itself.
+- texto:
+    es: '`wait` devuelve −1'
+    en: '`wait` returns −1'
+  porque:
+    es: Tiene un hijo que ha acabado.
+    en: It has a child that has ended.
+- texto:
+    es: El padre también acaba
+    en: The parent ends too
+  porque:
+    es: Son procesos distintos.
+    en: They are different processes.
+pistas:
+- es: ¿Quién lo ha acabado?
+  en: Who ended it?
+explicacion:
+  es: Ver [[estado-de-un-hijo]].
+  en: See [[estado-de-un-hijo]].

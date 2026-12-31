@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- wait
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas.
+  en: What can this program write? Each letter goes on its own line; here, in a row.
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        printf(\"A\\n\");\n    } else {\n        wait(NULL);\n\
+      \        printf(\"B\\n\");\n    }\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        printf(\"A\\n\");\n    } else {\n        wait(NULL);\n\
+      \        printf(\"B\\n\");\n    }\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: B A C C
+    en: B A C C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A C B C
+    en: A C B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A C C B
+    en: A C C B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: C B C A
+    en: C B C A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: La C la escriben los dos.
+  en: Both write C.
+explicacion:
+  es: El hijo escribe A y C, y acaba; entonces sigue el padre con B y C. Ver [[orden-no-fijado]].
+  en: The child writes A and C, and ends; then the parent goes on with B and C. See [[orden-no-fijado]].

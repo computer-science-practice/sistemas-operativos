@@ -1,0 +1,6 @@
+nombre: { es: "fork", en: "fork" }
+tipo: definicion
+definicion:
+  es: "Crea un proceso hijo, copia del que la llama. Los dos siguen por la instrucción siguiente."
+  en: "It creates a child process, a copy of the one that calls it. Both go on from the next instruction."
+relacionados: [valor-de-fork, que-se-copia]

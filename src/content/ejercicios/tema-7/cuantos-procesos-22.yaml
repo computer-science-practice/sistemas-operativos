@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- contar-procesos
+enunciado:
+  es: ¿Cuántos procesos hay en total, contando el primero? No falla ninguna llamada.
+  en: How many processes are there in total, counting the first? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 2; i++)\n        fork();\n    if (fork() == 0) {\n\
+      \        printf(\"A\\n\");\n        exit(0);\n    }\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 2; i++)\n        fork();\n    if (fork() == 0) {\n\
+      \        printf(\"A\\n\");\n        exit(0);\n    }\n    return 0;\n}"
+base: 10
+solucion: '8'
+pistas:
+- es: Cuenta cuántos llegan al `if`.
+  en: Count how many reach the `if`.
+explicacion:
+  es: 'Llegan 4 y cada uno crea un hijo: 8. Ver [[contar-procesos]].'
+  en: '4 reach it and each creates a child: 8. See [[contar-procesos]].'

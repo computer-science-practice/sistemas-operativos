@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wait
+enunciado:
+  es: ¿Qué hace `wait(NULL)`?
+  en: What does `wait(NULL)` do?
+opciones:
+- texto:
+    es: Espera a que acabe un hijo
+    en: It waits for a child to end
+  correcta: true
+  porque:
+    es: Con cualquiera de ellos vale.
+    en: Any of them will do.
+- texto:
+    es: Espera a que acaben todos
+    en: It waits for all of them to end
+  porque:
+    es: Solo a uno.
+    en: Only one.
+- texto:
+    es: Espera a su padre
+    en: It waits for its parent
+  porque:
+    es: No se puede.
+    en: That cannot be done.
+- texto:
+    es: Acaba con un hijo
+    en: It ends a child
+  porque:
+    es: 'No lo mata: lo espera.'
+    en: 'It does not kill it: it waits for it.'
+pistas:
+- es: Una llamada, un hijo.
+  en: One call, one child.
+explicacion:
+  es: Ver [[wait]].
+  en: See [[wait]].

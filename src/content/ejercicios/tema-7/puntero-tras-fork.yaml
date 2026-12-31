@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- que-se-copia
+- copia-al-escribir
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '52
+
+  3'
+figura:
+  codigo:
+    es: "int main(void) {\n    int *v = malloc(2 * sizeof(int));\n    v[0] = 1;\n    v[1] = 2;\n    if\
+      \ (fork() == 0) {\n        v[0] = 50;\n        printf(\"%d\\n\", v[0] + v[1]);\n        exit(0);\n\
+      \    }\n    wait(NULL);\n    printf(\"%d\\n\", v[0] + v[1]);\n    return 0;\n}"
+    en: "int main(void) {\n    int *v = malloc(2 * sizeof(int));\n    v[0] = 1;\n    v[1] = 2;\n    if\
+      \ (fork() == 0) {\n        v[0] = 50;\n        printf(\"%d\\n\", v[0] + v[1]);\n        exit(0);\n\
+      \    }\n    wait(NULL);\n    printf(\"%d\\n\", v[0] + v[1]);\n    return 0;\n}"
+pistas:
+- es: La memoria de `malloc` también se copia.
+  en: Memory from `malloc` is copied too.
+explicacion:
+  es: 'El puntero vale lo mismo en los dos, pero apunta a memorias distintas: 52 y 3. Ver [[que-se-copia]].'
+  en: 'The pointer has the same value in both, but points to different memories: 52 and 3. See [[que-se-copia]].'

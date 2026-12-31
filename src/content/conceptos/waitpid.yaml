@@ -1,0 +1,6 @@
+nombre: { es: "waitpid", en: "waitpid" }
+tipo: definicion
+definicion:
+  es: "Espera a un hijo concreto. Con `WNOHANG` no se bloquea: devuelve 0 si ninguno ha acabado."
+  en: "It waits for a given child. With `WNOHANG` it does not block: it returns 0 if none has ended."
+relacionados: [wait]

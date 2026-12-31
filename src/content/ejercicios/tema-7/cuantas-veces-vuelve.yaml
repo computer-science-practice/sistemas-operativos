@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- fork
+enunciado:
+  es: ¿Cuántas veces vuelve `fork` cada vez que se llama, si no falla?
+  en: How many times does `fork` return each time it is called, if it does not fail?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Una en cada proceso.
+  en: Once in each process.
+explicacion:
+  es: Ver [[fork]].
+  en: See [[fork]].

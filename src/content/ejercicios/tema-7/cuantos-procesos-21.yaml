@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántos procesos hay en total, contando el primero? No falla ninguna llamada.
+  en: How many processes are there in total, counting the first? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\\n\");\n    fork();\n    printf(\"B\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\\n\");\n    fork();\n    printf(\"B\\n\");\n    return 0;\n}"
+base: 10
+solucion: '2'
+pistas:
+- es: '`printf` no crea procesos.'
+  en: '`printf` creates no processes.'
+explicacion:
+  es: Solo hay un `fork`, y lo ejecuta uno. Ver [[contar-procesos]].
+  en: There is only one `fork`, and one process runs it. See [[contar-procesos]].

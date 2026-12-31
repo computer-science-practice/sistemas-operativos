@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'uno
+
+  dos'
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"uno\\n\");\n    execlp(\"echo\", \"echo\", \"dos\", NULL);\n \
+      \   printf(\"tres\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"uno\\n\");\n    execlp(\"echo\", \"echo\", \"dos\", NULL);\n \
+      \   printf(\"tres\\n\");\n    return 0;\n}"
+pistas:
+- es: '`echo` existe, y `exec` sale bien.'
+  en: '`echo` exists, and `exec` goes well.'
+explicacion:
+  es: El último `printf` ya no existe cuando se ejecuta `echo`. Ver [[exec]].
+  en: The last `printf` no longer exists when `echo` runs. See [[exec]].

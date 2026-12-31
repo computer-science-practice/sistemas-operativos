@@ -1,0 +1,368 @@
+---
+title: 'Topic 7. Creating processes: fork, exec and wait'
+description: 'How a process is created on Linux, how it moves on to run another program and how a parent waits for its children.'
+sidebar:
+  label: '7. Creating processes: fork, exec and wait'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+When Ana types `ls`, her terminal creates a process, makes it run `/bin/ls` and waits for it to end. Those are three system calls: `fork`, `exec` and `wait`. Almost every process on Linux is created with them.
+
+The programs in this topic leave out the `#include` lines. They need `<stdio.h>`, `<stdlib.h>`, `<unistd.h>` and `<sys/wait.h>`.
+
+## Creating a process
+
+<Explica concepto="fork">
+
+
+`fork()` creates a new process, the **child**, which is a **copy** of the one that calls it, the **parent**. Both go on from the instruction after `fork`.
+
+```c
+int main(void) {
+    printf("A\n");
+    fork();
+    printf("B\n");
+    return 0;
+}
+```
+
+```text
+A
+B
+B
+```
+
+One of them writes the A; both write the B. There is no "start here" command: the child goes on from where the parent was.
+
+
+</Explica>
+
+<Explica concepto="valor-de-fork">
+
+
+`fork` is called once and returns **twice**: once in each process, with a different value.
+
+| Where | What it returns |
+|---|---|
+| In the child | 0 |
+| In the parent | The child's PID |
+| If it fails | −1, and there is no child |
+
+That way each one knows who it is:
+
+```c
+pid_t pid = fork();
+if (pid == -1) {
+    perror("fork");
+    exit(1);
+}
+if (pid == 0) {
+    printf("Soy el hijo\n");
+} else {
+    printf("Mi hijo es %d\n", pid);
+}
+```
+
+It fails if there is no memory left or if the user already has too many processes.
+
+
+</Explica>
+
+<Explica concepto="que-se-copia">
+
+
+The child starts with the same variables and the same values, but **they are different ones**. What one changes, the other does not see:
+
+```c
+int main(void) {
+    int n = 5;
+    if (fork() == 0) {
+        n = n + 1;
+        printf("hijo: %d\n", n);
+        exit(0);
+    }
+    wait(NULL);
+    printf("padre: %d\n", n);
+    return 0;
+}
+```
+
+```text
+hijo: 6
+padre: 5
+```
+
+- **A copy is inherited** of the memory, the open files, the current folder, the owner and the environment variables.
+- **Different** are the PID, the PPID and the time spent.
+
+
+</Explica>
+
+<Explica concepto="copia-al-escribir">
+
+
+Copying all the memory on each `fork` would be slow, and often useless. Linux **shares** it at first, for reading only. When one of the two writes to a page (a 4 KiB chunk), the kernel copies **that** page and carries on.
+
+It is called **copy-on-write**. The program does not notice: to it they are different memories from the start.
+
+
+</Explica>
+
+<Explica concepto="orden-no-fijado">
+
+
+After `fork` you do not know who goes on first. It depends on the kernel, and may change from one time to the next:
+
+```c
+if (fork() == 0) {
+    printf("B\n");
+    exit(0);
+}
+printf("C\n");
+```
+
+It may write B and C, or C and B. A program must not count on either. If an order is needed, it is set with `wait`.
+
+
+</Explica>
+
+<Explica concepto="contar-procesos">
+
+
+Each `fork` is run by **every process that reaches it**, and each creates another. With several in a row, processes double: with $n$ there are $2^n$.
+
+```c
+fork();
+fork();
+```
+
+<Diagrama nombre="tema-7/forks" />
+
+That is 4 processes: P0 and 3 new ones.
+
+If the child ends with `exit` inside its `if`, it does not reach the following ones. A loop with $n$ passes in which each child ends like this creates $n$ children, not $2^n - 1$:
+
+```c
+for (int i = 0; i < 3; i++) {
+    if (fork() == 0) {
+        printf("hijo %d\n", i);
+        exit(0);
+    }
+}
+```
+
+
+</Explica>
+
+## Ending and waiting
+
+<Explica concepto="acabar-un-proceso">
+
+
+A process ends on returning from `main` or on calling `exit(n)`. The number is its **exit status**: 0, well; another, badly. Only **one byte** is kept, from 0 to 255.
+
+The kernel closes its files and frees its memory, but keeps the exit status until the parent asks for it.
+
+
+</Explica>
+
+<Explica concepto="wait">
+
+
+`wait(&status)` makes the parent **block until one of its children ends**. It returns the PID of the one that ended, or −1 if it has no children.
+
+- With a child that has already ended, it returns at once.
+- It waits for **one**. To wait for three, three `wait`.
+- If the status does not matter, `wait(NULL)`.
+
+
+</Explica>
+
+<Explica concepto="estado-de-un-hijo">
+
+
+The number `wait` leaves is not directly that of `exit`. It is looked at with some macros:
+
+```c
+int main(void) {
+    int estado;
+    if (fork() == 0)
+        exit(3);
+    wait(&estado);
+    if (WIFEXITED(estado))
+        printf("%d\n", WEXITSTATUS(estado));
+    return 0;
+}
+```
+
+```text
+3
+```
+
+- `WIFEXITED(status)`: true if it ended by itself, with `exit` or on returning from `main`.
+- `WEXITSTATUS(status)`: the number given to `exit`.
+- `WIFSIGNALED(status)`: true if a signal killed it, for example for touching memory that is not its own.
+
+
+</Explica>
+
+<Explica concepto="waitpid">
+
+
+`waitpid(pid, &status, options)` chooses which one to wait for:
+
+- With a child's PID, it waits for **that one**. With −1, for any, like `wait`.
+- With the `WNOHANG` option it does not wait: if none has ended, it returns 0 and the program goes on.
+
+
+</Explica>
+
+<Explica concepto="zombi">
+
+
+A **zombie** is a process that has ended and whose parent has not called `wait`. It uses no memory or processor; only its control block remains, with the exit status.
+
+One does no harm. But a server that creates thousands of children and never waits for them runs out of process numbers.
+
+You cannot kill a zombie: it is already dead. It disappears when its parent waits for it or when its parent ends.
+
+
+</Explica>
+
+<Explica concepto="huerfano">
+
+
+An **orphan** is a process whose parent has ended first. It goes on as normal, and process 1 adopts it, and waits for all those it adopts. That is why an orphan does not stay a zombie.
+
+On some systems another process prepared for it does the adopting.
+
+
+</Explica>
+
+## Running another program
+
+<Explica concepto="exec">
+
+
+`exec` **changes the program** that the process runs. It creates none: the PID is the same. The memory is replaced by that of the new program, which starts at its `main`.
+
+```c
+int main(void) {
+    printf("antes\n");
+    execlp("echo", "echo", "hola", NULL);
+    perror("execlp");
+    return 1;
+}
+```
+
+```text
+antes
+hola
+```
+
+**If it goes well, it does not return**: what came after no longer exists. That is why the lines after it only run if it fails, and the error handling goes there.
+
+The PID, the parent, the current folder and the open files are kept.
+
+
+</Explica>
+
+<Explica concepto="familia-exec">
+
+
+`exec` is not one function but a family. The letters say how things are given to it:
+
+| Letter | It means |
+|---|---|
+| `l` | The arguments, one by one, and `NULL` at the end |
+| `v` | The arguments, in an array ending in `NULL` |
+| `p` | It looks for the program in the `PATH` folders |
+| `e` | The environment variables are given to it too |
+
+```c
+execlp("ls", "ls", "-l", "musica", NULL);
+
+char *args[] = {"ls", "-l", "musica", NULL};
+execvp("ls", args);
+```
+
+Both do the same. The first argument is **the program's name**, which will be `argv[0]`: that is why `ls` appears twice.
+
+
+</Explica>
+
+<Explica concepto="fork-y-exec">
+
+
+They almost always go together: `fork` makes a new process and `exec` gives it another program. The parent is still who it was.
+
+```c
+int main(void) {
+    if (fork() == 0) {
+        execlp("echo", "echo", "soy echo", NULL);
+        perror("execlp");
+        exit(127);
+    }
+    wait(NULL);
+    printf("ha acabado\n");
+    return 0;
+}
+```
+
+```text
+soy echo
+ha acabado
+```
+
+The `exit(127)` matters. Without it, if `exec` fails, the child goes on running the parent's code.
+
+
+</Explica>
+
+<Explica concepto="asi-funciona-el-shell">
+
+
+A shell's loop is this:
+
+1. It reads a line and splits it into words.
+2. `fork`.
+3. The child does `exec` of the program.
+4. The parent does `wait`. With `&` at the end of the command, it does not wait.
+
+Between `fork` and `exec`, the child still runs the shell's code. That is where redirections are set up: where the output goes is changed **only for the child**. That is why they are two calls and not one.
+
+`cd` cannot be done like this. It would change the folder of the child, which ends straight away. The shell itself does it, and that is why it is a builtin.
+
+
+</Explica>
+
+<Explica concepto="bufer-y-fork">
+
+
+`printf` keeps the text in a buffer, which is in the process's memory. If something is left in it when `fork` is called, **it is copied**, and comes out twice:
+
+```c
+int main(void) {
+    printf("A ");
+    fork();
+    printf("B\n");
+    return 0;
+}
+```
+
+```text
+A B
+A B
+```
+
+On the screen, each `\n` empties the buffer. In a file it does not, so the same program may write more when it is redirected. It is avoided with `fflush(stdout)` before `fork`.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 7](../../ejercicios/tema-7/). In those that ask what can be written, draw the process tree and note what each one writes and who waits for whom.

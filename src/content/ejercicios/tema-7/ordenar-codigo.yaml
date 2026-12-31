@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- fork-y-exec
+enunciado:
+  es: Pon en orden las líneas de un programa que ejecuta `date`, espera y escribe `hecho`.
+  en: Put in order the lines of a program that runs `date`, waits and writes `hecho`.
+pasos:
+- es: '`if (fork() == 0) {`'
+  en: '`if (fork() == 0) {`'
+- es: '`execlp("date", "date", NULL);`'
+  en: '`execlp("date", "date", NULL);`'
+- es: '`exit(127);`'
+  en: '`exit(127);`'
+- es: '`}`'
+  en: '`}`'
+- es: '`wait(NULL);`'
+  en: '`wait(NULL);`'
+- es: '`printf("hecho\n");`'
+  en: '`printf("hecho\n");`'
+pistas:
+- es: '`exit` va por si `exec` falla.'
+  en: '`exit` is there in case `exec` fails.'
+explicacion:
+  es: Ver [[fork-y-exec]].
+  en: See [[fork-y-exec]].

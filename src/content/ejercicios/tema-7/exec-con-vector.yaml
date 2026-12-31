@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- familia-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: mar
+figura:
+  codigo:
+    es: "int main(void) {\n    char *a[] = {\"echo\", \"mar\", \"y\", \"sal\", NULL};\n    a[2] = NULL;\n\
+      \    execvp(\"echo\", a);\n    return 1;\n}"
+    en: "int main(void) {\n    char *a[] = {\"echo\", \"mar\", \"y\", \"sal\", NULL};\n    a[2] = NULL;\n\
+      \    execvp(\"echo\", a);\n    return 1;\n}"
+pistas:
+- es: La lista acaba en el primer `NULL`.
+  en: The list ends at the first `NULL`.
+explicacion:
+  es: Solo quedan `echo` y `mar`. Ver [[familia-exec]].
+  en: Only `echo` and `mar` remain. See [[familia-exec]].

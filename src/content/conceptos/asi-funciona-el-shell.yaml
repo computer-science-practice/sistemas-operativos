@@ -1,0 +1,6 @@
+nombre: { es: "Cómo ejecuta un shell", en: "How a shell runs things" }
+tipo: metodo
+definicion:
+  es: "Lee, `fork`, `exec` en el hijo y `wait` en el padre. Las redirecciones se preparan entre `fork` y `exec`."
+  en: "It reads, `fork`, `exec` in the child and `wait` in the parent. Redirections are set up between `fork` and `exec`."
+relacionados: [fork-y-exec, segundo-plano]

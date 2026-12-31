@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- wait
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 2; i++) {\n        if (fork() == 0) {\n           \
+      \ printf(\"A\\n\");\n            exit(0);\n        }\n        printf(\"B\\n\");\n    }\n    wait(NULL);\n\
+      \    wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 2; i++) {\n        if (fork() == 0) {\n           \
+      \ printf(\"A\\n\");\n            exit(0);\n        }\n        printf(\"B\\n\");\n    }\n    wait(NULL);\n\
+      \    wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: A C B A B
+    en: A C B A B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A B A B C
+    en: A B A B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A B B A C
+    en: A B B A C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: C B A A B
+    en: C B A A B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: La primera A y la primera B no tienen orden.
+  en: The first A and the first B have no order.
+explicacion:
+  es: La C es la última, y la segunda A no puede salir antes que la primera B. Ver [[orden-no-fijado]].
+  en: C is last, and the second A cannot come out before the first B. See [[orden-no-fijado]].

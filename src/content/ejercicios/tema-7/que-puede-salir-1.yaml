@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\\n\");\n    if (fork() == 0) {\n        printf(\"B\\n\");\n\
+      \        exit(0);\n    }\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\\n\");\n    if (fork() == 0) {\n        printf(\"B\\n\");\n\
+      \        exit(0);\n    }\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: B C A
+    en: B C A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B A C
+    en: B A C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A C B
+    en: A C B
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A B C
+    en: A B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+pistas:
+- es: La A va antes de `fork`.
+  en: A comes before `fork`.
+explicacion:
+  es: La A es la primera; B y C, en cualquier orden. Ver [[orden-no-fijado]].
+  en: A is the first; B and C, in any order. See [[orden-no-fijado]].

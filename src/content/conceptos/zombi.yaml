@@ -1,0 +1,6 @@
+nombre: { es: "Proceso zombi", en: "Zombie process" }
+tipo: definicion
+definicion:
+  es: "Ha acabado y su padre no lo ha esperado. Solo queda su bloque de control."
+  en: "It has ended and its parent has not waited for it. Only its control block remains."
+relacionados: [wait, huerfano, estados-de-linux]

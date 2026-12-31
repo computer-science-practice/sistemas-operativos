@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-se-copia
+enunciado:
+  es: Después de `fork`, ¿qué es igual en padre e hijo? Marca todas.
+  en: After `fork`, what is the same in parent and child? Mark all.
+opciones:
+- texto:
+    es: El PID
+    en: The PID
+  porque:
+    es: Cada uno tiene el suyo.
+    en: Each has its own.
+- texto:
+    es: El valor de las variables, de momento
+    en: The value of the variables, for now
+  correcta: true
+  porque:
+    es: Son copias con el mismo valor.
+    en: They are copies with the same value.
+- texto:
+    es: La carpeta actual
+    en: The current folder
+  correcta: true
+  porque:
+    es: Se hereda.
+    en: It is inherited.
+- texto:
+    es: El PPID
+    en: The PPID
+  porque:
+    es: El del hijo es el PID del padre.
+    en: The child's is the parent's PID.
+pistas:
+- es: ¿Qué es propio de cada proceso?
+  en: What belongs to each process alone?
+explicacion:
+  es: Ver [[que-se-copia]].
+  en: See [[que-se-copia]].

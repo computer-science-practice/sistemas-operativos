@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- huerfano
+- zombi
+enunciado:
+  es: El padre acaba y su hijo sigue calculando. ¿Qué es el hijo?
+  en: The parent ends and its child goes on computing. What is the child?
+opciones:
+- texto:
+    es: Un zombi
+    en: A zombie
+  porque:
+    es: Un zombi ya ha acabado.
+    en: A zombie has already ended.
+- texto:
+    es: Un huérfano
+    en: An orphan
+  correcta: true
+  porque:
+    es: Lo adopta el proceso 1.
+    en: Process 1 adopts it.
+- texto:
+    es: 'Nada: acaba con su padre'
+    en: 'Nothing: it ends with its parent'
+  porque:
+    es: No acaba por eso.
+    en: It does not end because of that.
+- texto:
+    es: Un proceso parado
+    en: A stopped process
+  porque:
+    es: Sigue en marcha.
+    en: It is still running.
+pistas:
+- es: ¿Quién ha acabado?
+  en: Who has ended?
+explicacion:
+  es: Ver [[huerfano]].
+  en: See [[huerfano]].

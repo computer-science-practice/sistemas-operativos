@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- familia-exec
+enunciado:
+  es: ¿Con qué se acaba la lista de argumentos en `execlp` y en `execvp`?
+  en: What does the list of arguments end with in `execlp` and `execvp`?
+respuestas:
+  es:
+  - 'NULL'
+  en:
+  - 'NULL'
+pistas:
+- es: Un puntero que no apunta a nada.
+  en: A pointer that points to nothing.
+explicacion:
+  es: Ver [[familia-exec]].
+  en: See [[familia-exec]].

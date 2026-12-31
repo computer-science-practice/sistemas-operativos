@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- exec
+enunciado:
+  es: ¿Qué llamada, si sale bien, no vuelve nunca?
+  en: Which call, if it goes well, never returns?
+opciones:
+- texto:
+    es: '`getpid`'
+    en: '`getpid`'
+  porque:
+    es: Vuelve enseguida.
+    en: It returns at once.
+- texto:
+    es: '`execvp`'
+    en: '`execvp`'
+  correcta: true
+  porque:
+    es: El programa que la llamó ya no está.
+    en: The program that called it is no longer there.
+- texto:
+    es: '`wait`'
+    en: '`wait`'
+  porque:
+    es: Vuelve cuando acaba un hijo.
+    en: It returns when a child ends.
+- texto:
+    es: '`fork`'
+    en: '`fork`'
+  porque:
+    es: Vuelve dos veces.
+    en: It returns twice.
+pistas:
+- es: Cambia el programa entero.
+  en: It changes the whole program.
+explicacion:
+  es: Ver [[exec]].
+  en: See [[exec]].

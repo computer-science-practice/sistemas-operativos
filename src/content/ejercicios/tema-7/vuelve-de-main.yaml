@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- acabar-un-proceso
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '5'
+figura:
+  codigo:
+    es: "int main(void) {\n    int e;\n    if (fork() == 0)\n        return 5;\n    wait(&e);\n    printf(\"\
+      %d\\n\", WEXITSTATUS(e));\n    return 0;\n}"
+    en: "int main(void) {\n    int e;\n    if (fork() == 0)\n        return 5;\n    wait(&e);\n    printf(\"\
+      %d\\n\", WEXITSTATUS(e));\n    return 0;\n}"
+pistas:
+- es: Volver de `main` es otra forma de acabar.
+  en: Returning from `main` is another way to end.
+explicacion:
+  es: '`return 5` en `main` es lo mismo que `exit(5)`. Ver [[acabar-un-proceso]].'
+  en: '`return 5` in `main` is the same as `exit(5)`. See [[acabar-un-proceso]].'

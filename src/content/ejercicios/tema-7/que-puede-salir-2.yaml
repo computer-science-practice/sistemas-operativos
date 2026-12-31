@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wait
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas.
+  en: What can this program write? Each letter goes on its own line; here, in a row.
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        printf(\"B\\n\");\n        exit(0);\n    }\n\
+      \    wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        printf(\"B\\n\");\n        exit(0);\n    }\n\
+      \    wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: C B
+    en: C B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B C C
+    en: B C C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B C
+    en: B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: B
+    en: B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: El padre espera antes de escribir.
+  en: The parent waits before writing.
+explicacion:
+  es: '`wait` obliga a que el hijo acabe antes de la C. Ver [[orden-no-fijado]].'
+  en: '`wait` makes the child end before C. See [[orden-no-fijado]].'

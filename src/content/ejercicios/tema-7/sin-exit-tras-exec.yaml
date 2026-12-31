@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- fork-y-exec
+- exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'fin
+
+  fin'
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0)\n        execlp(\"noexiste\", \"noexiste\", NULL);\n \
+      \   else\n        wait(NULL);\n    printf(\"fin\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0)\n        execlp(\"noexiste\", \"noexiste\", NULL);\n \
+      \   else\n        wait(NULL);\n    printf(\"fin\\n\");\n    return 0;\n}"
+pistas:
+- es: ¿Qué hace el hijo si `exec` falla?
+  en: What does the child do if `exec` fails?
+explicacion:
+  es: '`exec` falla y el hijo sigue con el código del padre: también escribe `fin`. Ver [[fork-y-exec]].'
+  en: '`exec` fails and the child goes on with the parent''s code: it writes `fin` too. See [[fork-y-exec]].'

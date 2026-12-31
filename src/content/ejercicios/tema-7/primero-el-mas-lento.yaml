@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- waitpid
+enunciado:
+  es: Hay tres hijos y el programa necesita el resultado del segundo antes de seguir. ¿Qué usa?
+  en: There are three children and the program needs the second one's result before going on. What does
+    it use?
+opciones:
+- texto:
+    es: '`exec`'
+    en: '`exec`'
+  porque:
+    es: No espera a nadie.
+    en: It waits for nobody.
+- texto:
+    es: '`wait` dos veces'
+    en: '`wait` twice'
+  porque:
+    es: Pueden acabar antes el primero y el tercero.
+    en: The first and third may end sooner.
+- texto:
+    es: '`waitpid` con su PID'
+    en: '`waitpid` with its PID'
+  correcta: true
+  porque:
+    es: Espera justo a ese.
+    en: It waits for exactly that one.
+- texto:
+    es: '`wait` una vez'
+    en: '`wait` once'
+  porque:
+    es: Puede ser otro.
+    en: It may be another.
+pistas:
+- es: ¿En qué orden acaban?
+  en: In what order do they end?
+explicacion:
+  es: Ver [[waitpid]].
+  en: See [[waitpid]].

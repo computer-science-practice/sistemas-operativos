@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bufer-y-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  A
+
+  A
+
+  A'
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\");\n    fork();\n    fork();\n    wait(NULL);\n    wait(NULL);\n\
+      \    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\");\n    fork();\n    fork();\n    wait(NULL);\n    wait(NULL);\n\
+      \    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: La A sigue en el búfer cuando se hace `fork`.
+  en: A is still in the buffer when `fork` is called.
+explicacion:
+  es: Hay 4 procesos, y cada uno tiene una copia del búfer con la A. Ver [[bufer-y-fork]].
+  en: There are 4 processes, and each has a copy of the buffer with the A. See [[bufer-y-fork]].

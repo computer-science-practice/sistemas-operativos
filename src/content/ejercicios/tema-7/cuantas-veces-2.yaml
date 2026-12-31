@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántas veces se escribe B en total? No falla ninguna llamada.
+  en: How many times is B written in total? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\\n\");\n    fork();\n    printf(\"B\\n\");\n    fork();\n  \
+      \  return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\\n\");\n    fork();\n    printf(\"B\\n\");\n    fork();\n  \
+      \  return 0;\n}"
+base: 10
+solucion: '2'
+pistas:
+- es: Cuando se escribe la B solo se ha hecho un `fork`.
+  en: When B is written only one `fork` has been done.
+explicacion:
+  es: Hay 2 procesos en ese momento. Ver [[contar-procesos]].
+  en: There are 2 processes at that moment. See [[contar-procesos]].

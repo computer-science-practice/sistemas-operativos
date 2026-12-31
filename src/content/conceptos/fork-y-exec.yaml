@@ -1,0 +1,6 @@
+nombre: { es: "fork y exec juntos", en: "fork and exec together" }
+tipo: metodo
+definicion:
+  es: "El hijo hace `exec` y, detrás, `exit(127)` por si falla. El padre espera."
+  en: "The child does `exec` and, after it, `exit(127)` in case it fails. The parent waits."
+relacionados: [fork, exec, wait]

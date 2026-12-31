@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- valor-de-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  1'
+figura:
+  codigo:
+    es: "int main(void) {\n    pid_t p = fork();\n    if (p == 0) {\n        printf(\"%d\\n\", p);\n \
+      \       exit(0);\n    }\n    wait(NULL);\n    printf(\"%d\\n\", p > 0);\n    return 0;\n}"
+    en: "int main(void) {\n    pid_t p = fork();\n    if (p == 0) {\n        printf(\"%d\\n\", p);\n \
+      \       exit(0);\n    }\n    wait(NULL);\n    printf(\"%d\\n\", p > 0);\n    return 0;\n}"
+pistas:
+- es: '`p` vale distinto en cada proceso.'
+  en: '`p` has a different value in each process.'
+explicacion:
+  es: 'En el hijo es 0; en el padre, un PID, que es mayor que 0: escribe 1. Ver [[valor-de-fork]].'
+  en: 'In the child it is 0; in the parent, a PID, which is greater than 0: it writes 1. See [[valor-de-fork]].'

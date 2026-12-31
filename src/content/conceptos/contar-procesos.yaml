@@ -1,0 +1,6 @@
+nombre: { es: "Contar procesos", en: "Counting processes" }
+tipo: metodo
+definicion:
+  es: "Cada `fork` lo ejecutan todos los que llegan a él. Con $n$ seguidos, $2^n$ procesos. Si el hijo acaba con `exit`, no llega a los siguientes."
+  en: "Each `fork` is run by all those that reach it. With $n$ in a row, $2^n$ processes. If the child ends with `exit`, it does not reach the next ones."
+relacionados: [fork, acabar-un-proceso]

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- zombi
+- waitpid
+enunciado:
+  es: Un servidor crea un hijo por visita y no puede quedarse esperándolos. ¿Cómo evita llenarse de zombis?
+  en: A server creates a child per visit and cannot stay waiting for them. How does it avoid filling up
+    with zombies?
+opciones:
+- texto:
+    es: Con `waitpid` y `WNOHANG`
+    en: With `waitpid` and `WNOHANG`
+  correcta: true
+  porque:
+    es: Recoge los que hayan acabado, sin bloquearse.
+    en: It picks up those that have ended, without blocking.
+- texto:
+    es: Haciendo `exec` en el padre
+    en: Calling `exec` in the parent
+  porque:
+    es: Dejaría de ser el servidor.
+    en: It would stop being the server.
+- texto:
+    es: 'Sin hacer nada: se van solos'
+    en: 'Doing nothing: they go by themselves'
+  porque:
+    es: Se quedan mientras viva el padre.
+    en: They stay as long as the parent lives.
+- texto:
+    es: Con `wait` tras cada `fork`
+    en: With `wait` after each `fork`
+  porque:
+    es: Atendería las visitas de una en una.
+    en: It would serve visits one at a time.
+pistas:
+- es: Hay que recogerlos sin parar.
+  en: They have to be picked up without stopping.
+explicacion:
+  es: Ver [[waitpid]].
+  en: See [[waitpid]].

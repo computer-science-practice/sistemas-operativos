@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- asi-funciona-el-shell
+enunciado:
+  es: ¿Por qué `cd` no puede ser un programa aparte?
+  en: Why can `cd` not be a separate program?
+opciones:
+- texto:
+    es: Hace falta ser root
+    en: You need to be root
+  porque:
+    es: Cualquiera puede cambiar de carpeta.
+    en: Anyone can change folder.
+- texto:
+    es: Cambiaría la carpeta del hijo
+    en: It would change the child's folder
+  correcta: true
+  porque:
+    es: El hijo acaba y todo sigue igual.
+    en: The child ends and everything stays the same.
+- texto:
+    es: '`exec` no admite carpetas'
+    en: '`exec` does not accept folders'
+  porque:
+    es: Se le darían como argumento.
+    en: They would be given as an argument.
+- texto:
+    es: Sería demasiado lento
+    en: It would be too slow
+  porque:
+    es: No es por la velocidad.
+    en: It is not about speed.
+pistas:
+- es: ¿Qué puede cambiar un hijo de su padre?
+  en: What can a child change in its parent?
+explicacion:
+  es: Ver [[asi-funciona-el-shell]].
+  en: See [[asi-funciona-el-shell]].

@@ -1,0 +1,6 @@
+nombre: { es: "Copia al escribir", en: "Copy-on-write" }
+tipo: definicion
+definicion:
+  es: "Tras `fork`, la memoria se comparte y solo se copia la página en la que uno escribe."
+  en: "After `fork`, memory is shared and only the page one of them writes to is copied."
+relacionados: [que-se-copia]

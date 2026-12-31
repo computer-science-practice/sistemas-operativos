@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- contar-procesos
+- pid
+enunciado:
+  es: ¿Cuántas generaciones hay en el árbol de procesos, contando la del primero? No falla ninguna llamada.
+  en: How many generations are there in the process tree, counting that of the first? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    fork();\n    fork();\n    return 0;\n}"
+    en: "int main(void) {\n    fork();\n    fork();\n    fork();\n    return 0;\n}"
+base: 10
+solucion: '4'
+pistas:
+- es: 'Dibuja el árbol: cada `fork` cuelga un hijo de quien lo ejecuta.'
+  en: 'Draw the tree: each `fork` hangs a child from whoever runs it.'
+explicacion:
+  es: Hay 8 procesos en total. Ver [[contar-procesos]].
+  en: There are 8 processes in all. See [[contar-procesos]].

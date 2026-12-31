@@ -1,0 +1,6 @@
+nombre: { es: "Qué hereda el hijo", en: "What the child inherits" }
+tipo: definicion
+definicion:
+  es: "Una copia de la memoria, los archivos abiertos, la carpeta actual, el dueño y el entorno. El PID es otro."
+  en: "A copy of the memory, the open files, the current folder, the owner and the environment. The PID is different."
+relacionados: [fork, copia-al-escribir]

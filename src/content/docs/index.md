@@ -46,7 +46,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Procesos
 
 6. [Qué es un proceso y sus estados](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
-7. Crear procesos: fork, exec y wait
+7. [Crear procesos: fork, exec y wait](temario/tema-7/) · [resumen](resumen/tema-7/) · [ejercicios](ejercicios/tema-7/) · [examen](ejercicios/tema-7/examen/)
 8. Repartir el procesador: la planificación
 9. Hilos
 10. Señales

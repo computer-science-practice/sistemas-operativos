@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- huerfano
+enunciado:
+  es: ¿Qué PID tiene el proceso que suele adoptar a los huérfanos?
+  en: What is the PID of the process that usually adopts orphans?
+respuestas:
+  es:
+  - 1 | uno
+  en:
+  - 1 | one
+pistas:
+- es: Es la raíz del árbol.
+  en: It is the root of the tree.
+explicacion:
+  es: Ver [[huerfano]].
+  en: See [[huerfano]].

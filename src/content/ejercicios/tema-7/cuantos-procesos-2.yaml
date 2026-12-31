@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- contar-procesos
+enunciado:
+  es: ¿Cuántos procesos hay en total, contando el primero? No falla ninguna llamada.
+  en: How many processes are there in total, counting the first? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    fork();\n    return 0;\n}"
+    en: "int main(void) {\n    fork();\n    fork();\n    return 0;\n}"
+base: 10
+solucion: '4'
+pistas:
+- es: El segundo lo ejecutan dos procesos.
+  en: Two processes run the second.
+explicacion:
+  es: 2 · 2 = 4. Ver [[contar-procesos]].
+  en: 2 · 2 = 4. See [[contar-procesos]].

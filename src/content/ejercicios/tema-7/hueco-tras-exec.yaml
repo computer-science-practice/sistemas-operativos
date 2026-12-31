@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- fork-y-exec
+enunciado:
+  es: ¿Qué va en el hueco para que el hijo no siga con el código del padre si `exec` falla?
+  en: What goes in the gap so that the child does not go on with the parent's code if `exec` fails?
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        execlp(\"emitir\", \"emitir\", NULL);\n   \
+      \     ____\n    }\n    wait(NULL);\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        execlp(\"emitir\", \"emitir\", NULL);\n   \
+      \     ____\n    }\n    wait(NULL);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`execlp("exit", "exit", NULL);`'
+    en: '`execlp("exit", "exit", NULL);`'
+  porque:
+    es: '`exit` no es un programa.'
+    en: '`exit` is not a program.'
+- texto:
+    es: '`exit(127);`'
+    en: '`exit(127);`'
+  correcta: true
+  porque:
+    es: Acaba el hijo, con un estado de error.
+    en: It ends the child, with an error status.
+- texto:
+    es: '`fork();`'
+    en: '`fork();`'
+  porque:
+    es: Habría aún más procesos.
+    en: There would be even more processes.
+- texto:
+    es: '`wait(NULL);`'
+    en: '`wait(NULL);`'
+  porque:
+    es: El hijo no tiene hijos, y seguiría.
+    en: The child has no children, and would go on.
+pistas:
+- es: Tiene que acabar ahí.
+  en: It has to end there.
+explicacion:
+  es: Ver [[fork-y-exec]].
+  en: See [[fork-y-exec]].

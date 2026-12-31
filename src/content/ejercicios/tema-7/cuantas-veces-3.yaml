@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántas veces se escribe A en total? No falla ninguna llamada.
+  en: How many times is A written in total? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    fork();\n    printf(\"A\\n\");\n    fork();\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    fork();\n    fork();\n    printf(\"A\\n\");\n    fork();\n    return 0;\n\
+      }"
+base: 10
+solucion: '4'
+pistas:
+- es: El último `fork` va detrás.
+  en: The last `fork` comes later.
+explicacion:
+  es: Llegan 4 procesos. Ver [[contar-procesos]].
+  en: 4 processes reach it. See [[contar-procesos]].

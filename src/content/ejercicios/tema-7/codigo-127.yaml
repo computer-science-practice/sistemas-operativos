@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- fork-y-exec
+- estado-de-un-hijo
+enunciado:
+  es: ¿Qué escribe este programa? No cuentes los mensajes de error.
+  en: What does this program write? Do not count error messages.
+salida: '0
+
+  1'
+figura:
+  codigo:
+    es: "int main(void) {\n    int e;\n    if (fork() == 0) {\n        execlp(\"ls\", \"ls\", \"noexiste.txt\"\
+      , NULL);\n        exit(127);\n    }\n    wait(&e);\n    printf(\"%d\\n\", WEXITSTATUS(e) == 127);\n\
+      \    printf(\"%d\\n\", WEXITSTATUS(e) != 0);\n    return 0;\n}"
+    en: "int main(void) {\n    int e;\n    if (fork() == 0) {\n        execlp(\"ls\", \"ls\", \"noexiste.txt\"\
+      , NULL);\n        exit(127);\n    }\n    wait(&e);\n    printf(\"%d\\n\", WEXITSTATUS(e) == 127);\n\
+      \    printf(\"%d\\n\", WEXITSTATUS(e) != 0);\n    return 0;\n}"
+pistas:
+- es: '`ls` existe; lo que no existe es el archivo.'
+  en: '`ls` exists; what does not exist is the file.'
+explicacion:
+  es: '`exec` sale bien, y el estado es el de `ls`, que falla: distinto de 0 y de 127. Ver [[fork-y-exec]].'
+  en: '`exec` goes well, and the status is that of `ls`, which fails: neither 0 nor 127. See [[fork-y-exec]].'

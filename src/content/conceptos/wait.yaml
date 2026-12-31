@@ -1,0 +1,6 @@
+nombre: { es: "wait", en: "wait" }
+tipo: definicion
+definicion:
+  es: "Bloquea al padre hasta que acaba uno de sus hijos y devuelve su PID; −1 si no tiene."
+  en: "It blocks the parent until one of its children ends and returns its PID; −1 if it has none."
+relacionados: [waitpid, estado-de-un-hijo]

@@ -1,0 +1,6 @@
+nombre: { es: "exec", en: "exec" }
+tipo: definicion
+definicion:
+  es: "Cambia el programa que ejecuta el proceso, con el mismo PID. Si sale bien, no vuelve."
+  en: "It changes the program the process runs, with the same PID. If it goes well, it does not return."
+relacionados: [familia-exec, fork-y-exec]

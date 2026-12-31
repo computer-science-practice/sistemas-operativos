@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asi-funciona-el-shell
+- zombi
+enunciado:
+  es: Un shell propio ejecuta las órdenes con `&` sin llamar nunca a `wait`. ¿Qué queda mal?
+  en: A home-made shell runs commands with `&` and never calls `wait`. What goes wrong?
+opciones:
+- texto:
+    es: El shell se bloquea
+    en: The shell blocks
+  porque:
+    es: Justo no espera.
+    en: It precisely does not wait.
+- texto:
+    es: Las órdenes acaban al empezar otra
+    en: Commands end when another starts
+  porque:
+    es: Son procesos aparte.
+    en: They are separate processes.
+- texto:
+    es: Se acumulan zombis
+    en: Zombies pile up
+  correcta: true
+  porque:
+    es: Nadie recoge esas órdenes al acabar.
+    en: Nobody picks up those commands when they end.
+- texto:
+    es: Las órdenes no se ejecutan
+    en: The commands do not run
+  porque:
+    es: Las ejecuta el hijo igualmente.
+    en: The child runs them anyway.
+pistas:
+- es: ¿Quién lee su estado de salida?
+  en: Who reads their exit status?
+explicacion:
+  es: Ver [[asi-funciona-el-shell]].
+  en: See [[asi-funciona-el-shell]].

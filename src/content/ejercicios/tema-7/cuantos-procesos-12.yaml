@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- contar-procesos
+- fork
+enunciado:
+  es: ¿Cuántos procesos hay en total, contando el primero? No falla ninguna llamada.
+  en: How many processes are there in total, counting the first? No call fails.
+figura:
+  codigo:
+    es: "int main(void) {\n    fork();\n    if (fork() == 0) {\n        exit(0);\n    } else {\n     \
+      \   fork();\n    }\n    fork();\n    return 0;\n}"
+    en: "int main(void) {\n    fork();\n    if (fork() == 0) {\n        exit(0);\n    } else {\n     \
+      \   fork();\n    }\n    fork();\n    return 0;\n}"
+base: 10
+solucion: '10'
+pistas:
+- es: '`exit` corta el camino del hijo.'
+  en: '`exit` cuts the child''s path short.'
+explicacion:
+  es: 'Llegan 2 al segundo. Cada uno crea un hijo que acaba y, después, otro que sigue: van 6 procesos
+    y 4 llegan al último, que crea 4 más: 10. Ver [[contar-procesos]].'
+  en: '2 reach the second. Each creates a child that ends and then another that goes on: that is 6 processes,
+    and 4 reach the last one, which creates 4 more: 10. See [[contar-procesos]].'

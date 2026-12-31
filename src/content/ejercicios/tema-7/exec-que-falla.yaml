@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'uno
+
+  tres'
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"uno\\n\");\n    execlp(\"noexiste\", \"noexiste\", NULL);\n  \
+      \  printf(\"tres\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"uno\\n\");\n    execlp(\"noexiste\", \"noexiste\", NULL);\n  \
+      \  printf(\"tres\\n\");\n    return 0;\n}"
+pistas:
+- es: No hay ningún programa con ese nombre.
+  en: There is no program with that name.
+explicacion:
+  es: '`exec` falla y vuelve, así que el programa sigue. Ver [[exec]].'
+  en: '`exec` fails and returns, so the program goes on. See [[exec]].'

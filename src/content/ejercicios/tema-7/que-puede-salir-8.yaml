@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- wait
+- orden-no-fijado
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "int main(void) {\n    if (fork() == 0) {\n        if (fork() == 0) {\n            printf(\"A\\\
+      n\");\n            exit(0);\n        }\n        printf(\"B\\n\");\n        exit(0);\n    }\n   \
+      \ wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    if (fork() == 0) {\n        if (fork() == 0) {\n            printf(\"A\\\
+      n\");\n            exit(0);\n        }\n        printf(\"B\\n\");\n        exit(0);\n    }\n   \
+      \ wait(NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: A C B
+    en: A C B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: C B A
+    en: C B A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B C A
+    en: B C A
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: B A C
+    en: B A C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+pistas:
+- es: ¿A quién espera el primer proceso?
+  en: Who does the first process wait for?
+explicacion:
+  es: 'El padre espera a su hijo, no a su nieto: la C va detrás de B, y la A, donde sea. Ver [[orden-no-fijado]].'
+  en: 'The parent waits for its child, not its grandchild: C comes after B, and A, anywhere. See [[orden-no-fijado]].'

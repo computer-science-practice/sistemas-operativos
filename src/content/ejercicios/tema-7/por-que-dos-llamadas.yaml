@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asi-funciona-el-shell
+enunciado:
+  es: ¿Qué se gana con que `fork` y `exec` sean dos llamadas y no una?
+  en: What is gained by `fork` and `exec` being two calls and not one?
+opciones:
+- texto:
+    es: El programa nuevo recibe las variables de C del padre
+    en: The new program receives the parent's C variables
+  porque:
+    es: '`exec` borra esa memoria.'
+    en: '`exec` wipes that memory.'
+- texto:
+    es: Se crean menos procesos
+    en: Fewer processes are created
+  porque:
+    es: Se crean los mismos.
+    en: The same number is created.
+- texto:
+    es: El hijo puede preparar sus cosas antes de `exec`
+    en: The child can set things up before `exec`
+  correcta: true
+  porque:
+    es: Sus redirecciones, por ejemplo, sin tocar las del padre.
+    en: Its redirections, for example, without touching the parent's.
+- texto:
+    es: '`exec` puede volver al padre'
+    en: '`exec` can return to the parent'
+  porque:
+    es: Si sale bien, no vuelve.
+    en: If it goes well, it does not return.
+pistas:
+- es: ¿Qué código se ejecuta entre las dos?
+  en: Which code runs between the two?
+explicacion:
+  es: Ver [[asi-funciona-el-shell]].
+  en: See [[asi-funciona-el-shell]].
