@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bits-de-la-direccion
+- pagina-y-marco
+enunciado:
+  es: Direcciones virtuales de 32 bits, páginas de 4 KiB y 262144 marcos.
+  en: 32-bit virtual addresses, 4 KiB pages and 262144 frames.
+casillas:
+- nombre:
+    es: Bits de la dirección física
+    en: Bits of the physical address
+  respuesta: 30
+- nombre:
+    es: Filas de la tabla de páginas
+    en: Rows in the page table
+  respuesta: 1048576
+pistas:
+- es: La física lleva el marco y el desplazamiento.
+  en: The physical one carries the frame and the offset.
+explicacion:
+  es: '262144 = 2¹⁸ marcos y 12 bits de desplazamiento. Filas: 2²⁰. Ver [[bits-de-la-direccion]].'
+  en: '262144 = 2¹⁸ frames and 12 offset bits. Rows: 2²⁰. See [[bits-de-la-direccion]].'

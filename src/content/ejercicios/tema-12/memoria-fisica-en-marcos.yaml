@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: Un ordenador tiene 64 MiB de memoria y marcos de 4 KiB. ¿Cuántos marcos hay?
+  en: A computer has 64 MiB of memory and 4 KiB frames. How many frames are there?
+casillas:
+- respuesta: 16384
+pistas:
+- es: 64 MiB son 65 536 KiB.
+  en: 64 MiB is 65,536 KiB.
+explicacion:
+  es: 65 536 / 4. Ver [[pagina-y-marco]].
+  en: 65,536 / 4. See [[pagina-y-marco]].

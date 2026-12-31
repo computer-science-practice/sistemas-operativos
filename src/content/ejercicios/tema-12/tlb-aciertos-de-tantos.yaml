@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tlb
+enunciado:
+  es: De 500 accesos, la TLB ha fallado en 15. ¿Qué porcentaje ha acertado?
+  en: Out of 500 accesses, the TLB missed on 15. What percentage did it hit?
+casillas:
+- respuesta: 97
+pistas:
+- es: Aciertos entre accesos.
+  en: Hits divided by accesses.
+explicacion:
+  es: 485 / 500. Ver [[tlb]].
+  en: 485 / 500. See [[tlb]].

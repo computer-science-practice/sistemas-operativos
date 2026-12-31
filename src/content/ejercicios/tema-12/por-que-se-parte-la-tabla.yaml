@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: ¿Para qué se parte la tabla en varios niveles?
+  en: Why is the table split into several levels?
+opciones:
+- texto:
+    es: Para quitar la TLB
+    en: To do away with the TLB
+  porque:
+    es: Hace aún más falta.
+    en: It is needed even more.
+- texto:
+    es: Para no guardar lo que no se usa
+    en: So as not to keep what is not used
+  correcta: true
+  porque:
+    es: Casi todas las filas estarían vacías.
+    en: Almost all the rows would be empty.
+- texto:
+    es: Para tener páginas más grandes
+    en: To have larger pages
+  porque:
+    es: El tamaño de página no cambia.
+    en: The page size does not change.
+- texto:
+    es: Para traducir más deprisa
+    en: To translate faster
+  porque:
+    es: Traducir cuesta más accesos.
+    en: Translating takes more accesses.
+pistas:
+- es: Un proceso usa muy pocas de sus direcciones.
+  en: A process uses very few of its addresses.
+explicacion:
+  es: Ver [[tabla-de-varios-niveles]].
+  en: See [[tabla-de-varios-niveles]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: 'Direcciones de 32 bits, dos niveles de 10 bits y filas de 4 bytes: cada tabla ocupa 4 KiB. Usa
+    las páginas 0 a 99, 1000 a 1099 y las 6 últimas. ¿Cuántos KiB ocupan sus tablas?'
+  en: '32-bit addresses, two 10-bit levels and 4-byte rows: each table takes up 4 KiB. It uses pages 0
+    to 99, 1000 to 1099 and the last 6. How many KiB do its tables take up?'
+casillas:
+- respuesta: 16
+pistas:
+- es: Cada tabla de segundo nivel vale para 1024 páginas seguidas.
+  en: Each second-level table covers 1024 consecutive pages.
+explicacion:
+  es: La de arriba y 3 de segundo nivel. Ver [[tabla-de-varios-niveles]].
+  en: The top one and 3 second-level. See [[tabla-de-varios-niveles]].

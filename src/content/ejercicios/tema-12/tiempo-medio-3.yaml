@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tiempo-medio-de-acceso
+enunciado:
+  es: Mirar la TLB cuesta 1 ns y cada acceso a memoria, 60 ns. La TLB acierta el 99 % de las veces. ¿Cuántos
+    ns tarda un acceso, de media?
+  en: Checking the TLB takes 1 ns and each memory access, 60 ns. The TLB hits 99% of the time. How many
+    ns does an access take, on average?
+casillas:
+- respuesta: 61.6
+pistas:
+- es: En los fallos hay un acceso más, a la tabla.
+  en: On misses there is one more access, to the table.
+explicacion:
+  es: 1 + 60 + 0,01 · 60 = 61,6. Ver [[tiempo-medio-de-acceso]].
+  en: 1 + 60 + 0.01 · 60 = 61.6. See [[tiempo-medio-de-acceso]].

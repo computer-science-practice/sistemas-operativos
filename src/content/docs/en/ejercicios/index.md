@@ -32,3 +32,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 ## Memory
 
 11. [The memory of a process](tema-11/) · [exam](tema-11/examen/)
+12. [Paging](tema-12/) · [exam](tema-12/examen/)

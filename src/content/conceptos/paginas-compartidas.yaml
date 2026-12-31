@@ -1,0 +1,6 @@
+nombre: { es: "Páginas compartidas", en: "Shared pages" }
+tipo: regla
+definicion:
+  es: "Dos tablas llevan al mismo marco: bibliotecas y copia al escribir."
+  en: "Two tables lead to the same frame: libraries and copy-on-write."
+relacionados: [copia-al-escribir, tabla-de-paginas]

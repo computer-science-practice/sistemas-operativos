@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- bits-de-la-entrada
+enunciado:
+  es: ¿Para qué sirve prohibir que se ejecute lo que hay en la pila?
+  en: What is the point of forbidding running what is on the stack?
+opciones:
+- texto:
+    es: Para que `fork` copie menos
+    en: So that `fork` copies less
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Para ahorrar memoria
+    en: To save memory
+  porque:
+    es: Ocupa lo mismo.
+    en: It takes up the same.
+- texto:
+    es: Para frenar ataques
+    en: To stop attacks
+  correcta: true
+  porque:
+    es: Un atacante podría dejar ahí código suyo.
+    en: An attacker could leave code of their own there.
+- texto:
+    es: Para que la pila crezca más
+    en: So that the stack grows more
+  porque:
+    es: No influye.
+    en: It has no influence.
+pistas:
+- es: En la pila solo tiene que haber datos.
+  en: There should only be data on the stack.
+explicacion:
+  es: Ver [[bits-de-la-entrada]].
+  en: See [[bits-de-la-entrada]].

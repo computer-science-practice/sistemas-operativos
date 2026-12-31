@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- bits-de-la-entrada
+enunciado:
+  es: Los dos bits empiezan a 0 en las tres páginas. El programa lee la 0, escribe en la 1 y vuelve a
+    leer la 1. ¿Cómo quedan?
+  en: Both bits start at 0 on all three pages. The program reads 0, writes to 1 and reads 1 again. How
+    do they end up?
+columnas:
+- es: Página
+  en: Page
+- es: Usada
+  en: Accessed
+- es: Modificada
+  en: Dirty
+filas:
+- - '0'
+  - ?1
+  - ?0
+- - '1'
+  - ?1
+  - ?1
+- - '2'
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Leer no modifica.
+  en: Reading does not modify.
+explicacion:
+  es: Los pone el procesador; leer después no borra el de modificada. Ver [[bits-de-la-entrada]].
+  en: The processor sets them; reading later does not clear the dirty one. See [[bits-de-la-entrada]].

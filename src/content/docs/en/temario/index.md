@@ -30,7 +30,7 @@ A full explanation of each topic in the subject.
 ## Memory
 
 11. [The memory of a process](tema-11/)
-12. Paging
+12. [Paging](tema-12/)
 13. Virtual memory: page faults and replacement
 
 ## Files and devices

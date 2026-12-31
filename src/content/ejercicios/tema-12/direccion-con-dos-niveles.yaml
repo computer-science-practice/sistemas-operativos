@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: Direcciones de 32 bits, con 10, 10 y 12 bits. ¿Qué dirección virtual, en decimal, usa la fila 1
+    de la tabla de arriba, la fila 2 del segundo nivel y el desplazamiento 3?
+  en: 32-bit addresses, with 10, 10 and 12 bits. Which virtual address, in decimal, uses row 1 of the
+    top table, row 2 of the second level and offset 3?
+casillas:
+- respuesta: 4202499
+pistas:
+- es: Cada fila de arriba cubre 1024 páginas.
+  en: Each top row covers 1024 pages.
+explicacion:
+  es: (1024 + 2) · 4096 + 3 = 4 202 499. Ver [[tabla-de-varios-niveles]].
+  en: (1024 + 2) · 4096 + 3 = 4,202,499. See [[tabla-de-varios-niveles]].

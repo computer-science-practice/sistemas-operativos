@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- numero-de-pagina-y-desplazamiento
+enunciado:
+  es: Un `int` de 4 bytes está en la dirección 4094, con páginas de 4096. ¿Cuántas páginas hay que traducir
+    para leerlo?
+  en: A 4-byte `int` is at address 4094, with 4096-byte pages. How many pages must be translated to read
+    it?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Ocupa de la 4094 a la 4097.
+  en: It takes up 4094 to 4097.
+explicacion:
+  es: Ver [[numero-de-pagina-y-desplazamiento]]. Por eso los compiladores colocan los datos en múltiplos
+    de su tamaño.
+  en: See [[numero-de-pagina-y-desplazamiento]]. That is why compilers place data at multiples of its
+    size.

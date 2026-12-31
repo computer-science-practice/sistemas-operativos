@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de páginas", en: "Page table" }
+tipo: definicion
+definicion:
+  es: "Dice en qué marco está cada página de un proceso. La escribe el núcleo y la lee la MMU."
+  en: "It says which frame each of a process's pages is in. The kernel writes it and the MMU reads it."
+relacionados: [traducir-una-direccion, bits-de-la-entrada]

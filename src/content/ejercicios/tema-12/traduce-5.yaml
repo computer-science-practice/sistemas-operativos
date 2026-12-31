@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-una-direccion
+- numero-de-pagina-y-desplazamiento
+enunciado:
+  es: 'Páginas de 512 bytes. Tabla (página → marco): 0 → 1, 1 → 9, 2 → 0, 3 → 5. Traduce estas direcciones
+    virtuales.'
+  en: '512 bytes pages. Table (page → frame): 0 → 1, 1 → 9, 2 → 0, 3 → 5. Translate these virtual addresses.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '511'
+  - ?0
+  - ?1023
+- - '512'
+  - ?1
+  - ?4608
+- - '1600'
+  - ?3
+  - ?2624
+casillas:
+- texto
+- valor
+- texto
+titulos: true
+pistas:
+- es: El desplazamiento no cambia.
+  en: The offset does not change.
+explicacion:
+  es: '511: página 0, desplazamiento 511. Ver [[traducir-una-direccion]].'
+  en: '511: page 0, offset 511. See [[traducir-una-direccion]].'

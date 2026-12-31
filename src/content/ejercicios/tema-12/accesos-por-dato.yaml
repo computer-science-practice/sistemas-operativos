@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tabla-de-varios-niveles
+- tlb
+enunciado:
+  es: Una tabla de páginas tiene 4 niveles. ¿Cuántos accesos a memoria cuesta leer un dato?
+  en: A page table has 4 levels. How many memory accesses does reading a piece of data take?
+casillas:
+- nombre:
+    es: Si acierta la TLB
+    en: If the TLB hits
+  respuesta: 1
+- nombre:
+    es: Si falla
+    en: If it misses
+  respuesta: 5
+pistas:
+- es: En el fallo se lee una tabla por nivel.
+  en: On a miss one table per level is read.
+explicacion:
+  es: 4 tablas y el dato. Ver [[tabla-de-varios-niveles]].
+  en: 4 tables and the data. See [[tabla-de-varios-niveles]].

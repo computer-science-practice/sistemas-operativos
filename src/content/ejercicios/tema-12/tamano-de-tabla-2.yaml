@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tamano-de-la-tabla
+- bits-de-la-direccion
+enunciado:
+  es: Direcciones de 32 bits, páginas de 4 KiB y filas de 4 bytes. ¿Cuántos MiB ocupa la tabla de un nivel
+    de un proceso?
+  en: 32-bit addresses, 4 KiB pages and 4-byte rows. How many MiB does a process's single-level table
+    take up?
+casillas:
+- respuesta: 4
+pistas:
+- es: Páginas por lo que ocupa cada fila.
+  en: Pages times what each row takes up.
+explicacion:
+  es: 2²⁰ páginas · 4 bytes. Ver [[tamano-de-la-tabla]].
+  en: 2²⁰ pages · 4 bytes. See [[tamano-de-la-tabla]].

@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-que-acierta-tanto
+- tlb
+enunciado:
+  es: Una matriz de 512 × 512 `double` (8 bytes) se guarda por filas, desde el principio de una página
+    de 4 KiB. La TLB tiene 64 entradas y empieza vacía. ¿Cuántos fallos de TLB hay al recorrerla entera?
+  en: A 512 × 512 matrix of `double` (8 bytes) is stored by rows, from the start of a 4 KiB page. The
+    TLB has 64 entries and starts empty. How many TLB misses are there on going through all of it?
+casillas:
+- nombre:
+    es: Fila a fila
+    en: Row by row
+  respuesta: 512
+- nombre:
+    es: Columna a columna
+    en: Column by column
+  respuesta: 262144
+pistas:
+- es: Cada fila ocupa justo una página.
+  en: Each row takes up exactly one page.
+explicacion:
+  es: Por filas, un fallo por página. Por columnas, cada acceso cambia de página, y 512 no caben en 64
+    entradas. Ver [[por-que-acierta-tanto]].
+  en: By rows, one miss per page. By columns, each access changes page, and 512 do not fit in 64 entries.
+    See [[por-que-acierta-tanto]].

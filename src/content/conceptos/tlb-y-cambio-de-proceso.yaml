@@ -1,0 +1,6 @@
+nombre: { es: "La TLB al cambiar de proceso", en: "The TLB on switching process" }
+tipo: regla
+definicion:
+  es: "Se vacía, o cada entrada lleva de quién es. Entre hilos del mismo proceso no hace falta."
+  en: "It is emptied, or each entry says whose it is. Between threads of the same process there is no need."
+relacionados: [tlb, coste-del-cambio, hilo-o-proceso]

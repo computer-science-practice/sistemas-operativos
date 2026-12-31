@@ -1,0 +1,6 @@
+nombre: { es: "TLB", en: "TLB" }
+tipo: definicion
+definicion:
+  es: "Caché del procesador con las últimas traducciones, para no leer la tabla en cada acceso."
+  en: "Processor cache with the latest translations, so as not to read the table on each access."
+relacionados: [tiempo-medio-de-acceso, tlb-y-cambio-de-proceso]

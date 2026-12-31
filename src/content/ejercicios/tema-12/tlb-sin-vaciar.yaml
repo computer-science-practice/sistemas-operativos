@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tlb-y-cambio-de-proceso
+enunciado:
+  es: Un núcleo cambia de proceso y olvida vaciar una TLB que no apunta de quién es cada entrada. ¿Qué
+    puede pasar?
+  en: A kernel switches process and forgets to empty a TLB that does not note whose each entry is. What
+    can happen?
+opciones:
+- texto:
+    es: Que la tabla de páginas se borre
+    en: That the page table is deleted
+  porque:
+    es: No se toca.
+    en: It is not touched.
+- texto:
+    es: Que todo vaya más lento
+    en: That everything goes slower
+  porque:
+    es: Sería más rápido, pero estaría mal.
+    en: It would be faster, but wrong.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: La misma página virtual es otra en cada proceso.
+    en: The same virtual page is a different one in each process.
+- texto:
+    es: Que uno lea la memoria del otro
+    en: That one reads the other's memory
+  correcta: true
+  porque:
+    es: Usaría las traducciones del otro.
+    en: It would use the other's translations.
+pistas:
+- es: La página 5 de uno no es la 5 del otro.
+  en: One's page 5 is not the other's page 5.
+explicacion:
+  es: Ver [[tlb-y-cambio-de-proceso]].
+  en: See [[tlb-y-cambio-de-proceso]].

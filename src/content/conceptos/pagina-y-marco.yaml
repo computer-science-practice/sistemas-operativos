@@ -1,0 +1,7 @@
+nombre: { es: "Página y marco", en: "Page and frame" }
+tipo: definicion
+definicion:
+  es: "Trozos del mismo tamaño: la página, de las direcciones virtuales; el marco, de la memoria física."
+  en: "Pieces of the same size: the page, of virtual addresses; the frame, of physical memory."
+alias: { es: ["frame, paginación"], en: ["frame, paging"] }
+relacionados: [tabla-de-paginas, direccion-virtual]

@@ -1,0 +1,6 @@
+nombre: { es: "Tamaño de la tabla", en: "Size of the table" }
+tipo: metodo
+definicion:
+  es: "Número de páginas por lo que ocupa cada fila."
+  en: "Number of pages times what each row takes up."
+relacionados: [tabla-de-varios-niveles, bits-de-la-direccion]

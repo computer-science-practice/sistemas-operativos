@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-que-acierta-tanto
+enunciado:
+  es: Un vector de 8192 `int` (4 bytes) empieza al principio de una página de 4 KiB. Se recorre entero
+    una vez, con la TLB vacía al empezar.
+  en: An array of 8192 `int`s (4 bytes) starts at the beginning of a 4 KiB page. It is gone through once
+    in full, with the TLB empty at the start.
+casillas:
+- nombre:
+    es: Fallos de TLB
+    en: TLB misses
+  respuesta: 8
+- nombre:
+    es: Porcentaje de aciertos, con dos decimales
+    en: Hit percentage, with two decimals
+  respuesta: 99.9
+pistas:
+- es: ¿Cuántas páginas ocupa el vector?
+  en: How many pages does the array take up?
+explicacion:
+  es: '8192 · 4 / 4096 = 8 páginas, y un fallo en cada una: 8184 / 8192. Ver [[por-que-acierta-tanto]].'
+  en: '8192 · 4 / 4096 = 8 pages, and one miss on each: 8184 / 8192. See [[por-que-acierta-tanto]].'

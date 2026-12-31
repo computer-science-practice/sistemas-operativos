@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- adios-a-los-huecos
+- segmentacion
+enunciado:
+  es: ¿Qué se paga por librarse de los huecos sueltos?
+  en: What is paid for getting rid of scattered holes?
+opciones:
+- texto:
+    es: Que los programas tengan que ir seguidos
+    en: Programs having to be contiguous
+  porque:
+    es: Ya no hace falta.
+    en: That is no longer needed.
+- texto:
+    es: Que no se pueda proteger la memoria
+    en: Memory being impossible to protect
+  porque:
+    es: Cada página tiene sus permisos.
+    en: Each page has its permissions.
+- texto:
+    es: Compactar la memoria cada poco
+    en: Compacting memory every so often
+  porque:
+    es: Eso era antes.
+    en: That was before.
+- texto:
+    es: Tablas en memoria y traducir cada acceso
+    en: Tables in memory and translating each access
+  correcta: true
+  porque:
+    es: Por eso hace falta la TLB.
+    en: That is why the TLB is needed.
+pistas:
+- es: Con base y límite bastaba una suma.
+  en: With base and limit one addition was enough.
+explicacion:
+  es: Ver [[adios-a-los-huecos]].
+  en: See [[adios-a-los-huecos]].

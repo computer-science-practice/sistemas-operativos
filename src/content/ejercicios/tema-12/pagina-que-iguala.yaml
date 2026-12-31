@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tamano-de-pagina
+- tamano-de-la-tabla
+enunciado:
+  es: Un proceso usa 64 MiB seguidos, y cada fila de la tabla ocupa 8 bytes. ¿Cuántos KiB ocupan las filas
+    que usa?
+  en: A process uses 64 MiB in a row, and each table row takes up 8 bytes. How many KiB do the rows it
+    uses take up?
+casillas:
+- nombre:
+    es: Con páginas de 4 KiB
+    en: With 4 KiB pages
+  respuesta: 128
+- nombre:
+    es: Con páginas de 64 KiB
+    en: With 64 KiB pages
+  respuesta: 8
+pistas:
+- es: Cuenta primero las páginas.
+  en: Count the pages first.
+explicacion:
+  es: 16 384 · 8 bytes = 128 KiB y 1024 · 8 bytes = 8 KiB. Ver [[tamano-de-pagina]].
+  en: 16,384 · 8 bytes = 128 KiB and 1024 · 8 bytes = 8 KiB. See [[tamano-de-pagina]].

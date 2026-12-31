@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tlb
+enunciado:
+  es: Una TLB de 3 entradas empieza vacía. Cuando está llena, echa la que hace más que no se usa. Se accede
+    a estas páginas, en orden. Escribe 1 si acierta y 0 si no.
+  en: A 3-entry TLB starts empty. When it is full, it throws out the one unused for longest. These pages
+    are accessed, in order. Write 1 if it hits and 0 if not.
+columnas:
+- es: Página
+  en: Page
+- '7'
+- '8'
+- '9'
+- '7'
+- '8'
+- '9'
+- '7'
+filas:
+- - TLB
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+  - ?1
+  - ?1
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Apunta qué tiene la TLB tras cada acceso.
+  en: Note what the TLB holds after each access.
+explicacion:
+  es: 4 aciertos de 7. Ver [[tlb]].
+  en: 4 hits out of 7. See [[tlb]].

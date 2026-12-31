@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- traducir-en-hexadecimal
+enunciado:
+  es: 'Páginas de 256 bytes. Tabla (página → marco): 0 → 17, 1 → 32, 2 → 7, 3 → 63. Traduce estas direcciones
+    virtuales, en hexadecimal.'
+  en: '256 bytes pages. Table (page → frame): 0 → 17, 1 → 32, 2 → 7, 3 → 63. Translate these virtual addresses,
+    in hexadecimal.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '0xFF'
+  - ?0x0
+  - ?0x11FF
+- - '0x1A3'
+  - ?0x1
+  - ?0x20A3
+- - '0x300'
+  - ?0x3
+  - ?0x3F00
+- - '0x2C0'
+  - ?0x2
+  - ?0x7C0
+casillas:
+- texto
+- hex
+- texto
+titulos: true
+pistas:
+- es: Mira qué cifras son el desplazamiento.
+  en: See which digits are the offset.
+explicacion:
+  es: '0xFF: página 0x0, desplazamiento 0xFF. Ver [[traducir-una-direccion]].'
+  en: '0xFF: page 0x0, offset 0xFF. See [[traducir-una-direccion]].'

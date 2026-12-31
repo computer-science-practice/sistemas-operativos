@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- paginas-compartidas
+enunciado:
+  es: 'Un proceso de 200 páginas, todas en memoria, hace `fork`. Después, el hijo escribe en 12 páginas
+    distintas y el padre en 5: 3 de ellas son de las que ya ha copiado el hijo. ¿Cuántos marcos ocupan
+    las páginas de los dos?'
+  en: 'A process with 200 pages, all in memory, calls `fork`. Then the child writes to 12 different pages
+    and the parent to 5: 3 of them are among those the child has already copied. How many frames do the
+    pages of both take up?'
+casillas:
+- respuesta: 214
+pistas:
+- es: Se copia una página solo si la siguen compartiendo.
+  en: A page is copied only if they still share it.
+explicacion:
+  es: '200 + 12 + (5 − 3) = 214: en las 3 repetidas, el padre ya es el único que usa la suya. Ver [[paginas-compartidas]].'
+  en: '200 + 12 + (5 − 3) = 214: in the 3 repeated ones, the parent is already the only one using its
+    own. See [[paginas-compartidas]].'

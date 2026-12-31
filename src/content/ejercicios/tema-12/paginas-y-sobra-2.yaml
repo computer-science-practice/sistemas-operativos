@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- adios-a-los-huecos
+enunciado:
+  es: Una zona de 32768 bytes se guarda en páginas de 4096.
+  en: A 32768-byte area is kept in 4096-byte pages.
+casillas:
+- nombre:
+    es: ¿Cuántas páginas ocupa?
+    en: How many pages does it take up?
+  respuesta: 8
+- nombre:
+    es: ¿Cuántos bytes se desaprovechan?
+    en: How many bytes are wasted?
+  respuesta: 0
+pistas:
+- es: La última página puede quedar a medias.
+  en: The last page may be part empty.
+explicacion:
+  es: 8 · 4096 = 32768. Ver [[adios-a-los-huecos]].
+  en: 8 · 4096 = 32768. See [[adios-a-los-huecos]].

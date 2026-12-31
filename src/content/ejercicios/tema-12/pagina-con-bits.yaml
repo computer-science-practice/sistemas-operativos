@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- traducir-en-hexadecimal
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '5a
+
+  7c3'
+figura:
+  codigo:
+    es: "int main(void) {\n    unsigned d = 0x5A7C3;\n    printf(\"%x\\n\", d >> 12);\n    printf(\"%x\\\
+      n\", d & 0xFFF);\n    return 0;\n}"
+    en: "int main(void) {\n    unsigned d = 0x5A7C3;\n    printf(\"%x\\n\", d >> 12);\n    printf(\"%x\\\
+      n\", d & 0xFFF);\n    return 0;\n}"
+pistas:
+- es: Desplazar 12 bits quita tres cifras hexadecimales.
+  en: Shifting 12 bits removes three hexadecimal digits.
+explicacion:
+  es: La página es 0x5A y el desplazamiento, 0x7C3. Ver [[traducir-en-hexadecimal]].
+  en: The page is 0x5A and the offset, 0x7C3. See [[traducir-en-hexadecimal]].

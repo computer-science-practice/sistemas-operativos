@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- bits-de-la-entrada
+enunciado:
+  es: El bit de presente de una fila vale 0, y en el marco pone 7. ¿Qué hay en el marco 7 para este proceso?
+  en: A row's present bit is 0, and the frame says 7. What is in frame 7 for this process?
+opciones:
+- texto:
+    es: 'Nada suyo: ese número no vale'
+    en: 'Nothing of its own: that number is not valid'
+  correcta: true
+  porque:
+    es: Con el bit a 0, el marco no se mira.
+    en: With the bit at 0, the frame is not looked at.
+- texto:
+    es: La página de esa fila
+    en: That row's page
+  porque:
+    es: Solo si está presente.
+    en: Only if it is present.
+- texto:
+    es: Una copia de la página del disco
+    en: A copy of the page from disk
+  porque:
+    es: Aún no se ha traído.
+    en: It has not been brought in yet.
+- texto:
+    es: La tabla de páginas del proceso
+    en: The process's page table
+  porque:
+    es: No se deduce de ahí.
+    en: That does not follow from it.
+pistas:
+- es: El bit de presente se mira primero.
+  en: The present bit is checked first.
+explicacion:
+  es: Ver [[bits-de-la-entrada]].
+  en: See [[bits-de-la-entrada]].

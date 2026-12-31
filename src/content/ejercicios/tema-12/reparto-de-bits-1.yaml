@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bits-de-la-direccion
+enunciado:
+  es: Direcciones virtuales de 16 bits y páginas de 1 KiB. ¿Cuántos bits son el desplazamiento y cuántos
+    la página?
+  en: 16-bit virtual addresses and 1 KiB pages. How many bits are the offset and how many the page?
+casillas:
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 10
+- nombre:
+    es: Página
+    en: Page
+  respuesta: 6
+pistas:
+- es: 1 KiB son 2 elevado a algo.
+  en: 1 KiB is 2 to some power.
+explicacion:
+  es: 1 KiB = 2¹⁰ bytes; 16 − 10 = 6. Ver [[bits-de-la-direccion]].
+  en: 1 KiB = 2¹⁰ bytes; 16 − 10 = 6. See [[bits-de-la-direccion]].

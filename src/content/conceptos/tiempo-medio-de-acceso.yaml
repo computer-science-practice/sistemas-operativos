@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo medio con TLB", en: "Average time with a TLB" }
+tipo: metodo
+definicion:
+  es: "$t + m + (1 - a) \\cdot m$, con $a$ la proporción de aciertos."
+  en: "$t + m + (1 - a) \\cdot m$, where $a$ is the hit ratio."
+relacionados: [tlb]

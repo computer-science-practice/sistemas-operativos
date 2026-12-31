@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- paginas-compartidas
+enunciado:
+  es: Diez procesos usan una biblioteca de 500 páginas de código, y cada uno tiene 40 páginas propias.
+    ¿Cuántos marcos hacen falta?
+  en: Ten processes use a library with 500 pages of code, and each has 40 pages of its own. How many frames
+    are needed?
+casillas:
+- nombre:
+    es: Compartiendo el código
+    en: Sharing the code
+  respuesta: 900
+- nombre:
+    es: Sin compartir
+    en: Without sharing
+  respuesta: 5400
+pistas:
+- es: El código, una sola vez.
+  en: The code, just once.
+explicacion:
+  es: 500 + 10 · 40 = 900 y 10 · 540 = 5400. Ver [[paginas-compartidas]].
+  en: 500 + 10 · 40 = 900 and 10 · 540 = 5400. See [[paginas-compartidas]].

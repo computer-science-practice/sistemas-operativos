@@ -1,0 +1,256 @@
+---
+title: 'Tema 12. Paginación'
+description: 'Cómo se parte la memoria en páginas y marcos, cómo se traduce una dirección y cuánto cuesta, con la TLB y las tablas de varios niveles.'
+sidebar:
+  label: '12. Paginación'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En el tema anterior, un programa tenía que estar en un trozo seguido, y los huecos sueltos no servían. La **paginación** quita ese problema: parte el programa en trozos iguales y pone cada uno donde haya sitio.
+
+## Páginas y marcos
+
+<Explica concepto="pagina-y-marco">
+
+
+- **Página**: un trozo de tamaño fijo de las direcciones **virtuales** de un proceso.
+- **Marco** (*frame*): un trozo del mismo tamaño de la memoria **física**.
+
+Cualquier página cabe en cualquier marco. Lo normal son páginas de **4 KiB** (4096 bytes).
+
+
+</Explica>
+
+<Explica concepto="tabla-de-paginas">
+
+
+Cada proceso tiene su **tabla de páginas**: dice en qué marco está cada página.
+
+| Página | Marco |
+|---|---|
+| 0 | 5 |
+| 1 | 2 |
+| 2 | No está |
+| 3 | 7 |
+
+Las páginas 0 y 1 van seguidas para el programa, y en la memoria están en los marcos 5 y 2. El programa no se entera.
+
+La tabla la escribe el núcleo y la lee la MMU. Al cambiar de proceso, se cambia de tabla.
+
+
+</Explica>
+
+<Explica concepto="adios-a-los-huecos">
+
+
+Con páginas **no hay fragmentación externa**: cualquier marco libre sirve. Sí la hay interna, porque la última página de cada zona casi nunca se llena.
+
+**Ejemplo.** Una zona de 10 KiB ocupa 3 páginas de 4 KiB y desaprovecha 2 KiB.
+
+
+
+</Explica>
+
+## Traducir una dirección
+
+<Explica concepto="numero-de-pagina-y-desplazamiento">
+
+
+Una dirección virtual se parte en dos:
+
+- el **número de página**: la dirección entre el tamaño de página;
+- el **desplazamiento** (*offset*): el resto, o sea, el sitio dentro de la página.
+
+**Ejemplo.** Con páginas de 4096 bytes, la dirección 10 000 está en la página 2 (10 000 / 4096 = 2) y su desplazamiento es 1808.
+
+
+
+</Explica>
+
+<Explica concepto="traducir-una-direccion">
+
+
+1. Se saca el número de página y el desplazamiento.
+2. Se busca la página en la tabla, que da el marco.
+3. Dirección física = marco × tamaño de página + desplazamiento.
+
+El desplazamiento **no cambia**.
+
+**Ejemplo.** Con la tabla de arriba, la dirección 5000 es la página 1 y el desplazamiento 904. La página 1 está en el marco 2: 2 · 4096 + 904 = 9096.
+
+
+
+</Explica>
+
+<Explica concepto="traducir-en-hexadecimal">
+
+
+Con páginas de 4 KiB, el desplazamiento son 12 bits: justo las **tres últimas cifras** en hexadecimal. Lo de delante es la página.
+
+<Diagrama nombre="tema-12/traduccion" />
+
+0x12A8 pasa a 0x92A8: solo cambia lo de delante.
+
+
+</Explica>
+
+<Explica concepto="bits-de-la-direccion">
+
+
+Si las páginas miden $2^k$ bytes, el desplazamiento tiene $k$ bits. El resto de la dirección es el número de página.
+
+**Ejemplo.** Con direcciones de 32 bits y páginas de 4 KiB ($2^{12}$), quedan 20 bits: hay $2^{20}$ páginas, más de un millón.
+
+
+
+</Explica>
+
+<Explica concepto="bits-de-la-entrada">
+
+
+Cada fila de la tabla lleva, además del marco, unos bits:
+
+| Bit | Dice |
+|---|---|
+| Presente | Si la página está en memoria |
+| Escritura | Si se puede escribir en ella |
+| Usuario | Si se puede usar en modo usuario |
+| No ejecutar | Si está prohibido ejecutar lo que tiene |
+| Usada | Si se ha tocado hace poco |
+| Modificada (*dirty*) | Si se ha escrito en ella |
+
+Los cuatro primeros los pone el núcleo. Los dos últimos los pone el procesador al usar la página.
+
+
+</Explica>
+
+<Explica concepto="excepcion-de-pagina">
+
+
+Si la página no está presente, o el permiso no deja hacer lo que se pide, el procesador para la instrucción y llama al núcleo. Es una **excepción de página**.
+
+El núcleo decide: si el programa no tenía derecho, le envía `SIGSEGV`. Si la página es suya pero no estaba en memoria, la trae: es el tema siguiente.
+
+
+</Explica>
+
+## La TLB
+
+<Explica concepto="tlb">
+
+
+La tabla está en la memoria. Sin ayuda, cada acceso costaría **dos**: uno para la tabla y otro para el dato.
+
+La **TLB** es una caché pequeña, dentro del procesador, con las últimas traducciones. Si la página está en ella, no se lee la tabla.
+
+
+</Explica>
+
+<Explica concepto="tiempo-medio-de-acceso">
+
+
+Con una proporción de aciertos $a$ en la TLB, un tiempo $t$ para mirarla y $m$ para cada acceso a memoria:
+
+$$\text{tiempo medio} = t + m + (1 - a) \cdot m$$
+
+El último término es la lectura de la tabla, que solo hace falta en los fallos.
+
+**Ejemplo.** Con 1 ns de TLB, 100 ns de memoria y un 98 % de aciertos: 1 + 100 + 0,02 · 100 = 103 ns. Sin TLB serían 200.
+
+
+
+</Explica>
+
+<Explica concepto="tlb-y-cambio-de-proceso">
+
+
+Las traducciones de un proceso no valen para otro. Al cambiar de proceso hay que vaciar la TLB, o que cada entrada lleve apuntado de quién es, como hacen los procesadores de hoy.
+
+Por eso cambiar entre dos **hilos** del mismo proceso es más barato: la tabla es la misma.
+
+
+</Explica>
+
+<Explica concepto="por-que-acierta-tanto">
+
+
+Los programas suelen usar muchas veces lo mismo y lo que está al lado. Es la **localidad**. Una página tiene 4096 bytes: al recorrer una tabla de `int`, solo uno de cada 1024 accesos cambia de página.
+
+
+
+</Explica>
+
+## Tablas grandes
+
+<Explica concepto="tamano-de-la-tabla">
+
+
+Tamaño = número de páginas × bytes de cada fila.
+
+**Ejemplo.** Con 32 bits, páginas de 4 KiB y filas de 4 bytes: $2^\{20\}$ · 4 = 4 MiB **por proceso**, aunque use muy poca memoria. Con 64 bits sería imposible.
+
+
+
+</Explica>
+
+<Explica concepto="tabla-de-varios-niveles">
+
+
+La solución es partir la tabla en trozos y guardar **solo los que se usan**. Una tabla de arriba dice dónde está cada trozo:
+
+| Bits de la dirección (32) | Para qué |
+|---|---|
+| 10 primeros | Fila de la tabla de arriba: qué trozo |
+| 10 siguientes | Fila del trozo: qué marco |
+| 12 últimos | Desplazamiento |
+
+A cambio, traducir cuesta un acceso más por nivel, si falla la TLB. En un PC de 64 bits hay 4 niveles, o 5 en algunos.
+
+**Ejemplo.** Un proceso que usa una sola zona pequeña necesita la tabla de arriba y un trozo: 4 + 4 = 8 KiB, en lugar de 4 MiB.
+
+
+
+</Explica>
+
+<Explica concepto="tamano-de-pagina">
+
+
+| | Páginas pequeñas | Páginas grandes |
+|---|---|---|
+| Fragmentación interna | Poca | Más |
+| Tabla | Más grande | Más pequeña |
+| La misma TLB cubre | Menos memoria | Más memoria |
+
+Linux usa 4 KiB y puede usar también páginas de 2 MiB, las ***huge pages***, para programas con muchísimos datos.
+
+
+</Explica>
+
+## Lo que permite la paginación
+
+<Explica concepto="paginas-compartidas">
+
+
+Dos tablas pueden llevar al **mismo marco**. Así, el código de una biblioteca está una sola vez en la memoria aunque la usen cien procesos.
+
+También es la base de la copia al escribir de `fork`: padre e hijo comparten los marcos, con el bit de escritura quitado. Al escribir hay una excepción, y el núcleo copia solo esa página.
+
+
+</Explica>
+
+<Explica concepto="segmentacion">
+
+
+La **segmentación** es otra forma de partir la memoria: en trozos de tamaño distinto según su contenido (código, datos, pila), cada uno con su base y su límite.
+
+Encaja con cómo está hecho un programa, pero vuelve a haber huecos sueltos. Hoy se usa la paginación. En los PC de 64 bits la segmentación casi no se usa.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 12](../../ejercicios/tema-12/).

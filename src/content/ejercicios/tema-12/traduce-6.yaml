@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-en-hexadecimal
+- excepcion-de-pagina
+enunciado:
+  es: 'Páginas de 4 KiB. Tabla (página → marco): 0 → 28, 1 → 5, 2 → no está, 3 → 43. Traduce estas direcciones
+    virtuales, en hexadecimal. Si la página no está, escribe -.'
+  en: '4 KiB pages. Table (page → frame): 0 → 28, 1 → 5, 2 → not there, 3 → 43. Translate these virtual
+    addresses, in hexadecimal. If the page is not there, write -.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '0xABC'
+  - ?0x0
+  - ?0x1CABC
+- - '0x1FFF'
+  - ?0x1
+  - ?0x5FFF
+- - '0x2004'
+  - ?0x2
+  - ?-
+- - '0x3010'
+  - ?0x3
+  - ?0x2B010
+casillas:
+- texto
+- hex
+- texto
+titulos: true
+pistas:
+- es: Mira qué cifras son el desplazamiento.
+  en: See which digits are the offset.
+explicacion:
+  es: '0xABC: página 0x0, desplazamiento 0xABC. Ver [[traducir-una-direccion]].'
+  en: '0xABC: page 0x0, offset 0xABC. See [[traducir-una-direccion]].'

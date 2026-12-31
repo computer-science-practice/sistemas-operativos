@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- numero-de-pagina-y-desplazamiento
+enunciado:
+  es: ¿Qué parte de la dirección no cambia al traducir?
+  en: Which part of the address does not change on translating?
+respuestas:
+  es:
+  - desplazamiento | el desplazamiento | offset
+  en:
+  - offset | the offset
+pistas:
+- es: El sitio dentro de la página.
+  en: The place inside the page.
+explicacion:
+  es: Ver [[numero-de-pagina-y-desplazamiento]].
+  en: See [[numero-de-pagina-y-desplazamiento]].

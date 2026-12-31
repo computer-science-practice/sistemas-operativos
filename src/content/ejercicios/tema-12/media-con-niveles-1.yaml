@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tiempo-medio-de-acceso
+enunciado:
+  es: TLB de 1 ns, memoria de 50 ns, tabla de 1 nivel y un 96 % de aciertos. ¿Cuántos ns tarda un acceso,
+    de media?
+  en: 1 ns TLB, 50 ns memory, a 1-level table and 96% hits. How many ns does an access take, on average?
+casillas:
+- respuesta: 53
+pistas:
+- es: En los fallos se lee una tabla por nivel.
+  en: On misses one table per level is read.
+explicacion:
+  es: 1 + 50 + 0,04 · 50 = 53. Ver [[tiempo-medio-de-acceso]].
+  en: 1 + 50 + 0.04 · 50 = 53. See [[tiempo-medio-de-acceso]].

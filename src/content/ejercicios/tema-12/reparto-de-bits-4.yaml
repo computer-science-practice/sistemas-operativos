@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bits-de-la-direccion
+enunciado:
+  es: Direcciones virtuales de 24 bits y páginas de 8 KiB. ¿Cuántos bits son el desplazamiento y cuántos
+    la página?
+  en: 24-bit virtual addresses and 8 KiB pages. How many bits are the offset and how many the page?
+casillas:
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 13
+- nombre:
+    es: Página
+    en: Page
+  respuesta: 11
+pistas:
+- es: 8 KiB son 2 elevado a algo.
+  en: 8 KiB is 2 to some power.
+explicacion:
+  es: 8 KiB = 2¹³ bytes; 24 − 13 = 11. Ver [[bits-de-la-direccion]].
+  en: 8 KiB = 2¹³ bytes; 24 − 13 = 11. See [[bits-de-la-direccion]].

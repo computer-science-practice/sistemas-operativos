@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tamano-de-pagina
+- tlb
+enunciado:
+  es: Una TLB tiene 64 entradas. ¿Cuánta memoria cubre?
+  en: A TLB has 64 entries. How much memory does it cover?
+casillas:
+- nombre:
+    es: Con páginas de 4 KiB, en KiB
+    en: With 4 KiB pages, in KiB
+  respuesta: 256
+- nombre:
+    es: Con páginas de 2 MiB, en MiB
+    en: With 2 MiB pages, in MiB
+  respuesta: 128
+pistas:
+- es: Entradas por tamaño de página.
+  en: Entries times page size.
+explicacion:
+  es: 64 · 4 = 256 y 64 · 2 = 128. Ver [[tamano-de-pagina]].
+  en: 64 · 4 = 256 and 64 · 2 = 128. See [[tamano-de-pagina]].

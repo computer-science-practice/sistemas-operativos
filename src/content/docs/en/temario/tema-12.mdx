@@ -1,0 +1,248 @@
+---
+title: 'Topic 12. Paging'
+description: 'How memory is split into pages and frames, how an address is translated and what it costs, with the TLB and multi-level tables.'
+sidebar:
+  label: '12. Paging'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+In the previous topic, a program had to be in one contiguous chunk, and scattered holes were no use. **Paging** removes that problem: it splits the program into equal pieces and puts each one wherever there is room.
+
+## Pages and frames
+
+<Explica concepto="pagina-y-marco">
+
+
+- **Page**: a fixed-size piece of a process's **virtual** addresses.
+- **Frame**: a piece of the same size of **physical** memory.
+
+Any page fits in any frame. Pages are normally **4 KiB** (4096 bytes).
+
+
+</Explica>
+
+<Explica concepto="tabla-de-paginas">
+
+
+Each process has its **page table**: it says which frame each page is in.
+
+| Page | Frame |
+|---|---|
+| 0 | 5 |
+| 1 | 2 |
+| 2 | Not there |
+| 3 | 7 |
+
+Pages 0 and 1 are contiguous for the program, and in memory they are in frames 5 and 2. The program does not notice.
+
+The kernel writes the table and the MMU reads it. On switching process, the table is switched.
+
+
+</Explica>
+
+<Explica concepto="adios-a-los-huecos">
+
+
+With pages there is **no external fragmentation**: any free frame will do. There is internal fragmentation, because the last page of each area is almost never full.
+
+**Example.** A 10 KiB area takes up 3 pages of 4 KiB and wastes 2 KiB.
+
+
+</Explica>
+
+## Translating an address
+
+<Explica concepto="numero-de-pagina-y-desplazamiento">
+
+
+A virtual address is split in two:
+
+- the **page number**: the address divided by the page size;
+- the **offset**: the remainder, that is, the place inside the page.
+
+**Example.** With 4096-byte pages, address 10,000 is on page 2 (10,000 / 4096 = 2) and its offset is 1808.
+
+
+</Explica>
+
+<Explica concepto="traducir-una-direccion">
+
+
+1. Work out the page number and the offset.
+2. Look up the page in the table, which gives the frame.
+3. Physical address = frame × page size + offset.
+
+The offset **does not change**.
+
+**Example.** With the table above, address 5000 is page 1 and offset 904. Page 1 is in frame 2: 2 · 4096 + 904 = 9096.
+
+
+</Explica>
+
+<Explica concepto="traducir-en-hexadecimal">
+
+
+With 4 KiB pages, the offset is 12 bits: exactly the **last three digits** in hexadecimal. What comes before is the page.
+
+<Diagrama nombre="tema-12/traduccion" />
+
+0x12A8 becomes 0x92A8: only the front part changes.
+
+
+</Explica>
+
+<Explica concepto="bits-de-la-direccion">
+
+
+If pages are $2^k$ bytes long, the offset has $k$ bits. The rest of the address is the page number.
+
+**Example.** With 32-bit addresses and 4 KiB pages ($2^{12}$), 20 bits are left: there are $2^{20}$ pages, over a million.
+
+
+</Explica>
+
+<Explica concepto="bits-de-la-entrada">
+
+
+Each row of the table has, besides the frame, a few bits:
+
+| Bit | Says |
+|---|---|
+| Present | Whether the page is in memory |
+| Write | Whether it can be written to |
+| User | Whether it can be used in user mode |
+| No execute | Whether running what it holds is forbidden |
+| Accessed | Whether it has been touched recently |
+| Dirty | Whether it has been written to |
+
+The kernel sets the first four. The processor sets the last two when the page is used.
+
+
+</Explica>
+
+<Explica concepto="excepcion-de-pagina">
+
+
+If the page is not present, or the permission does not allow what is asked, the processor stops the instruction and calls the kernel. It is a **page exception**.
+
+The kernel decides: if the program had no right, it sends it `SIGSEGV`. If the page is its own but was not in memory, it brings it in: that is the next topic.
+
+
+</Explica>
+
+## The TLB
+
+<Explica concepto="tlb">
+
+
+The table is in memory. With no help, each access would cost **two**: one for the table and one for the data.
+
+The **TLB** is a small cache, inside the processor, with the latest translations. If the page is in it, the table is not read.
+
+
+</Explica>
+
+<Explica concepto="tiempo-medio-de-acceso">
+
+
+With a hit ratio $a$ in the TLB, a time $t$ to check it and $m$ for each memory access:
+
+$$\text{average time} = t + m + (1 - a) \cdot m$$
+
+The last term is reading the table, which is only needed on misses.
+
+**Example.** With a 1 ns TLB, 100 ns memory and 98% hits: 1 + 100 + 0.02 · 100 = 103 ns. Without a TLB it would be 200.
+
+
+</Explica>
+
+<Explica concepto="tlb-y-cambio-de-proceso">
+
+
+One process's translations are no good for another. On switching process the TLB has to be emptied, or each entry has to note whose it is, as today's processors do.
+
+That is why switching between two **threads** of the same process is cheaper: the table is the same.
+
+
+</Explica>
+
+<Explica concepto="por-que-acierta-tanto">
+
+
+Programs tend to use the same things many times, and what is next to them. That is **locality**. A page has 4096 bytes: when going through an array of `int`, only one in every 1024 accesses changes page.
+
+
+</Explica>
+
+## Large tables
+
+<Explica concepto="tamano-de-la-tabla">
+
+
+Size = number of pages × bytes per row.
+
+**Example.** With 32 bits, 4 KiB pages and 4-byte rows: $2^\{20\}$ · 4 = 4 MiB **per process**, even if it uses very little memory. With 64 bits it would be impossible.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-varios-niveles">
+
+
+The solution is to split the table into pieces and keep **only those that are used**. A top table says where each piece is:
+
+| Bits of the address (32) | What for |
+|---|---|
+| First 10 | Row of the top table: which piece |
+| Next 10 | Row of the piece: which frame |
+| Last 12 | Offset |
+
+In exchange, translating costs one more access per level, if the TLB misses. A 64-bit PC has 4 levels, or 5 on some.
+
+**Example.** A process that uses a single small area needs the top table and one piece: 4 + 4 = 8 KiB, instead of 4 MiB.
+
+
+</Explica>
+
+<Explica concepto="tamano-de-pagina">
+
+
+| | Small pages | Large pages |
+|---|---|---|
+| Internal fragmentation | Little | More |
+| Table | Larger | Smaller |
+| The same TLB covers | Less memory | More memory |
+
+Linux uses 4 KiB and can also use 2 MiB pages, ***huge pages***, for programs with a great deal of data.
+
+
+</Explica>
+
+## What paging makes possible
+
+<Explica concepto="paginas-compartidas">
+
+
+Two tables can lead to the **same frame**. That way, a library's code is in memory just once even if a hundred processes use it.
+
+It is also the basis of `fork`'s copy-on-write: parent and child share the frames, with the write bit removed. On writing there is an exception, and the kernel copies just that page.
+
+
+</Explica>
+
+<Explica concepto="segmentacion">
+
+
+**Segmentation** is another way of splitting memory: into pieces of different sizes according to their contents (code, data, stack), each with its base and limit.
+
+It matches the way a program is built, but scattered holes come back. Paging is what is used today. On 64-bit PCs segmentation is hardly used.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 12](../../ejercicios/tema-12/).

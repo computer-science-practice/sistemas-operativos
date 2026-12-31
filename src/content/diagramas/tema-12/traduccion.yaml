@@ -1,0 +1,6 @@
+tipo: traduccion
+virtual: ['0x1', '0x2A8']
+tabla: [['0', '1', '0x5'], ['1', '1', '0x9'], ['2', '0', '—']]
+fila: 1
+fisica: ['0x9', '0x2A8']
+descripcion: 'La dirección virtual 0x12A8 es la página 1 y el desplazamiento 0x2A8. La fila 1 de la tabla da el marco 9, y la dirección física es 0x92A8|Virtual address 0x12A8 is page 1 and offset 0x2A8. Row 1 of the table gives frame 9, and the physical address is 0x92A8'

@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-medio-de-acceso
+enunciado:
+  es: TLB de 1 ns y memoria de 100 ns. ¿Qué porcentaje de aciertos hace falta para que la media sea de
+    106 ns?
+  en: 1 ns TLB and 100 ns memory. What hit percentage is needed for the average to be 106 ns?
+casillas:
+- respuesta: 95
+pistas:
+- es: Despeja los fallos.
+  en: Solve for the misses.
+explicacion:
+  es: 106 = 1 + 100 + fallos · 100, así que los fallos son el 5 %. Ver [[tiempo-medio-de-acceso]].
+  en: 106 = 1 + 100 + misses · 100, so misses are 5%. See [[tiempo-medio-de-acceso]].

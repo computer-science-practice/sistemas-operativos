@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tlb
+enunciado:
+  es: ¿Qué guarda la TLB?
+  en: What does the TLB hold?
+opciones:
+- texto:
+    es: Los últimos procesos
+    en: The latest processes
+  porque:
+    es: No guarda procesos.
+    en: It does not hold processes.
+- texto:
+    es: Las últimas traducciones
+    en: The latest translations
+  correcta: true
+  porque:
+    es: De página a marco.
+    en: From page to frame.
+- texto:
+    es: Los últimos datos leídos
+    en: The latest data read
+  porque:
+    es: Eso es la caché de datos.
+    en: That is the data cache.
+- texto:
+    es: Las páginas del disco
+    en: The pages on disk
+  porque:
+    es: No guarda páginas.
+    en: It does not hold pages.
+pistas:
+- es: Evita leer la tabla.
+  en: It avoids reading the table.
+explicacion:
+  es: Ver [[tlb]].
+  en: See [[tlb]].

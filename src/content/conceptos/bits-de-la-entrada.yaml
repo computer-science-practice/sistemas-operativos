@@ -1,0 +1,7 @@
+nombre: { es: "Bits de una entrada de la tabla", en: "Bits of a table entry" }
+tipo: definicion
+definicion:
+  es: "Presente, escritura, usuario, no ejecutar, usada y modificada."
+  en: "Present, write, user, no execute, accessed and dirty."
+alias: { es: ["dirty"], en: ["dirty bit"] }
+relacionados: [excepcion-de-pagina, tabla-de-paginas]

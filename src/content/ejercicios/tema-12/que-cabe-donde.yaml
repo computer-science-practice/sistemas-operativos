@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: ¿En qué marco puede estar la página 3 de un proceso?
+  en: Which frame can a process's page 3 be in?
+opciones:
+- texto:
+    es: Solo en el siguiente al de la página 2
+    en: Only in the one after page 2's
+  porque:
+    es: No hace falta que vayan seguidas.
+    en: They need not be contiguous.
+- texto:
+    es: En cualquiera
+    en: In any
+  correcta: true
+  porque:
+    es: Todos miden lo mismo.
+    en: They are all the same size.
+- texto:
+    es: Solo en el 3
+    en: Only in number 3
+  porque:
+    es: No tienen que coincidir.
+    en: They need not match.
+- texto:
+    es: Solo en los primeros
+    en: Only in the first ones
+  porque:
+    es: Valen todos.
+    en: All of them will do.
+pistas:
+- es: Esa es la gracia de la paginación.
+  en: That is the point of paging.
+explicacion:
+  es: Ver [[pagina-y-marco]].
+  en: See [[pagina-y-marco]].

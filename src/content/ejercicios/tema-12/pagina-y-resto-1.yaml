@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- numero-de-pagina-y-desplazamiento
+enunciado:
+  es: Con páginas de 1024 bytes, ¿en qué página está la dirección 5000 y con qué desplazamiento?
+  en: With 1024-byte pages, which page is address 5000 on, and with what offset?
+casillas:
+- nombre:
+    es: Página
+    en: Page
+  respuesta: 4
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 904
+pistas:
+- es: Divide y quédate también con el resto.
+  en: Divide, and keep the remainder too.
+explicacion:
+  es: 5000 = 4 · 1024 + 904. Ver [[numero-de-pagina-y-desplazamiento]].
+  en: 5000 = 4 · 1024 + 904. See [[numero-de-pagina-y-desplazamiento]].

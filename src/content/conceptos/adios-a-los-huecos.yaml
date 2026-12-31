@@ -1,0 +1,6 @@
+nombre: { es: "Fragmentación con páginas", en: "Fragmentation with pages" }
+tipo: regla
+definicion:
+  es: "No hay externa, porque sirve cualquier marco. Sí hay interna, en la última página."
+  en: "There is no external one, because any frame will do. There is internal, in the last page."
+relacionados: [fragmentacion, pagina-y-marco]

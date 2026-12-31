@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- traducir-en-hexadecimal
+enunciado:
+  es: 'Páginas de 4 KiB. Tabla (página → marco): 0 → 15, 1 → 6, 2 → 1. Traduce estas direcciones virtuales,
+    en hexadecimal.'
+  en: '4 KiB pages. Table (page → frame): 0 → 15, 1 → 6, 2 → 1. Translate these virtual addresses, in
+    hexadecimal.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '0x123'
+  - ?0x0
+  - ?0xF123
+- - '0x1FFF'
+  - ?0x1
+  - ?0x6FFF
+casillas:
+- texto
+- hex
+- texto
+titulos: true
+pistas:
+- es: Mira qué cifras son el desplazamiento.
+  en: See which digits are the offset.
+explicacion:
+  es: '0x123: página 0x0, desplazamiento 0x123. Ver [[traducir-una-direccion]].'
+  en: '0x123: page 0x0, offset 0x123. See [[traducir-una-direccion]].'

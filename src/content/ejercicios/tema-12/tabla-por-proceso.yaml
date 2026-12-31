@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tabla-de-paginas
+enunciado:
+  es: Hay 30 procesos en marcha, ninguno con memoria en común. ¿Cuántas tablas de páginas hay, como mínimo?
+  en: There are 30 processes running, none sharing memory. How many page tables are there, at least?
+respuestas:
+  es:
+  - 30 | treinta
+  en:
+  - 30 | thirty
+pistas:
+- es: Cada proceso tiene la suya.
+  en: Each process has its own.
+explicacion:
+  es: Ver [[tabla-de-paginas]].
+  en: See [[tabla-de-paginas]].

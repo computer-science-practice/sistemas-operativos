@@ -1,0 +1,6 @@
+nombre: { es: "Traducir en hexadecimal", en: "Translating in hexadecimal" }
+tipo: metodo
+definicion:
+  es: "Con páginas de 4 KiB, las tres últimas cifras no cambian; el resto es la página."
+  en: "With 4 KiB pages, the last three digits do not change; the rest is the page."
+relacionados: [traducir-una-direccion]

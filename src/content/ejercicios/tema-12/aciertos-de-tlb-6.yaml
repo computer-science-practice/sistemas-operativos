@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tlb
+enunciado:
+  es: Una TLB de 4 entradas empieza vacía. Cuando está llena, echa la que hace más que no se usa. Se accede
+    a estas páginas, en orden. Escribe 1 si acierta y 0 si no.
+  en: A 4-entry TLB starts empty. When it is full, it throws out the one unused for longest. These pages
+    are accessed, in order. Write 1 if it hits and 0 if not.
+columnas:
+- es: Página
+  en: Page
+- '1'
+- '2'
+- '3'
+- '4'
+- '1'
+- '5'
+- '2'
+- '3'
+- '5'
+filas:
+- - TLB
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Apunta qué tiene la TLB tras cada acceso.
+  en: Note what the TLB holds after each access.
+explicacion:
+  es: 2 aciertos de 9. Ver [[tlb]].
+  en: 2 hits out of 9. See [[tlb]].

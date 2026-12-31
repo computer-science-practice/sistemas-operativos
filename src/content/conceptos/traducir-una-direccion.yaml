@@ -1,0 +1,6 @@
+nombre: { es: "Traducir una dirección", en: "Translating an address" }
+tipo: metodo
+definicion:
+  es: "Marco × tamaño de página + desplazamiento."
+  en: "Frame × page size + offset."
+relacionados: [numero-de-pagina-y-desplazamiento, tabla-de-paginas]

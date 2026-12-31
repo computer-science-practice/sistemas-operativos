@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- traducir-una-direccion
+- por-que-acierta-tanto
+enunciado:
+  es: Un vector de 3000 bytes empieza en la dirección virtual 7000, con páginas de 4096.
+  en: A 3000-byte array starts at virtual address 7000, with 4096-byte pages.
+casillas:
+- nombre:
+    es: ¿En cuántas páginas está?
+    en: How many pages is it on?
+  respuesta: 2
+- nombre:
+    es: ¿Cuántos bytes hay en la segunda página?
+    en: How many bytes are on the second page?
+  respuesta: 1808
+pistas:
+- es: Acaba en la 9999.
+  en: It ends at 9999.
+explicacion:
+  es: 'Las páginas cambian en la 8192: 10 000 − 8192 = 1808. Pueden estar en marcos muy separados. Ver
+    [[traducir-una-direccion]].'
+  en: 'The page changes at 8192: 10,000 − 8192 = 1808. They may be in frames far apart. See [[traducir-una-direccion]].'

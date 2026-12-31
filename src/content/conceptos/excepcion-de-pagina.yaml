@@ -1,0 +1,6 @@
+nombre: { es: "Excepción de página", en: "Page exception" }
+tipo: regla
+definicion:
+  es: "Salta si la página no está presente o el permiso no deja. El núcleo la trae o envía `SIGSEGV`."
+  en: "It happens if the page is not present or the permission does not allow it. The kernel brings it in or sends `SIGSEGV`."
+relacionados: [bits-de-la-entrada, segmentation-fault]

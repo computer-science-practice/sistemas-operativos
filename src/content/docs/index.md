@@ -54,7 +54,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Memoria
 
 11. [La memoria de un proceso](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
-12. Paginación
+12. [Paginación](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
 13. Memoria virtual: fallos de página y reemplazo
 
 ### Archivos y dispositivos

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tlb-y-cambio-de-proceso
+enunciado:
+  es: ¿Por qué no hay que vaciar la TLB al pasar a otro hilo del mismo proceso?
+  en: Why need the TLB not be emptied on going to another thread of the same process?
+opciones:
+- texto:
+    es: El cambio lo hace el compilador
+    en: The compiler makes the switch
+  porque:
+    es: Lo hace el núcleo.
+    en: The kernel does.
+- texto:
+    es: La tabla de páginas es la misma
+    en: The page table is the same
+  correcta: true
+  porque:
+    es: Las traducciones siguen valiendo.
+    en: The translations are still valid.
+- texto:
+    es: Los hilos no usan la TLB
+    en: Threads do not use the TLB
+  porque:
+    es: Todo acceso la usa.
+    en: Every access uses it.
+- texto:
+    es: Cada hilo tiene su propia TLB
+    en: Each thread has its own TLB
+  porque:
+    es: Es del procesador.
+    en: It belongs to the processor.
+pistas:
+- es: ¿Qué comparten los hilos?
+  en: What do threads share?
+explicacion:
+  es: Ver [[tlb-y-cambio-de-proceso]].
+  en: See [[tlb-y-cambio-de-proceso]].

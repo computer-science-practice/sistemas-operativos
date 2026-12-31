@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tlb
+enunciado:
+  es: Con una tabla de un nivel y sin TLB, ¿cuántos accesos a memoria cuesta leer un dato?
+  en: With a single-level table and no TLB, how many memory accesses does reading a piece of data take?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: La tabla también está en la memoria.
+  en: The table is in memory too.
+explicacion:
+  es: Ver [[tlb]].
+  en: See [[tlb]].

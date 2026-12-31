@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- numero-de-pagina-y-desplazamiento
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 12
+figura:
+  codigo:
+    es: "#define PAG 4096\n\nint main(void) {\n    unsigned d = 12300;\n    printf(\"%u %u\\n\", d / PAG,\
+      \ d % PAG);\n    return 0;\n}"
+    en: "#define PAG 4096\n\nint main(void) {\n    unsigned d = 12300;\n    printf(\"%u %u\\n\", d / PAG,\
+      \ d % PAG);\n    return 0;\n}"
+pistas:
+- es: 3 · 4096 = 12 288.
+  en: 3 · 4096 = 12,288.
+explicacion:
+  es: 12 300 = 3 · 4096 + 12. Ver [[numero-de-pagina-y-desplazamiento]].
+  en: 12,300 = 3 · 4096 + 12. See [[numero-de-pagina-y-desplazamiento]].

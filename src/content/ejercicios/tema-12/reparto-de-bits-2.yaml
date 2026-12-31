@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bits-de-la-direccion
+enunciado:
+  es: Direcciones virtuales de 32 bits y páginas de 4 KiB. ¿Cuántos bits son el desplazamiento y cuántos
+    la página?
+  en: 32-bit virtual addresses and 4 KiB pages. How many bits are the offset and how many the page?
+casillas:
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 12
+- nombre:
+    es: Página
+    en: Page
+  respuesta: 20
+pistas:
+- es: 4 KiB son 2 elevado a algo.
+  en: 4 KiB is 2 to some power.
+explicacion:
+  es: 4 KiB = 2¹² bytes; 32 − 12 = 20. Ver [[bits-de-la-direccion]].
+  en: 4 KiB = 2¹² bytes; 32 − 12 = 20. See [[bits-de-la-direccion]].

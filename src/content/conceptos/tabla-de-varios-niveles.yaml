@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de varios niveles", en: "Multi-level table" }
+tipo: metodo
+definicion:
+  es: "Se parte en trozos y solo se guardan los que se usan; una tabla de arriba dice dónde están."
+  en: "It is split into pieces and only those used are kept; a top table says where they are."
+relacionados: [tamano-de-la-tabla]

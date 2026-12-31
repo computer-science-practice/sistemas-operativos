@@ -30,7 +30,7 @@ Explicación completa de cada tema de la asignatura.
 ## Memoria
 
 11. [La memoria de un proceso](tema-11/)
-12. Paginación
+12. [Paginación](tema-12/)
 13. Memoria virtual: fallos de página y reemplazo
 
 ## Archivos y dispositivos

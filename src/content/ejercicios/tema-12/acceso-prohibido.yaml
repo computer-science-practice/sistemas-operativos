@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepcion-de-pagina
+enunciado:
+  es: Un programa toca una página a la que no tiene derecho. ¿Qué hace el núcleo?
+  en: A program touches a page it has no right to. What does the kernel do?
+opciones:
+- texto:
+    es: Vacía la TLB
+    en: It empties the TLB
+  porque:
+    es: No arregla nada.
+    en: It fixes nothing.
+- texto:
+    es: Le envía `SIGSEGV`
+    en: It sends it `SIGSEGV`
+  correcta: true
+  porque:
+    es: Y, si no la atiende, acaba.
+    en: And, if it is not handled, it ends.
+- texto:
+    es: Repite la instrucción
+    en: It repeats the instruction
+  porque:
+    es: Eso, cuando la página es suya y se trae.
+    en: That is when the page is its own and is brought in.
+- texto:
+    es: Le da el permiso
+    en: It gives it permission
+  porque:
+    es: No tiene derecho.
+    en: It has no right.
+pistas:
+- es: Es el fallo del tema 11.
+  en: It is the mistake from topic 11.
+explicacion:
+  es: Ver [[excepcion-de-pagina]].
+  en: See [[excepcion-de-pagina]].

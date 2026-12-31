@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-una-direccion
+- numero-de-pagina-y-desplazamiento
+- excepcion-de-pagina
+enunciado:
+  es: 'Páginas de 1 KiB. Tabla (página → marco): 0 → 7, 1 → 4, 2 → no está, 3 → 2. Traduce estas direcciones
+    virtuales. Si la página no está, escribe -.'
+  en: '1 KiB pages. Table (page → frame): 0 → 7, 1 → 4, 2 → not there, 3 → 2. Translate these virtual
+    addresses. If the page is not there, write -.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '1500'
+  - ?1
+  - ?4572
+- - '2100'
+  - ?2
+  - ?-
+- - '3075'
+  - ?3
+  - ?2051
+casillas:
+- texto
+- valor
+- texto
+titulos: true
+pistas:
+- es: El desplazamiento no cambia.
+  en: The offset does not change.
+explicacion:
+  es: '1500: página 1, desplazamiento 476. Ver [[traducir-una-direccion]].'
+  en: '1500: page 1, offset 476. See [[traducir-una-direccion]].'

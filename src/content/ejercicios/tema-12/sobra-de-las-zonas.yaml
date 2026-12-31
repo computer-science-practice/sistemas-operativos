@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- adios-a-los-huecos
+- tamano-de-pagina
+enunciado:
+  es: Un proceso tiene zonas de 10, 3 y 21 KiB. Cada una empieza en una página nueva. ¿Cuántos KiB se
+    desaprovechan?
+  en: A process has areas of 10, 3 and 21 KiB. Each starts on a new page. How many KiB are wasted?
+casillas:
+- nombre:
+    es: Con páginas de 4 KiB
+    en: With 4 KiB pages
+  respuesta: 6
+- nombre:
+    es: Con páginas de 16 KiB
+    en: With 16 KiB pages
+  respuesta: 30
+pistas:
+- es: Redondea cada zona por separado.
+  en: Round each area up separately.
+explicacion:
+  es: 'Con 4: 2 + 1 + 3. Con 16: 6 + 13 + 11. Ver [[tamano-de-pagina]].'
+  en: 'With 4: 2 + 1 + 3. With 16: 6 + 13 + 11. See [[tamano-de-pagina]].'

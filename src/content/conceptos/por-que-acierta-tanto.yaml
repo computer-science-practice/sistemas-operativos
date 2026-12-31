@@ -1,0 +1,7 @@
+nombre: { es: "Por qué acierta la TLB", en: "Why the TLB hits" }
+tipo: regla
+definicion:
+  es: "Por la localidad: se usa muchas veces la misma página y las de al lado."
+  en: "Because of locality: the same page and those next to it are used many times."
+alias: { es: ["localidad"], en: ["locality"] }
+relacionados: [tlb]

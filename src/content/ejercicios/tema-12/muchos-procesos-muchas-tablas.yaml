@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tamano-de-la-tabla
+enunciado:
+  es: Con tablas de un nivel de 4 MiB, ¿cuántos MiB ocupan las de 150 procesos?
+  en: With single-level 4 MiB tables, how many MiB do those of 150 processes take up?
+casillas:
+- respuesta: 600
+pistas:
+- es: Una por proceso.
+  en: One per process.
+explicacion:
+  es: 150 · 4 = 600 MiB solo en tablas, casi todas vacías. Ver [[tamano-de-la-tabla]].
+  en: 150 · 4 = 600 MiB in tables alone, almost all empty. See [[tamano-de-la-tabla]].

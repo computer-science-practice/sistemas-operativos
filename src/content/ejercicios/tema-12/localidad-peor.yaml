@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- por-que-acierta-tanto
+enunciado:
+  es: ¿Qué programa falla más en la TLB?
+  en: Which program misses the TLB more?
+opciones:
+- texto:
+    es: El que suma dos variables locales
+    en: The one adding two locals
+  porque:
+    es: Están juntas en la pila.
+    en: They are together on the stack.
+- texto:
+    es: El que repite un bucle corto
+    en: The one repeating a short loop
+  porque:
+    es: Usa las mismas páginas.
+    en: It uses the same pages.
+- texto:
+    es: El que salta al azar por 8 GB
+    en: The one jumping at random over 8 GB
+  correcta: true
+  porque:
+    es: Casi cada acceso es de otra página.
+    en: Almost every access is to another page.
+- texto:
+    es: El que recorre un vector en orden
+    en: The one going through an array in order
+  porque:
+    es: Muchos accesos seguidos son de la misma página.
+    en: Many accesses in a row are to the same page.
+pistas:
+- es: Piensa en cuántas páginas distintas usa.
+  en: Think of how many different pages it uses.
+explicacion:
+  es: Ver [[por-que-acierta-tanto]].
+  en: See [[por-que-acierta-tanto]].

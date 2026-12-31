@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bits-de-la-direccion
+enunciado:
+  es: Direcciones virtuales de 20 bits y páginas de 512 bytes. ¿Cuántos bits son el desplazamiento y cuántos
+    la página?
+  en: 20-bit virtual addresses and 512 bytes pages. How many bits are the offset and how many the page?
+casillas:
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 9
+- nombre:
+    es: Página
+    en: Page
+  respuesta: 11
+pistas:
+- es: 512 bytes son 2 elevado a algo.
+  en: 512 bytes is 2 to some power.
+explicacion:
+  es: 512 bytes = 2⁹ bytes; 20 − 9 = 11. Ver [[bits-de-la-direccion]].
+  en: 512 bytes = 2⁹ bytes; 20 − 9 = 11. See [[bits-de-la-direccion]].

@@ -1,0 +1,6 @@
+nombre: { es: "Bits de página y de desplazamiento", en: "Page bits and offset bits" }
+tipo: metodo
+definicion:
+  es: "Con páginas de $2^k$ bytes, $k$ bits son el desplazamiento y los demás, la página."
+  en: "With pages of $2^k$ bytes, $k$ bits are the offset and the rest, the page."
+relacionados: [tamano-de-la-tabla]

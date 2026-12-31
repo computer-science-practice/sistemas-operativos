@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- bits-de-la-entrada
+enunciado:
+  es: ¿Cómo se llama el bit que dice si la página está en memoria?
+  en: What is the bit that says whether the page is in memory called?
+respuestas:
+  es:
+  - presente | bit de presente
+  en:
+  - present | present bit
+pistas:
+- es: ¿Está o no está?
+  en: Is it here or not?
+explicacion:
+  es: Ver [[bits-de-la-entrada]].
+  en: See [[bits-de-la-entrada]].

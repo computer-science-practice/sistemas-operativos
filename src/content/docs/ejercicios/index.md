@@ -32,3 +32,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 ## Memoria
 
 11. [La memoria de un proceso](tema-11/) · [examen](tema-11/examen/)
+12. [Paginación](tema-12/) · [examen](tema-12/examen/)

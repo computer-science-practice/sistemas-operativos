@@ -1,0 +1,7 @@
+nombre: { es: "Páginas grandes o pequeñas", en: "Large or small pages" }
+tipo: regla
+definicion:
+  es: "Pequeñas: menos fragmentación interna. Grandes: tabla más pequeña y más memoria cubierta por la TLB."
+  en: "Small: less internal fragmentation. Large: smaller table and more memory covered by the TLB."
+alias: { es: ["huge pages"], en: ["huge pages"] }
+relacionados: [tamano-de-la-tabla, adios-a-los-huecos]

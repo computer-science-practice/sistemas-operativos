@@ -1,0 +1,6 @@
+nombre: { es: "Segmentación", en: "Segmentation" }
+tipo: definicion
+definicion:
+  es: "Partir la memoria en trozos de tamaño distinto, según su contenido, con base y límite."
+  en: "Splitting memory into pieces of different sizes, according to their contents, with a base and a limit."
+relacionados: [reparto-contiguo, fragmentacion]

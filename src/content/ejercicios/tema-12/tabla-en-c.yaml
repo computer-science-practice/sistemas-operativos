@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- traducir-una-direccion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 2250 -1 7999
+figura:
+  codigo:
+    es: "int marco[4] = {5, 2, -1, 7};\n\nint fisica(int d) {\n    int p = d / 1000;\n    if (marco[p]\
+      \ < 0)\n        return -1;\n    return marco[p] * 1000 + d % 1000;\n}\n\nint main(void) {\n    printf(\"\
+      %d %d %d\\n\", fisica(1250), fisica(2000), fisica(3999));\n    return 0;\n}"
+    en: "int marco[4] = {5, 2, -1, 7};\n\nint fisica(int d) {\n    int p = d / 1000;\n    if (marco[p]\
+      \ < 0)\n        return -1;\n    return marco[p] * 1000 + d % 1000;\n}\n\nint main(void) {\n    printf(\"\
+      %d %d %d\\n\", fisica(1250), fisica(2000), fisica(3999));\n    return 0;\n}"
+pistas:
+- es: Son páginas de 1000, para que se vea bien.
+  en: The pages are 1000 long, to make it easy to see.
+explicacion:
+  es: '1250: marco 2. 2000: no está. 3999: marco 7. Ver [[traducir-una-direccion]].'
+  en: '1250: frame 2. 2000: not there. 3999: frame 7. See [[traducir-una-direccion]].'

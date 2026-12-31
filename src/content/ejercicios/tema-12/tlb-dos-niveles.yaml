@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-medio-de-acceso
+- tabla-de-varios-niveles
+enunciado:
+  es: TLB de 1 ns, memoria de 100 ns, tabla de **dos** niveles y un 97 % de aciertos. ¿Cuántos ns tarda
+    un acceso, de media?
+  en: 1 ns TLB, 100 ns memory, a **two**-level table and 97% hits. How many ns does an access take, on
+    average?
+casillas:
+- respuesta: 107
+pistas:
+- es: En un fallo se leen dos tablas.
+  en: On a miss two tables are read.
+explicacion:
+  es: 1 + 100 + 0,03 · 200 = 107. Ver [[tiempo-medio-de-acceso]].
+  en: 1 + 100 + 0.03 · 200 = 107. See [[tiempo-medio-de-acceso]].

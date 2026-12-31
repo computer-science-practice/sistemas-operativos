@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- traducir-en-hexadecimal
+- adios-a-los-huecos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3000
+
+  3000'
+figura:
+  codigo:
+    es: "unsigned sube(unsigned n) {\n    return (n + 0xFFF) & ~0xFFFu;\n}\n\nint main(void) {\n    printf(\"\
+      %x\\n\", sube(0x2001));\n    printf(\"%x\\n\", sube(0x3000));\n    return 0;\n}"
+    en: "unsigned sube(unsigned n) {\n    return (n + 0xFFF) & ~0xFFFu;\n}\n\nint main(void) {\n    printf(\"\
+      %x\\n\", sube(0x2001));\n    printf(\"%x\\n\", sube(0x3000));\n    return 0;\n}"
+pistas:
+- es: Redondea hacia arriba a un múltiplo de 0x1000.
+  en: It rounds up to a multiple of 0x1000.
+explicacion:
+  es: 0x2001 pasa a 0x3000; 0x3000 ya es múltiplo. Ver [[traducir-en-hexadecimal]].
+  en: 0x2001 becomes 0x3000; 0x3000 is already a multiple. See [[traducir-en-hexadecimal]].

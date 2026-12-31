@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-de-pagina
+enunciado:
+  es: Se pasa de páginas de 4 KiB a 64 KiB. ¿Qué empeora?
+  en: Pages go from 4 KiB to 64 KiB. What gets worse?
+opciones:
+- texto:
+    es: La memoria que cubre la TLB
+    en: The memory the TLB covers
+  porque:
+    es: Mejora.
+    en: It improves.
+- texto:
+    es: La fragmentación externa
+    en: External fragmentation
+  porque:
+    es: Sigue sin haber.
+    en: There still is none.
+- texto:
+    es: La fragmentación interna
+    en: Internal fragmentation
+  correcta: true
+  porque:
+    es: Sobra más en la última página de cada zona.
+    en: More is left over on the last page of each area.
+- texto:
+    es: El tamaño de la tabla
+    en: The size of the table
+  porque:
+    es: 'Mejora: hay menos filas.'
+    en: 'It improves: there are fewer rows.'
+pistas:
+- es: ¿Qué pasa con una zona de 5 KiB?
+  en: What happens to a 5 KiB area?
+explicacion:
+  es: Ver [[tamano-de-pagina]].
+  en: See [[tamano-de-pagina]].

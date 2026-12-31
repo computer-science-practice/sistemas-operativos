@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- paginas-compartidas
+- tabla-de-paginas
+enunciado:
+  es: En dos procesos, la virtual 0x4000 lleva al marco 9 en uno y al 9 en el otro. ¿Qué significa?
+  en: In two processes, virtual 0x4000 leads to frame 9 in one and to 9 in the other. What does it mean?
+opciones:
+- texto:
+    es: Que hay un fallo en la tabla
+    en: That there is an error in the table
+  porque:
+    es: Está permitido.
+    en: It is allowed.
+- texto:
+    es: Que uno está parado
+    en: That one is stopped
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Que comparten esa página
+    en: That they share that page
+  correcta: true
+  porque:
+    es: Ven los mismos datos.
+    en: They see the same data.
+- texto:
+    es: Que son hilos de un proceso
+    en: That they are threads of one process
+  porque:
+    es: Son dos procesos, con dos tablas.
+    en: They are two processes, with two tables.
+pistas:
+- es: Mira el marco, no la página.
+  en: Look at the frame, not the page.
+explicacion:
+  es: Ver [[paginas-compartidas]].
+  en: See [[paginas-compartidas]].

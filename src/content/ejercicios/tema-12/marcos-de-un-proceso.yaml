@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: Un proceso usa 26 páginas de 4 KiB, todas en memoria. ¿Cuántos KiB de memoria física ocupan?
+  en: A process uses 26 pages of 4 KiB, all in memory. How many KiB of physical memory do they take up?
+casillas:
+- respuesta: 104
+pistas:
+- es: Un marco por página.
+  en: One frame per page.
+explicacion:
+  es: 26 · 4 = 104. Ver [[pagina-y-marco]].
+  en: 26 · 4 = 104. See [[pagina-y-marco]].

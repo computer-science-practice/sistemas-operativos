@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- paginas-compartidas
+- excepcion-de-pagina
+enunciado:
+  es: Tras `fork`, el hijo escribe en una página compartida. ¿Cómo se entera el núcleo?
+  en: After `fork`, the child writes to a shared page. How does the kernel find out?
+opciones:
+- texto:
+    es: Lo avisa la TLB por la noche
+    en: The TLB reports it at night
+  porque:
+    es: La TLB solo traduce.
+    en: The TLB only translates.
+- texto:
+    es: El hijo llama al sistema
+    en: The child calls the system
+  porque:
+    es: Solo hace una asignación normal.
+    en: It just does an ordinary assignment.
+- texto:
+    es: Mira todas las páginas cada segundo
+    en: It checks every page each second
+  porque:
+    es: Sería lentísimo.
+    en: It would be extremely slow.
+- texto:
+    es: Salta una excepción de permiso
+    en: A permission exception goes off
+  correcta: true
+  porque:
+    es: La página está marcada como de solo lectura.
+    en: The page is marked read-only.
+pistas:
+- es: El bit de escritura está quitado a propósito.
+  en: The write bit is removed on purpose.
+explicacion:
+  es: Ver [[paginas-compartidas]].
+  en: See [[paginas-compartidas]].

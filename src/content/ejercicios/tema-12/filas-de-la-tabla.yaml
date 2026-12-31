@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tamano-de-la-tabla
+enunciado:
+  es: Un proceso puede usar 1 MiB de direcciones, con páginas de 4 KiB y filas de 4 bytes.
+  en: A process can use 1 MiB of addresses, with 4 KiB pages and 4-byte rows.
+casillas:
+- nombre:
+    es: Filas de la tabla
+    en: Rows in the table
+  respuesta: 256
+- nombre:
+    es: Bytes que ocupa
+    en: Bytes it takes up
+  respuesta: 1024
+pistas:
+- es: 1 MiB son 1024 KiB.
+  en: 1 MiB is 1024 KiB.
+explicacion:
+  es: 1024 / 4 = 256 filas y 256 · 4 = 1024 bytes. Ver [[tamano-de-la-tabla]].
+  en: 1024 / 4 = 256 rows and 256 · 4 = 1024 bytes. See [[tamano-de-la-tabla]].

@@ -1,0 +1,7 @@
+nombre: { es: "Página y desplazamiento", en: "Page and offset" }
+tipo: metodo
+definicion:
+  es: "Página: dirección entre tamaño de página. Desplazamiento: el resto."
+  en: "Page: address divided by page size. Offset: the remainder."
+alias: { es: ["offset"], en: ["offset"] }
+relacionados: [traducir-una-direccion]

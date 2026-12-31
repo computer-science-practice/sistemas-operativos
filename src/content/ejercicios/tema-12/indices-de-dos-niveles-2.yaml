@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: Dirección virtual de 32 bits 0x12C05010, con dos niveles de 10 bits y 12 de desplazamiento. En decimal,
+    ¿qué fila se usa en cada tabla?
+  en: 32-bit virtual address 0x12C05010, with two 10-bit levels and a 12-bit offset. In decimal, which
+    row is used in each table?
+casillas:
+- nombre:
+    es: Tabla de arriba
+    en: Top table
+  respuesta: 75
+- nombre:
+    es: Segundo nivel
+    en: Second level
+  respuesta: 5
+pistas:
+- es: Quita las tres últimas cifras y pasa el resto a binario.
+  en: Take away the last three digits and turn the rest into binary.
+explicacion:
+  es: 'La página es 0x12C05: 76805 = 75 · 1024 + 5. Ver [[tabla-de-varios-niveles]].'
+  en: 'The page is 0x12C05: 76805 = 75 · 1024 + 5. See [[tabla-de-varios-niveles]].'

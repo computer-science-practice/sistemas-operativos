@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adios-a-los-huecos
+enunciado:
+  es: ¿Qué fragmentación sigue habiendo con páginas?
+  en: Which fragmentation remains with pages?
+opciones:
+- texto:
+    es: La interna
+    en: Internal
+  correcta: true
+  porque:
+    es: La última página de cada zona no se llena.
+    en: The last page of each area is not full.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Se dan páginas enteras.
+    en: Whole pages are given out.
+- texto:
+    es: La externa
+    en: External
+  porque:
+    es: Cualquier marco libre sirve.
+    en: Any free frame will do.
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: La externa desaparece.
+    en: External disappears.
+pistas:
+- es: ¿Qué pasa si se piden 5 KiB?
+  en: What happens if 5 KiB is requested?
+explicacion:
+  es: Ver [[adios-a-los-huecos]].
+  en: See [[adios-a-los-huecos]].

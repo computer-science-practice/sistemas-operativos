@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- adios-a-los-huecos
+enunciado:
+  es: Una zona de 72766 bytes se guarda en páginas de 2048.
+  en: A 72766-byte area is kept in 2048-byte pages.
+casillas:
+- nombre:
+    es: ¿Cuántas páginas ocupa?
+    en: How many pages does it take up?
+  respuesta: 36
+- nombre:
+    es: ¿Cuántos bytes se desaprovechan?
+    en: How many bytes are wasted?
+  respuesta: 962
+pistas:
+- es: La última página puede quedar a medias.
+  en: The last page may be part empty.
+explicacion:
+  es: 36 · 2048 = 73728. Ver [[adios-a-los-huecos]].
+  en: 36 · 2048 = 73728. See [[adios-a-los-huecos]].

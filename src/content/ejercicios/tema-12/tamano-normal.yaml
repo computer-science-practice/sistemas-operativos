@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: ¿Cuántos KiB mide normalmente una página en Linux?
+  en: How many KiB is a page normally on Linux?
+respuestas:
+  es:
+  - 4 | 4 KiB
+  en:
+  - 4 | 4 KiB
+pistas:
+- es: Son 4096 bytes.
+  en: It is 4096 bytes.
+explicacion:
+  es: Ver [[pagina-y-marco]].
+  en: See [[pagina-y-marco]].

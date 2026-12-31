@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segmentacion
+enunciado:
+  es: ¿Qué diferencia a la segmentación de la paginación?
+  en: What makes segmentation different from paging?
+opciones:
+- texto:
+    es: No protege nada
+    en: It protects nothing
+  porque:
+    es: Cada segmento tiene su límite.
+    en: Each segment has its limit.
+- texto:
+    es: Los trozos miden distinto
+    en: The pieces have different sizes
+  correcta: true
+  porque:
+    es: Cada segmento, lo que necesite.
+    en: Each segment, whatever it needs.
+- texto:
+    es: No usa la memoria física
+    en: It does not use physical memory
+  porque:
+    es: La usa.
+    en: It does.
+- texto:
+    es: Es la que usa Linux hoy
+    en: It is what Linux uses today
+  porque:
+    es: Linux usa páginas.
+    en: Linux uses pages.
+pistas:
+- es: Un segmento es una parte del programa.
+  en: A segment is a part of the program.
+explicacion:
+  es: Ver [[segmentacion]].
+  en: See [[segmentacion]].

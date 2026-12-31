@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bits-de-la-direccion
+enunciado:
+  es: Direcciones virtuales de 48 bits y páginas de 2 MiB. ¿Cuántos bits son el desplazamiento y cuántos
+    la página?
+  en: 48-bit virtual addresses and 2 MiB pages. How many bits are the offset and how many the page?
+casillas:
+- nombre:
+    es: Desplazamiento
+    en: Offset
+  respuesta: 21
+- nombre:
+    es: Página
+    en: Page
+  respuesta: 27
+pistas:
+- es: 2 MiB son 2 elevado a algo.
+  en: 2 MiB is 2 to some power.
+explicacion:
+  es: 2 MiB = 2²¹ bytes; 48 − 21 = 27. Ver [[bits-de-la-direccion]].
+  en: 2 MiB = 2²¹ bytes; 48 − 21 = 27. See [[bits-de-la-direccion]].

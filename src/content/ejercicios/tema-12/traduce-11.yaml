@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- traducir-una-direccion
+- numero-de-pagina-y-desplazamiento
+enunciado:
+  es: 'Páginas de 2 KiB. Tabla (página → marco): 0 → 4, 1 → 1. Traduce estas direcciones virtuales.'
+  en: '2 KiB pages. Table (page → frame): 0 → 4, 1 → 1. Translate these virtual addresses.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '2000'
+  - ?0
+  - ?10192
+- - '2050'
+  - ?1
+  - ?2050
+casillas:
+- texto
+- valor
+- texto
+titulos: true
+pistas:
+- es: El desplazamiento no cambia.
+  en: The offset does not change.
+explicacion:
+  es: '2000: página 0, desplazamiento 2000. Ver [[traducir-una-direccion]].'
+  en: '2000: page 0, offset 2000. See [[traducir-una-direccion]].'

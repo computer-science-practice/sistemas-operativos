@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-paginas
+enunciado:
+  es: ¿Quién escribe la tabla de páginas de un proceso?
+  en: Who writes a process's page table?
+opciones:
+- texto:
+    es: El núcleo
+    en: The kernel
+  correcta: true
+  porque:
+    es: La MMU solo la lee para traducir.
+    en: The MMU only reads it to translate.
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: No sabe qué marcos estarán libres.
+    en: It does not know which frames will be free.
+- texto:
+    es: El *shell*
+    en: The shell
+  porque:
+    es: Es un programa normal.
+    en: It is an ordinary program.
+- texto:
+    es: El propio proceso
+    en: The process itself
+  porque:
+    es: Podría llegar a la memoria de otros.
+    en: It could reach others' memory.
+pistas:
+- es: ¿Quién reparte la memoria física?
+  en: Who shares out physical memory?
+explicacion:
+  es: Ver [[tabla-de-paginas]].
+  en: See [[tabla-de-paginas]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-medio-de-acceso
+- tabla-de-varios-niveles
+enunciado:
+  es: TLB de 2 ns, memoria de 100 ns, tabla de 4 niveles y un 98 % de aciertos. ¿Cuántos ns tarda un acceso,
+    de media?
+  en: 2 ns TLB, 100 ns memory, a 4-level table and 98% hits. How many ns does an access take, on average?
+casillas:
+- respuesta: 110
+pistas:
+- es: En los fallos se lee una tabla por nivel.
+  en: On misses one table per level is read.
+explicacion:
+  es: 2 + 100 + 0,02 · 400 = 110. Ver [[tiempo-medio-de-acceso]].
+  en: 2 + 100 + 0.02 · 400 = 110. See [[tiempo-medio-de-acceso]].

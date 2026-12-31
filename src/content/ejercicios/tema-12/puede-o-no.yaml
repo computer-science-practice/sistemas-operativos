@@ -1,0 +1,62 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bits-de-la-entrada
+- excepcion-de-pagina
+enunciado:
+  es: 'P: presente; W: se puede escribir; U: modo usuario. Un programa normal hace cada acceso. Escribe
+    1 si va bien y 0 si hay excepción.'
+  en: 'P: present; W: can be written; U: user mode. An ordinary program makes each access. Write 1 if
+    it goes well and 0 if there is an exception.'
+columnas:
+- P
+- W
+- U
+- es: Acceso
+  en: Access
+- es: ¿Va bien?
+  en: Fine?
+filas:
+- - '1'
+  - '0'
+  - '1'
+  - es: Leer
+    en: Read
+  - ?1
+- - '1'
+  - '0'
+  - '1'
+  - es: Escribir
+    en: Write
+  - ?0
+- - '1'
+  - '1'
+  - '0'
+  - es: Leer
+    en: Read
+  - ?0
+- - '0'
+  - '1'
+  - '1'
+  - es: Leer
+    en: Read
+  - ?0
+- - '1'
+  - '1'
+  - '1'
+  - es: Escribir
+    en: Write
+  - ?1
+casillas:
+- texto
+- texto
+- texto
+- texto
+- bit
+titulos: true
+pistas:
+- es: Basta con que falte un permiso.
+  en: One missing permission is enough.
+explicacion:
+  es: Ver [[bits-de-la-entrada]].
+  en: See [[bits-de-la-entrada]].
