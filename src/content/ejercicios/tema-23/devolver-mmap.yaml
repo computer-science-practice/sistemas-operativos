@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- mmap
+enunciado:
+  es: ¿Qué función devuelve la memoria que dio `mmap`?
+  en: Which function gives back the memory `mmap` gave?
+respuestas:
+  es:
+  - munmap | munmap()
+  en:
+  - munmap | munmap()
+pistas:
+- es: Lo contrario de "map".
+  en: The opposite of "map".
+explicacion:
+  es: Ver [[mmap]].
+  en: See [[mmap]].

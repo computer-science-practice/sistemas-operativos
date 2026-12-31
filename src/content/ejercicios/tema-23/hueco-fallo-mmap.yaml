@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- mmap
+enunciado:
+  es: ¿Con qué hay que comparar para saber si ha fallado?
+  en: What must it be compared with to know whether it failed?
+figura:
+  codigo:
+    es: "int main(void) {\n    void *p = mmap(NULL, 4096, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1,\
+      \ 0);\n    if (p == ____) {\n        perror(\"mmap\");\n        return 1;\n    }\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    void *p = mmap(NULL, 4096, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1,\
+      \ 0);\n    if (p == ____) {\n        perror(\"mmap\");\n        return 1;\n    }\n    return 0;\n\
+      }"
+opciones:
+- texto:
+    es: '`MAP_FAILED`'
+    en: '`MAP_FAILED`'
+  correcta: true
+  porque:
+    es: Es lo que devuelve al fallar.
+    en: It is what it returns on failure.
+- texto:
+    es: '`NULL`'
+    en: '`NULL`'
+  porque:
+    es: Eso, con `malloc`.
+    en: That is for `malloc`.
+- texto:
+    es: '`MAP_PRIVATE`'
+    en: '`MAP_PRIVATE`'
+  porque:
+    es: Es una opción, no un resultado.
+    en: It is an option, not a result.
+- texto:
+    es: '`EOF`'
+    en: '`EOF`'
+  porque:
+    es: Eso es de leer archivos con `stdio`.
+    en: That is for reading files with `stdio`.
+pistas:
+- es: No es como `malloc`.
+  en: It is not like `malloc`.
+explicacion:
+  es: Ver [[mmap]].
+  en: See [[mmap]].

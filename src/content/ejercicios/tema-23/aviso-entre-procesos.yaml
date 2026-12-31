@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '40'
+figura:
+  codigo:
+    es: "struct caja { sem_t s; int n; };\nstruct caja *k = mmap(NULL, sizeof *k, PROT_READ | PROT_WRITE,\
+      \ MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nsem_init(&k->s, 1, 0);\nk->n = 5;\nif (fork() == 0) {\n \
+      \   sem_wait(&k->s);\n    printf(\"%d\\n\", k->n * 2);\n    exit(0);\n}\nk->n = 20;\nsem_post(&k->s);\n\
+      k = NULL;\nwait(NULL);"
+    en: "struct caja { sem_t s; int n; };\nstruct caja *k = mmap(NULL, sizeof *k, PROT_READ | PROT_WRITE,\
+      \ MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nsem_init(&k->s, 1, 0);\nk->n = 5;\nif (fork() == 0) {\n \
+      \   sem_wait(&k->s);\n    printf(\"%d\\n\", k->n * 2);\n    exit(0);\n}\nk->n = 20;\nsem_post(&k->s);\n\
+      k = NULL;\nwait(NULL);"
+pistas:
+- es: El hijo espera hasta el `sem_post`.
+  en: The child waits until the `sem_post`.
+explicacion:
+  es: Cuando pasa, `n` ya vale 20. `k = NULL` solo cambia el puntero del padre. Ver [[sincronizar-memoria-compartida]].
+  en: When it gets through, `n` is already 20. `k = NULL` only changes the parent's pointer. See [[sincronizar-memoria-compartida]].

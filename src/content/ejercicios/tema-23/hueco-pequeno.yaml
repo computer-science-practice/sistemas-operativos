@@ -1,0 +1,55 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- cola-llena-o-vacia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '-1
+
+  1
+
+  4'
+figura:
+  codigo:
+    es: 'struct mq_attr a = {.mq_maxmsg = 4, .mq_msgsize = 32};
+
+      char s[32];
+
+      mq_unlink("/q");
+
+      mqd_t q = mq_open("/q", O_CREAT | O_RDWR, 0600, &a);
+
+      mq_send(q, "ola", 4, 0);
+
+      printf("%zd\n", mq_receive(q, s, 8, NULL));
+
+      printf("%d\n", errno == EMSGSIZE);
+
+      printf("%zd\n", mq_receive(q, s, 32, NULL));
+
+      mq_unlink("/q");'
+    en: 'struct mq_attr a = {.mq_maxmsg = 4, .mq_msgsize = 32};
+
+      char s[32];
+
+      mq_unlink("/q");
+
+      mqd_t q = mq_open("/q", O_CREAT | O_RDWR, 0600, &a);
+
+      mq_send(q, "ola", 4, 0);
+
+      printf("%zd\n", mq_receive(q, s, 8, NULL));
+
+      printf("%d\n", errno == EMSGSIZE);
+
+      printf("%zd\n", mq_receive(q, s, 32, NULL));
+
+      mq_unlink("/q");'
+pistas:
+- es: El mensaje mide 4 bytes, pero `mq_msgsize` es 32.
+  en: The message is 4 bytes long, but `mq_msgsize` is 32.
+explicacion:
+  es: Con 8 da error y el mensaje sigue en la cola; con 32 sale, y mide 4. Ver [[cola-llena-o-vacia]].
+  en: With 8 it gives an error and the message stays in the queue; with 32 it comes out, and measures
+    4. See [[cola-llena-o-vacia]].

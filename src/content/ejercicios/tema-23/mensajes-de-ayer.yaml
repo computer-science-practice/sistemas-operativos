@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- nombres-que-se-quedan
+enunciado:
+  es: Un programa arranca, abre su cola y recibe un mensaje que hoy nadie ha mandado. ¿Qué ha pasado?
+  en: A program starts, opens its queue and receives a message nobody has sent today. What has happened?
+opciones:
+- texto:
+    es: Es la memoria sin inicializar
+    en: It is uninitialised memory
+  porque:
+    es: '`mq_receive` habría esperado.'
+    en: '`mq_receive` would have waited.'
+- texto:
+    es: Quedaba de una ejecución anterior
+    en: It was left from an earlier run
+  correcta: true
+  porque:
+    es: La cola no se borró.
+    en: The queue was not deleted.
+- texto:
+    es: Es un mensaje de otra cola
+    en: It is a message from another queue
+  porque:
+    es: Cada cola tiene los suyos.
+    en: Each queue has its own.
+- texto:
+    es: El núcleo manda uno al abrirla
+    en: The kernel sends one on opening it
+  porque:
+    es: No manda nada.
+    en: It sends nothing.
+pistas:
+- es: ¿Qué pasa con la cola cuando el programa acaba?
+  en: What happens to the queue when the program ends?
+explicacion:
+  es: Ver [[nombres-que-se-quedan]].
+  en: See [[nombres-que-se-quedan]].

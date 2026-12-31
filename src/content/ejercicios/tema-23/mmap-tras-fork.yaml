@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- memoria-compartida-con-fork
+enunciado:
+  es: Un padre y su hijo llaman cada uno a `mmap` con `MAP_SHARED | MAP_ANONYMOUS` **después** de `fork`.
+    ¿Comparten algo?
+  en: A parent and its child each call `mmap` with `MAP_SHARED | MAP_ANONYMOUS` **after** `fork`. Do they
+    share anything?
+opciones:
+- texto:
+    es: 'Sí: por la opción `MAP_SHARED`'
+    en: 'Yes: because of `MAP_SHARED`'
+  porque:
+    es: Se compartiría con hijos futuros.
+    en: It would be shared with future children.
+- texto:
+    es: Sí, si piden el mismo tamaño
+    en: Yes, if they ask for the same size
+  porque:
+    es: El tamaño no los une.
+    en: Size does not link them.
+- texto:
+    es: Solo lo que escriba el padre
+    en: Only what the parent writes
+  porque:
+    es: Tampoco eso.
+    en: Not that either.
+- texto:
+    es: 'No: son dos trozos distintos'
+    en: 'No: they are two different pieces'
+  correcta: true
+  porque:
+    es: No hay nada que los una.
+    en: Nothing links them.
+pistas:
+- es: ¿Cómo sabría el núcleo que quieren el mismo?
+  en: How would the kernel know they want the same one?
+explicacion:
+  es: Ver [[memoria-compartida-con-fork]].
+  en: See [[memoria-compartida-con-fork]].

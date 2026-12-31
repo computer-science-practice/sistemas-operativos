@@ -1,0 +1,6 @@
+nombre: { es: "Memoria compartida o mensajes", en: "Shared memory or messages" }
+tipo: regla
+definicion:
+  es: "Ver el mismo trozo de memoria, o mandarse datos a través del núcleo."
+  en: "Seeing the same piece of memory, or sending each other data through the kernel."
+relacionados: [que-forma-elegir, memoria-compartida-con-fork, cola-de-mensajes]

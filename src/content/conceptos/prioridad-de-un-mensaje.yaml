@@ -1,0 +1,6 @@
+nombre: { es: "Prioridad de un mensaje", en: "Priority of a message" }
+tipo: regla
+definicion:
+  es: "Sale antes el de número mayor y, con el mismo, el más antiguo."
+  en: "The one with the higher number comes out first and, with the same one, the oldest."
+relacionados: [cola-de-mensajes]

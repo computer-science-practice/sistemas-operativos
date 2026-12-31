@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- memoria-compartida-con-nombre
+enunciado:
+  es: Dos programas distintos, sin relación, quieren compartir memoria. ¿Cómo se encuentran?
+  en: Two different, unrelated programs want to share memory. How do they meet?
+opciones:
+- texto:
+    es: Piden el mismo número de bytes
+    en: They ask for the same number of bytes
+  porque:
+    es: Eso no los une.
+    en: That does not link them.
+- texto:
+    es: Usan los dos `MAP_ANONYMOUS`
+    en: They both use `MAP_ANONYMOUS`
+  porque:
+    es: Tendría que haber un `fork`.
+    en: There would have to be a `fork`.
+- texto:
+    es: Se pasan la dirección de `mmap`
+    en: They pass each other `mmap`'s address
+  porque:
+    es: En el otro no vale.
+    en: It is not valid in the other.
+- texto:
+    es: Usan el mismo nombre en `shm_open`
+    en: They use the same name in `shm_open`
+  correcta: true
+  porque:
+    es: Como con un archivo.
+    en: As with a file.
+pistas:
+- es: '`/marejada`.'
+  en: '`/marejada`.'
+explicacion:
+  es: Ver [[memoria-compartida-con-nombre]].
+  en: See [[memoria-compartida-con-nombre]].

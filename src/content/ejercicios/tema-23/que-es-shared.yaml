@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- compartida-o-privada
+enunciado:
+  es: ¿Qué opción de `mmap` hace que los demás vean lo que se escribe?
+  en: Which `mmap` option lets the others see what is written?
+respuestas:
+  es:
+  - MAP_SHARED
+  en:
+  - MAP_SHARED
+pistas:
+- es: Empieza por `MAP_`.
+  en: It starts with `MAP_`.
+explicacion:
+  es: Ver [[compartida-o-privada]].
+  en: See [[compartida-o-privada]].

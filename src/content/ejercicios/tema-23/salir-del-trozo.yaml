@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mmap
+enunciado:
+  es: Se piden 100 bytes con `mmap` y se escribe en el byte 200. ¿Qué pasa?
+  en: 100 bytes are asked for with `mmap` and byte 200 is written. What happens?
+opciones:
+- texto:
+    es: El compilador da un error al verlo
+    en: The compiler gives an error on seeing it
+  porque:
+    es: No sabe cuánto se pidió.
+    en: It does not know how much was asked for.
+- texto:
+    es: '`SIGSEGV`: se ha salido de los 100'
+    en: '`SIGSEGV`: it went past the 100'
+  porque:
+    es: Pasaría al salir de la página.
+    en: It would happen on leaving the page.
+- texto:
+    es: El trozo crece hasta 200 bytes
+    en: The piece grows to 200 bytes
+  porque:
+    es: '`mmap` no crece solo.'
+    en: '`mmap` does not grow by itself.'
+- texto:
+    es: 'Nada visible: cae en la misma página'
+    en: 'Nothing visible: it falls on the same page'
+  correcta: true
+  porque:
+    es: El núcleo solo protege páginas enteras.
+    en: The kernel only protects whole pages.
+pistas:
+- es: ¿Cuánto se ha dado de verdad?
+  en: How much was really given?
+explicacion:
+  es: Ver [[mmap]].
+  en: See [[mmap]].

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mmap
+- archivo-en-memoria
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Si falla devuelve `NULL`
+    en: If it fails it returns `NULL`
+  - ?0
+- - es: Reparte páginas enteras
+    en: It hands out whole pages
+  - ?1
+- - es: Se puede cerrar el archivo después de hacer `mmap`
+    en: The file can be closed after calling `mmap`
+  - ?1
+- - es: Escribir más allá del final alarga el archivo
+    en: Writing past the end makes the file longer
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Repasa la ficha de `mmap`.
+  en: Go over the `mmap` card.
+explicacion:
+  es: Ver [[mmap]].
+  en: See [[mmap]].

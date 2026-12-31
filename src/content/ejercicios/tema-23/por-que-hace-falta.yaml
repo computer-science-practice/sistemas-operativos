@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-formas-de-comunicarse
+enunciado:
+  es: ¿Por qué los procesos necesitan algo así y los hilos no?
+  en: Why do processes need something like this and threads do not?
+opciones:
+- texto:
+    es: Los hilos van más deprisa
+    en: Threads go faster
+  porque:
+    es: No es por eso.
+    en: That is not why.
+- texto:
+    es: Cada proceso tiene su memoria
+    en: Each process has its own memory
+  correcta: true
+  porque:
+    es: Los hilos de un proceso ya la comparten.
+    en: Threads in a process already share it.
+- texto:
+    es: Los procesos no pueden esperar
+    en: Processes cannot wait
+  porque:
+    es: Sí pueden.
+    en: They can.
+- texto:
+    es: Los hilos no usan datos
+    en: Threads do not use data
+  porque:
+    es: Claro que sí.
+    en: Of course they do.
+pistas:
+- es: ¿Qué ve cada uno?
+  en: What does each one see?
+explicacion:
+  es: Ver [[dos-formas-de-comunicarse]].
+  en: See [[dos-formas-de-comunicarse]].

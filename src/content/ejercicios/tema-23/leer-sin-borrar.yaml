@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-forma-elegir
+- cola-de-mensajes
+enunciado:
+  es: Un dato, el volumen, cambia de vez en cuando, y diez procesos tienen que ver siempre el último valor.
+    ¿Qué conviene?
+  en: One value, the volume, changes now and then, and ten processes must always see the latest one. What
+    suits best?
+opciones:
+- texto:
+    es: 'Una señal: lleva dentro el número nuevo'
+    en: 'A signal: it carries the new number inside'
+  porque:
+    es: Estas señales no llevan datos.
+    en: These signals carry no data.
+- texto:
+    es: 'Una cola: cada proceso recibe el valor'
+    en: 'A queue: each process receives the value'
+  porque:
+    es: Cada mensaje sale una sola vez.
+    en: Each message comes out only once.
+- texto:
+    es: 'Una tubería: todos leen los mismos bytes'
+    en: 'A pipe: all read the same bytes'
+  porque:
+    es: Lo que lee uno ya no lo lee otro.
+    en: What one reads, another no longer does.
+- texto:
+    es: 'Memoria compartida: leerlo no lo quita'
+    en: 'Shared memory: reading it does not take it away'
+  correcta: true
+  porque:
+    es: Está siempre a la vista.
+    en: It is always in view.
+pistas:
+- es: ¿Desaparece al leerlo?
+  en: Does it vanish when read?
+explicacion:
+  es: Ver [[que-forma-elegir]].
+  en: See [[que-forma-elegir]].

@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- memoria-compartida-con-fork
+- fork-no-comparte
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 8 3
+figura:
+  codigo:
+    es: "int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nint y\
+      \ = 3;\n*x = 3;\nif (fork() == 0) {\n    *x = 8;\n    y = 8;\n    exit(0);\n}\nwait(NULL);\nprintf(\"\
+      %d %d\\n\", *x, y);"
+    en: "int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nint y\
+      \ = 3;\n*x = 3;\nif (fork() == 0) {\n    *x = 8;\n    y = 8;\n    exit(0);\n}\nwait(NULL);\nprintf(\"\
+      %d %d\\n\", *x, y);"
+pistas:
+- es: ¿Cuál de las dos es la misma para los dos procesos?
+  en: Which of the two is the same for both processes?
+explicacion:
+  es: '`*x` está en memoria compartida; `y`, copiada. Ver [[memoria-compartida-con-fork]].'
+  en: '`*x` is in shared memory; `y`, copied. See [[memoria-compartida-con-fork]].'

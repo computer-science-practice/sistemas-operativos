@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- memoria-compartida-con-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 0 5 0
+figura:
+  codigo:
+    es: "int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nif (fork()\
+      \ == 0) {\n    x[1] = 5;\n    exit(0);\n}\nwait(NULL);\nprintf(\"%d %d %d\\n\", x[0], x[1], x[2]);"
+    en: "int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nif (fork()\
+      \ == 0) {\n    x[1] = 5;\n    exit(0);\n}\nwait(NULL);\nprintf(\"%d %d %d\\n\", x[0], x[1], x[2]);"
+pistas:
+- es: '`MAP_ANONYMOUS` empieza con ceros.'
+  en: '`MAP_ANONYMOUS` starts with zeros.'
+explicacion:
+  es: Solo se ha escrito en `x[1]`. Ver [[memoria-compartida-con-fork]].
+  en: Only `x[1]` has been written. See [[memoria-compartida-con-fork]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- nombres-que-se-quedan
+enunciado:
+  es: Nadie más va a usar la cola. ¿Qué va en el hueco para que no quede nada?
+  en: Nobody else will use the queue. What goes in the gap so that nothing is left?
+figura:
+  codigo:
+    es: "void acaba(mqd_t q) {\n    mq_close(q);\n    ____;\n}\n\nint main(void) {\n    return 0;\n}"
+    en: "void acaba(mqd_t q) {\n    mq_close(q);\n    ____;\n}\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`mq_open("/avisos", O_RDWR)`'
+    en: '`mq_open("/avisos", O_RDWR)`'
+  porque:
+    es: La vuelve a abrir.
+    en: It opens it again.
+- texto:
+    es: '`mq_unlink("/avisos")`'
+    en: '`mq_unlink("/avisos")`'
+  correcta: true
+  porque:
+    es: Borra el nombre, y la cola con él.
+    en: It deletes the name, and the queue with it.
+- texto:
+    es: '`munmap(&q, 4096)`'
+    en: '`munmap(&q, 4096)`'
+  porque:
+    es: Eso es para lo que da `mmap`.
+    en: That is for what `mmap` gives.
+- texto:
+    es: '`shm_unlink("/avisos")`'
+    en: '`shm_unlink("/avisos")`'
+  porque:
+    es: Eso borra memoria compartida, no colas.
+    en: That deletes shared memory, not queues.
+pistas:
+- es: Cerrar no es borrar.
+  en: Closing is not deleting.
+explicacion:
+  es: Ver [[nombres-que-se-quedan]].
+  en: See [[nombres-que-se-quedan]].

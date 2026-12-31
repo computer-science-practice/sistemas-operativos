@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-llena-o-vacia
+enunciado:
+  es: Una cola abierta con `O_NONBLOCK` está vacía. ¿Qué hace `mq_receive`?
+  en: A queue opened with `O_NONBLOCK` is empty. What does `mq_receive` do?
+opciones:
+- texto:
+    es: Devuelve 0, como al final
+    en: It returns 0, as at the end
+  porque:
+    es: Eso es de las tuberías cerradas.
+    en: That is for closed pipes.
+- texto:
+    es: Devuelve -1 y sigue
+    en: It returns -1 and goes on
+  correcta: true
+  porque:
+    es: Con `errno` a `EAGAIN`.
+    en: With `errno` set to `EAGAIN`.
+- texto:
+    es: Da un mensaje vacío
+    en: It gives an empty message
+  porque:
+    es: No hay mensaje.
+    en: There is no message.
+- texto:
+    es: Duerme hasta que llegue uno
+    en: It sleeps until one arrives
+  porque:
+    es: Eso, sin `O_NONBLOCK`.
+    en: That is without `O_NONBLOCK`.
+pistas:
+- es: '"Nonblock" es "sin esperar".'
+  en: '"Nonblock" means "without waiting".'
+explicacion:
+  es: Ver [[cola-llena-o-vacia]].
+  en: See [[cola-llena-o-vacia]].

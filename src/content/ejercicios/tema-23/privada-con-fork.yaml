@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- compartida-o-privada
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '7
+
+  6'
+figura:
+  codigo:
+    es: "int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n*x =\
+      \ 6;\nif (fork() == 0) {\n    *x = 7;\n    printf(\"%d\\n\", *x);\n    fflush(stdout);\n    exit(0);\n\
+      }\nwait(NULL);\nprintf(\"%d\\n\", *x);"
+    en: "int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n*x =\
+      \ 6;\nif (fork() == 0) {\n    *x = 7;\n    printf(\"%d\\n\", *x);\n    fflush(stdout);\n    exit(0);\n\
+      }\nwait(NULL);\nprintf(\"%d\\n\", *x);"
+pistas:
+- es: Mira bien las opciones de `mmap`.
+  en: Look closely at the `mmap` options.
+explicacion:
+  es: 'Es `MAP_PRIVATE`: al escribir, el hijo se queda con su copia. Ver [[compartida-o-privada]].'
+  en: 'It is `MAP_PRIVATE`: on writing, the child keeps its own copy. See [[compartida-o-privada]].'

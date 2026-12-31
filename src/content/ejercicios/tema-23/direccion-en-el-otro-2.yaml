@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- punteros-en-memoria-compartida
+enunciado:
+  es: El mismo trozo está en `0x7a000` en el proceso P y en `0x3c000` en el Q. Un dato está en `0x7b4c0`
+    en P. ¿Dónde está en Q?
+  en: The same piece is at `0x7a000` in process P and at `0x3c000` in Q. An item is at `0x7b4c0` in P.
+    Where is it in Q?
+casillas:
+- nombre:
+    es: Posición dentro del trozo, en decimal
+    en: Position within the piece, in decimal
+  respuesta: 5312
+- nombre:
+    es: Dirección en Q, en decimal
+    en: Address in Q, in decimal
+  respuesta: 251072
+pistas:
+- es: Resta el principio en P y suma el principio en Q.
+  en: Subtract the start in P and add the start in Q.
+explicacion:
+  es: 0x7b4c0 − 0x7a000 = 0x14c0; en Q, 0x3d4c0. Ver [[punteros-en-memoria-compartida]].
+  en: 0x7b4c0 − 0x7a000 = 0x14c0; in Q, 0x3d4c0. See [[punteros-en-memoria-compartida]].

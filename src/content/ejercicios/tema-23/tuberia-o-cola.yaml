@@ -1,0 +1,66 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- mensajes-enteros
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 6 3
+figura:
+  codigo:
+    es: 'struct mq_attr a = {.mq_maxmsg = 4, .mq_msgsize = 8};
+
+      char s[8];
+
+      int t[2];
+
+      pipe(t);
+
+      mq_unlink("/q");
+
+      mqd_t q = mq_open("/q", O_CREAT | O_RDWR, 0600, &a);
+
+      write(t[1], "sol", 3);
+
+      write(t[1], "mar", 3);
+
+      mq_send(q, "sol", 3, 0);
+
+      mq_send(q, "mar", 3, 0);
+
+      printf("%zd ", read(t[0], s, 8));
+
+      printf("%zd\n", mq_receive(q, s, 8, NULL));
+
+      mq_unlink("/q");'
+    en: 'struct mq_attr a = {.mq_maxmsg = 4, .mq_msgsize = 8};
+
+      char s[8];
+
+      int t[2];
+
+      pipe(t);
+
+      mq_unlink("/q");
+
+      mqd_t q = mq_open("/q", O_CREAT | O_RDWR, 0600, &a);
+
+      write(t[1], "sol", 3);
+
+      write(t[1], "mar", 3);
+
+      mq_send(q, "sol", 3, 0);
+
+      mq_send(q, "mar", 3, 0);
+
+      printf("%zd ", read(t[0], s, 8));
+
+      printf("%zd\n", mq_receive(q, s, 8, NULL));
+
+      mq_unlink("/q");'
+pistas:
+- es: Se escriben los bytes que da cada lectura.
+  en: The bytes given by each read are written.
+explicacion:
+  es: La tubería junta los 6 bytes; la cola da un mensaje, de 3. Ver [[mensajes-enteros]].
+  en: The pipe joins the 6 bytes; the queue gives one message, of 3. See [[mensajes-enteros]].

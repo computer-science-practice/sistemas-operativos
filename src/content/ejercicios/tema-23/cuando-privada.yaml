@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- compartida-o-privada
+enunciado:
+  es: Seis procesos ejecutan el mismo programa, cargado con `MAP_PRIVATE`. ¿Cuántas copias hay en memoria
+    de las páginas que nadie cambia?
+  en: Six processes run the same program, loaded with `MAP_PRIVATE`. How many copies are in memory of
+    the pages nobody changes?
+base: 10
+solucion: '1'
+pistas:
+- es: Solo se copia al escribir.
+  en: It is only copied on writing.
+explicacion:
+  es: Ver [[compartida-o-privada]].
+  en: See [[compartida-o-privada]].

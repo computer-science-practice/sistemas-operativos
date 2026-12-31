@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- cuantas-copias
+- cola-llena-o-vacia
+enunciado:
+  es: Un proceso espera un mensaje en una cola vacía y otro se lo manda. Ordena lo que pasa.
+  en: A process waits for a message on an empty queue and another sends it. Put in order what happens.
+pasos:
+- es: Quien recibe llama a `mq_receive` y se duerme
+  en: The receiver calls `mq_receive` and falls asleep
+- es: Quien manda llama a `mq_send`
+  en: The sender calls `mq_send`
+- es: El mensaje se copia al núcleo
+  en: The message is copied to the kernel
+- es: El núcleo despierta a quien recibe
+  en: The kernel wakes the receiver
+- es: El mensaje se copia a la memoria de quien recibe
+  en: The message is copied to the receiver's memory
+pistas:
+- es: Hay dos copias, una a cada lado.
+  en: There are two copies, one on each side.
+explicacion:
+  es: Ver [[cuantas-copias]].
+  en: See [[cuantas-copias]].

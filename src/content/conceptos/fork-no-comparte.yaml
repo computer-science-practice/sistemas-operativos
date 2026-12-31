@@ -1,0 +1,6 @@
+nombre: { es: "`fork` no comparte la memoria", en: "`fork` does not share memory" }
+tipo: regla
+definicion:
+  es: "El hijo tiene una copia: lo que cambia no lo ve el padre."
+  en: "The child has a copy: the parent does not see what it changes."
+relacionados: [fork, memoria-compartida-con-fork]

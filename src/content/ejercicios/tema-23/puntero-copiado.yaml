@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- memoria-compartida-con-fork
+- fork-no-comparte
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 2 6
+figura:
+  codigo:
+    es: "int *v = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nif (fork()\
+      \ == 0) {\n    v[0] = 2;\n    v = v + 1;\n    v[0] = 6;\n    exit(0);\n}\nwait(NULL);\nprintf(\"\
+      %d %d\\n\", v[0], v[1]);"
+    en: "int *v = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nif (fork()\
+      \ == 0) {\n    v[0] = 2;\n    v = v + 1;\n    v[0] = 6;\n    exit(0);\n}\nwait(NULL);\nprintf(\"\
+      %d %d\\n\", v[0], v[1]);"
+pistas:
+- es: La variable `v` se copia; lo que hay en la dirección, no.
+  en: The variable `v` is copied; what is at the address is not.
+explicacion:
+  es: El `v` del padre sigue apuntando al principio. Ver [[memoria-compartida-con-fork]].
+  en: The parent's `v` still points to the start. See [[memoria-compartida-con-fork]].

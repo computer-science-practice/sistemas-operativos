@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- fork-no-comparte
+- memoria-compartida-con-fork
+enunciado:
+  es: Después de `fork`, ¿ve el padre lo que cambia el hijo? Escribe 1 si lo ve y 0 si no.
+  en: After `fork`, does the parent see what the child changes? Write 1 if so and 0 if not.
+columnas:
+- es: Dónde está el dato
+  en: Where the data is
+- es: ¿Lo ve?
+  en: Seen?
+filas:
+- - es: En una variable global
+    en: In a global variable
+  - ?0
+- - es: En un trozo de `malloc`
+    en: In a piece from `malloc`
+  - ?0
+- - es: En un `mmap` con `MAP_SHARED`, hecho antes
+    en: In an `mmap` with `MAP_SHARED`, done before
+  - ?1
+- - es: En un `mmap` con `MAP_PRIVATE`
+    en: In an `mmap` with `MAP_PRIVATE`
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Casi todo se copia.
+  en: Almost everything is copied.
+explicacion:
+  es: Ver [[fork-no-comparte]].
+  en: See [[fork-no-comparte]].

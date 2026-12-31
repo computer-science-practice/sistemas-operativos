@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sincronizar-memoria-compartida
+- fork-no-comparte
+enunciado:
+  es: Un semáforo es una variable **global**, preparada con `sem_init(&s, 1, 1)` antes de `fork`. Protege
+    un contador que sí está en un `mmap` compartido. ¿Funciona?
+  en: A semaphore is a **global** variable, set up with `sem_init(&s, 1, 1)` before `fork`. It protects
+    a counter that is in a shared `mmap`. Does it work?
+opciones:
+- texto:
+    es: 'Sí: se preparó antes de hacer `fork`'
+    en: 'Yes: it was set up before `fork`'
+  porque:
+    es: Aun así, se copia.
+    en: Even so, it is copied.
+- texto:
+    es: 'No: cada proceso tiene su copia del semáforo'
+    en: 'No: each process has its own copy of the semaphore'
+  correcta: true
+  porque:
+    es: Los dos pasan a la vez.
+    en: Both get in at once.
+- texto:
+    es: 'No: tendría que valer 2, uno por proceso'
+    en: 'No: it would have to be 2, one per process'
+  porque:
+    es: Con 2 entrarían los dos.
+    en: With 2 both would get in.
+- texto:
+    es: 'Sí: el 1 lo hace visible entre procesos'
+    en: 'Yes: the 1 makes it visible between processes'
+  porque:
+    es: El 1 no lo mueve de sitio.
+    en: The 1 does not move it.
+pistas:
+- es: ¿Dónde está guardado `s`?
+  en: Where is `s` stored?
+explicacion:
+  es: Ver [[sincronizar-memoria-compartida]].
+  en: See [[sincronizar-memoria-compartida]].

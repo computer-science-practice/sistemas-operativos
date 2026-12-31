@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- dos-formas-de-comunicarse
+enunciado:
+  es: ¿De qué forma se habla? Escribe C (memoria compartida) o M (mensajes).
+  en: Which way is meant? Write C (shared memory) or M (messages).
+columnas:
+- es: Frase
+  en: Sentence
+- es: Forma
+  en: Way
+filas:
+- - es: Los dos ven los mismos bytes
+    en: Both see the same bytes
+  - ?C
+- - es: El núcleo lleva los datos de uno a otro
+    en: The kernel carries the data from one to the other
+  - ?M
+- - es: Hay que poner semáforos
+    en: Semaphores are needed
+  - ?C
+- - es: Quien recibe espera a que llegue algo
+    en: The receiver waits for something to arrive
+  - ?M
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una pizarra o cartas.
+  en: A board or letters.
+explicacion:
+  es: Ver [[dos-formas-de-comunicarse]].
+  en: See [[dos-formas-de-comunicarse]].

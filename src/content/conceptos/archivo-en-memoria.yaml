@@ -1,0 +1,6 @@
+nombre: { es: "Un archivo en la memoria", en: "A file in memory" }
+tipo: metodo
+definicion:
+  es: "`mmap` pone el archivo en la memoria y se usa como un vector."
+  en: "`mmap` puts the file in memory and it is used like an array."
+relacionados: [mmap, compartida-o-privada]

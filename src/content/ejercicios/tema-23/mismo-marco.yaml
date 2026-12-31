@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- memoria-compartida-con-fork
+- compartida-o-privada
+enunciado:
+  es: ¿Qué tienen igual dos procesos que comparten un trozo de memoria?
+  en: What is the same in two processes that share a piece of memory?
+opciones:
+- texto:
+    es: La pila y el montón de los dos
+    en: The stack and heap of both
+  porque:
+    es: Solo ese trozo.
+    en: Only that piece.
+- texto:
+    es: Siempre la misma dirección virtual
+    en: Always the same virtual address
+  porque:
+    es: Puede ser distinta.
+    en: It may be different.
+- texto:
+    es: La tabla de páginas entera
+    en: The whole page table
+  porque:
+    es: Cada uno tiene la suya.
+    en: Each has its own.
+- texto:
+    es: Los marcos a los que llevan sus páginas
+    en: The frames their pages lead to
+  correcta: true
+  porque:
+    es: Lo escrito por uno lo ve el otro.
+    en: What one writes, the other sees.
+pistas:
+- es: Piensa en cómo se traduce una dirección.
+  en: Think of how an address is translated.
+explicacion:
+  es: Ver [[memoria-compartida-con-fork]].
+  en: See [[memoria-compartida-con-fork]].

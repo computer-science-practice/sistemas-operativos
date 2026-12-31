@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cola-de-mensajes
+enunciado:
+  es: Una cola se crea con `mq_maxmsg` 10 y `mq_msgsize` 256. ¿Cuántos bytes de mensajes puede guardar,
+    como mucho?
+  en: A queue is created with `mq_maxmsg` 10 and `mq_msgsize` 256. At most how many bytes of messages
+    can it hold?
+casillas:
+- respuesta: 2560
+pistas:
+- es: Cuántos caben por lo que mide cada uno.
+  en: How many fit times how long each one is.
+explicacion:
+  es: 10 · 256. Ver [[cola-de-mensajes]].
+  en: 10 · 256. See [[cola-de-mensajes]].

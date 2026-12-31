@@ -1,0 +1,50 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- memoria-compartida-con-nombre
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 35 0
+figura:
+  codigo:
+    es: 'shm_unlink("/m");
+
+      int fd = shm_open("/m", O_CREAT | O_RDWR, 0600);
+
+      ftruncate(fd, 4096);
+
+      int *a = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+
+      int *b = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+
+      *a = 30;
+
+      *b = *b + 5;
+
+      printf("%d %d\n", *a, a == b);
+
+      shm_unlink("/m");'
+    en: 'shm_unlink("/m");
+
+      int fd = shm_open("/m", O_CREAT | O_RDWR, 0600);
+
+      ftruncate(fd, 4096);
+
+      int *a = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+
+      int *b = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+
+      *a = 30;
+
+      *b = *b + 5;
+
+      printf("%d %d\n", *a, a == b);
+
+      shm_unlink("/m");'
+pistas:
+- es: Son dos direcciones para el mismo trozo.
+  en: They are two addresses for the same piece.
+explicacion:
+  es: Lo escrito por `b` se ve por `a`, aunque las direcciones sean distintas. Ver [[memoria-compartida-con-nombre]].
+  en: What is written through `b` is seen through `a`, even though the addresses differ. See [[memoria-compartida-con-nombre]].

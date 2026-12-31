@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-compartida-con-fork
+- compartida-o-privada
+enunciado:
+  es: El padre tiene que ver lo que escribe el hijo. ¿Qué va en el hueco?
+  en: The parent has to see what the child writes. What goes in the gap?
+figura:
+  codigo:
+    es: "int main(void) {\n    int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE,\n                  ____\
+      \ | MAP_ANONYMOUS, -1, 0);\n    if (fork() == 0) {\n        *x = 5;\n        exit(0);\n    }\n \
+      \   wait(NULL);\n    printf(\"%d\\n\", *x);\n    return 0;\n}"
+    en: "int main(void) {\n    int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE,\n                  ____\
+      \ | MAP_ANONYMOUS, -1, 0);\n    if (fork() == 0) {\n        *x = 5;\n        exit(0);\n    }\n \
+      \   wait(NULL);\n    printf(\"%d\\n\", *x);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`MAP_PRIVATE`'
+    en: '`MAP_PRIVATE`'
+  porque:
+    es: El hijo escribiría en su copia.
+    en: The child would write in its copy.
+- texto:
+    es: '`MAP_SHARED`'
+    en: '`MAP_SHARED`'
+  correcta: true
+  porque:
+    es: Es el mismo trozo para los dos.
+    en: It is the same piece for both.
+- texto:
+    es: '`MAP_FAILED`'
+    en: '`MAP_FAILED`'
+  porque:
+    es: Es lo que devuelve si falla.
+    en: It is what it returns on failure.
+- texto:
+    es: '`PROT_NONE`'
+    en: '`PROT_NONE`'
+  porque:
+    es: Eso son permisos, y ninguno.
+    en: That is permissions, and none.
+pistas:
+- es: Compartir, en inglés.
+  en: To share.
+explicacion:
+  es: Ver [[memoria-compartida-con-fork]].
+  en: See [[memoria-compartida-con-fork]].

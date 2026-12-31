@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- archivo-en-memoria
+enunciado:
+  es: Un archivo de 2 GB se pone en memoria con `mmap` y solo se leen los primeros 100 bytes. ¿Cuánto
+    se trae del disco?
+  en: A 2 GB file is put in memory with `mmap` and only the first 100 bytes are read. How much is brought
+    from disk?
+opciones:
+- texto:
+    es: Las primeras páginas
+    en: The first pages
+  correcta: true
+  porque:
+    es: Se traen al tocarlas.
+    en: They are brought when touched.
+- texto:
+    es: Exactamente 100 bytes
+    en: Exactly 100 bytes
+  porque:
+    es: Se trabaja con páginas enteras.
+    en: It works with whole pages.
+- texto:
+    es: Los 2 GB enteros
+    en: The whole 2 GB
+  porque:
+    es: No se lee todo al hacer `mmap`.
+    en: Not everything is read on `mmap`.
+- texto:
+    es: 'Nada: ya estaba en memoria'
+    en: 'Nothing: it was already in memory'
+  porque:
+    es: Al principio no.
+    en: Not at first.
+pistas:
+- es: Un fallo de página trae una página.
+  en: A page fault brings in a page.
+explicacion:
+  es: Ver [[archivo-en-memoria]].
+  en: See [[archivo-en-memoria]].

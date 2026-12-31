@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuantas-copias
+enunciado:
+  es: Un proceso pasa a otro 12 MB cada segundo, durante 30 segundos. ¿Cuántos MB se copian en total de
+    cada forma?
+  en: One process passes 12 MB to another each second, for 30 seconds. How many MB are copied in total
+    each way?
+casillas:
+- nombre:
+    es: Con mensajes
+    en: With messages
+  respuesta: 720
+- nombre:
+    es: En memoria compartida
+    en: In shared memory
+  respuesta: 0
+pistas:
+- es: Al mandar un mensaje se entra y se sale del núcleo.
+  en: Sending a message goes into the kernel and out of it.
+explicacion:
+  es: 'Dos copias por mensaje: al núcleo y desde el núcleo. Ver [[cuantas-copias]].'
+  en: 'Two copies per message: to the kernel and from the kernel. See [[cuantas-copias]].'

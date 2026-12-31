@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- nombres-que-se-quedan
+enunciado:
+  es: El programa termina sin borrar nada. ¿Qué sigue existiendo? Escribe 1 si sigue y 0 si no.
+  en: The program ends without deleting anything. What still exists? Write 1 if it does and 0 if not.
+columnas:
+- es: Cosa
+  en: Thing
+- es: ¿Sigue?
+  en: Still there?
+filas:
+- - es: Memoria de `shm_open`
+    en: Memory from `shm_open`
+  - ?1
+- - es: Memoria de `malloc`
+    en: Memory from `malloc`
+  - ?0
+- - es: Una cola de `mq_open`
+    en: A queue from `mq_open`
+  - ?1
+- - es: Un `mmap` con `MAP_ANONYMOUS`
+    en: An `mmap` with `MAP_ANONYMOUS`
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Cuáles tienen nombre?
+  en: Which ones have a name?
+explicacion:
+  es: Ver [[nombres-que-se-quedan]].
+  en: See [[nombres-que-se-quedan]].

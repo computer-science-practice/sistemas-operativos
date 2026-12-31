@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prioridad-de-un-mensaje
+enunciado:
+  es: En una cola hay dos mensajes con la misma prioridad. ¿Cuál sale antes?
+  en: There are two messages with the same priority in a queue. Which comes out first?
+opciones:
+- texto:
+    es: El más corto
+    en: The shorter one
+  porque:
+    es: El tamaño no cuenta.
+    en: Size does not count.
+- texto:
+    es: Los dos juntos
+    en: Both together
+  porque:
+    es: Sale uno cada vez.
+    en: One comes out at a time.
+- texto:
+    es: El último que llegó
+    en: The last to arrive
+  porque:
+    es: No es una pila.
+    en: It is not a stack.
+- texto:
+    es: El que llegó antes
+    en: The one that arrived first
+  correcta: true
+  porque:
+    es: Entre iguales, por orden de llegada.
+    en: Among equals, in order of arrival.
+pistas:
+- es: Como en la cola del pan.
+  en: Like queuing for bread.
+explicacion:
+  es: Ver [[prioridad-de-un-mensaje]].
+  en: See [[prioridad-de-un-mensaje]].

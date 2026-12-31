@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- mmap
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 0 1
+figura:
+  codigo:
+    es: 'void *p = mmap(NULL, 0, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+      printf("%d %d\n", p == NULL, p == MAP_FAILED);'
+    en: 'void *p = mmap(NULL, 0, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+      printf("%d %d\n", p == NULL, p == MAP_FAILED);'
+pistas:
+- es: Pedir 0 bytes es un error.
+  en: Asking for 0 bytes is an error.
+explicacion:
+  es: El fallo es `MAP_FAILED`, no `NULL`. Ver [[mmap]].
+  en: The failure is `MAP_FAILED`, not `NULL`. See [[mmap]].

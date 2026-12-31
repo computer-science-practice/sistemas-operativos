@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- prioridad-de-un-mensaje
+- nombres-que-se-quedan
+- cola-llena-o-vacia
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Un mensaje de prioridad baja puede no salir nunca
+    en: A low-priority message may never come out
+  - ?1
+- - es: Dos procesos que reciben de la misma cola reciben los dos cada mensaje
+    en: Two processes receiving from the same queue both get every message
+  - ?0
+- - es: Se puede enviar aunque ahora nadie esté esperando
+    en: You can send even if nobody is waiting now
+  - ?1
+- - es: Al terminar quien envió, sus mensajes se borran
+    en: When the sender ends, its messages are deleted
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Los mensajes los guarda el núcleo, y cada uno sale una vez.
+  en: The kernel keeps the messages, and each one comes out once.
+explicacion:
+  es: Ver [[prioridad-de-un-mensaje]].
+  en: See [[prioridad-de-un-mensaje]].

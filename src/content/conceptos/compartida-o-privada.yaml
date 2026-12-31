@@ -1,0 +1,6 @@
+nombre: { es: "MAP_SHARED o MAP_PRIVATE", en: "MAP_SHARED or MAP_PRIVATE" }
+tipo: regla
+definicion:
+  es: "Con la primera, los demás ven lo que se escribe; con la segunda, se queda en una copia."
+  en: "With the first, the others see what is written; with the second, it stays in a copy."
+relacionados: [mmap, memoria-compartida-con-fork]

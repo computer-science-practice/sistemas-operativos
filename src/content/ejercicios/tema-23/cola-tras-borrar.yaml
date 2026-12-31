@@ -1,0 +1,47 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- nombres-que-se-quedan
+- cola-de-mensajes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: ola 1
+figura:
+  codigo:
+    es: 'struct mq_attr a = {.mq_maxmsg = 4, .mq_msgsize = 8};
+
+      char s[8];
+
+      mq_unlink("/q");
+
+      mqd_t q = mq_open("/q", O_CREAT | O_RDWR, 0600, &a);
+
+      mq_send(q, "ola", 4, 0);
+
+      mq_unlink("/q");
+
+      mq_receive(q, s, 8, NULL);
+
+      printf("%s %d\n", s, mq_open("/q", O_RDWR) < 0);'
+    en: 'struct mq_attr a = {.mq_maxmsg = 4, .mq_msgsize = 8};
+
+      char s[8];
+
+      mq_unlink("/q");
+
+      mqd_t q = mq_open("/q", O_CREAT | O_RDWR, 0600, &a);
+
+      mq_send(q, "ola", 4, 0);
+
+      mq_unlink("/q");
+
+      mq_receive(q, s, 8, NULL);
+
+      printf("%s %d\n", s, mq_open("/q", O_RDWR) < 0);'
+pistas:
+- es: Borrar el nombre no cierra la cola a quien ya la tiene.
+  en: Deleting the name does not close the queue for those who already have it.
+explicacion:
+  es: Se recibe "ola", pero ya no se puede abrir por el nombre. Ver [[nombres-que-se-quedan]].
+  en: '"ola" is received, but it can no longer be opened by name. See [[nombres-que-se-quedan]].'

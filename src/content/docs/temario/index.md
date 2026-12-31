@@ -47,4 +47,4 @@ Explicación completa de cada tema de la asignatura.
 20. [Semáforos](tema-20/)
 21. [Mutex, variables de condición y problemas clásicos](tema-21/)
 22. [Interbloqueos](tema-22/)
-23. Memoria compartida y mensajes
+23. [Memoria compartida y mensajes](tema-23/)

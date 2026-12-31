@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantas-copias
+enunciado:
+  es: ¿Por qué la memoria compartida es la forma más rápida con muchos datos?
+  en: Why is shared memory the fastest way with a lot of data?
+opciones:
+- texto:
+    es: Los datos no se copian
+    en: The data is not copied
+  correcta: true
+  porque:
+    es: El otro los lee donde están.
+    en: The other reads them where they are.
+- texto:
+    es: El núcleo los comprime
+    en: The kernel compresses them
+  porque:
+    es: No los toca.
+    en: It does not touch them.
+- texto:
+    es: Está en la caché del disco
+    en: It is in the disk cache
+  porque:
+    es: No tiene que ver con el disco.
+    en: It has nothing to do with the disk.
+- texto:
+    es: No necesita ponerse de acuerdo
+    en: It needs no agreement
+  porque:
+    es: 'Sí: hacen falta semáforos.'
+    en: 'It does: semaphores are needed.'
+pistas:
+- es: ¿Cuántas veces se mueven con mensajes?
+  en: How many times are they moved with messages?
+explicacion:
+  es: Ver [[cuantas-copias]].
+  en: See [[cuantas-copias]].

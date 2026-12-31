@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- prioridad-de-un-mensaje
+enunciado:
+  es: A una cola llegan mensajes de prioridad 9 más deprisa de lo que se sacan. ¿Qué pasa con uno de prioridad
+    1 que ya está dentro?
+  en: Priority 9 messages arrive at a queue faster than they are taken out. What happens to a priority
+    1 message already inside?
+opciones:
+- texto:
+    es: Sale cuando le toca por orden de llegada
+    en: It comes out when its turn comes by arrival
+  porque:
+    es: Primero mira la prioridad.
+    en: Priority is looked at first.
+- texto:
+    es: 'Puede no salir nunca: siempre hay uno mayor'
+    en: 'It may never come out: there is always a higher one'
+  correcta: true
+  porque:
+    es: Es hambre.
+    en: It is starvation.
+- texto:
+    es: Sube de prioridad cuanto más tiempo lleva
+    en: Its priority goes up the longer it waits
+  porque:
+    es: La prioridad no cambia.
+    en: The priority does not change.
+- texto:
+    es: Se borra cuando la cola se queda sin sitio
+    en: It is deleted when the queue runs out of room
+  porque:
+    es: No se tira ninguno.
+    en: None is dropped.
+pistas:
+- es: ¿Cuándo sería el mayor de la cola?
+  en: When would it be the highest in the queue?
+explicacion:
+  es: Ver [[prioridad-de-un-mensaje]].
+  en: See [[prioridad-de-un-mensaje]].

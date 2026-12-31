@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cola-de-mensajes
+enunciado:
+  es: '`q` es una cola abierta. ¿Qué va en el hueco para sacar un mensaje?'
+  en: '`q` is an open queue. What goes in the gap to take a message out?'
+figura:
+  codigo:
+    es: "void lee(mqd_t q) {\n    char s[32];\n    ____;\n    printf(\"%s\\n\", s);\n}\n\nint main(void)\
+      \ {\n    return 0;\n}"
+    en: "void lee(mqd_t q) {\n    char s[32];\n    ____;\n    printf(\"%s\\n\", s);\n}\n\nint main(void)\
+      \ {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`mq_unlink("/q")`'
+    en: '`mq_unlink("/q")`'
+  porque:
+    es: Eso borra el nombre.
+    en: That deletes the name.
+- texto:
+    es: '`mq_close(q)`'
+    en: '`mq_close(q)`'
+  porque:
+    es: Eso cierra la cola.
+    en: That closes the queue.
+- texto:
+    es: '`mq_receive(q, s, 32, NULL)`'
+    en: '`mq_receive(q, s, 32, NULL)`'
+  correcta: true
+  porque:
+    es: Saca uno y lo deja en `s`.
+    en: It takes one out and leaves it in `s`.
+- texto:
+    es: '`mq_send(q, s, 32, 0)`'
+    en: '`mq_send(q, s, 32, 0)`'
+  porque:
+    es: Eso mete uno.
+    en: That puts one in.
+pistas:
+- es: Recibir, en inglés.
+  en: To get a message.
+explicacion:
+  es: Ver [[cola-de-mensajes]].
+  en: See [[cola-de-mensajes]].

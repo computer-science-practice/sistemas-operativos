@@ -1,0 +1,6 @@
+nombre: { es: "Compartir memoria con un hijo", en: "Sharing memory with a child" }
+tipo: metodo
+definicion:
+  es: "`mmap` con `MAP_SHARED | MAP_ANONYMOUS` antes de `fork`."
+  en: "`mmap` with `MAP_SHARED | MAP_ANONYMOUS` before `fork`."
+relacionados: [mmap, compartida-o-privada]

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cuantas-copias
+- dos-formas-de-comunicarse
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Con mensajes, el que manda puede cambiar sus datos nada más enviarlos
+    en: With messages, the sender may change its data right after sending it
+  - ?1
+- - es: En memoria compartida, cambiar un dato mientras el otro lo lee es una carrera
+    en: In shared memory, changing an item while the other reads it is a race
+  - ?1
+- - es: Leer de la memoria compartida es una llamada al sistema
+    en: Reading from shared memory is a system call
+  - ?0
+- - es: Poner un trozo en la memoria con `mmap` es una llamada al sistema
+    en: Putting a piece in memory with `mmap` is a system call
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: El núcleo tiene su propia copia del mensaje.
+  en: The kernel has its own copy of the message.
+explicacion:
+  es: Ver [[cuantas-copias]].
+  en: See [[cuantas-copias]].

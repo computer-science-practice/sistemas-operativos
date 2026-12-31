@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cola-de-mensajes
+- cola-llena-o-vacia
+enunciado:
+  es: En una cola con `mq_maxmsg` 8 y `mq_msgsize` 100 hay 5 mensajes de 20 bytes. ¿Cuántos mensajes más
+    caben antes de tener que esperar?
+  en: A queue with `mq_maxmsg` 8 and `mq_msgsize` 100 holds 5 messages of 20 bytes. How many more messages
+    fit before having to wait?
+casillas:
+- respuesta: 3
+pistas:
+- es: Se cuentan mensajes, no bytes.
+  en: Messages are counted, not bytes.
+explicacion:
+  es: 8 − 5, midan lo que midan. Ver [[cola-llena-o-vacia]].
+  en: 8 − 5, however long they are. See [[cola-llena-o-vacia]].

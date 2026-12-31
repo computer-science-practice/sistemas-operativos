@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- archivo-en-memoria
+enunciado:
+  es: Cuenta los saltos de línea de un archivo. ¿Qué va en el hueco?
+  en: It counts the newlines of a file. What goes in the gap?
+figura:
+  codigo:
+    es: "long lineas(const char *nombre) {\n    struct stat e;\n    int fd = open(nombre, O_RDONLY);\n\
+      \    fstat(fd, &e);\n    char *p = mmap(NULL, e.st_size, PROT_READ, MAP_PRIVATE, fd, 0);\n    long\
+      \ n = 0;\n    for (long i = 0; ____; i++)\n        n += p[i] == '\\n';\n    munmap(p, e.st_size);\n\
+      \    close(fd);\n    return n;\n}\n\nint main(void) {\n    return 0;\n}"
+    en: "long lineas(const char *nombre) {\n    struct stat e;\n    int fd = open(nombre, O_RDONLY);\n\
+      \    fstat(fd, &e);\n    char *p = mmap(NULL, e.st_size, PROT_READ, MAP_PRIVATE, fd, 0);\n    long\
+      \ n = 0;\n    for (long i = 0; ____; i++)\n        n += p[i] == '\\n';\n    munmap(p, e.st_size);\n\
+      \    close(fd);\n    return n;\n}\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`p[i] != EOF`'
+    en: '`p[i] != EOF`'
+  porque:
+    es: '`EOF` no está dentro del archivo.'
+    en: '`EOF` is not inside the file.'
+- texto:
+    es: '`i <= e.st_size`'
+    en: '`i <= e.st_size`'
+  porque:
+    es: Lee un byte de más.
+    en: It reads one byte too many.
+- texto:
+    es: '`p[i] != ''\0''`'
+    en: '`p[i] != ''\0''`'
+  porque:
+    es: Un archivo no tiene por qué acabar en 0.
+    en: A file need not end in 0.
+- texto:
+    es: '`i < e.st_size`'
+    en: '`i < e.st_size`'
+  correcta: true
+  porque:
+    es: El tamaño dice dónde acaba.
+    en: The size says where it ends.
+pistas:
+- es: No es una cadena de C.
+  en: It is not a C string.
+explicacion:
+  es: Ver [[archivo-en-memoria]].
+  en: See [[archivo-en-memoria]].

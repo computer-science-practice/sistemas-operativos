@@ -1,0 +1,40 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- prioridad-de-un-mensaje
+enunciado:
+  es: 'La cola no espera: si no cabe un mensaje o no hay ninguno, la función devuelve -1. ¿Qué escribe
+    este programa?'
+  en: 'The queue does not wait: if a message does not fit or there is none, the function returns -1. What
+    does this program write?'
+salida: 'b
+
+  d
+
+  a
+
+  c'
+figura:
+  codigo:
+    es: "struct mq_attr a = {.mq_maxmsg = 5, .mq_msgsize = 16};\nchar s[16];\nmq_unlink(\"/q\");\nmqd_t\
+      \ q = mq_open(\"/q\", O_CREAT | O_RDWR | O_NONBLOCK, 0600, &a);\nif (mq_send(q, \"a\", 2, 2) < 0)\n\
+      \    printf(\"llena\\n\");\nif (mq_send(q, \"b\", 2, 5) < 0)\n    printf(\"llena\\n\");\nif (mq_send(q,\
+      \ \"c\", 2, 2) < 0)\n    printf(\"llena\\n\");\nif (mq_send(q, \"d\", 2, 5) < 0)\n    printf(\"\
+      llena\\n\");\nprintf(\"%s\\n\", mq_receive(q, s, 16, NULL) < 0 ? \"vacía\" : s);\nif (mq_send(q,\
+      \ \"e\", 2, 2) < 0)\n    printf(\"llena\\n\");\nprintf(\"%s\\n\", mq_receive(q, s, 16, NULL) < 0\
+      \ ? \"vacía\" : s);\nprintf(\"%s\\n\", mq_receive(q, s, 16, NULL) < 0 ? \"vacía\" : s);\nprintf(\"\
+      %s\\n\", mq_receive(q, s, 16, NULL) < 0 ? \"vacía\" : s);\nmq_unlink(\"/q\");"
+    en: "struct mq_attr a = {.mq_maxmsg = 5, .mq_msgsize = 16};\nchar s[16];\nmq_unlink(\"/q\");\nmqd_t\
+      \ q = mq_open(\"/q\", O_CREAT | O_RDWR | O_NONBLOCK, 0600, &a);\nif (mq_send(q, \"a\", 2, 2) < 0)\n\
+      \    printf(\"llena\\n\");\nif (mq_send(q, \"b\", 2, 5) < 0)\n    printf(\"llena\\n\");\nif (mq_send(q,\
+      \ \"c\", 2, 2) < 0)\n    printf(\"llena\\n\");\nif (mq_send(q, \"d\", 2, 5) < 0)\n    printf(\"\
+      llena\\n\");\nprintf(\"%s\\n\", mq_receive(q, s, 16, NULL) < 0 ? \"vacía\" : s);\nif (mq_send(q,\
+      \ \"e\", 2, 2) < 0)\n    printf(\"llena\\n\");\nprintf(\"%s\\n\", mq_receive(q, s, 16, NULL) < 0\
+      \ ? \"vacía\" : s);\nprintf(\"%s\\n\", mq_receive(q, s, 16, NULL) < 0 ? \"vacía\" : s);\nprintf(\"\
+      %s\\n\", mq_receive(q, s, 16, NULL) < 0 ? \"vacía\" : s);\nmq_unlink(\"/q\");"
+pistas:
+- es: 'El último número de `mq_send` es la prioridad: el mayor sale antes.'
+  en: 'The last number in `mq_send` is the priority: the higher comes out first.'
+explicacion:
+  es: Con la misma prioridad, sale antes el que lleva más tiempo. Ver [[prioridad-de-un-mensaje]].
+  en: With the same priority, the one that has been there longest comes out first. See [[prioridad-de-un-mensaje]].

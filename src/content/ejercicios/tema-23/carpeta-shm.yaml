@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- nombres-que-se-quedan
+enunciado:
+  es: En Linux, ¿en qué carpeta se ve la memoria compartida con nombre? Escribe la ruta completa.
+  en: In Linux, in which folder can named shared memory be seen? Write the full path.
+respuestas:
+  es:
+  - /dev/shm | /dev/shm/
+  en:
+  - /dev/shm | /dev/shm/
+pistas:
+- es: Dentro de `/dev`.
+  en: Inside `/dev`.
+explicacion:
+  es: Ver [[nombres-que-se-quedan]].
+  en: See [[nombres-que-se-quedan]].

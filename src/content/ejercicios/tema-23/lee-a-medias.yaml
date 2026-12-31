@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dos-formas-de-comunicarse
+- sincronizar-memoria-compartida
+enunciado:
+  es: Un proceso escribe en memoria compartida "título; cantante; duración", y otro lo lee cuando quiere,
+    sin semáforo. ¿Qué puede leer?
+  en: One process writes "title; singer; length" in shared memory, and another reads it whenever it likes,
+    with no semaphore. What may it read?
+opciones:
+- texto:
+    es: Un título nuevo con el cantante anterior
+    en: A new title with the previous singer
+  correcta: true
+  porque:
+    es: La escritura está a medias.
+    en: The writing is half done.
+- texto:
+    es: Un error, si coincide con la escritura
+    en: An error, if it coincides with the writing
+  porque:
+    es: No hay aviso ninguno.
+    en: There is no warning at all.
+- texto:
+    es: Siempre algo completo, viejo o nuevo
+    en: Always something complete, old or new
+  porque:
+    es: Eso lo daría un mensaje.
+    en: A message would give that.
+- texto:
+    es: Nada hasta que el otro acabe de escribir
+    en: Nothing until the other finishes writing
+  porque:
+    es: No hay quien le haga esperar.
+    en: Nothing makes it wait.
+pistas:
+- es: Se escribe un dato detrás de otro.
+  en: One item is written after another.
+explicacion:
+  es: Ver [[dos-formas-de-comunicarse]].
+  en: See [[dos-formas-de-comunicarse]].

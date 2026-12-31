@@ -49,3 +49,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 20. [Semaphores](tema-20/) · [exam](tema-20/examen/)
 21. [Mutexes, condition variables and classic problems](tema-21/) · [exam](tema-21/examen/)
 22. [Deadlocks](tema-22/) · [exam](tema-22/examen/)
+23. [Shared memory and messages](tema-23/) · [exam](tema-23/examen/)

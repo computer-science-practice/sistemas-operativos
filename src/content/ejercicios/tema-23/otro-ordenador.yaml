@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-forma-elegir
+enunciado:
+  es: Los dos procesos están en ordenadores distintos. ¿Qué sirve?
+  en: The two processes are on different computers. What works?
+opciones:
+- texto:
+    es: Una tubería
+    en: A pipe
+  porque:
+    es: Vive en un solo núcleo.
+    en: It lives in a single kernel.
+- texto:
+    es: '`mmap` con `MAP_SHARED`'
+    en: '`mmap` with `MAP_SHARED`'
+  porque:
+    es: Los dos tienen que estar en el mismo ordenador.
+    en: Both must be on the same computer.
+- texto:
+    es: Una cola con nombre
+    en: A named queue
+  porque:
+    es: La guarda el núcleo de un ordenador.
+    en: The kernel of one computer keeps it.
+- texto:
+    es: Un *socket*
+    en: A socket
+  correcta: true
+  porque:
+    es: Va por la red.
+    en: It goes over the network.
+pistas:
+- es: ¿Cuál usa la red?
+  en: Which one uses the network?
+explicacion:
+  es: Ver [[que-forma-elegir]].
+  en: See [[que-forma-elegir]].

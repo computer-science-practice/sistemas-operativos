@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensajes-enteros
+- punteros-en-memoria-compartida
+enunciado:
+  es: Un proceso manda por una cola `&dato`, la dirección de una variable suya. ¿Qué puede hacer con ella
+    quien la recibe?
+  en: A process sends `&dato`, the address of one of its variables, through a queue. What can the receiver
+    do with it?
+opciones:
+- texto:
+    es: Leer el dato, pero no cambiarlo
+    en: Read the data, but not change it
+  porque:
+    es: No puede ni leerlo.
+    en: It cannot even read it.
+- texto:
+    es: Leerlo si los dos tienen el mismo dueño
+    en: Read it if both have the same owner
+  porque:
+    es: El dueño no cambia nada.
+    en: The owner changes nothing.
+- texto:
+    es: 'Nada útil: en su memoria es otra cosa'
+    en: 'Nothing useful: in its memory it is something else'
+  correcta: true
+  porque:
+    es: Hay que mandar el dato, no su dirección.
+    en: Send the data, not its address.
+- texto:
+    es: Leerlo mientras el otro siga vivo
+    en: Read it while the other is still alive
+  porque:
+    es: Cada uno tiene su memoria.
+    en: Each has its own memory.
+pistas:
+- es: ¿De quién es esa dirección?
+  en: Whose address is it?
+explicacion:
+  es: Ver [[punteros-en-memoria-compartida]].
+  en: See [[punteros-en-memoria-compartida]].

@@ -1,0 +1,6 @@
+nombre: { es: "Mensajes enteros", en: "Whole messages" }
+tipo: regla
+definicion:
+  es: "Cada `mq_receive` saca un mensaje; en una tubería los bytes van seguidos."
+  en: "Each `mq_receive` takes one message out; in a pipe the bytes run together."
+relacionados: [cola-de-mensajes, tuberia]

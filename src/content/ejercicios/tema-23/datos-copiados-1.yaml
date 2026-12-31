@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuantas-copias
+enunciado:
+  es: Un proceso pasa a otro 3 MB una vez. ¿Cuántos MB se copian en total de cada forma?
+  en: One process passes 3 MB to another once. How many MB are copied in total each way?
+casillas:
+- nombre:
+    es: Con mensajes
+    en: With messages
+  respuesta: 6
+- nombre:
+    es: En memoria compartida
+    en: In shared memory
+  respuesta: 0
+pistas:
+- es: Al mandar un mensaje se entra y se sale del núcleo.
+  en: Sending a message goes into the kernel and out of it.
+explicacion:
+  es: 'Dos copias por mensaje: al núcleo y desde el núcleo. Ver [[cuantas-copias]].'
+  en: 'Two copies per message: to the kernel and from the kernel. See [[cuantas-copias]].'

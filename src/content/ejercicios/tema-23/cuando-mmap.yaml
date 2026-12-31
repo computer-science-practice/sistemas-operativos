@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-compartida-con-fork
+enunciado:
+  es: Para compartir memoria con un hijo sin darle nombre, ¿cuándo se llama a `mmap`?
+  en: To share memory with a child without naming it, when is `mmap` called?
+opciones:
+- texto:
+    es: Después de `wait`
+    en: After `wait`
+  porque:
+    es: El hijo ya no está.
+    en: The child is gone.
+- texto:
+    es: Antes de `fork`
+    en: Before `fork`
+  correcta: true
+  porque:
+    es: Así lo heredan los dos.
+    en: That way both inherit it.
+- texto:
+    es: Solo en el hijo
+    en: Only in the child
+  porque:
+    es: El padre no lo vería.
+    en: The parent would not see it.
+- texto:
+    es: Después de `fork`, en los dos
+    en: After `fork`, in both
+  porque:
+    es: Cada uno tendría un trozo distinto.
+    en: Each would have a different piece.
+pistas:
+- es: Como con `pipe`.
+  en: As with `pipe`.
+explicacion:
+  es: Ver [[memoria-compartida-con-fork]].
+  en: See [[memoria-compartida-con-fork]].

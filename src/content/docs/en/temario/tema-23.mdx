@@ -1,0 +1,353 @@
+---
+title: 'Topic 23. Shared memory and messages'
+description: 'Two ways for processes to communicate: sharing a piece of memory with `mmap` or sending each other messages through a queue, and when each one suits.'
+sidebar:
+  label: '23. Shared memory and messages'
+  order: 23
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+At Radio Marejada, one process reads the songs, another mixes them and another broadcasts them. Threads share memory without doing anything. Processes do not: you have to ask for it.
+
+## Two ways to communicate
+
+<Explica concepto="dos-formas-de-comunicarse">
+
+
+Each process has its own memory: what one changes, the other does not see. To pass data to each other there are two paths:
+
+| | Shared memory | Messages |
+|---|---|---|
+| Idea | Both see the same piece of memory | One sends and the other receives |
+| Who passes the data | Nobody: it is there | The kernel |
+| Agreeing on turns | You do it, with semaphores or mutexes | The kernel does it: the receiver waits |
+
+A board on the wall versus letters in a postbox.
+
+
+</Explica>
+
+<Explica concepto="fork-no-comparte">
+
+
+Remember: after `fork`, the child has a **copy**.
+
+```c
+int x = 1;
+if (fork() == 0) {
+    x = 50;
+    exit(0);
+}
+wait(NULL);
+printf("%d\n", x);
+```
+
+```text
+1
+```
+
+The child changes its own. With a global variable or with `malloc` the same happens.
+
+
+</Explica>
+
+## `mmap`
+
+<Explica concepto="mmap">
+
+
+`mmap` asks the kernel for a new piece of the address space and gives its address:
+
+```c
+int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
+              MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+```
+
+| Argument | What it says |
+|---|---|
+| `NULL` | Let the kernel choose the address |
+| `4096` | How many bytes |
+| `PROT_READ \| PROT_WRITE` | What can be done: read and write |
+| `MAP_…` | Whether it is shared and whether there is a file behind it |
+| `-1`, `0` | Which file and from where; here, none |
+
+If it fails, it returns `MAP_FAILED`, not `NULL`. It is given back with `munmap(x, 4096)`.
+
+The kernel hands out **whole pages**: if you ask for 100 bytes, it takes up one of 4096.
+
+
+</Explica>
+
+<Explica concepto="memoria-compartida-con-fork">
+
+
+With `MAP_SHARED | MAP_ANONYMOUS`, the piece is still **the same one** after `fork`:
+
+```c
+int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+*x = 1;
+if (fork() == 0) {
+    *x = 50;
+    exit(0);
+}
+wait(NULL);
+printf("%d\n", *x);
+```
+
+```text
+50
+```
+
+`MAP_ANONYMOUS` means "with no file". It starts full of zeros.
+
+Inside, the page tables of both processes lead to the same frame.
+
+
+</Explica>
+
+<Explica concepto="compartida-o-privada">
+
+
+| | What happens on writing |
+|---|---|
+| `MAP_SHARED` | The others see it and, if there is a file, it reaches the file |
+| `MAP_PRIVATE` | It stays in a copy of its own |
+
+With `MAP_PRIVATE`, the page is copied only **when written to**, as after `fork`.
+
+
+</Explica>
+
+<Explica concepto="archivo-en-memoria">
+
+
+`mmap` can also put a **file** in memory. It is read and changed like an array, without `read` or `write`:
+
+```c
+int fd = open("lema.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+write(fd, "radio marejada\n", 15);
+char *p = mmap(NULL, 15, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+close(fd);
+p[0] = 'R';
+p[6] = 'M';
+munmap(p, 15);
+system("cat lema.txt");
+```
+
+```text
+Radio Marejada
+```
+
+- The file can be closed: what has been put in memory is still there.
+- The pages are brought from disk when touched, with a page fault.
+- `mmap` does **not** make the file longer. To change the size there is `ftruncate`.
+
+This is how programs and libraries are loaded.
+
+
+</Explica>
+
+## Between unrelated processes
+
+<Explica concepto="memoria-compartida-con-nombre">
+
+
+If there is no `fork` in between, a **name** is needed to meet:
+
+| Step | Function |
+|---|---|
+| 1. Create or open it | `shm_open("/marejada", O_CREAT \| O_RDWR, 0600)` |
+| 2. Give it a size | `ftruncate(fd, 4096)` |
+| 3. Put it in memory | `mmap(…, MAP_SHARED, fd, 0)` |
+| 4. Use it | Like an array or a structure |
+| 5. Take it out of memory | `munmap(p, 4096)` |
+| 6. Delete the name | `shm_unlink("/marejada")` |
+
+Only the one creating it sets the size: newly created, it measures 0. The other opens it with the same name and calls `mmap`.
+
+
+</Explica>
+
+<Explica concepto="punteros-en-memoria-compartida">
+
+
+Each process may have it at a **different address**. That is why **pointers** are not kept inside: the address valid in one is not valid in the other. **Positions** are kept ("it starts at byte 200").
+
+
+</Explica>
+
+<Explica concepto="sincronizar-memoria-compartida">
+
+
+Shared memory **neither signals nor sets turns**. Race conditions are back, now between processes. The semaphore is put **inside** the shared piece, and the second argument of `sem_init` is a **1**: "between processes".
+
+```c
+struct caja { sem_t s; int n; };
+struct caja *c = mmap(NULL, sizeof *c, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+sem_init(&c->s, 1, 1);
+pid_t hijo = fork();
+for (int i = 0; i < 100000; i++) {
+    sem_wait(&c->s);
+    c->n++;
+    sem_post(&c->s);
+}
+if (hijo == 0)
+    exit(0);
+wait(NULL);
+printf("%d\n", c->n);
+```
+
+```text
+200000
+```
+
+Both processes run the loop, and no addition is lost.
+
+
+</Explica>
+
+## Message queues
+
+<Explica concepto="cola-de-mensajes">
+
+
+A **message queue** is a postbox kept by the kernel. It has a name, such as `/avisos`.
+
+| Function | What it does |
+|---|---|
+| `mq_open` | Creates the queue or opens it |
+| `mq_send` | Puts a message in |
+| `mq_receive` | Takes a message out |
+| `mq_close` | Closes the queue in this process |
+| `mq_unlink` | Deletes the name |
+
+```c
+struct mq_attr a = {.mq_maxmsg = 5, .mq_msgsize = 32};
+char s[32];
+mq_unlink("/avisos");
+mqd_t q = mq_open("/avisos", O_CREAT | O_RDWR, 0600, &a);
+if (fork() == 0) {
+    mq_send(q, "sube el volumen", 16, 0);
+    exit(0);
+}
+mq_receive(q, s, 32, NULL);
+printf("Ana recibe: %s\n", s);
+wait(NULL);
+mq_unlink("/avisos");
+```
+
+```text
+Ana recibe: sube el volumen
+```
+
+On creating it you say how many messages fit (`mq_maxmsg`) and how long each one may be (`mq_msgsize`).
+
+
+</Explica>
+
+<Explica concepto="mensajes-enteros">
+
+
+In a queue, messages arrive **whole and separate**: each `mq_receive` takes one out.
+
+In a pipe, the bytes run together: if "hola" and then "Leo" are written, a single `read` may give "holaLeo".
+
+
+</Explica>
+
+<Explica concepto="cola-llena-o-vacia">
+
+
+| | The queue is empty | The queue is full |
+|---|---|---|
+| `mq_receive` | **Waits** | Takes one out |
+| `mq_send` | Puts one in | **Waits** |
+
+It is the producer and consumer, ready made. With `O_NONBLOCK` there is no waiting: it returns -1 and `errno` is `EAGAIN`.
+
+The room given to `mq_receive` must be at least `mq_msgsize` bytes. If it is smaller, it gives an error even if the message fits.
+
+
+</Explica>
+
+<Explica concepto="prioridad-de-un-mensaje">
+
+
+Each message carries a **priority**, the last number in `mq_send`. The one with the **higher** number comes out first. With the same one, the one that has been there longest.
+
+```c
+struct mq_attr a = {.mq_maxmsg = 5, .mq_msgsize = 32};
+char s[32];
+mq_unlink("/avisos");
+mqd_t q = mq_open("/avisos", O_CREAT | O_RDWR, 0600, &a);
+mq_send(q, "pon la cuna", 12, 1);
+mq_send(q, "corta ya", 9, 9);
+mq_send(q, "saluda", 7, 1);
+for (int i = 0; i < 3; i++) {
+    mq_receive(q, s, 32, NULL);
+    printf("%s\n", s);
+}
+mq_unlink("/avisos");
+```
+
+```text
+corta ya
+pon la cuna
+saluda
+```
+
+Careful: in scheduling it is often the other way round and a lower number goes first.
+
+
+</Explica>
+
+<Explica concepto="nombres-que-se-quedan">
+
+
+What has a name **is still there** when the processes end, until it is deleted or the computer is switched off. A queue may hold messages from the previous time.
+
+In Linux, named memory can be seen in `/dev/shm`:
+
+```bash
+ls /dev/shm  # the named pieces of memory
+```
+
+`shm_unlink` and `mq_unlink` delete the name. As with files, whoever already had it open can go on using it.
+
+
+</Explica>
+
+## Which one to choose
+
+<Explica concepto="cuantas-copias">
+
+
+When sending a message, the data is copied **twice**: from the sender to the kernel, and from the kernel to the receiver. In shared memory, **never**, and there are no system calls for each item either.
+
+**Example.** Passing a 4 MB block with messages moves 8 MB. In shared memory, the other reads it where it is.
+
+
+</Explica>
+
+<Explica concepto="que-forma-elegir">
+
+
+| Way | It suits when |
+|---|---|
+| Pipe | Parent and child, a stream of data one way |
+| Message queue | Small notices and jobs, with priorities |
+| Shared memory | A lot of data and very often |
+| *Socket* | They may be on different computers |
+| Signal | Just signalling, with no data |
+
+Sockets are covered in [Computer Networks](https://computer-science-practice.github.io/redes-computadores/en/).
+
+The radio uses two: the sound goes through shared memory, and the notices ("next song"), through a queue.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 23](../../ejercicios/tema-23/).

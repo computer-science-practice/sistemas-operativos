@@ -1,0 +1,6 @@
+nombre: { es: "Qué forma elegir", en: "Which way to choose" }
+tipo: regla
+definicion:
+  es: "Muchos datos, memoria compartida; avisos, cola; un chorro, tubería; otro ordenador, *socket*."
+  en: "A lot of data, shared memory; notices, queue; a stream, pipe; another computer, socket."
+relacionados: [dos-formas-de-comunicarse]

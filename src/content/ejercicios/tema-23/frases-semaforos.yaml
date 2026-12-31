@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: El semáforo puede ser una variable global de cada proceso
+    en: The semaphore can be a global variable of each process
+  - ?0
+- - es: Con `sem_init(&s, 0, 1)` basta entre procesos
+    en: '`sem_init(&s, 0, 1)` is enough between processes'
+  - ?0
+- - es: Si todos solo leen, no hace falta el semáforo
+    en: If everyone only reads, the semaphore is not needed
+  - ?1
+- - es: Un semáforo con nombre también sirve
+    en: A named semaphore also works
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Tienen que usar el mismo semáforo.
+  en: They must use the same semaphore.
+explicacion:
+  es: Ver [[sincronizar-memoria-compartida]].
+  en: See [[sincronizar-memoria-compartida]].

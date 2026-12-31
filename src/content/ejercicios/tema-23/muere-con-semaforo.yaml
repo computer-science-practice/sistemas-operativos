@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: Un proceso muere entre `sem_wait` y `sem_post` de un semáforo que está en memoria compartida. ¿Qué
+    pasa con los demás?
+  en: A process dies between `sem_wait` and `sem_post` on a semaphore in shared memory. What happens to
+    the others?
+opciones:
+- texto:
+    es: 'Siguen: el semáforo desaparece con el proceso'
+    en: 'They go on: the semaphore disappears with the process'
+  porque:
+    es: Está en la memoria de todos.
+    en: It is in everyone's memory.
+- texto:
+    es: Reciben una señal y terminan todos con él
+    en: They get a signal and all end with it
+  porque:
+    es: No les llega nada.
+    en: Nothing reaches them.
+- texto:
+    es: 'Siguen: el núcleo hace el `sem_post` que falta'
+    en: 'They go on: the kernel does the missing `sem_post`'
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: 'Se quedan esperando: nadie hace el `sem_post`'
+    en: 'They are left waiting: nobody does the `sem_post`'
+  correcta: true
+  porque:
+    es: El semáforo no sabe quién lo cogió.
+    en: The semaphore does not know who took it.
+pistas:
+- es: ¿Quién iba a soltarlo?
+  en: Who was going to release it?
+explicacion:
+  es: Ver [[sincronizar-memoria-compartida]].
+  en: See [[sincronizar-memoria-compartida]].

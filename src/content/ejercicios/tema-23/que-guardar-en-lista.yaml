@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- punteros-en-memoria-compartida
+enunciado:
+  es: Se quiere guardar una lista enlazada en memoria compartida con nombre. ¿Qué se pone en "siguiente"?
+  en: You want to keep a linked list in named shared memory. What goes in "next"?
+opciones:
+- texto:
+    es: Un puntero creado con `malloc`
+    en: A pointer created with `malloc`
+  porque:
+    es: Esa memoria es de un solo proceso.
+    en: That memory belongs to one process.
+- texto:
+    es: La posición del siguiente en el trozo
+    en: The position of the next one in the piece
+  correcta: true
+  porque:
+    es: Vale en todos los procesos.
+    en: It is valid in every process.
+- texto:
+    es: La dirección del siguiente nodo
+    en: The address of the next node
+  porque:
+    es: Cambia de un proceso a otro.
+    en: It changes from process to process.
+- texto:
+    es: El PID del proceso que lo creó
+    en: The PID of the creating process
+  porque:
+    es: No dice dónde está.
+    en: It does not say where it is.
+pistas:
+- es: ¿Qué es igual en los dos?
+  en: What is the same in both?
+explicacion:
+  es: Ver [[punteros-en-memoria-compartida]].
+  en: See [[punteros-en-memoria-compartida]].

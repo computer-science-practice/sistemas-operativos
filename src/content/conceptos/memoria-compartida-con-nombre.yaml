@@ -1,0 +1,6 @@
+nombre: { es: "Memoria compartida con nombre", en: "Named shared memory" }
+tipo: metodo
+definicion:
+  es: "`shm_open`, `ftruncate` y `mmap`: para procesos que no son familia."
+  en: "`shm_open`, `ftruncate` and `mmap`: for unrelated processes."
+relacionados: [mmap, nombres-que-se-quedan]

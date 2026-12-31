@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- memoria-compartida-con-fork
+- sincronizar-memoria-compartida
+enunciado:
+  es: Un padre y un hijo suman en un contador compartido. Ordena los pasos del padre.
+  en: A parent and a child add to a shared counter. Put the parent's steps in order.
+pasos:
+- es: Pedir el trozo con `mmap`
+  en: Ask for the piece with `mmap`
+- es: Preparar el semáforo con `sem_init`
+  en: Set up the semaphore with `sem_init`
+- es: Crear el hijo con `fork`
+  en: Create the child with `fork`
+- es: Sumar, con el semáforo cogido
+  en: Add, holding the semaphore
+- es: Esperar al hijo con `wait`
+  en: Wait for the child with `wait`
+- es: Leer el total
+  en: Read the total
+pistas:
+- es: El hijo tiene que encontrárselo todo preparado.
+  en: The child must find everything ready.
+explicacion:
+  es: Ver [[memoria-compartida-con-fork]].
+  en: See [[memoria-compartida-con-fork]].

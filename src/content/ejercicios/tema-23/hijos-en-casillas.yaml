@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- memoria-compartida-con-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '14'
+figura:
+  codigo:
+    es: "int *v = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nfor (int\
+      \ i = 0; i < 4; i++)\n    if (fork() == 0) {\n        v[i] = i * i;\n        exit(0);\n    }\nwhile\
+      \ (wait(NULL) > 0)\n    ;\nprintf(\"%d\\n\", v[0] + v[1] + v[2] + v[3]);"
+    en: "int *v = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nfor (int\
+      \ i = 0; i < 4; i++)\n    if (fork() == 0) {\n        v[i] = i * i;\n        exit(0);\n    }\nwhile\
+      \ (wait(NULL) > 0)\n    ;\nprintf(\"%d\\n\", v[0] + v[1] + v[2] + v[3]);"
+pistas:
+- es: Cada hijo escribe en su casilla.
+  en: Each child writes in its own slot.
+explicacion:
+  es: '0 + 1 + 4 + 9. No hay carrera: nadie toca la casilla de otro. Ver [[memoria-compartida-con-fork]].'
+  en: '0 + 1 + 4 + 9. There is no race: nobody touches another''s slot. See [[memoria-compartida-con-fork]].'

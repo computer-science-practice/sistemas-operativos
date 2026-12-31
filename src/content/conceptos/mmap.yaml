@@ -1,0 +1,6 @@
+nombre: { es: "mmap", en: "mmap" }
+tipo: definicion
+definicion:
+  es: "Pide al núcleo un trozo nuevo de memoria, compartido o no, con un archivo detrás o sin él."
+  en: "Asks the kernel for a new piece of memory, shared or not, with a file behind it or without one."
+relacionados: [memoria-compartida-con-fork, archivo-en-memoria]

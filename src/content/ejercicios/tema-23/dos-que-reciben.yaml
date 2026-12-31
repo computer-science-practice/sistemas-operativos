@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-de-mensajes
+enunciado:
+  es: Tres procesos esperan en la misma cola y llega **un** mensaje. ¿Quién lo recibe?
+  en: Three processes are waiting on the same queue and **one** message arrives. Who gets it?
+opciones:
+- texto:
+    es: Ninguno, hasta que haya tres
+    en: None, until there are three
+  porque:
+    es: Uno puede seguir ya.
+    en: One can go on already.
+- texto:
+    es: Uno solo de los tres
+    en: Just one of the three
+  correcta: true
+  porque:
+    es: Así se reparten encargos.
+    en: That is how jobs are shared out.
+- texto:
+    es: Los tres, una copia cada uno
+    en: All three, a copy each
+  porque:
+    es: Un mensaje sale una vez.
+    en: A message comes out once.
+- texto:
+    es: El que tenga el PID menor
+    en: The one with the lowest PID
+  porque:
+    es: El PID no decide.
+    en: The PID does not decide.
+pistas:
+- es: Al sacarlo, ya no está.
+  en: Once taken out, it is gone.
+explicacion:
+  es: Ver [[cola-de-mensajes]].
+  en: See [[cola-de-mensajes]].

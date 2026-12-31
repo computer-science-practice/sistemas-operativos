@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-forma-elegir
+- cuantas-copias
+enunciado:
+  es: En la radio, el sonido va por memoria compartida y los avisos, por una cola. ¿Por qué no van también
+    los avisos por la memoria?
+  en: At the radio, the sound goes through shared memory and the notices, through a queue. Why do the
+    notices not go through the memory too?
+opciones:
+- texto:
+    es: La cola ya hace esperar y los ordena
+    en: The queue already makes them wait and orders them
+  correcta: true
+  porque:
+    es: 'Y son pequeños: copiarlos no cuesta.'
+    en: 'And they are small: copying them costs nothing.'
+- texto:
+    es: La memoria compartida no guarda texto
+    en: Shared memory cannot hold text
+  porque:
+    es: Guarda cualquier byte.
+    en: It holds any byte.
+- texto:
+    es: Solo puede haber un trozo compartido
+    en: There can be only one shared piece
+  porque:
+    es: Puede haber varios.
+    en: There can be several.
+- texto:
+    es: La cola es más rápida con muchos datos
+    en: The queue is faster with a lot of data
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: ¿Qué habría que programar a mano?
+  en: What would have to be written by hand?
+explicacion:
+  es: Ver [[que-forma-elegir]].
+  en: See [[que-forma-elegir]].

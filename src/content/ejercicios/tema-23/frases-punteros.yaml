@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- punteros-en-memoria-compartida
+enunciado:
+  es: ¿Se puede guardar dentro de la memoria compartida con nombre y que lo entienda el otro proceso?
+    Escribe 1 si se puede y 0 si no.
+  en: Can it be kept inside named shared memory and make sense to the other process? Write 1 if so and
+    0 if not.
+columnas:
+- es: Dato
+  en: Item
+- es: ¿Se puede?
+  en: Can it?
+filas:
+- - es: Un vector de `int`
+    en: An array of `int`
+  - ?1
+- - es: Un puntero devuelto por `malloc`
+    en: A pointer returned by `malloc`
+  - ?0
+- - es: La posición de un dato dentro del trozo
+    en: The position of an item within the piece
+  - ?1
+- - es: Una estructura con un `char nombre[20]`
+    en: A structure with a `char nombre[20]`
+  - ?1
+- - es: Una estructura con un `char *nombre`
+    en: A structure with a `char *nombre`
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Lleva dentro alguna dirección?
+  en: Does it have an address inside?
+explicacion:
+  es: Ver [[punteros-en-memoria-compartida]].
+  en: See [[punteros-en-memoria-compartida]].

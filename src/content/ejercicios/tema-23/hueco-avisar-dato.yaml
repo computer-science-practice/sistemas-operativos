@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: '`c` está en memoria compartida. `lee` se llama en un proceso y `pon`, en otro; `s` empieza en 0.
+    ¿Qué va en el hueco?'
+  en: '`c` is in shared memory. `lee` is called in one process and `pon`, in another; `s` starts at 0.
+    What goes in the gap?'
+figura:
+  codigo:
+    es: "struct caja { sem_t s; int n; };\n\nint lee(struct caja *c) {\n    sem_wait(&c->s);\n    return\
+      \ c->n;\n}\n\nvoid pon(struct caja *c, int x) {\n    ____\n}\n\nint main(void) {\n    return 0;\n\
+      }"
+    en: "struct caja { sem_t s; int n; };\n\nint lee(struct caja *c) {\n    sem_wait(&c->s);\n    return\
+      \ c->n;\n}\n\nvoid pon(struct caja *c, int x) {\n    ____\n}\n\nint main(void) {\n    return 0;\n\
+      }"
+opciones:
+- texto:
+    es: '`c->n = x; sem_post(&c->s);`'
+    en: '`c->n = x; sem_post(&c->s);`'
+  correcta: true
+  porque:
+    es: Primero el dato, después el aviso.
+    en: First the data, then the signal.
+- texto:
+    es: '`c->n = x; sem_wait(&c->s);`'
+    en: '`c->n = x; sem_wait(&c->s);`'
+  porque:
+    es: 'Nadie avisa: los dos esperan.'
+    en: 'Nobody signals: both wait.'
+- texto:
+    es: '`sem_wait(&c->s); c->n = x;`'
+    en: '`sem_wait(&c->s); c->n = x;`'
+  porque:
+    es: Los dos esperarían para siempre.
+    en: Both would wait forever.
+- texto:
+    es: '`sem_post(&c->s); c->n = x;`'
+    en: '`sem_post(&c->s); c->n = x;`'
+  porque:
+    es: El otro podría leer antes de tiempo.
+    en: The other could read too early.
+pistas:
+- es: ¿Qué tiene que estar hecho cuando el otro despierte?
+  en: What must be done by the time the other wakes?
+explicacion:
+  es: Ver [[sincronizar-memoria-compartida]].
+  en: See [[sincronizar-memoria-compartida]].

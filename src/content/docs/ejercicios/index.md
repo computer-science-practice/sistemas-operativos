@@ -49,3 +49,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 20. [Semáforos](tema-20/) · [examen](tema-20/examen/)
 21. [Mutex, variables de condición y problemas clásicos](tema-21/) · [examen](tema-21/examen/)
 22. [Interbloqueos](tema-22/) · [examen](tema-22/examen/)
+23. [Memoria compartida y mensajes](tema-23/) · [examen](tema-23/examen/)

@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: '`c` está en memoria compartida y el semáforo hace de mutex entre dos procesos. ¿Qué va en el hueco?'
+  en: '`c` is in shared memory and the semaphore acts as a mutex between two processes. What goes in the
+    gap?'
+figura:
+  codigo:
+    es: "struct caja { sem_t s; int n; };\n\nvoid prepara(struct caja *c) {\n    ____;\n    c->n = 0;\n\
+      }\n\nint main(void) {\n    return 0;\n}"
+    en: "struct caja { sem_t s; int n; };\n\nvoid prepara(struct caja *c) {\n    ____;\n    c->n = 0;\n\
+      }\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`sem_init(&c->s, 0, 0)`'
+    en: '`sem_init(&c->s, 0, 0)`'
+  porque:
+    es: Entre hilos, y sin que entre nadie.
+    en: Between threads, and nobody gets in.
+- texto:
+    es: '`sem_init(&c->s, 1, 0)`'
+    en: '`sem_init(&c->s, 1, 0)`'
+  porque:
+    es: No podría entrar nadie.
+    en: Nobody could get in.
+- texto:
+    es: '`sem_init(&c->s, 0, 1)`'
+    en: '`sem_init(&c->s, 0, 1)`'
+  porque:
+    es: Con 0 es solo entre hilos.
+    en: With 0 it is only between threads.
+- texto:
+    es: '`sem_init(&c->s, 1, 1)`'
+    en: '`sem_init(&c->s, 1, 1)`'
+  correcta: true
+  porque:
+    es: Entre procesos, y uno puede pasar.
+    en: Between processes, and one can get in.
+pistas:
+- es: 'Segundo argumento: ¿entre procesos? Tercero: el valor.'
+  en: 'Second argument: between processes? Third: the value.'
+explicacion:
+  es: Ver [[sincronizar-memoria-compartida]].
+  en: See [[sincronizar-memoria-compartida]].

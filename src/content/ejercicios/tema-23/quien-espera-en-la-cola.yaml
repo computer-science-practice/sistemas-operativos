@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cola-llena-o-vacia
+enunciado:
+  es: Sin `O_NONBLOCK`, ¿espera la llamada? Escribe 1 si espera y 0 si no.
+  en: Without `O_NONBLOCK`, does the call wait? Write 1 if it waits and 0 if not.
+columnas:
+- es: Llamada
+  en: Call
+- es: ¿Espera?
+  en: Waits?
+filas:
+- - es: '`mq_receive` con la cola vacía'
+    en: '`mq_receive` with the queue empty'
+  - ?1
+- - es: '`mq_send` con la cola vacía'
+    en: '`mq_send` with the queue empty'
+  - ?0
+- - es: '`mq_send` con la cola llena'
+    en: '`mq_send` with the queue full'
+  - ?1
+- - es: '`mq_receive` con la cola llena'
+    en: '`mq_receive` with the queue full'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Falta un mensaje o falta un hueco?
+  en: Is a message missing, or a slot?
+explicacion:
+  es: Ver [[cola-llena-o-vacia]].
+  en: See [[cola-llena-o-vacia]].

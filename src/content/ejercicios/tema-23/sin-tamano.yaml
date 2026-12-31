@@ -1,0 +1,52 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- memoria-compartida-con-nombre
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  200'
+figura:
+  codigo:
+    es: 'struct stat e;
+
+      shm_unlink("/m");
+
+      int fd = shm_open("/m", O_CREAT | O_RDWR, 0600);
+
+      fstat(fd, &e);
+
+      printf("%ld\n", (long)e.st_size);
+
+      ftruncate(fd, 200);
+
+      fstat(fd, &e);
+
+      printf("%ld\n", (long)e.st_size);
+
+      shm_unlink("/m");'
+    en: 'struct stat e;
+
+      shm_unlink("/m");
+
+      int fd = shm_open("/m", O_CREAT | O_RDWR, 0600);
+
+      fstat(fd, &e);
+
+      printf("%ld\n", (long)e.st_size);
+
+      ftruncate(fd, 200);
+
+      fstat(fd, &e);
+
+      printf("%ld\n", (long)e.st_size);
+
+      shm_unlink("/m");'
+pistas:
+- es: ¿Cuánto mide recién creada?
+  en: How big is it when just created?
+explicacion:
+  es: Empieza en 0, y `ftruncate` le da el tamaño. Ver [[memoria-compartida-con-nombre]].
+  en: It starts at 0, and `ftruncate` gives it its size. See [[memoria-compartida-con-nombre]].

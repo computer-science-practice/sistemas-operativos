@@ -1,0 +1,6 @@
+nombre: { es: "Cuántas veces se copia", en: "How many times it is copied" }
+tipo: regla
+definicion:
+  es: "Un mensaje se copia dos veces; en memoria compartida, ninguna."
+  en: "A message is copied twice; in shared memory, never."
+relacionados: [dos-formas-de-comunicarse]

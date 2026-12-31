@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- prioridad-de-un-mensaje
+enunciado:
+  es: En la cola ya hay mensajes de prioridad 3. ¿Qué va en el hueco para que este salga el primero?
+  en: There are already messages of priority 3 in the queue. What goes in the gap so that this one comes
+    out first?
+figura:
+  codigo:
+    es: "void corta(mqd_t q) {\n    mq_send(q, \"corta\", 6, ____);\n}\n\nint main(void) {\n    return\
+      \ 0;\n}"
+    en: "void corta(mqd_t q) {\n    mq_send(q, \"corta\", 6, ____);\n}\n\nint main(void) {\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`1`'
+    en: '`1`'
+  porque:
+    es: Saldría después.
+    en: It would come out later.
+- texto:
+    es: '`0`'
+    en: '`0`'
+  porque:
+    es: Es la más baja.
+    en: It is the lowest.
+- texto:
+    es: '`5`'
+    en: '`5`'
+  correcta: true
+  porque:
+    es: 'Mayor que 3: adelanta.'
+    en: 'Higher than 3: it overtakes.'
+- texto:
+    es: '`3`'
+    en: '`3`'
+  porque:
+    es: Se pone detrás de los que ya hay.
+    en: It goes behind the existing ones.
+pistas:
+- es: Aquí, el mayor va antes.
+  en: Here, the higher goes first.
+explicacion:
+  es: Ver [[prioridad-de-un-mensaje]].
+  en: See [[prioridad-de-un-mensaje]].

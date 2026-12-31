@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cola-llena-o-vacia
+enunciado:
+  es: A y B se mandan mensajes por dos colas, una en cada sentido. Los dos envían 100 seguidos antes de
+    recibir ninguno, y en cada cola caben 10. ¿Qué pasa?
+  en: A and B send each other messages through two queues, one each way. Both send 100 in a row before
+    receiving any, and each queue holds 10. What happens?
+opciones:
+- texto:
+    es: Se pierden los 90 que no caben
+    en: The 90 that do not fit are lost
+  porque:
+    es: '`mq_send` espera, no tira nada.'
+    en: '`mq_send` waits, it drops nothing.'
+- texto:
+    es: 'Nada: cada uno tiene su propia cola'
+    en: 'Nothing: each has its own queue'
+  porque:
+    es: Las dos se llenan.
+    en: Both fill up.
+- texto:
+    es: Las colas crecen hasta que caben 100
+    en: The queues grow until 100 fit
+  porque:
+    es: El tope es fijo.
+    en: The limit is fixed.
+- texto:
+    es: 'Interbloqueo: los dos esperan un hueco'
+    en: 'Deadlock: both wait for a slot'
+  correcta: true
+  porque:
+    es: Nadie llega a la parte de recibir.
+    en: Neither reaches the receiving part.
+pistas:
+- es: ¿Quién vaciaría cada cola?
+  en: Who would empty each queue?
+explicacion:
+  es: Ver [[cola-llena-o-vacia]].
+  en: See [[cola-llena-o-vacia]].

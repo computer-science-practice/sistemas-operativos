@@ -1,0 +1,6 @@
+nombre: { es: "Semáforos entre procesos", en: "Semaphores between processes" }
+tipo: metodo
+definicion:
+  es: "El semáforo va dentro de la memoria compartida y `sem_init` lleva un 1."
+  en: "The semaphore goes inside the shared memory and `sem_init` takes a 1."
+relacionados: [semaforo, condicion-de-carrera]

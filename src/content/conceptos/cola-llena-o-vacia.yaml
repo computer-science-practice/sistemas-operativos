@@ -1,0 +1,6 @@
+nombre: { es: "Cola llena o vacía", en: "Full or empty queue" }
+tipo: regla
+definicion:
+  es: "`mq_receive` espera si está vacía y `mq_send`, si está llena."
+  en: "`mq_receive` waits if it is empty and `mq_send`, if it is full."
+relacionados: [cola-de-mensajes, productor-y-consumidor]

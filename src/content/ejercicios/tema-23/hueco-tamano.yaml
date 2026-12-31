@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-compartida-con-nombre
+enunciado:
+  es: La memoria se acaba de crear. ¿Qué va en el hueco?
+  en: The memory has just been created. What goes in the gap?
+figura:
+  codigo:
+    es: "char *crea(void) {\n    int fd = shm_open(\"/radio\", O_CREAT | O_RDWR, 0600);\n    ____;\n \
+      \   return mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n}\n\nint main(void) {\n\
+      \    return crea() == MAP_FAILED;\n}"
+    en: "char *crea(void) {\n    int fd = shm_open(\"/radio\", O_CREAT | O_RDWR, 0600);\n    ____;\n \
+      \   return mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n}\n\nint main(void) {\n\
+      \    return crea() == MAP_FAILED;\n}"
+opciones:
+- texto:
+    es: '`close(fd)`'
+    en: '`close(fd)`'
+  porque:
+    es: '`mmap` lo necesita abierto.'
+    en: '`mmap` needs it open.'
+- texto:
+    es: '`ftruncate(fd, 4096)`'
+    en: '`ftruncate(fd, 4096)`'
+  correcta: true
+  porque:
+    es: Recién creada mide 0.
+    en: Newly created, it measures 0.
+- texto:
+    es: '`malloc(4096)`'
+    en: '`malloc(4096)`'
+  porque:
+    es: Pide otra memoria, propia.
+    en: It asks for other memory, its own.
+- texto:
+    es: '`shm_unlink("/radio")`'
+    en: '`shm_unlink("/radio")`'
+  porque:
+    es: Eso borra el nombre.
+    en: That deletes the name.
+pistas:
+- es: ¿Cuánto mide ahora mismo?
+  en: How big is it right now?
+explicacion:
+  es: Ver [[memoria-compartida-con-nombre]].
+  en: See [[memoria-compartida-con-nombre]].

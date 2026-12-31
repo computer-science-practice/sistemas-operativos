@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cola-de-mensajes
+enunciado:
+  es: 'Escribe el número de la función: 1 `mq_open`, 2 `mq_send`, 3 `mq_receive`, 4 `mq_unlink`.'
+  en: 'Write the number of the function: 1 `mq_open`, 2 `mq_send`, 3 `mq_receive`, 4 `mq_unlink`.'
+columnas:
+- es: Para qué
+  en: What for
+- es: Función
+  en: Function
+filas:
+- - es: Sacar un mensaje
+    en: Take a message out
+  - ?3
+- - es: Borrar el nombre de la cola
+    en: Delete the name of the queue
+  - ?4
+- - es: Crear la cola
+    en: Create the queue
+  - ?1
+- - es: Meter un mensaje
+    en: Put a message in
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Los nombres están en inglés: *send* es mandar.'
+  en: The names say what they do.
+explicacion:
+  es: Ver [[cola-de-mensajes]].
+  en: See [[cola-de-mensajes]].

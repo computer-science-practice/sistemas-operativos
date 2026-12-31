@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- archivo-en-memoria
+enunciado:
+  es: Un archivo se ha puesto en memoria con `mmap` y `p` es su dirección. ¿Cómo se lee su tercer byte?
+  en: A file has been put in memory with `mmap` and `p` is its address. How is its third byte read?
+opciones:
+- texto:
+    es: '`lseek(p, 3)`'
+    en: '`lseek(p, 3)`'
+  porque:
+    es: Eso es con un descriptor.
+    en: That is with a descriptor.
+- texto:
+    es: '`p[3]`'
+    en: '`p[3]`'
+  porque:
+    es: Ese es el cuarto.
+    en: That is the fourth.
+- texto:
+    es: '`read(p, 3)`'
+    en: '`read(p, 3)`'
+  porque:
+    es: No hace falta `read`.
+    en: '`read` is not needed.'
+- texto:
+    es: '`p[2]`'
+    en: '`p[2]`'
+  correcta: true
+  porque:
+    es: 'Como un vector: se cuenta desde 0.'
+    en: 'Like an array: counting from 0.'
+pistas:
+- es: Es memoria normal.
+  en: It is normal memory.
+explicacion:
+  es: Ver [[archivo-en-memoria]].
+  en: See [[archivo-en-memoria]].

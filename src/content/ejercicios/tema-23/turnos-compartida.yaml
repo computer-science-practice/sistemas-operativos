@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: Dos procesos suman a la vez en el mismo contador compartido, sin nada más. ¿Qué pasa?
+  en: Two processes add at once to the same shared counter, with nothing else. What happens?
+opciones:
+- texto:
+    es: El núcleo los pone en fila
+    en: The kernel puts them in line
+  porque:
+    es: En memoria compartida no interviene.
+    en: It does not step in with shared memory.
+- texto:
+    es: Se pueden perder sumas
+    en: Additions may be lost
+  correcta: true
+  porque:
+    es: Es una condición de carrera.
+    en: It is a race condition.
+- texto:
+    es: El segundo recibe un error
+    en: The second gets an error
+  porque:
+    es: No hay aviso.
+    en: There is no warning.
+- texto:
+    es: Cada uno suma en su copia
+    en: Each adds to its copy
+  porque:
+    es: 'Es compartido: no hay copia.'
+    en: 'It is shared: there is no copy.'
+pistas:
+- es: Lo mismo que con dos hilos.
+  en: The same as with two threads.
+explicacion:
+  es: Ver [[sincronizar-memoria-compartida]].
+  en: See [[sincronizar-memoria-compartida]].

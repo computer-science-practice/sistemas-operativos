@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sincronizar-memoria-compartida
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4000'
+figura:
+  codigo:
+    es: "struct caja { sem_t s; int n; };\nstruct caja *k = mmap(NULL, sizeof *k, PROT_READ | PROT_WRITE,\
+      \ MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nsem_init(&k->s, 1, 1);\nfork();\npid_t p = fork();\nfor (int\
+      \ i = 0; i < 1000; i++) {\n    sem_wait(&k->s);\n    k->n++;\n    sem_post(&k->s);\n}\nif (p ==\
+      \ 0)\n    exit(0);\nwait(NULL);\nif (wait(NULL) < 0)\n    exit(0);\nprintf(\"%d\\n\", k->n);"
+    en: "struct caja { sem_t s; int n; };\nstruct caja *k = mmap(NULL, sizeof *k, PROT_READ | PROT_WRITE,\
+      \ MAP_SHARED | MAP_ANONYMOUS, -1, 0);\nsem_init(&k->s, 1, 1);\nfork();\npid_t p = fork();\nfor (int\
+      \ i = 0; i < 1000; i++) {\n    sem_wait(&k->s);\n    k->n++;\n    sem_post(&k->s);\n}\nif (p ==\
+      \ 0)\n    exit(0);\nwait(NULL);\nif (wait(NULL) < 0)\n    exit(0);\nprintf(\"%d\\n\", k->n);"
+pistas:
+- es: 'Dos `fork` seguidos: ¿cuántos procesos hacen el bucle?'
+  en: 'Two `fork`s in a row: how many processes run the loop?'
+explicacion:
+  es: 4 procesos por 1000. Solo escribe el primero, que tiene dos hijos y los espera. Ver [[sincronizar-memoria-compartida]].
+  en: 4 processes times 1000. Only the first one writes, as it has two children and waits for them. See
+    [[sincronizar-memoria-compartida]].

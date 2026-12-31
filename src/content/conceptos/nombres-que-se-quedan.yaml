@@ -1,0 +1,6 @@
+nombre: { es: "Los nombres se quedan", en: "Names stay" }
+tipo: regla
+definicion:
+  es: "La memoria y las colas con nombre siguen ahí hasta que se borran o se apaga."
+  en: "Named memory and queues stay until deleted or until switch-off."
+relacionados: [memoria-compartida-con-nombre, cola-de-mensajes]

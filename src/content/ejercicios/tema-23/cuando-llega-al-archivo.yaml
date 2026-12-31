@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- archivo-en-memoria
+- compartida-o-privada
+enunciado:
+  es: Un proceso cambia un archivo puesto en memoria con `MAP_SHARED`, y otro lo lee con `read` justo
+    después, en el mismo Linux. ¿Qué lee?
+  en: A process changes a file put in memory with `MAP_SHARED`, and another reads it with `read` right
+    after, on the same Linux. What does it read?
+opciones:
+- texto:
+    es: 'Lo nuevo: los dos usan las mismas páginas del núcleo'
+    en: 'The new content: both use the same kernel pages'
+  correcta: true
+  porque:
+    es: Aunque aún no haya llegado al disco.
+    en: Even if it has not reached the disk yet.
+- texto:
+    es: Lo viejo, hasta que el disco lo guarde
+    en: The old content, until the disk stores it
+  porque:
+    es: '`read` mira antes en la memoria.'
+    en: '`read` looks in memory first.'
+- texto:
+    es: Lo viejo, hasta que se haga `munmap`
+    en: The old content, until `munmap` is called
+  porque:
+    es: No hace falta esperar.
+    en: There is no need to wait.
+- texto:
+    es: Un error, porque el archivo está ocupado
+    en: An error, because the file is busy
+  porque:
+    es: Nadie lo ha cerrado para otros.
+    en: Nobody has locked it.
+pistas:
+- es: La caché de páginas es una sola.
+  en: There is a single page cache.
+explicacion:
+  es: Ver [[archivo-en-memoria]].
+  en: See [[archivo-en-memoria]].

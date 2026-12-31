@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- memoria-compartida-con-nombre
+enunciado:
+  es: Ordena cómo se crea y se usa memoria compartida con nombre.
+  en: Put in order how named shared memory is created and used.
+pasos:
+- es: Crearla con `shm_open`
+  en: Create it with `shm_open`
+- es: Darle tamaño con `ftruncate`
+  en: Give it a size with `ftruncate`
+- es: Ponerla en la memoria con `mmap`
+  en: Put it in memory with `mmap`
+- es: Escribir en ella
+  en: Write in it
+- es: Quitarla con `munmap`
+  en: Take it out with `munmap`
+- es: Borrar el nombre con `shm_unlink`
+  en: Delete the name with `shm_unlink`
+pistas:
+- es: Sin tamaño no se puede usar.
+  en: It cannot be used without a size.
+explicacion:
+  es: Ver [[memoria-compartida-con-nombre]].
+  en: See [[memoria-compartida-con-nombre]].

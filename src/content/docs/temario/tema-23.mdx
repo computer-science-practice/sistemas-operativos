@@ -1,0 +1,354 @@
+---
+title: 'Tema 23. Memoria compartida y mensajes'
+description: 'Dos formas de que los procesos se comuniquen: compartir un trozo de memoria con `mmap` o mandarse mensajes con una cola, y cuándo conviene cada una.'
+sidebar:
+  label: '23. Memoria compartida y mensajes'
+  order: 23
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En Radio Marejada, un proceso lee las canciones, otro las mezcla y otro las emite. Los hilos comparten la memoria sin hacer nada. Los procesos, no: hay que pedirlo.
+
+## Dos formas de comunicarse
+
+<Explica concepto="dos-formas-de-comunicarse">
+
+
+Cada proceso tiene su propia memoria: lo que uno cambia, el otro no lo ve. Para pasarse datos hay dos caminos:
+
+| | Memoria compartida | Mensajes |
+|---|---|---|
+| Idea | Los dos ven el mismo trozo de memoria | Uno manda y el otro recibe |
+| Quién pasa los datos | Nadie: están ahí | El núcleo |
+| Ponerse de acuerdo | Lo haces tú, con semáforos o mutex | Lo hace el núcleo: quien recibe espera |
+
+Una pizarra en la pared frente a cartas en un buzón.
+
+
+</Explica>
+
+<Explica concepto="fork-no-comparte">
+
+
+Recuerda: después de `fork`, el hijo tiene una **copia**.
+
+```c
+int x = 1;
+if (fork() == 0) {
+    x = 50;
+    exit(0);
+}
+wait(NULL);
+printf("%d\n", x);
+```
+
+```text
+1
+```
+
+El hijo cambia la suya. Con una variable global o con `malloc` pasa lo mismo.
+
+
+</Explica>
+
+## `mmap`
+
+<Explica concepto="mmap">
+
+
+`mmap` pide al núcleo un trozo nuevo del espacio de direcciones y da su dirección:
+
+```c
+int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
+              MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+```
+
+| Argumento | Qué dice |
+|---|---|
+| `NULL` | Que la dirección la elija el núcleo |
+| `4096` | Cuántos bytes |
+| `PROT_READ \| PROT_WRITE` | Qué se puede hacer: leer y escribir |
+| `MAP_…` | Si se comparte y si hay un archivo detrás |
+| `-1`, `0` | Qué archivo y desde dónde; aquí, ninguno |
+
+Si falla, devuelve `MAP_FAILED`, no `NULL`. Se devuelve con `munmap(x, 4096)`.
+
+El núcleo reparte **páginas enteras**: si pides 100 bytes, ocupa una de 4096.
+
+
+</Explica>
+
+<Explica concepto="memoria-compartida-con-fork">
+
+
+Con `MAP_SHARED | MAP_ANONYMOUS`, el trozo sigue siendo **el mismo** después de `fork`:
+
+```c
+int *x = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+*x = 1;
+if (fork() == 0) {
+    *x = 50;
+    exit(0);
+}
+wait(NULL);
+printf("%d\n", *x);
+```
+
+```text
+50
+```
+
+`MAP_ANONYMOUS` quiere decir "sin archivo". Empieza lleno de ceros.
+
+Por dentro, las tablas de páginas de los dos procesos llevan al mismo marco.
+
+
+</Explica>
+
+<Explica concepto="compartida-o-privada">
+
+
+| | Qué pasa al escribir |
+|---|---|
+| `MAP_SHARED` | Lo ven los demás y, si hay archivo, llega al archivo |
+| `MAP_PRIVATE` | Se queda en una copia propia |
+
+Con `MAP_PRIVATE`, la página se copia solo **al escribir en ella**, como después de `fork`.
+
+
+</Explica>
+
+<Explica concepto="archivo-en-memoria">
+
+
+`mmap` también puede poner un **archivo** en la memoria. Se lee y se cambia como un vector, sin `read` ni `write`:
+
+```c
+int fd = open("lema.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+write(fd, "radio marejada\n", 15);
+char *p = mmap(NULL, 15, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+close(fd);
+p[0] = 'R';
+p[6] = 'M';
+munmap(p, 15);
+system("cat lema.txt");
+```
+
+```text
+Radio Marejada
+```
+
+- Se puede cerrar el archivo: lo que se ha puesto en memoria sigue ahí.
+- Las páginas se traen del disco cuando se tocan, con un fallo de página.
+- `mmap` **no** alarga el archivo. Para cambiar el tamaño está `ftruncate`.
+
+Así se cargan los programas y las bibliotecas.
+
+
+</Explica>
+
+## Entre procesos que no son familia
+
+<Explica concepto="memoria-compartida-con-nombre">
+
+
+Si no hay un `fork` por medio, hace falta un **nombre** para encontrarse:
+
+| Paso | Función |
+|---|---|
+| 1. Crearla o abrirla | `shm_open("/marejada", O_CREAT \| O_RDWR, 0600)` |
+| 2. Darle tamaño | `ftruncate(fd, 4096)` |
+| 3. Ponerla en la memoria | `mmap(…, MAP_SHARED, fd, 0)` |
+| 4. Usarla | Como un vector o una estructura |
+| 5. Quitarla de la memoria | `munmap(p, 4096)` |
+| 6. Borrar el nombre | `shm_unlink("/marejada")` |
+
+El tamaño lo da solo quien la crea: recién creada mide 0. El otro la abre con el mismo nombre y hace `mmap`.
+
+
+</Explica>
+
+<Explica concepto="punteros-en-memoria-compartida">
+
+
+Cada proceso puede tenerla en una **dirección distinta**. Por eso no se guardan **punteros** dentro: la dirección que vale en uno no vale en el otro. Se guardan **posiciones** ("empieza en el byte 200").
+
+
+</Explica>
+
+<Explica concepto="sincronizar-memoria-compartida">
+
+
+La memoria compartida **no avisa ni pone turnos**. Vuelven las condiciones de carrera, ahora entre procesos. El semáforo se pone **dentro** del trozo compartido, y el segundo argumento de `sem_init` es un **1**: "entre procesos".
+
+```c
+struct caja { sem_t s; int n; };
+struct caja *c = mmap(NULL, sizeof *c, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+sem_init(&c->s, 1, 1);
+pid_t hijo = fork();
+for (int i = 0; i < 100000; i++) {
+    sem_wait(&c->s);
+    c->n++;
+    sem_post(&c->s);
+}
+if (hijo == 0)
+    exit(0);
+wait(NULL);
+printf("%d\n", c->n);
+```
+
+```text
+200000
+```
+
+Los dos procesos hacen el bucle, y no se pierde ninguna suma.
+
+
+</Explica>
+
+## Colas de mensajes
+
+<Explica concepto="cola-de-mensajes">
+
+
+Una **cola de mensajes** es un buzón que guarda el núcleo. Tiene un nombre, como `/avisos`.
+
+| Función | Qué hace |
+|---|---|
+| `mq_open` | Crea la cola o la abre |
+| `mq_send` | Mete un mensaje |
+| `mq_receive` | Saca un mensaje |
+| `mq_close` | Cierra la cola en este proceso |
+| `mq_unlink` | Borra el nombre |
+
+```c
+struct mq_attr a = {.mq_maxmsg = 5, .mq_msgsize = 32};
+char s[32];
+mq_unlink("/avisos");
+mqd_t q = mq_open("/avisos", O_CREAT | O_RDWR, 0600, &a);
+if (fork() == 0) {
+    mq_send(q, "sube el volumen", 16, 0);
+    exit(0);
+}
+mq_receive(q, s, 32, NULL);
+printf("Ana recibe: %s\n", s);
+wait(NULL);
+mq_unlink("/avisos");
+```
+
+```text
+Ana recibe: sube el volumen
+```
+
+Al crearla se dice cuántos mensajes caben (`mq_maxmsg`) y cuánto puede medir cada uno (`mq_msgsize`).
+
+
+</Explica>
+
+<Explica concepto="mensajes-enteros">
+
+
+En una cola, los mensajes llegan **enteros y separados**: cada `mq_receive` saca uno.
+
+En una tubería, los bytes van seguidos: si se escribe "hola" y después "Leo", un solo `read` puede dar "holaLeo".
+
+
+</Explica>
+
+<Explica concepto="cola-llena-o-vacia">
+
+
+| | La cola está vacía | La cola está llena |
+|---|---|---|
+| `mq_receive` | **Espera** | Saca uno |
+| `mq_send` | Mete uno | **Espera** |
+
+Es el productor y consumidor, ya hecho. Con `O_NONBLOCK` no se espera: devuelve -1 y `errno` vale `EAGAIN`.
+
+El hueco que se le da a `mq_receive` tiene que ser al menos de `mq_msgsize` bytes. Si es menor, da un error aunque el mensaje quepa.
+
+
+</Explica>
+
+<Explica concepto="prioridad-de-un-mensaje">
+
+
+Cada mensaje lleva una **prioridad**, el último número de `mq_send`. Sale antes el de número **mayor**. Con la misma, el que lleve más tiempo.
+
+```c
+struct mq_attr a = {.mq_maxmsg = 5, .mq_msgsize = 32};
+char s[32];
+mq_unlink("/avisos");
+mqd_t q = mq_open("/avisos", O_CREAT | O_RDWR, 0600, &a);
+mq_send(q, "pon la cuna", 12, 1);
+mq_send(q, "corta ya", 9, 9);
+mq_send(q, "saluda", 7, 1);
+for (int i = 0; i < 3; i++) {
+    mq_receive(q, s, 32, NULL);
+    printf("%s\n", s);
+}
+mq_unlink("/avisos");
+```
+
+```text
+corta ya
+pon la cuna
+saluda
+```
+
+Ojo: en la planificación, a menudo es al revés y un número menor va antes.
+
+
+</Explica>
+
+<Explica concepto="nombres-que-se-quedan">
+
+
+Lo que tiene nombre **sigue ahí** cuando los procesos acaban, hasta que se borra o se apaga el ordenador. Una cola puede guardar mensajes de la vez anterior.
+
+En Linux, la memoria con nombre se ve en `/dev/shm`:
+
+```bash
+ls /dev/shm  # los trozos de memoria con nombre
+```
+
+`shm_unlink` y `mq_unlink` borran el nombre. Como con los archivos, quien ya la tenía abierta puede seguir usándola.
+
+
+</Explica>
+
+## Cuál elegir
+
+<Explica concepto="cuantas-copias">
+
+
+Al mandar un mensaje, los datos se copian **dos veces**: de quien manda al núcleo, y del núcleo a quien recibe. En la memoria compartida, **ninguna**, y tampoco hay llamadas al sistema en cada dato.
+
+**Ejemplo.** Pasar un bloque de 4 MB con mensajes mueve 8 MB. En memoria compartida, el otro lo lee donde está.
+
+
+
+</Explica>
+
+<Explica concepto="que-forma-elegir">
+
+
+| Forma | Conviene cuando |
+|---|---|
+| Tubería | Padre e hijo, un chorro de datos en un sentido |
+| Cola de mensajes | Avisos y encargos pequeños, con prioridades |
+| Memoria compartida | Muchos datos y muy a menudo |
+| *Socket* | Pueden estar en ordenadores distintos |
+| Señal | Solo avisar, sin datos |
+
+Los *sockets* se ven en [Redes de Computadores](https://computer-science-practice.github.io/redes-computadores/).
+
+La radio usa dos: el sonido va por memoria compartida, y los avisos ("siguiente canción"), por una cola.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 23](../../ejercicios/tema-23/).

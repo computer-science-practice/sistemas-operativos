@@ -1,0 +1,6 @@
+nombre: { es: "Cola de mensajes", en: "Message queue" }
+tipo: definicion
+definicion:
+  es: "Un buzón con nombre que guarda el núcleo: `mq_send` mete y `mq_receive` saca."
+  en: "A named postbox kept by the kernel: `mq_send` puts in and `mq_receive` takes out."
+relacionados: [mensajes-enteros, prioridad-de-un-mensaje]

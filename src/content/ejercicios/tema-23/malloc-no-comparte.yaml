@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- fork-no-comparte
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4'
+figura:
+  codigo:
+    es: "int *x = malloc(sizeof *x);\n*x = 4;\nif (fork() == 0) {\n    *x = 9;\n    exit(0);\n}\nwait(NULL);\n\
+      printf(\"%d\\n\", *x);"
+    en: "int *x = malloc(sizeof *x);\n*x = 4;\nif (fork() == 0) {\n    *x = 9;\n    exit(0);\n}\nwait(NULL);\n\
+      printf(\"%d\\n\", *x);"
+pistas:
+- es: También el montón se copia.
+  en: The heap is copied too.
+explicacion:
+  es: El hijo cambia su copia. Ver [[fork-no-comparte]].
+  en: The child changes its copy. See [[fork-no-comparte]].

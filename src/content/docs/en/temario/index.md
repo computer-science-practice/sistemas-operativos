@@ -47,4 +47,4 @@ A full explanation of each topic in the subject.
 20. [Semaphores](tema-20/)
 21. [Mutexes, condition variables and classic problems](tema-21/)
 22. [Deadlocks](tema-22/)
-23. Shared memory and messages
+23. [Shared memory and messages](tema-23/)

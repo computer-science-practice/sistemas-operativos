@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-de-mensajes
+enunciado:
+  es: Otro programa ya ha creado la cola. Este solo lee. ¿Qué va en el hueco?
+  en: Another program has already created the queue. This one only reads. What goes in the gap?
+figura:
+  codigo:
+    es: "int main(void) {\n    mqd_t q = mq_open(\"/avisos\", ____);\n    return q == (mqd_t)-1;\n}"
+    en: "int main(void) {\n    mqd_t q = mq_open(\"/avisos\", ____);\n    return q == (mqd_t)-1;\n}"
+opciones:
+- texto:
+    es: '`O_WRONLY`'
+    en: '`O_WRONLY`'
+  porque:
+    es: Solo podría enviar.
+    en: It could only send.
+- texto:
+    es: '`MAP_SHARED`'
+    en: '`MAP_SHARED`'
+  porque:
+    es: Eso es de `mmap`.
+    en: That belongs to `mmap`.
+- texto:
+    es: '`O_CREAT`'
+    en: '`O_CREAT`'
+  porque:
+    es: Para crear harían falta también los permisos y el tamaño.
+    en: Creating would also need permissions and size.
+- texto:
+    es: '`O_RDONLY`'
+    en: '`O_RDONLY`'
+  correcta: true
+  porque:
+    es: Existe ya, y solo se lee.
+    en: It already exists, and it is only read.
+pistas:
+- es: Como `open`.
+  en: Like `open`.
+explicacion:
+  es: Ver [[cola-de-mensajes]].
+  en: See [[cola-de-mensajes]].

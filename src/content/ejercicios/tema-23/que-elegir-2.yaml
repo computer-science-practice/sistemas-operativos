@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- que-forma-elegir
+enunciado:
+  es: ¿Qué conviene? Escribe T (tubería), C (memoria compartida), M (cola de mensajes) o A (señal).
+  en: What suits? Write T (pipe), C (shared memory), M (message queue) or A (signal).
+columnas:
+- es: Caso
+  en: Case
+- es: ¿Qué?
+  en: Which?
+filas:
+- - es: Leer desde el padre lo que escribe una orden hija
+    en: Read from the parent what a child command writes
+  - ?T
+- - es: Decirle a un proceso que relea su configuración
+    en: Tell a process to reread its settings
+  - ?A
+- - es: Consultar una tabla enorme desde seis procesos
+    en: Look things up in a huge table from six processes
+  - ?C
+- - es: Encargos de varios procesos que no son familia, con prioridad
+    en: Jobs from several unrelated processes, with priority
+  - ?M
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuántos datos hay y quién habla con quién?
+  en: How much data is there and who talks to whom?
+explicacion:
+  es: Ver [[que-forma-elegir]].
+  en: See [[que-forma-elegir]].

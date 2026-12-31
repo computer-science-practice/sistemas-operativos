@@ -1,0 +1,48 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cola-llena-o-vacia
+enunciado:
+  es: 'En una cola caben 2 mensajes. El proceso E envía y el R recibe, en el orden de la tabla. Escribe
+    cuántos mensajes quedan en la cola y quién está esperando: E, R o 0 si nadie.'
+  en: 'A queue holds 2 messages. Process E sends and R receives, in the order of the table. Write how
+    many messages are left in the queue and who is waiting: E, R or 0 if nobody.'
+columnas:
+- es: Paso
+  en: Step
+- es: En la cola
+  en: In the queue
+- es: Espera
+  en: Waiting
+filas:
+- - es: 1. E envía
+    en: 1. E sends
+  - ?1
+  - ?0
+- - es: 2. E envía
+    en: 2. E sends
+  - ?2
+  - ?0
+- - es: 3. E envía
+    en: 3. E sends
+  - ?2
+  - ?E
+- - es: 4. R recibe
+    en: 4. R receives
+  - ?2
+  - ?0
+- - es: 5. R recibe
+    en: 5. R receives
+  - ?1
+  - ?0
+casillas:
+- texto
+- valor
+- texto
+titulos: true
+pistas:
+- es: Cuando alguien despierta, acaba lo que estaba haciendo.
+  en: When someone wakes, it finishes what it was doing.
+explicacion:
+  es: Si E dormía, su mensaje entra en cuanto R saca uno. Ver [[cola-llena-o-vacia]].
+  en: If E was asleep, its message goes in as soon as R takes one out. See [[cola-llena-o-vacia]].

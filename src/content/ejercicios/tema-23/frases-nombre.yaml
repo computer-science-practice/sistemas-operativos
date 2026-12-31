@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- memoria-compartida-con-nombre
+- nombres-que-se-quedan
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: '`shm_unlink` se la quita de la memoria a quien la está usando'
+    en: '`shm_unlink` takes it out of the memory of those using it'
+  - ?0
+- - es: Tras `mmap` se puede cerrar el descriptor
+    en: After `mmap` the descriptor can be closed
+  - ?1
+- - es: Los dos procesos tienen que llamar a `ftruncate`
+    en: Both processes have to call `ftruncate`
+  - ?0
+- - es: Sirve también entre un padre y su hijo
+    en: It also works between a parent and its child
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Se parece mucho a un archivo.
+  en: It is very much like a file.
+explicacion:
+  es: Ver [[memoria-compartida-con-nombre]].
+  en: See [[memoria-compartida-con-nombre]].

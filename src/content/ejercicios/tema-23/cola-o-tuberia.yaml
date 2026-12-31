@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mensajes-enteros
+- prioridad-de-un-mensaje
+enunciado:
+  es: ¿De quién se habla? Escribe C (cola de mensajes) o T (tubería sin nombre).
+  en: Which one is meant? Write C (message queue) or T (unnamed pipe).
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Cuál?
+  en: Which?
+filas:
+- - es: Cada lectura da un solo mensaje
+    en: Each read gives a single message
+  - ?C
+- - es: Dos escrituras pueden salir juntas
+    en: Two writes may come out together
+  - ?T
+- - es: Lo urgente puede adelantar
+    en: Urgent things can overtake
+  - ?C
+- - es: Desaparece cuando nadie la usa
+    en: It disappears when nobody uses it
+  - ?T
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuál guarda dónde acaba cada cosa?
+  en: Which one keeps where each thing ends?
+explicacion:
+  es: Ver [[mensajes-enteros]].
+  en: See [[mensajes-enteros]].

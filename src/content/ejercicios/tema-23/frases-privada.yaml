@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- compartida-o-privada
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Con `MAP_SHARED`, lo escrito llega al archivo
+    en: With `MAP_SHARED`, what is written reaches the file
+  - ?1
+- - es: Con `MAP_PRIVATE`, lo escrito llega al archivo al hacer `munmap`
+    en: With `MAP_PRIVATE`, what is written reaches the file on `munmap`
+  - ?0
+- - es: Con `MAP_PRIVATE` se copia el archivo entero al empezar
+    en: With `MAP_PRIVATE` the whole file is copied at the start
+  - ?0
+- - es: Con `MAP_PRIVATE` se puede leer lo que dice el archivo
+    en: With `MAP_PRIVATE` what the file says can be read
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: La copia se hace página a página, al escribir.
+  en: The copy is made page by page, on writing.
+explicacion:
+  es: Ver [[compartida-o-privada]].
+  en: See [[compartida-o-privada]].

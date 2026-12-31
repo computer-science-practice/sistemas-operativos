@@ -1,0 +1,6 @@
+nombre: { es: "Sin punteros dentro", en: "No pointers inside" }
+tipo: regla
+definicion:
+  es: "Cada proceso la tiene en una dirección; se guardan posiciones, no punteros."
+  en: "Each process has it at its own address; positions are kept, not pointers."
+relacionados: [memoria-compartida-con-nombre]

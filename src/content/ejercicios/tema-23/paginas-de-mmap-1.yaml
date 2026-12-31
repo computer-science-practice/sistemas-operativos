@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mmap
+enunciado:
+  es: Se piden 100 bytes con `mmap`. Las páginas son de 4096 bytes.
+  en: 100 bytes are asked for with `mmap`. Pages are 4096 bytes long.
+casillas:
+- nombre:
+    es: Páginas
+    en: Pages
+  respuesta: 1
+- nombre:
+    es: Bytes que ocupan
+    en: Bytes they take up
+  respuesta: 4096
+- nombre:
+    es: Bytes de más
+    en: Extra bytes
+  respuesta: 3996
+pistas:
+- es: Se redondea hacia arriba.
+  en: Round up.
+explicacion:
+  es: 1 · 4096 = 4096. Ver [[mmap]].
+  en: 1 · 4096 = 4096. See [[mmap]].

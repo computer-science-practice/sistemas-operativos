@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-forma-elegir
+enunciado:
+  es: ¿Qué conviene? Escribe C (memoria compartida), M (cola de mensajes) o S (*socket*).
+  en: What suits? Write C (shared memory), M (message queue) or S (socket).
+columnas:
+- es: Caso
+  en: Case
+- es: ¿Qué?
+  en: Which?
+filas:
+- - es: Pasar vídeo entre dos procesos, sin parar
+    en: Pass video between two processes, non-stop
+  - ?C
+- - es: Mandar avisos cortos, unos más urgentes
+    en: Send short notices, some more urgent
+  - ?M
+- - es: Hablar con otro ordenador
+    en: Talk to another computer
+  - ?S
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Mira el tamaño, la prioridad y la distancia.
+  en: Look at size, priority and distance.
+explicacion:
+  es: Ver [[que-forma-elegir]].
+  en: See [[que-forma-elegir]].
