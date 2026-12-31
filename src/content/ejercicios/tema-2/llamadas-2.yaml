@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- errores-y-errno
+- cuando-mirar-errno
+enunciado:
+  es: ¿Qué muestra este programa?
+  en: What does this program show?
+salida: 1 1 1
+figura:
+  codigo:
+    es: "int main(void) {\n    errno = 0;\n    open(\"noexiste\", O_RDONLY);\n    int a = errno == ENOENT;\n\
+      \    int f = open(\"/dev/null\", O_RDONLY);\n    int b = errno == ENOENT;\n    printf(\"%d %d %d\\\
+      n\", a, f >= 0, b);\n    return 0;\n}"
+    en: "int main(void) {\n    errno = 0;\n    open(\"noexiste\", O_RDONLY);\n    int a = errno == ENOENT;\n\
+      \    int f = open(\"/dev/null\", O_RDONLY);\n    int b = errno == ENOENT;\n    printf(\"%d %d %d\\\
+      n\", a, f >= 0, b);\n    return 0;\n}"
+pistas:
+- es: Una llamada que va bien no toca `errno`.
+  en: A call that goes well does not touch `errno`.
+explicacion:
+  es: La segunda apertura va bien, pero `errno` conserva el motivo de la primera. Ver [[cuando-mirar-errno]].
+  en: The second open goes well, but `errno` keeps the reason for the first. See [[cuando-mirar-errno]].

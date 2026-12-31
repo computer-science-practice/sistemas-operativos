@@ -11,7 +11,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Conocer el sistema
 
 1. [Qué es un sistema operativo y cómo se organiza](tema-1/)
-2. Modo usuario, modo núcleo y llamadas al sistema
+2. [Modo usuario, modo núcleo y llamadas al sistema](tema-2/)
 
 ## La terminal
 

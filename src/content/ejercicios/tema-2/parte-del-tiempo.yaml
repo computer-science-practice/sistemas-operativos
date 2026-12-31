@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-de-una-llamada
+enunciado:
+  es: Un programa tarda 5 s y hace 4 millones de llamadas al sistema de 250 ns. ¿Qué porcentaje del tiempo
+    se va en ellas? Si se agrupan de 100 en 100 y cada llamada cuesta lo mismo, ¿cuántos segundos tarda
+    el programa?
+  en: A program takes 5 s and makes 4 million system calls of 250 ns. What percentage of the time goes
+    on them? If they are grouped 100 at a time and each call costs the same, how many seconds does the
+    program take?
+casillas:
+- nombre:
+    es: Porcentaje
+    en: Percentage
+  respuesta: 20
+- nombre:
+    es: Segundos
+    en: Seconds
+  respuesta: 4.01
+pistas:
+- es: 4 millones por 250 ns es 1 s.
+  en: 4 million times 250 ns is 1 s.
+explicacion:
+  es: '1 s de 5 s es el 20 %. Con 40 000 llamadas quedan 0,01 s: 4 + 0,01. Ver [[coste-de-una-llamada]].'
+  en: '1 s out of 5 s is 20%. With 40,000 calls 0.01 s are left: 4 + 0.01. See [[coste-de-una-llamada]].'

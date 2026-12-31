@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- memoria-protegida
+- entradas-al-nucleo
+enunciado:
+  es: Un programa lee memoria que no es suya. ¿Qué cadena de sucesos acaba en "Segmentation fault"?
+  en: A program reads memory that is not its own. Which chain of events ends in "Segmentation fault"?
+opciones:
+- texto:
+    es: El procesador provoca una excepción y el núcleo cierra el programa
+    en: The processor raises an exception and the kernel closes the program
+  correcta: true
+  porque:
+    es: El shell ve cómo ha acabado y escribe el mensaje.
+    en: The shell sees how it ended and writes the message.
+- texto:
+    es: El compilador pone una comprobación antes de cada lectura
+    en: The compiler puts a check before each read
+  porque:
+    es: C no lo hace.
+    en: C does not do that.
+- texto:
+    es: El núcleo revisa todas las lecturas mientras el programa se ejecuta
+    en: The kernel reviews every read while the program runs
+  porque:
+    es: Lo hace el procesador; sería lentísimo.
+    en: The processor does; it would be extremely slow.
+- texto:
+    es: La biblioteca de C comprueba cada puntero y llama a `exit`
+    en: The C library checks each pointer and calls `exit`
+  porque:
+    es: Nadie comprueba los punteros en el programa.
+    en: Nobody checks pointers in the program.
+pistas:
+- es: ¿Quién mira los permisos de las páginas en cada acceso?
+  en: Who checks page permissions on every access?
+explicacion:
+  es: Ver [[memoria-protegida]].
+  en: See [[memoria-protegida]].

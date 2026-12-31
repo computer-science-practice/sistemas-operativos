@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modo-usuario-y-modo-nucleo
+- instrucciones-privilegiadas
+enunciado:
+  es: Un micronúcleo ejecuta el driver del disco en modo usuario. El driver tiene que escribir en los
+    registros del disco. ¿Cómo puede hacerlo?
+  en: A microkernel runs the disk driver in user mode. The driver has to write to the disk's registers.
+    How can it?
+opciones:
+- texto:
+    es: Ejecutando instrucciones privilegiadas
+    en: By running privileged instructions
+  porque:
+    es: En modo usuario provocan una excepción.
+    en: In user mode they cause an exception.
+- texto:
+    es: 'No puede: en un micronúcleo no hay disco'
+    en: 'It cannot: a microkernel has no disk'
+  porque:
+    es: Lo hay, y su driver es un programa aparte.
+    en: There is one, and its driver is a separate program.
+- texto:
+    es: Cambiando él mismo a modo núcleo
+    en: By switching to kernel mode itself
+  porque:
+    es: Un programa no puede.
+    en: A program cannot.
+- texto:
+    es: Pidiéndole al núcleo ese acceso
+    en: By asking the kernel for that access
+  correcta: true
+  porque:
+    es: El núcleo puede ponerle esas páginas y ninguna más.
+    en: The kernel can map those pages for it and no others.
+pistas:
+- es: Alguien con más poder tiene que darle permiso.
+  en: Someone with more power has to give it permission.
+explicacion:
+  es: Ver [[instrucciones-privilegiadas]].
+  en: See [[instrucciones-privilegiadas]].

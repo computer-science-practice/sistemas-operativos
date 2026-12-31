@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- paginas-del-manual
+enunciado:
+  es: Quieres leer la página de la llamada al sistema `write`, no la de la orden. ¿Qué escribes?
+  en: You want to read the page for the `write` system call, not the command. What do you type?
+respuestas:
+  es:
+  - man 2 write
+  en:
+  - man 2 write
+pistas:
+- es: Las llamadas al sistema tienen su propia sección.
+  en: System calls have their own section.
+explicacion:
+  es: La sección 2 es la de las llamadas. Ver [[paginas-del-manual]].
+  en: Section 2 is the one for calls. See [[paginas-del-manual]].

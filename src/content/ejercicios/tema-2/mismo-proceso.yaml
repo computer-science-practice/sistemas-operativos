@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambio-de-modo
+enunciado:
+  es: Un proceso pide la hora con una llamada al sistema muy corta. ¿Qué cambia mientras se atiende?
+  en: A process asks for the time with a very short system call. What changes while it is served?
+opciones:
+- texto:
+    es: Ninguno
+    en: Neither
+  porque:
+    es: Para ejecutar el núcleo hay que cambiar de modo.
+    en: Running the kernel requires switching mode.
+- texto:
+    es: Los dos
+    en: Both
+  porque:
+    es: No hace falta cambiar de proceso.
+    en: There is no need to switch process.
+- texto:
+    es: El modo, pero no el proceso
+    en: The mode, but not the process
+  correcta: true
+  porque:
+    es: El núcleo trabaja para el mismo proceso.
+    en: The kernel works for the same process.
+- texto:
+    es: El proceso, pero no el modo
+    en: The process, but not the mode
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: No tiene que esperar a nada.
+  en: It does not have to wait for anything.
+explicacion:
+  es: Ver [[cambio-de-modo]].
+  en: See [[cambio-de-modo]].

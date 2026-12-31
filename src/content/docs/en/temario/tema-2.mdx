@@ -1,0 +1,266 @@
+---
+title: 'Topic 2. User mode, kernel mode and system calls'
+description: 'Why a program cannot do everything, how it asks the kernel for something and what happens when the request fails.'
+sidebar:
+  label: '2. User mode, kernel mode and system calls'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The station's player has a bug and writes where it should not. It closes, and the rest of the computer carries on. That is not luck: the processor helps the system set limits. This topic explains how, and how a program asks for what it cannot do on its own.
+
+## Two modes
+
+<Explica concepto="modo-usuario-y-modo-nucleo">
+
+
+The processor has at least two **modes**, and a bit that says which one it is in:
+
+- In **kernel mode** everything can be done. The kernel runs there.
+- In **user mode** some things are forbidden. Programs run there, including the administrator's.
+
+On x86-64 kernel mode is **ring 0** and user mode is **ring 3**.
+
+
+</Explica>
+
+<Explica concepto="instrucciones-privilegiadas">
+
+
+**Privileged instructions** are only valid in kernel mode. They are the ones that would give control of the computer:
+
+- stopping the processor;
+- turning interrupts off;
+- talking to a device;
+- changing the page table, which says what memory each one sees.
+
+**Example.** If the player runs `hlt`, which stops the processor, nothing stops. The processor notifies the kernel with an exception, and the kernel closes the player.
+
+
+</Explica>
+
+<Explica concepto="memoria-protegida">
+
+
+Memory is protected too. Each page has a bit that says whether it can be used in user mode. The kernel's pages have it set to 0. Besides, each process only sees its own pages.
+
+If a program reads the kernel's memory, there is an exception and the kernel closes it. On Linux, "Segmentation fault" appears.
+
+
+</Explica>
+
+## Entering the kernel
+
+<Explica concepto="entradas-al-nucleo">
+
+
+If a program could move to kernel mode whenever it liked, the limits would be useless. That is why there are only three doors in, and all three lead to addresses fixed by the kernel:
+
+| Door | Who opens it | Example |
+|---|---|---|
+| **System call** | The program, on purpose | Reading a file |
+| **Exception** | The program, unintentionally | Dividing by 0, touching someone else's memory |
+| **Interrupt** | A device | The disk has finished, a turn has gone by |
+
+The processor details are in [[estructura-computadores/excepcion|Computer Organisation]].
+
+
+</Explica>
+
+<Explica concepto="llamada-al-sistema">
+
+
+A **system call** is a request from a program to the kernel. Linux has more than 300. Each has a number. Some that will be used:
+
+| Call | What for |
+|---|---|
+| `read`, `write` | Reading and writing |
+| `open`, `close` | Opening and closing a file |
+| `fork`, `execve`, `exit` | Creating a process, changing program and finishing |
+| `mmap` | Asking for memory |
+| `kill` | Sending a signal |
+
+
+</Explica>
+
+<Explica concepto="pasos-de-una-llamada">
+
+
+On Linux with x86-64, `write(1, "hola\n", 5)` does this:
+
+1. The program calls the `write` function in the C library.
+2. The function puts the call's number in `rax` (1 for `write`) and the arguments in other registers.
+3. It runs the `syscall` instruction. The processor moves to kernel mode and jumps to an address the kernel fixed at start-up.
+4. The kernel saves the registers, checks the arguments and does the work.
+5. It leaves the result in `rax` and goes back to user mode.
+6. The library function checks whether there was an error and returns the result to the program.
+
+The program does not choose which part of the kernel it jumps to: it only gives a number.
+
+
+</Explica>
+
+<Explica concepto="comprobar-los-argumentos">
+
+
+The kernel **does not trust** what it receives. It checks that the file is open, that there is permission and that the addresses belong to the program. If it did not, a program could ask "write what is at this kernel address" and read other people's data.
+
+
+</Explica>
+
+## The library and the calls
+
+<Explica concepto="funcion-envoltorio">
+
+
+In C, `write` looks like a normal function. It is a **wrapper**: a short library function that prepares the registers and runs `syscall`.
+
+Other functions do more work before calling, and some never call:
+
+| Function | Does it call the system? |
+|---|---|
+| `write` | Always |
+| `printf` | Sometimes: it gathers the text and writes it with `write` |
+| `malloc` | Sometimes: it asks for more memory than needed and hands it out |
+| `strlen`, `sqrt` | Never: they only compute |
+
+
+</Explica>
+
+<Explica concepto="bufer-de-la-biblioteca">
+
+
+`printf` keeps the text in a **buffer**, an area of the program's memory. It writes it all at once in these cases:
+
+- the buffer fills up;
+- the program finishes with `exit` or with `return` from `main`;
+- `fflush(stdout)` is called;
+- there is a newline, but only when writing to a terminal.
+
+So a hundred short `printf` calls may cost a single system call.
+
+**Example.** This program writes to a file, not a terminal. The B comes out first: `write` goes straight through and the A waits in the buffer.
+
+```c
+printf("A");
+write(1, "B", 1);
+printf("C\n");
+```
+
+```text
+BAC
+```
+
+
+</Explica>
+
+<Explica concepto="coste-de-una-llamada">
+
+
+A system call costs more than a function: the mode has to change, registers have to be saved and arguments checked. A normal function takes around 1 ns, and a simple call, on the order of 100 ns or more.
+
+**Example.** Copying 1 MB (1,000,000 bytes) one at a time is a million `read` calls and another million `write` calls. With a 1000-byte buffer it is a thousand of each. If each call costs 200 ns, it goes from 0.4 s to 0.4 ms.
+
+
+</Explica>
+
+<Explica concepto="cambio-de-modo">
+
+
+**Switching mode** is not switching process. In a system call, the processor moves to kernel mode, but it keeps working for the same process, with its memory. When it finishes, it goes back to the program.
+
+The kernel only moves on to another process if necessary: because this one has to wait or because its turn has run out. That is a **context switch**, and it costs more.
+
+
+</Explica>
+
+## When something fails
+
+<Explica concepto="errores-y-errno">
+
+
+Almost all calls return **-1** if they fail. The reason is left in the variable **`errno`**, a number with a name:
+
+| Name | What happens |
+|---|---|
+| `ENOENT` | The file does not exist |
+| `EACCES` | There is no permission |
+| `EBADF` | That file number is not open |
+| `EINTR` | A signal has interrupted the wait |
+| `EFAULT` | The address does not belong to the program |
+
+`perror` writes the reason in words:
+
+```c
+int f = open("cancion.txt", O_RDONLY);
+if (f == -1) {
+    perror("cancion.txt");
+    exit(1);
+}
+```
+
+```text
+cancion.txt: No such file or directory
+```
+
+
+</Explica>
+
+<Explica concepto="cuando-mirar-errno">
+
+
+`errno` only means something **right after** a failure. If the call goes well, it is not set to 0, so it may hold the reason for an earlier failure. And another call can change it: `printf`, for example.
+
+So first you check whether it returned -1, and if you need the reason later, you save it in another variable.
+
+
+</Explica>
+
+## Help
+
+<Explica concepto="paginas-del-manual">
+
+
+The **manual** is on the system itself. `man` followed by a name opens its page, and you leave with the `q` key. It is divided into sections:
+
+| Section | What it has |
+|---|---|
+| 1 | Commands, like `ls` |
+| 2 | System calls, like `write` |
+| 3 | Library functions, like `printf` |
+
+If a name is in several, you say which: `man 1 printf` is the command, and `man 3 printf`, the C function.
+
+
+</Explica>
+
+<Explica concepto="strace">
+
+
+`strace` shows the system calls a program makes. Each line has the arguments and, after the `=` sign, the result:
+
+```bash
+$ strace ./reproductor
+openat(AT_FDCWD, "cancion.txt", O_RDONLY) = -1 ENOENT (No such file or directory)
+write(2, "cancion.txt: No such file or dir"..., 39) = 39
+```
+
+Here you can see that `open` ends up being the `openat` call, and that the file does not exist.
+
+
+</Explica>
+
+<Explica concepto="posix">
+
+
+**POSIX** is a standard that says which functions and commands a Unix-family system has to offer. Linux follows it almost completely and so does macOS. A program that only uses POSIX compiles on both.
+
+A program that is already compiled does not move from one to the other: the numbers and rules of the calls change. Windows has its own functions, like `CreateProcess` and `ReadFile`.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 2](../../ejercicios/tema-2/). In each one, ask yourself which mode the processor is in.

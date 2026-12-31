@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: '123'
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"2\");\n    write(1, \"1\", 1);\n    printf(\"3\\n\");\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    printf(\"2\");\n    write(1, \"1\", 1);\n    printf(\"3\\n\");\n    return\
+      \ 0;\n}"
+pistas:
+- es: '`write` no pasa por el búfer.'
+  en: '`write` does not go through the buffer.'
+explicacion:
+  es: El 1 se escribe enseguida; el 2 y el 3 esperan en el búfer hasta el final. Ver [[bufer-de-la-biblioteca]].
+  en: The 1 is written at once; the 2 and the 3 wait in the buffer until the end. See [[bufer-de-la-biblioteca]].

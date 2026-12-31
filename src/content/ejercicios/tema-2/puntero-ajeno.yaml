@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- comprobar-los-argumentos
+- errores-y-errno
+enunciado:
+  es: Un programa llama a `write(1, p, 10)` y `p` apunta a memoria que no es suya. ¿Qué pasa?
+  en: A program calls `write(1, p, 10)` and `p` points to memory that is not its own. What happens?
+opciones:
+- texto:
+    es: Escribe datos de otro proceso
+    en: It writes another process's data
+  porque:
+    es: Es lo que evita la comprobación.
+    en: That is what the check prevents.
+- texto:
+    es: Escribe 10 ceros
+    en: It writes 10 zeros
+  porque:
+    es: No inventa datos.
+    en: It does not make data up.
+- texto:
+    es: Falla el núcleo entero
+    en: The whole kernel fails
+  porque:
+    es: El núcleo no se fía y está preparado.
+    en: The kernel does not trust it and is ready.
+- texto:
+    es: Devuelve -1, con `EFAULT`
+    en: It returns -1, with `EFAULT`
+  correcta: true
+  porque:
+    es: El núcleo comprueba la dirección.
+    en: The kernel checks the address.
+pistas:
+- es: ¿Qué mira el núcleo antes de trabajar?
+  en: What does the kernel look at before working?
+explicacion:
+  es: Ver [[comprobar-los-argumentos]].
+  en: See [[comprobar-los-argumentos]].

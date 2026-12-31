@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: ADBE
+figura:
+  codigo:
+    es: "int main(void) {\n    write(1, \"A\", 1);\n    printf(\"B\");\n    if (write(9, \"C\", 1) ==\
+      \ -1)\n        write(1, \"D\", 1);\n    printf(\"E\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    write(1, \"A\", 1);\n    printf(\"B\");\n    if (write(9, \"C\", 1) ==\
+      \ -1)\n        write(1, \"D\", 1);\n    printf(\"E\\n\");\n    return 0;\n}"
+pistas:
+- es: El 9 no es ningún archivo abierto.
+  en: 9 is not an open file.
+explicacion:
+  es: '`write(9, …)` falla y devuelve -1, así que se escribe la D; B y E salen al final. Ver [[bufer-de-la-biblioteca]].'
+  en: '`write(9, …)` fails and returns -1, so the D is written; B and E come out at the end. See [[bufer-de-la-biblioteca]].'

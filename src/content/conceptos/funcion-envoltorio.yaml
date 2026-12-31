@@ -1,0 +1,10 @@
+nombre: { es: "Función envoltorio", en: "Wrapper function" }
+tipo: definicion
+definicion:
+  es: "Una función corta de la biblioteca que prepara los registros y hace una llamada al sistema."
+  en: "A short library function that prepares the registers and makes a system call."
+ejemplo:
+  es: "`write` lo es; `strlen` no llama al sistema, y `printf` solo a veces."
+  en: "`write` is one; `strlen` does not call the system, and `printf` only sometimes."
+alias: { es: ["envoltorio"], en: ["wrapper"] }
+relacionados: [llamada-al-sistema, bufer-de-la-biblioteca]

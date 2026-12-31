@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-envoltorio
+enunciado:
+  es: ¿Cuál de estas funciones de C no hace nunca una llamada al sistema?
+  en: Which of these C functions never makes a system call?
+opciones:
+- texto:
+    es: '`strlen`'
+    en: '`strlen`'
+  correcta: true
+  porque:
+    es: Solo cuenta letras en la memoria.
+    en: It only counts characters in memory.
+- texto:
+    es: '`printf`'
+    en: '`printf`'
+  porque:
+    es: Cuando se vacía el búfer.
+    en: When the buffer is emptied.
+- texto:
+    es: '`write`'
+    en: '`write`'
+  porque:
+    es: Es un envoltorio de una.
+    en: It is a wrapper for one.
+- texto:
+    es: '`malloc`'
+    en: '`malloc`'
+  porque:
+    es: Cuando necesita más memoria.
+    en: When it needs more memory.
+pistas:
+- es: ¿Cuál puede hacer todo su trabajo sin salir del programa?
+  en: Which one can do all its work without leaving the program?
+explicacion:
+  es: Ver [[funcion-envoltorio]].
+  en: See [[funcion-envoltorio]].

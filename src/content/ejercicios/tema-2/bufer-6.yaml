@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: dos
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"uno\\n\");\n    write(1, \"dos\\n\", 4);\n    _exit(0);\n}"
+    en: "int main(void) {\n    printf(\"uno\\n\");\n    write(1, \"dos\\n\", 4);\n    _exit(0);\n}"
+pistas:
+- es: '`_exit` acaba el proceso sin pasar por la biblioteca.'
+  en: '`_exit` ends the process without going through the library.'
+explicacion:
+  es: '`_exit` es la llamada al sistema: nadie vacía el búfer y "uno" se pierde. Ver [[bufer-de-la-biblioteca]].'
+  en: '`_exit` is the system call: nobody empties the buffer and "uno" is lost. See [[bufer-de-la-biblioteca]].'

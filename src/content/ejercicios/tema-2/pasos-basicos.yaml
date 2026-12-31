@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- pasos-de-una-llamada
+enunciado:
+  es: Ordena los pasos de una llamada a `write`.
+  en: Put the steps of a call to `write` in order.
+pasos:
+- es: El programa llama a la función `write`
+  en: The program calls the `write` function
+- es: La biblioteca pone los argumentos en registros
+  en: The library puts the arguments in registers
+- es: Se ejecuta `syscall`
+  en: '`syscall` runs'
+- es: El núcleo escribe los datos
+  en: The kernel writes the data
+- es: Se vuelve a modo usuario
+  en: The processor returns to user mode
+pistas:
+- es: El núcleo trabaja entre la ida y la vuelta.
+  en: The kernel works between going in and coming back.
+explicacion:
+  es: Ver [[pasos-de-una-llamada]].
+  en: See [[pasos-de-una-llamada]].

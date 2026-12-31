@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- errores-y-errno
+- cuando-mirar-errno
+enunciado:
+  es: ¿Qué muestra este programa?
+  en: What does this program show?
+salida: -1 1
+figura:
+  codigo:
+    es: "int main(void) {\n    int f = open(\"/dev/null\", O_RDONLY);\n    close(f);\n    int r = close(f);\n\
+      \    int motivo = errno;\n    printf(\"%d %d\\n\", r, motivo == EBADF);\n    return 0;\n}"
+    en: "int main(void) {\n    int f = open(\"/dev/null\", O_RDONLY);\n    close(f);\n    int r = close(f);\n\
+      \    int motivo = errno;\n    printf(\"%d %d\\n\", r, motivo == EBADF);\n    return 0;\n}"
+pistas:
+- es: ¿Qué pasa al cerrar dos veces lo mismo?
+  en: What happens when closing the same thing twice?
+explicacion:
+  es: 'El segundo `close` falla: el número ya no está abierto. Ver [[errores-y-errno]].'
+  en: 'The second `close` fails: the number is no longer open. See [[errores-y-errno]].'

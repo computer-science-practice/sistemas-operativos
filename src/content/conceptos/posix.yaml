@@ -1,0 +1,6 @@
+nombre: { es: "POSIX", en: "POSIX" }
+tipo: definicion
+definicion:
+  es: "La norma que dice qué funciones y órdenes ofrece un sistema de la familia Unix."
+  en: "The standard that says which functions and commands a Unix-family system offers."
+relacionados: [llamada-al-sistema]

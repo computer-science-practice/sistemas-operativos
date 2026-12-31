@@ -11,7 +11,7 @@ A full explanation of each topic in the subject.
 ## Getting to know the system
 
 1. [What an operating system is and how it is organised](tema-1/)
-2. User mode, kernel mode and system calls
+2. [User mode, kernel mode and system calls](tema-2/)
 
 ## The terminal
 

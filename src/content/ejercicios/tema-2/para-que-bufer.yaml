@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: ¿Para qué guarda `printf` el texto en un búfer?
+  en: Why does `printf` keep text in a buffer?
+opciones:
+- texto:
+    es: Para hacer menos llamadas al sistema
+    en: To make fewer system calls
+  correcta: true
+  porque:
+    es: Escribe mucho de una vez.
+    en: It writes a lot at once.
+- texto:
+    es: Para usar menos memoria
+    en: To use less memory
+  porque:
+    es: Usa más.
+    en: It uses more.
+- texto:
+    es: Para que no lo vea otro programa
+    en: So that another program cannot see it
+  porque:
+    es: Acabará escrito igual.
+    en: It will end up written anyway.
+- texto:
+    es: Para corregir los errores del texto
+    en: To correct mistakes in the text
+  porque:
+    es: No mira lo que dice.
+    en: It does not look at what it says.
+pistas:
+- es: ¿Qué es lo caro?
+  en: What is expensive?
+explicacion:
+  es: Ver [[bufer-de-la-biblioteca]].
+  en: See [[bufer-de-la-biblioteca]].

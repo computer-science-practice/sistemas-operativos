@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modo-usuario-y-modo-nucleo
+enunciado:
+  es: ¿En qué modo se ejecuta un reproductor de música?
+  en: In which mode does a music player run?
+opciones:
+- texto:
+    es: 'En ninguno: depende del sistema de archivos'
+    en: 'In neither: it depends on the file system'
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: En los dos a la vez
+    en: In both at once
+  porque:
+    es: El bit solo puede decir uno.
+    en: The bit can only say one.
+- texto:
+    es: En modo núcleo
+    en: In kernel mode
+  porque:
+    es: Ahí solo se ejecuta el núcleo.
+    en: Only the kernel runs there.
+- texto:
+    es: En modo usuario
+    en: In user mode
+  correcta: true
+  porque:
+    es: Como todos los programas.
+    en: Like all programs.
+pistas:
+- es: No es parte del núcleo.
+  en: It is not part of the kernel.
+explicacion:
+  es: Ver [[modo-usuario-y-modo-nucleo]].
+  en: See [[modo-usuario-y-modo-nucleo]].

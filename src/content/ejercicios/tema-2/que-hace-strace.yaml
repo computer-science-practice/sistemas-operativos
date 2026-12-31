@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- strace
+enunciado:
+  es: ¿Qué muestra `strace ./programa`?
+  en: What does `strace ./programa` show?
+opciones:
+- texto:
+    es: La memoria que ocupa
+    en: The memory it takes
+  porque:
+    es: No es su trabajo.
+    en: That is not its job.
+- texto:
+    es: Las instrucciones de máquina
+    en: The machine instructions
+  porque:
+    es: Eso lo muestra un depurador.
+    en: A debugger shows that.
+- texto:
+    es: Las funciones de C que llama
+    en: The C functions it calls
+  porque:
+    es: '`strlen`, por ejemplo, no sale.'
+    en: '`strlen`, for example, does not appear.'
+- texto:
+    es: Las llamadas al sistema que hace
+    en: The system calls it makes
+  correcta: true
+  porque:
+    es: Con sus argumentos y resultados.
+    en: With their arguments and results.
+pistas:
+- es: La s es de *system*.
+  en: The s is for system.
+explicacion:
+  es: Ver [[strace]].
+  en: See [[strace]].

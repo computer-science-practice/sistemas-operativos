@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- errores-y-errno
+- cuando-mirar-errno
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: 'marea
+
+  mar6
+
+  3'
+figura:
+  codigo:
+    es: "int main(void) {\n    int n = write(1, \"marea\\n\", 6);\n    printf(\"%d\\n\", n);\n    n =\
+      \ write(1, \"marea\\n\", 3);\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "int main(void) {\n    int n = write(1, \"marea\\n\", 6);\n    printf(\"%d\\n\", n);\n    n =\
+      \ write(1, \"marea\\n\", 3);\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: '`write` devuelve cuántos bytes ha escrito.'
+  en: '`write` returns how many bytes it wrote.'
+explicacion:
+  es: La segunda escribe solo 3 letras y sin salto de línea. Los números salen al final. Ver [[errores-y-errno]].
+  en: The second writes only 3 letters and no newline. The numbers come out at the end. See [[errores-y-errno]].

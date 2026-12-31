@@ -1,0 +1,6 @@
+nombre: { es: "Coste de una llamada al sistema", en: "Cost of a system call" }
+tipo: definicion
+definicion:
+  es: "Del orden de cien nanosegundos o más, frente a uno de una función normal. Por eso se lee y se escribe en bloques."
+  en: "On the order of a hundred nanoseconds or more, against about one for a normal function. That is why reading and writing are done in blocks."
+relacionados: [bufer-de-la-biblioteca, cambio-de-modo]

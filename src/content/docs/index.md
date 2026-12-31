@@ -35,7 +35,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Conocer el sistema
 
 1. [Qué es un sistema operativo y cómo se organiza](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
-2. Modo usuario, modo núcleo y llamadas al sistema
+2. [Modo usuario, modo núcleo y llamadas al sistema](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
 
 ### La terminal
 

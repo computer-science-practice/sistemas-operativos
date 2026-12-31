@@ -1,0 +1,6 @@
+nombre: { es: "Pasos de una llamada al sistema", en: "Steps of a system call" }
+tipo: metodo
+definicion:
+  es: "La biblioteca pone el número y los argumentos en registros y ejecuta `syscall`; el núcleo comprueba, trabaja, deja el resultado en `rax` y vuelve a modo usuario."
+  en: "The library puts the number and arguments in registers and runs `syscall`; the kernel checks, works, leaves the result in `rax` and returns to user mode."
+relacionados: [llamada-al-sistema, comprobar-los-argumentos]

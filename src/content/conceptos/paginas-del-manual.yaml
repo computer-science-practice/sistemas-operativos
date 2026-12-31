@@ -1,0 +1,7 @@
+nombre: { es: "Páginas del manual", en: "Manual pages" }
+tipo: definicion
+definicion:
+  es: "La ayuda del sistema, que se abre con `man`. Sección 1, órdenes; 2, llamadas al sistema; 3, funciones de la biblioteca."
+  en: "The system's help, opened with `man`. Section 1, commands; 2, system calls; 3, library functions."
+alias: { es: ["man"], en: ["man"] }
+relacionados: [strace]

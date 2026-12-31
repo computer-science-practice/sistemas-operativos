@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- strace
+- errores-y-errno
+enunciado:
+  es: '`strace` muestra `openat(AT_FDCWD, "lista.txt", O_RDONLY) = -1 EACCES (Permission denied)`. ¿Qué
+    ha pasado?'
+  en: '`strace` shows `openat(AT_FDCWD, "lista.txt", O_RDONLY) = -1 EACCES (Permission denied)`. What
+    happened?'
+opciones:
+- texto:
+    es: El programa no está compilado
+    en: The program is not compiled
+  porque:
+    es: Se está ejecutando.
+    en: It is running.
+- texto:
+    es: El archivo se ha abierto
+    en: The file was opened
+  porque:
+    es: Daría un número de 0 en adelante.
+    en: It would give a number from 0 upwards.
+- texto:
+    es: El archivo no existe
+    en: The file does not exist
+  porque:
+    es: Sería `ENOENT`.
+    en: That would be `ENOENT`.
+- texto:
+    es: No hay permiso para leerlo
+    en: There is no permission to read it
+  correcta: true
+  porque:
+    es: Falta el permiso.
+    en: Permission is missing.
+pistas:
+- es: Mira lo que hay detrás del signo igual.
+  en: Look at what is after the equals sign.
+explicacion:
+  es: Ver [[strace]].
+  en: See [[strace]].

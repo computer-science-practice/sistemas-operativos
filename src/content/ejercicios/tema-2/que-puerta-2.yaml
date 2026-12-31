@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entradas-al-nucleo
+enunciado:
+  es: El disco avisa de que ha acabado de leer. ¿Por qué puerta se entra en el núcleo?
+  en: The disk signals that it has finished reading. Through which door is the kernel entered?
+opciones:
+- texto:
+    es: Llamada al sistema
+    en: System call
+  porque:
+    es: La hace un programa, no el disco.
+    en: A program makes it, not the disk.
+- texto:
+    es: Excepción
+    en: Exception
+  porque:
+    es: Ningún programa ha fallado.
+    en: No program has failed.
+- texto:
+    es: Cambio de contexto
+    en: Context switch
+  porque:
+    es: No es una puerta de entrada.
+    en: It is not a way in.
+- texto:
+    es: Interrupción
+    en: Interrupt
+  correcta: true
+  porque:
+    es: La provoca un dispositivo.
+    en: A device causes it.
+pistas:
+- es: Viene de fuera del procesador.
+  en: It comes from outside the processor.
+explicacion:
+  es: Ver [[entradas-al-nucleo]].
+  en: See [[entradas-al-nucleo]].

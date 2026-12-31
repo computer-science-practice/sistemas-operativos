@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- entradas-al-nucleo
+enunciado:
+  es: ¿Por qué un programa no puede saltar a la dirección del núcleo que quiera?
+  en: Why can a program not jump to any kernel address it likes?
+opciones:
+- texto:
+    es: Tardaría más que con `syscall`
+    en: It would take longer than with `syscall`
+  porque:
+    es: No es cuestión de tiempo.
+    en: Time is not the point.
+- texto:
+    es: El núcleo no tiene direcciones
+    en: The kernel has no addresses
+  porque:
+    es: Está en la memoria, como todo.
+    en: It is in memory, like everything.
+- texto:
+    es: El núcleo cambia de sitio en cada llamada
+    en: The kernel moves on each call
+  porque:
+    es: No se mueve entre llamadas.
+    en: It does not move between calls.
+- texto:
+    es: Se saltaría las comprobaciones
+    en: It would skip the checks
+  correcta: true
+  porque:
+    es: Entrando por una puerta fija, el núcleo comprueba siempre.
+    en: By coming in through a fixed door, the kernel always checks.
+pistas:
+- es: ¿Qué hace el núcleo nada más entrar?
+  en: What does the kernel do right after entry?
+explicacion:
+  es: Ver [[entradas-al-nucleo]].
+  en: See [[entradas-al-nucleo]].

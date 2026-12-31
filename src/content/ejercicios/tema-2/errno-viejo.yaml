@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-mirar-errno
+enunciado:
+  es: Un programa abre `a.txt` y falla. Después abre `b.txt` y funciona. ¿Qué vale `errno`?
+  en: A program opens `a.txt` and it fails. Then it opens `b.txt` and it works. What is `errno` worth?
+opciones:
+- texto:
+    es: El número de `b.txt`
+    en: The number of `b.txt`
+  porque:
+    es: Ese lo devuelve `open`.
+    en: '`open` returns that.'
+- texto:
+    es: 0, porque la última ha ido bien
+    en: 0, because the last one went well
+  porque:
+    es: Las llamadas no lo borran.
+    en: Calls do not clear it.
+- texto:
+    es: '-1'
+    en: '-1'
+  porque:
+    es: Eso es lo que devuelve la llamada que falla.
+    en: That is what the failed call returns.
+- texto:
+    es: '`ENOENT` o lo que dejó el primer fallo'
+    en: '`ENOENT` or whatever the first failure left'
+  correcta: true
+  porque:
+    es: Un acierto no lo pone a 0.
+    en: A success does not set it to 0.
+pistas:
+- es: ¿Quién lo pondría a 0?
+  en: Who would set it to 0?
+explicacion:
+  es: Ver [[cuando-mirar-errno]].
+  en: See [[cuando-mirar-errno]].

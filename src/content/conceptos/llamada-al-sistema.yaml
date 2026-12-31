@@ -1,0 +1,9 @@
+nombre: { es: "Llamada al sistema", en: "System call" }
+tipo: definicion
+definicion:
+  es: "Una petición de un programa al núcleo. Cada una tiene un número."
+  en: "A request from a program to the kernel. Each has a number."
+ejemplo:
+  es: "`read`, `write`, `open`, `fork`."
+  en: "`read`, `write`, `open`, `fork`."
+relacionados: [pasos-de-una-llamada, funcion-envoltorio]

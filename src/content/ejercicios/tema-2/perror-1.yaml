@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- errores-y-errno
+enunciado:
+  es: No hay ningún archivo llamado `lista.txt`. ¿Qué muestra el programa?
+  en: There is no file called `lista.txt`. What does the program show?
+salida: '-1
+
+  1'
+figura:
+  codigo:
+    es: "int main(void) {\n    int f = open(\"lista.txt\", O_RDONLY);\n    printf(\"%d\\n\", f);\n   \
+      \ printf(\"%d\\n\", errno == ENOENT);\n    return 0;\n}"
+    en: "int main(void) {\n    int f = open(\"lista.txt\", O_RDONLY);\n    printf(\"%d\\n\", f);\n   \
+      \ printf(\"%d\\n\", errno == ENOENT);\n    return 0;\n}"
+pistas:
+- es: '`errno` y `ENOENT` son números que se pueden comparar.'
+  en: '`errno` and `ENOENT` are numbers that can be compared.'
+explicacion:
+  es: '`open` devuelve -1 y deja `ENOENT` en `errno`. Ver [[errores-y-errno]].'
+  en: '`open` returns -1 and leaves `ENOENT` in `errno`. See [[errores-y-errno]].'

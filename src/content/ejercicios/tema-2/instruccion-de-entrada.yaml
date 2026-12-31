@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pasos-de-una-llamada
+enunciado:
+  es: ¿Qué instrucción de x86-64 pasa de modo usuario a modo núcleo para pedir algo?
+  en: Which x86-64 instruction goes from user mode to kernel mode to ask for something?
+respuestas:
+  es:
+  - syscall
+  en:
+  - syscall
+pistas:
+- es: Se llama como lo que hace, en inglés.
+  en: It is named after what it does.
+explicacion:
+  es: Ver [[pasos-de-una-llamada]].
+  en: See [[pasos-de-una-llamada]].

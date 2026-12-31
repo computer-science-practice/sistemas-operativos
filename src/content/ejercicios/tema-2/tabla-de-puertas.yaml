@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- entradas-al-nucleo
+enunciado:
+  es: Marca con un 1 la puerta por la que se entra en el núcleo en cada caso, y con 0 las otras.
+  en: Mark with a 1 the door through which the kernel is entered in each case, and with 0 the others.
+columnas:
+- es: Qué ocurre
+  en: What happens
+- es: Llamada
+  en: Call
+- es: Excepción
+  en: Exception
+- es: Interrupción
+  en: Interrupt
+filas:
+- - es: Pedir memoria con `mmap`
+    en: Asking for memory with `mmap`
+  - ?1
+  - ?0
+  - ?0
+- - es: Se acaba el turno
+    en: The turn runs out
+  - ?0
+  - ?0
+  - ?1
+- - es: Escribir en memoria ajena
+    en: Writing to someone else's memory
+  - ?0
+  - ?1
+  - ?0
+- - es: Llega un paquete de la red
+    en: A network packet arrives
+  - ?0
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: El turno lo mide un reloj, que es un dispositivo.
+  en: The turn is measured by a clock, which is a device.
+explicacion:
+  es: El reloj y la red son dispositivos. Ver [[entradas-al-nucleo]].
+  en: The clock and the network are devices. See [[entradas-al-nucleo]].

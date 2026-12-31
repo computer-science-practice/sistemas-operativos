@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- llamada-al-sistema
+- funcion-envoltorio
+- cambio-de-modo
+enunciado:
+  es: ¿Cuáles son ciertas? Marca todas.
+  en: Which are true? Mark all.
+opciones:
+- texto:
+    es: '`malloc` hace siempre una llamada al sistema'
+    en: '`malloc` always makes a system call'
+  porque:
+    es: Suele tener memoria de sobra guardada.
+    en: It usually has spare memory kept aside.
+- texto:
+    es: Cada llamada al sistema provoca un cambio de contexto
+    en: Every system call causes a context switch
+  porque:
+    es: Solo si hay que pasar a otro proceso.
+    en: Only if another process has to run.
+- texto:
+    es: Una función de C puede hacer varias llamadas al sistema
+    en: One C function can make several system calls
+  correcta: true
+  porque:
+    es: '`printf` con mucho texto, por ejemplo.'
+    en: '`printf` with a lot of text, for example.'
+- texto:
+    es: Un programa puede ejecutar `syscall` sin usar la biblioteca
+    en: A program can run `syscall` without the library
+  correcta: true
+  porque:
+    es: Se hace en ensamblador.
+    en: It is done in assembly.
+pistas:
+- es: Busca los "siempre" y los "cada".
+  en: Look for the words "always" and "every".
+explicacion:
+  es: Ver [[funcion-envoltorio]] y [[cambio-de-modo]].
+  en: See [[funcion-envoltorio]] and [[cambio-de-modo]].

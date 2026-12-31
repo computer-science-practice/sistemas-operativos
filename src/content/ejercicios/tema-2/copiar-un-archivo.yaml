@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-de-una-llamada
+- funcion-envoltorio
+enunciado:
+  es: Un programa copia un archivo letra a letra con `getchar` y `putchar`, y otro igual con `read` y
+    `write` de 1 byte. ¿Por qué es mucho más rápido el primero?
+  en: One program copies a file character by character with `getchar` and `putchar`, and another does
+    so with 1-byte `read` and `write`. Why is the first much faster?
+opciones:
+- texto:
+    es: '`read` y `write` no pueden trabajar con 1 byte'
+    en: '`read` and `write` cannot work with 1 byte'
+  porque:
+    es: Pueden, pero sale caro.
+    en: They can, but it is expensive.
+- texto:
+    es: '`getchar` y `putchar` son parte del núcleo'
+    en: '`getchar` and `putchar` are part of the kernel'
+  porque:
+    es: Son de la biblioteca de C.
+    en: They are from the C library.
+- texto:
+    es: El primero no copia el archivo entero
+    en: The first does not copy the whole file
+  porque:
+    es: Hace lo mismo.
+    en: It does the same.
+- texto:
+    es: '`getchar` y `putchar` usan el búfer de la biblioteca'
+    en: '`getchar` and `putchar` use the library''s buffer'
+  correcta: true
+  porque:
+    es: Casi todas las letras salen de la memoria del programa.
+    en: Almost all characters come from the program's memory.
+pistas:
+- es: Cuenta las llamadas al sistema de cada uno.
+  en: Count each one's system calls.
+explicacion:
+  es: Ver [[coste-de-una-llamada]].
+  en: See [[coste-de-una-llamada]].

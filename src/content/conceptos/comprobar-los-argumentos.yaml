@@ -1,0 +1,6 @@
+nombre: { es: "El núcleo comprueba los argumentos", en: "The kernel checks the arguments" }
+tipo: regla
+definicion:
+  es: "Antes de trabajar, el núcleo comprueba que el archivo está abierto, que hay permiso y que las direcciones son del programa."
+  en: "Before working, the kernel checks that the file is open, that there is permission and that the addresses belong to the program."
+relacionados: [pasos-de-una-llamada, errores-y-errno]

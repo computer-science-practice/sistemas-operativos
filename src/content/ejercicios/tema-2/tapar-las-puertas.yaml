@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- entradas-al-nucleo
+- instrucciones-privilegiadas
+enunciado:
+  es: Un programa malicioso entra en un bucle infinito para quedarse el procesador. ¿Por qué no lo consigue?
+  en: A malicious program enters an infinite loop to keep the processor. Why does it fail?
+opciones:
+- texto:
+    es: El procesador reconoce los bucles infinitos y los corta
+    en: The processor recognises infinite loops and cuts them
+  porque:
+    es: No sabe distinguirlos.
+    en: It cannot tell them apart.
+- texto:
+    es: El núcleo se ejecuta siempre a la vez que el programa
+    en: The kernel always runs at the same time as the program
+  porque:
+    es: Solo cuando se entra en él.
+    en: Only when it is entered.
+- texto:
+    es: La interrupción del reloj devuelve el control al núcleo
+    en: The clock interrupt returns control to the kernel
+  correcta: true
+  porque:
+    es: Y el programa no puede quitar las interrupciones.
+    en: And the program cannot turn interrupts off.
+- texto:
+    es: Cada vuelta del bucle es una llamada al sistema
+    en: Each pass of the loop is a system call
+  porque:
+    es: Un bucle vacío no llama a nadie.
+    en: An empty loop calls nobody.
+pistas:
+- es: ¿Qué puerta se abre sin que el programa haga nada?
+  en: Which door opens without the program doing anything?
+explicacion:
+  es: Ver [[entradas-al-nucleo]].
+  en: See [[entradas-al-nucleo]].

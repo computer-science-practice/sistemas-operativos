@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo mirar errno", en: "When to look at errno" }
+tipo: regla
+definicion:
+  es: "Solo justo después de un fallo: si la llamada va bien, no se pone a 0, y otra llamada puede cambiarlo."
+  en: "Only right after a failure: if the call goes well it is not set to 0, and another call can change it."
+relacionados: [errores-y-errno]

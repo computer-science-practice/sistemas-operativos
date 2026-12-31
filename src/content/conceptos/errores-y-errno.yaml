@@ -1,0 +1,7 @@
+nombre: { es: "Errores y errno", en: "Errors and errno" }
+tipo: regla
+definicion:
+  es: "Casi todas las llamadas devuelven -1 si fallan y dejan el motivo en `errno`. `perror` lo escribe en palabras."
+  en: "Almost all calls return -1 if they fail and leave the reason in `errno`. `perror` writes it in words."
+alias: { es: ["errno", "perror"], en: ["errno", "perror"] }
+relacionados: [cuando-mirar-errno]

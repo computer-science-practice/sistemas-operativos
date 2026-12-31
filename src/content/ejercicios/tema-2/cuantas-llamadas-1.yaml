@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-de-una-llamada
+enunciado:
+  es: Se lee un archivo de 2 millones de bytes con `read`, de 1 en 1. Cada llamada cuesta 250 ns, sin
+    contar el disco. ¿Cuántas llamadas que lean algo hacen falta y cuántos milisegundos cuestan?
+  en: A file of 2 million bytes is read with `read`, 1 at a time. Each call costs 250 ns, not counting
+    the disk. How many calls that read something are needed and how many milliseconds do they cost?
+casillas:
+- nombre:
+    es: Llamadas
+    en: Calls
+  respuesta: 2000000
+- nombre:
+    es: Milisegundos
+    en: Milliseconds
+  respuesta: 500
+pistas:
+- es: Bytes entre bytes por llamada; un milisegundo son un millón de nanosegundos.
+  en: Bytes divided by bytes per call; a millisecond is a million nanoseconds.
+explicacion:
+  es: 2000000 llamadas · 250 ns = 500 ms. Ver [[coste-de-una-llamada]].
+  en: 2000000 calls · 250 ns = 500 ms. See [[coste-de-una-llamada]].

@@ -1,0 +1,10 @@
+nombre: { es: "Modo usuario y modo núcleo", en: "User mode and kernel mode" }
+tipo: definicion
+definicion:
+  es: "Los dos modos del procesador. En modo núcleo se puede hacer todo; en modo usuario, donde se ejecutan los programas, hay instrucciones y memoria prohibidas."
+  en: "The processor's two modes. In kernel mode everything can be done; in user mode, where programs run, some instructions and memory are forbidden."
+alias: { es: ["modo núcleo", "modo usuario"], en: ["kernel mode", "user mode"] }
+relacionados: [instrucciones-privilegiadas, memoria-protegida, entradas-al-nucleo]
+errores:
+  - es: "Pensar que los programas del administrador se ejecutan en modo núcleo: van en modo usuario, y el núcleo les concede más peticiones."
+    en: "Thinking the administrator's programs run in kernel mode: they run in user mode, and the kernel grants them more requests."

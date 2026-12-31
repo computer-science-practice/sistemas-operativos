@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modo-usuario-y-modo-nucleo
+enunciado:
+  es: El administrador ejecuta un editor. ¿En qué modo va?
+  en: The administrator runs an editor. Which mode is it in?
+opciones:
+- texto:
+    es: Depende del editor
+    en: It depends on the editor
+  porque:
+    es: Todos los programas van igual.
+    en: All programs run the same way.
+- texto:
+    es: En modo usuario
+    en: User mode
+  correcta: true
+  porque:
+    es: Sigue siendo un programa.
+    en: It is still a program.
+- texto:
+    es: En modo administrador
+    en: Administrator mode
+  porque:
+    es: El procesador no tiene ese modo.
+    en: The processor has no such mode.
+- texto:
+    es: En modo núcleo
+    en: Kernel mode
+  porque:
+    es: El permiso de la persona no cambia el modo.
+    en: The person's privilege does not change the mode.
+pistas:
+- es: El modo es del procesador, no de la cuenta.
+  en: The mode belongs to the processor, not the account.
+explicacion:
+  es: El núcleo le concederá más peticiones, pero tiene que pedirlas. Ver [[modo-usuario-y-modo-nucleo]].
+  en: The kernel will grant it more requests, but it has to ask. See [[modo-usuario-y-modo-nucleo]].

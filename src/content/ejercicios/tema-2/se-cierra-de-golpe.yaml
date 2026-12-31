@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: Un programa escribe mensajes con `printf` a un archivo y falla con "Segmentation fault". El archivo
+    no tiene los últimos mensajes, aunque esas líneas se habían ejecutado. ¿Por qué?
+  en: A program writes messages with `printf` to a file and fails with "Segmentation fault". The file
+    lacks the last messages, although those lines had run. Why?
+opciones:
+- texto:
+    es: El núcleo borra el final del archivo
+    en: The kernel deletes the end of the file
+  porque:
+    es: No toca lo ya escrito.
+    en: It does not touch what is already written.
+- texto:
+    es: '`printf` no puede escribir en archivos'
+    en: '`printf` cannot write to files'
+  porque:
+    es: Sí puede, y escribió los primeros.
+    en: It can, and it wrote the first ones.
+- texto:
+    es: El disco estaba lleno
+    en: The disk was full
+  porque:
+    es: No hace falta para explicarlo.
+    en: That is not needed to explain it.
+- texto:
+    es: Se quedaron en el búfer
+    en: They stayed in the buffer
+  correcta: true
+  porque:
+    es: El núcleo cierra el proceso sin vaciarlo.
+    en: The kernel closes the process without emptying it.
+pistas:
+- es: ¿Quién vacía el búfer cuando todo va bien?
+  en: Who empties the buffer when all goes well?
+explicacion:
+  es: Con `fflush` después de cada mensaje no se perderían. Ver [[bufer-de-la-biblioteca]].
+  en: With `fflush` after each message they would not be lost. See [[bufer-de-la-biblioteca]].

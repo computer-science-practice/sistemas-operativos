@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instrucciones-privilegiadas
+enunciado:
+  es: ¿Cuál de estas instrucciones es privilegiada?
+  en: Which of these instructions is privileged?
+opciones:
+- texto:
+    es: Leer una variable propia
+    en: Reading one of its own variables
+  porque:
+    es: Es su memoria.
+    en: It is its own memory.
+- texto:
+    es: Sumar dos registros
+    en: Adding two registers
+  porque:
+    es: No afecta a nadie más.
+    en: It affects nobody else.
+- texto:
+    es: Saltar a otra parte del programa
+    en: Jumping to another part of the program
+  porque:
+    es: Es de lo más normal.
+    en: It is perfectly normal.
+- texto:
+    es: Quitar las interrupciones
+    en: Turning interrupts off
+  correcta: true
+  porque:
+    es: Un programa podría quedarse el procesador.
+    en: A program could keep the processor.
+pistas:
+- es: ¿Cuál perjudicaría a los demás?
+  en: Which one would harm the others?
+explicacion:
+  es: Ver [[instrucciones-privilegiadas]].
+  en: See [[instrucciones-privilegiadas]].

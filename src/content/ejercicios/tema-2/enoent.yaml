@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- errores-y-errno
+enunciado:
+  es: ¿Qué significa `ENOENT`?
+  en: What does `ENOENT` mean?
+opciones:
+- texto:
+    es: El archivo no existe
+    en: The file does not exist
+  correcta: true
+  porque:
+    es: '*No entry*: no hay esa entrada.'
+    en: 'No entry: there is no such entry.'
+- texto:
+    es: No hay permiso
+    en: There is no permission
+  porque:
+    es: Eso es `EACCES`.
+    en: That is `EACCES`.
+- texto:
+    es: Se ha acabado la memoria
+    en: Memory has run out
+  porque:
+    es: Eso es `ENOMEM`.
+    en: That is `ENOMEM`.
+- texto:
+    es: La llamada ha ido bien
+    en: The call went well
+  porque:
+    es: Entonces no hay código de error.
+    en: Then there is no error code.
+pistas:
+- es: '*No such file or directory*.'
+  en: It comes from "no entry".
+explicacion:
+  es: Ver [[errores-y-errno]].
+  en: See [[errores-y-errno]].

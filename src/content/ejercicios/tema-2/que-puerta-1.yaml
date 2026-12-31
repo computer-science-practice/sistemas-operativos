@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entradas-al-nucleo
+enunciado:
+  es: Un programa divide entre 0. ¿Por qué puerta se entra en el núcleo?
+  en: A program divides by 0. Through which door is the kernel entered?
+opciones:
+- texto:
+    es: Por ninguna
+    en: None
+  porque:
+    es: El núcleo tiene que actuar.
+    en: The kernel has to act.
+- texto:
+    es: Llamada al sistema
+    en: System call
+  porque:
+    es: No ha pedido nada.
+    en: It has not asked for anything.
+- texto:
+    es: Interrupción
+    en: Interrupt
+  porque:
+    es: No viene de un dispositivo.
+    en: It does not come from a device.
+- texto:
+    es: Excepción
+    en: Exception
+  correcta: true
+  porque:
+    es: Es un fallo del propio programa.
+    en: It is a fault in the program itself.
+pistas:
+- es: ¿Lo ha pedido el programa?
+  en: Did the program ask for it?
+explicacion:
+  es: Ver [[entradas-al-nucleo]].
+  en: See [[entradas-al-nucleo]].

@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: 'B
+
+  A
+
+  C
+
+  E
+
+  D'
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\\n\");\n    write(1, \"B\\n\", 2);\n    printf(\"C\\n\");\n\
+      \    fflush(stdout);\n    printf(\"D\\n\");\n    write(1, \"E\\n\", 2);\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\\n\");\n    write(1, \"B\\n\", 2);\n    printf(\"C\\n\");\n\
+      \    fflush(stdout);\n    printf(\"D\\n\");\n    write(1, \"E\\n\", 2);\n    return 0;\n}"
+pistas:
+- es: 'Separa en dos partes: antes y después de `fflush`.'
+  en: 'Split it in two parts: before and after `fflush`.'
+explicacion:
+  es: Primero B, luego lo que había en el búfer (A y C), luego E y, al acabar, D. Ver [[bufer-de-la-biblioteca]].
+  en: First B, then what was in the buffer (A and C), then E and, at the end, D. See [[bufer-de-la-biblioteca]].

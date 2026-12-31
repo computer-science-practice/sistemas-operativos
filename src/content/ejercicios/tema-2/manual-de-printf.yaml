@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- paginas-del-manual
+enunciado:
+  es: '`man printf` abre la página de una orden de la terminal, y tú buscas la función de C. ¿Qué escribes?'
+  en: '`man printf` opens the page of a terminal command, and you want the C function. What do you type?'
+respuestas:
+  es:
+  - man 3 printf
+  en:
+  - man 3 printf
+pistas:
+- es: Las funciones de la biblioteca están en la sección siguiente a la de las llamadas.
+  en: Library functions are in the section after system calls.
+explicacion:
+  es: Ver [[paginas-del-manual]].
+  en: See [[paginas-del-manual]].

@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: '***123'
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\", i);\n        write(1,\
+      \ \"*\", 1);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d\", i);\n        write(1,\
+      \ \"*\", 1);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: ¿Cuántas veces se vacía el búfer?
+  en: How many times is the buffer emptied?
+explicacion:
+  es: Los asteriscos se escriben al momento; los números, juntos al final. Ver [[bufer-de-la-biblioteca]].
+  en: The asterisks are written at once; the numbers, together at the end. See [[bufer-de-la-biblioteca]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambio-de-modo
+enunciado:
+  es: ¿En cuál de estas llamadas es más probable que el núcleo pase a otro proceso?
+  en: In which of these calls is the kernel most likely to move on to another process?
+opciones:
+- texto:
+    es: Escribir 0 bytes
+    en: Writing 0 bytes
+  porque:
+    es: No hay nada que esperar.
+    en: There is nothing to wait for.
+- texto:
+    es: Preguntar la hora
+    en: Asking for the time
+  porque:
+    es: También es inmediato.
+    en: It is immediate too.
+- texto:
+    es: Preguntar el número del proceso
+    en: Asking for the process number
+  porque:
+    es: El núcleo lo sabe al momento.
+    en: The kernel knows it at once.
+- texto:
+    es: Leer del teclado
+    en: Reading from the keyboard
+  correcta: true
+  porque:
+    es: 'Puede tardar segundos: conviene atender a otro.'
+    en: 'It may take seconds: better to serve another.'
+pistas:
+- es: ¿Cuál tiene que esperar?
+  en: Which one has to wait?
+explicacion:
+  es: Ver [[cambio-de-modo]].
+  en: See [[cambio-de-modo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-protegida
+enunciado:
+  es: ¿Qué ve una persona en Linux si su programa lee una dirección del núcleo?
+  en: What does a person see on Linux if their program reads a kernel address?
+opciones:
+- texto:
+    es: El dato leído
+    en: The data read
+  porque:
+    es: La página está protegida.
+    en: The page is protected.
+- texto:
+    es: Permission denied
+    en: Permission denied
+  porque:
+    es: Ese es el error de un archivo sin permiso.
+    en: That is the error for a file without permission.
+- texto:
+    es: Un 0
+    en: A 0
+  porque:
+    es: 'No devuelve nada: falla.'
+    en: 'It returns nothing: it fails.'
+- texto:
+    es: Segmentation fault
+    en: Segmentation fault
+  correcta: true
+  porque:
+    es: El núcleo cierra el programa.
+    en: The kernel closes the program.
+pistas:
+- es: Es el mismo mensaje que con un puntero perdido.
+  en: It is the same message as with a stray pointer.
+explicacion:
+  es: Ver [[memoria-protegida]].
+  en: See [[memoria-protegida]].

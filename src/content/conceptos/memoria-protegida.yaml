@@ -1,0 +1,6 @@
+nombre: { es: "Memoria protegida", en: "Protected memory" }
+tipo: definicion
+definicion:
+  es: "Cada página dice si se puede usar en modo usuario, y cada proceso solo ve las suyas. Tocar otra provoca una excepción."
+  en: "Each page says whether it can be used in user mode, and each process only sees its own. Touching another causes an exception."
+relacionados: [modo-usuario-y-modo-nucleo]

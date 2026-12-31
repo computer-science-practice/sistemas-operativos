@@ -1,0 +1,10 @@
+nombre: { es: "Búfer de la biblioteca", en: "Library buffer" }
+tipo: definicion
+definicion:
+  es: "La memoria donde `printf` junta el texto antes de escribirlo. Se vacía al llenarse, al acabar bien el programa, con `fflush` y, en una terminal, con cada salto de línea."
+  en: "The memory where `printf` gathers text before writing it. It is emptied when full, when the program finishes normally, with `fflush` and, on a terminal, at each newline."
+alias: { es: ["fflush"], en: ["fflush"] }
+relacionados: [funcion-envoltorio, coste-de-una-llamada]
+errores:
+  - es: "Mezclar `printf` y `write` y esperar que el texto salga en el orden del programa."
+    en: "Mixing `printf` and `write` and expecting the text to come out in program order."

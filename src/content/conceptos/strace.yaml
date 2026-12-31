@@ -1,0 +1,6 @@
+nombre: { es: "strace", en: "strace" }
+tipo: definicion
+definicion:
+  es: "Un programa que muestra las llamadas al sistema que hace otro, con sus argumentos y resultados."
+  en: "A program that shows the system calls another one makes, with their arguments and results."
+relacionados: [llamada-al-sistema, errores-y-errno]

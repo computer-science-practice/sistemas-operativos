@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- entradas-al-nucleo
+enunciado:
+  es: ¿Cuáles de estas entradas al núcleo son excepciones? Marca todas.
+  en: Which of these kernel entries are exceptions? Mark all.
+opciones:
+- texto:
+    es: Pulsar una tecla
+    en: Pressing a key
+  porque:
+    es: Es una interrupción del teclado.
+    en: It is a keyboard interrupt.
+- texto:
+    es: Leer con un puntero que vale 0
+    en: Reading with a pointer that is 0
+  correcta: true
+  porque:
+    es: Un fallo del programa.
+    en: A fault in the program.
+- texto:
+    es: Ejecutar `hlt` en un programa
+    en: Running `hlt` in a program
+  correcta: true
+  porque:
+    es: Es una instrucción prohibida.
+    en: It is a forbidden instruction.
+- texto:
+    es: Abrir un archivo
+    en: Opening a file
+  porque:
+    es: Es una llamada al sistema.
+    en: It is a system call.
+pistas:
+- es: Las provoca la instrucción que se está ejecutando, sin querer.
+  en: They are caused by the instruction being run, unintentionally.
+explicacion:
+  es: Ver [[entradas-al-nucleo]].
+  en: See [[entradas-al-nucleo]].

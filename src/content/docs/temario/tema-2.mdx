@@ -1,0 +1,266 @@
+---
+title: 'Tema 2. Modo usuario, modo núcleo y llamadas al sistema'
+description: 'Por qué un programa no puede hacerlo todo, cómo pide algo al núcleo y qué pasa cuando la petición falla.'
+sidebar:
+  label: '2. Modo usuario, modo núcleo y llamadas al sistema'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El reproductor de la emisora tiene un fallo y escribe donde no debe. Se cierra, y el resto del ordenador sigue. Eso no es suerte: el procesador ayuda al sistema a poner límites. Este tema explica cómo, y cómo pide un programa lo que no puede hacer él solo.
+
+## Dos modos
+
+<Explica concepto="modo-usuario-y-modo-nucleo">
+
+
+El procesador tiene al menos dos **modos**, y un bit que dice en cuál está:
+
+- En **modo núcleo** se puede hacer todo. Ahí se ejecuta el núcleo.
+- En **modo usuario** hay cosas prohibidas. Ahí se ejecutan los programas, también los del administrador.
+
+En x86-64 el modo núcleo es el **anillo 0** y el modo usuario, el **anillo 3**.
+
+
+</Explica>
+
+<Explica concepto="instrucciones-privilegiadas">
+
+
+Las **instrucciones privilegiadas** solo valen en modo núcleo. Son las que darían el control del ordenador:
+
+- parar el procesador;
+- quitar las interrupciones;
+- hablar con un dispositivo;
+- cambiar la tabla de páginas, que dice qué memoria ve cada uno.
+
+**Ejemplo.** Si el reproductor ejecuta `hlt`, que para el procesador, no se para nada. El procesador avisa al núcleo con una excepción, y el núcleo cierra el reproductor.
+
+
+</Explica>
+
+<Explica concepto="memoria-protegida">
+
+
+La memoria también se protege. Cada página tiene un bit que dice si se puede usar en modo usuario. La del núcleo lo tiene a 0. Además, cada proceso solo ve sus páginas.
+
+Si un programa lee la memoria del núcleo, hay una excepción y el núcleo lo cierra. En Linux aparece "Segmentation fault".
+
+
+</Explica>
+
+## Entrar en el núcleo
+
+<Explica concepto="entradas-al-nucleo">
+
+
+Si un programa pudiera pasar a modo núcleo cuando quisiera, los límites no servirían. Por eso solo se entra por tres puertas, y las tres llevan a direcciones que ha fijado el núcleo:
+
+| Puerta | Quién la abre | Ejemplo |
+|---|---|---|
+| **Llamada al sistema** | El programa, a propósito | Leer un archivo |
+| **Excepción** | El programa, sin querer | Dividir entre 0, tocar memoria ajena |
+| **Interrupción** | Un dispositivo | El disco ha acabado, ha pasado un turno |
+
+Los detalles del procesador están en [[estructura-computadores/excepcion|Estructura de Computadores]].
+
+
+</Explica>
+
+<Explica concepto="llamada-al-sistema">
+
+
+Una **llamada al sistema** (*system call*) es una petición de un programa al núcleo. Linux tiene más de 300. Cada una tiene un número. Algunas que se usarán:
+
+| Llamada | Para qué |
+|---|---|
+| `read`, `write` | Leer y escribir |
+| `open`, `close` | Abrir y cerrar un archivo |
+| `fork`, `execve`, `exit` | Crear un proceso, cambiar de programa y acabar |
+| `mmap` | Pedir memoria |
+| `kill` | Enviar una señal |
+
+
+</Explica>
+
+<Explica concepto="pasos-de-una-llamada">
+
+
+En Linux con x86-64, `write(1, "hola\n", 5)` hace esto:
+
+1. El programa llama a la función `write` de la biblioteca de C.
+2. La función pone el número de la llamada en `rax` (1 para `write`) y los argumentos en otros registros.
+3. Ejecuta la instrucción `syscall`. El procesador pasa a modo núcleo y salta a una dirección que el núcleo fijó al arrancar.
+4. El núcleo guarda los registros, comprueba los argumentos y hace el trabajo.
+5. Deja el resultado en `rax` y vuelve a modo usuario.
+6. La función de la biblioteca mira si ha habido un error y devuelve el resultado al programa.
+
+El programa no elige a qué parte del núcleo salta: solo da un número.
+
+
+</Explica>
+
+<Explica concepto="comprobar-los-argumentos">
+
+
+El núcleo **no se fía** de lo que recibe. Comprueba que el archivo está abierto, que hay permiso y que las direcciones son del programa. Si no lo hiciera, un programa podría pedir "escribe lo que hay en esta dirección del núcleo" y leer datos ajenos.
+
+
+</Explica>
+
+## La biblioteca y las llamadas
+
+<Explica concepto="funcion-envoltorio">
+
+
+En C, `write` parece una función normal. Es un **envoltorio** (*wrapper*): una función corta de la biblioteca que prepara los registros y ejecuta `syscall`.
+
+Otras funciones hacen más trabajo antes de llamar, y algunas no llaman nunca:
+
+| Función | ¿Llama al sistema? |
+|---|---|
+| `write` | Siempre |
+| `printf` | A veces: junta el texto y lo escribe con `write` |
+| `malloc` | A veces: pide memoria de sobra y la reparte |
+| `strlen`, `sqrt` | Nunca: solo calculan |
+
+
+</Explica>
+
+<Explica concepto="bufer-de-la-biblioteca">
+
+
+`printf` guarda el texto en un **búfer**, una zona de memoria del programa. Lo escribe de golpe en estos casos:
+
+- el búfer se llena;
+- el programa acaba con `exit` o con `return` desde `main`;
+- se llama a `fflush(stdout)`;
+- hay un salto de línea, pero solo si se escribe en una terminal.
+
+Así, cien `printf` cortos pueden costar una sola llamada al sistema.
+
+**Ejemplo.** Este programa escribe en un archivo, no en una terminal. La B sale antes: `write` va directa y la A espera en el búfer.
+
+```c
+printf("A");
+write(1, "B", 1);
+printf("C\n");
+```
+
+```text
+BAC
+```
+
+
+</Explica>
+
+<Explica concepto="coste-de-una-llamada">
+
+
+Una llamada al sistema cuesta más que una función: hay que cambiar de modo, guardar registros y comprobar los argumentos. Una función normal tarda alrededor de 1 ns, y una llamada sencilla, del orden de 100 ns o más.
+
+**Ejemplo.** Copiar 1 MB (1 000 000 de bytes) de uno en uno son un millón de `read` y otro de `write`. Con un búfer de 1000 bytes son mil de cada. Si cada llamada cuesta 200 ns, se pasa de 0,4 s a 0,4 ms.
+
+
+</Explica>
+
+<Explica concepto="cambio-de-modo">
+
+
+**Cambiar de modo** no es cambiar de proceso. Al llamar al sistema, el procesador pasa a modo núcleo, pero sigue trabajando para el mismo proceso, con su memoria. Al acabar, vuelve al programa.
+
+El núcleo solo pasa a otro proceso si hace falta: porque este tiene que esperar o porque se le ha acabado el turno. Ese es un **cambio de contexto**, y cuesta más.
+
+
+</Explica>
+
+## Cuando algo falla
+
+<Explica concepto="errores-y-errno">
+
+
+Casi todas las llamadas devuelven **-1** si fallan. El motivo queda en la variable **`errno`**, un número con nombre:
+
+| Nombre | Qué pasa |
+|---|---|
+| `ENOENT` | No existe el archivo |
+| `EACCES` | No hay permiso |
+| `EBADF` | Ese número de archivo no está abierto |
+| `EINTR` | Una señal ha interrumpido la espera |
+| `EFAULT` | La dirección no es del programa |
+
+`perror` escribe el motivo en palabras:
+
+```c
+int f = open("cancion.txt", O_RDONLY);
+if (f == -1) {
+    perror("cancion.txt");
+    exit(1);
+}
+```
+
+```text
+cancion.txt: No such file or directory
+```
+
+
+</Explica>
+
+<Explica concepto="cuando-mirar-errno">
+
+
+`errno` solo dice algo **justo después** de un fallo. Si la llamada va bien, no se pone a 0, así que puede tener el motivo de un fallo anterior. Y otra llamada puede cambiarlo: `printf`, por ejemplo.
+
+Por eso primero se mira si ha devuelto -1, y si hace falta el motivo más tarde, se guarda en otra variable.
+
+
+</Explica>
+
+## Ayuda
+
+<Explica concepto="paginas-del-manual">
+
+
+El **manual** está en el propio sistema. `man` seguido de un nombre abre su página, y se sale con la tecla `q`. Se divide en secciones:
+
+| Sección | Qué hay |
+|---|---|
+| 1 | Órdenes, como `ls` |
+| 2 | Llamadas al sistema, como `write` |
+| 3 | Funciones de la biblioteca, como `printf` |
+
+Si un nombre está en varias, se dice cuál: `man 1 printf` es la orden, y `man 3 printf`, la función de C.
+
+
+</Explica>
+
+<Explica concepto="strace">
+
+
+`strace` muestra las llamadas al sistema que hace un programa. Cada línea lleva los argumentos y, tras el signo `=`, el resultado:
+
+```bash
+$ strace ./reproductor
+openat(AT_FDCWD, "cancion.txt", O_RDONLY) = -1 ENOENT (No such file or directory)
+write(2, "cancion.txt: No such file or dir"..., 39) = 39
+```
+
+Aquí se ve que `open` acaba siendo la llamada `openat`, y que el archivo no existe.
+
+
+</Explica>
+
+<Explica concepto="posix">
+
+
+**POSIX** es una norma que dice qué funciones y qué órdenes tiene que ofrecer un sistema de la familia Unix. Linux la sigue casi por completo y macOS también. Un programa que solo usa POSIX se compila en los dos.
+
+Un programa ya compilado no pasa de uno a otro: los números y las reglas de las llamadas cambian. Windows tiene sus propias funciones, como `CreateProcess` y `ReadFile`.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 2](../../ejercicios/tema-2/). En cada uno, pregúntate en qué modo está el procesador.

@@ -11,7 +11,7 @@ Explicación completa de cada tema de la asignatura.
 ## Conocer el sistema
 
 1. [Qué es un sistema operativo y cómo se organiza](tema-1/)
-2. Modo usuario, modo núcleo y llamadas al sistema
+2. [Modo usuario, modo núcleo y llamadas al sistema](tema-2/)
 
 ## La terminal
 

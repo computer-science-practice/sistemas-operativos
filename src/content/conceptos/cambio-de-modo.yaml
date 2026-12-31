@@ -1,0 +1,9 @@
+nombre: { es: "Cambio de modo y cambio de contexto", en: "Mode switch and context switch" }
+tipo: definicion
+definicion:
+  es: "El cambio de modo pasa del programa al núcleo dentro del mismo proceso. El cambio de contexto pasa de un proceso a otro, y cuesta más."
+  en: "A mode switch goes from the program to the kernel within the same process. A context switch goes from one process to another, and costs more."
+relacionados: [coste-de-una-llamada]
+errores:
+  - es: "Creer que cada llamada al sistema cambia de proceso."
+    en: "Believing that each system call switches process."

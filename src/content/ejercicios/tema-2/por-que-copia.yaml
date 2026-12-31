@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comprobar-los-argumentos
+enunciado:
+  es: Al recibir `open(ruta, …)`, el núcleo copia primero el nombre a su propia memoria y luego lo comprueba.
+    ¿Qué evita con la copia?
+  en: On receiving `open(path, …)`, the kernel first copies the name into its own memory and then checks
+    it. What does the copy avoid?
+opciones:
+- texto:
+    es: Que el archivo se borre
+    en: The file being deleted
+  porque:
+    es: La copia es del nombre.
+    en: The copy is of the name.
+- texto:
+    es: Que el nombre sea demasiado largo
+    en: The name being too long
+  porque:
+    es: Eso se mira contando letras.
+    en: That is checked by counting letters.
+- texto:
+    es: Que cambie después de comprobarlo
+    en: It changing after the check
+  correcta: true
+  porque:
+    es: Comprobaría un archivo y abriría otro.
+    en: It would check one file and open another.
+- texto:
+    es: Tener que cambiar de modo
+    en: Having to switch mode
+  porque:
+    es: Se cambia igual.
+    en: It switches anyway.
+pistas:
+- es: ¿Qué puede pasar entre comprobar y usar?
+  en: What can happen between checking and using?
+explicacion:
+  es: Ver [[comprobar-los-argumentos]].
+  en: See [[comprobar-los-argumentos]].

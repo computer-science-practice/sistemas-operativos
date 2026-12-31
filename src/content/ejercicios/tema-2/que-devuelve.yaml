@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- errores-y-errno
+enunciado:
+  es: ¿Qué devuelve casi siempre una llamada al sistema que falla, vista desde C?
+  en: What does a failed system call almost always return, seen from C?
+respuestas:
+  es:
+  - -1 | menos uno
+  en:
+  - -1 | minus one
+pistas:
+- es: El motivo está en otra parte.
+  en: The reason is somewhere else.
+explicacion:
+  es: Y el motivo queda en `errno`. Ver [[errores-y-errno]].
+  en: And the reason is left in `errno`. See [[errores-y-errno]].

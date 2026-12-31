@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- modo-usuario-y-modo-nucleo
+- cambio-de-modo
+enunciado:
+  es: El procesador ejecuta estas cosas, una detrás de otra, para el mismo proceso. Escribe 0 si va en
+    modo usuario y 1 si va en modo núcleo.
+  en: The processor runs these things, one after another, for the same process. Write 0 for user mode
+    and 1 for kernel mode.
+columnas:
+- es: Qué se ejecuta
+  en: What runs
+- es: Modo
+  en: Mode
+filas:
+- - es: '`strlen`, de la biblioteca'
+    en: '`strlen`, from the library'
+  - ?0
+- - es: El envoltorio de `write`, antes de `syscall`
+    en: The `write` wrapper, before `syscall`
+  - ?0
+- - es: El driver del disco en Linux
+    en: The disk driver on Linux
+  - ?1
+- - es: El tratamiento de una división entre 0
+    en: The handling of a division by 0
+  - ?1
+- - es: '`perror` al construir el mensaje'
+    en: '`perror` while building the message'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: La biblioteca es parte del programa.
+  en: The library is part of the program.
+explicacion:
+  es: Solo el núcleo, y en Linux también sus drivers, va en modo núcleo. Ver [[cambio-de-modo]].
+  en: Only the kernel, and on Linux its drivers too, runs in kernel mode. See [[cambio-de-modo]].

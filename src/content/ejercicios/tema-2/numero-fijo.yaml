@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pasos-de-una-llamada
+- posix
+enunciado:
+  es: ¿Por qué Linux no cambia nunca los números de sus llamadas al sistema?
+  en: Why does Linux never change the numbers of its system calls?
+opciones:
+- texto:
+    es: El procesador los tiene fijados
+    en: The processor has them fixed
+  porque:
+    es: Los decide el núcleo.
+    en: The kernel decides them.
+- texto:
+    es: Están dentro de los programas ya compilados
+    en: They are inside programs already compiled
+  correcta: true
+  porque:
+    es: Dejarían de funcionar.
+    en: They would stop working.
+- texto:
+    es: No caben más
+    en: No more fit
+  porque:
+    es: Se añaden nuevas a menudo.
+    en: New ones are added often.
+- texto:
+    es: Lo exige POSIX
+    en: POSIX requires it
+  porque:
+    es: POSIX habla de funciones, no de números.
+    en: POSIX is about functions, not numbers.
+pistas:
+- es: ¿Dónde está el número al ejecutar un programa antiguo?
+  en: Where is the number when an old program runs?
+explicacion:
+  es: Ver [[pasos-de-una-llamada]].
+  en: See [[pasos-de-una-llamada]].

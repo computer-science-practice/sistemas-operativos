@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- posix
+enunciado:
+  es: ¿Qué es POSIX?
+  en: What is POSIX?
+opciones:
+- texto:
+    es: Un núcleo
+    en: A kernel
+  porque:
+    es: No es un programa.
+    en: It is not a program.
+- texto:
+    es: La biblioteca de C de Linux
+    en: Linux's C library
+  porque:
+    es: Esa se llama glibc, y sigue la norma.
+    en: That is called glibc, and it follows the standard.
+- texto:
+    es: Una distribución
+    en: A distribution
+  porque:
+    es: No se instala.
+    en: It is not installed.
+- texto:
+    es: Una norma para los Unix
+    en: A standard for Unix systems
+  correcta: true
+  porque:
+    es: Dice qué funciones y órdenes hay.
+    en: It says which functions and commands exist.
+pistas:
+- es: Linux y macOS la siguen.
+  en: Linux and macOS follow it.
+explicacion:
+  es: Ver [[posix]].
+  en: See [[posix]].

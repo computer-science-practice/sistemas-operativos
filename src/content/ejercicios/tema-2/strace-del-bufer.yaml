@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- strace
+- bufer-de-la-biblioteca
+enunciado:
+  es: Un programa hace 500 `printf` de 10 letras a un archivo, con un búfer de 4096 bytes. ¿Cuántas llamadas
+    a `write` muestra `strace`?
+  en: A program makes 500 `printf` calls of 10 letters to a file, with a 4096-byte buffer. How many `write`
+    calls does `strace` show?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Son 5000 bytes.
+  en: That is 5000 bytes.
+explicacion:
+  es: Una al llenarse el búfer y otra al acabar, con lo que queda. Ver [[bufer-de-la-biblioteca]].
+  en: One when the buffer fills and another at the end, with what is left. See [[bufer-de-la-biblioteca]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instrucciones-privilegiadas
+enunciado:
+  es: Un programa intenta ejecutar una instrucción privilegiada. ¿Qué pasa?
+  en: A program tries to run a privileged instruction. What happens?
+opciones:
+- texto:
+    es: El procesador la salta y sigue
+    en: The processor skips it and goes on
+  porque:
+    es: 'No la salta: avisa al núcleo.'
+    en: 'It does not skip it: it notifies the kernel.'
+- texto:
+    es: Se apaga el ordenador
+    en: The computer switches off
+  porque:
+    es: Justo eso se evita.
+    en: That is exactly what is avoided.
+- texto:
+    es: Se ejecuta, pero más despacio
+    en: It runs, but more slowly
+  porque:
+    es: No llega a ejecutarse.
+    en: It does not run at all.
+- texto:
+    es: Hay una excepción y el núcleo decide
+    en: There is an exception and the kernel decides
+  correcta: true
+  porque:
+    es: Lo normal es que cierre el programa.
+    en: Normally it closes the program.
+pistas:
+- es: ¿A quién avisa el procesador?
+  en: Whom does the processor notify?
+explicacion:
+  es: Ver [[instrucciones-privilegiadas]].
+  en: See [[instrucciones-privilegiadas]].

@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: La salida de este programa va a un archivo. ¿Qué contiene al final?
+  en: This program's output goes to a file. What does it contain at the end?
+salida: ABC
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"A\");\n    fflush(stdout);\n    write(1, \"B\", 1);\n    printf(\"\
+      C\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"A\");\n    fflush(stdout);\n    write(1, \"B\", 1);\n    printf(\"\
+      C\\n\");\n    return 0;\n}"
+pistas:
+- es: '`fflush` vacía el búfer en ese momento.'
+  en: '`fflush` empties the buffer right then.'
+explicacion:
+  es: Con `fflush`, la A ya está escrita cuando llega la B. Ver [[bufer-de-la-biblioteca]].
+  en: With `fflush`, the A is already written when the B arrives. See [[bufer-de-la-biblioteca]].

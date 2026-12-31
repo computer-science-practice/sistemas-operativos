@@ -1,0 +1,6 @@
+nombre: { es: "Instrucciones privilegiadas", en: "Privileged instructions" }
+tipo: definicion
+definicion:
+  es: "Las que solo valen en modo núcleo: parar el procesador, quitar las interrupciones, hablar con dispositivos o cambiar la tabla de páginas. En modo usuario provocan una excepción."
+  en: "Those only valid in kernel mode: stopping the processor, turning interrupts off, talking to devices or changing the page table. In user mode they cause an exception."
+relacionados: [modo-usuario-y-modo-nucleo]

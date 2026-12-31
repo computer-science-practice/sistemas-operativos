@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- modo-usuario-y-modo-nucleo
+enunciado:
+  es: En x86-64, ¿en qué anillo se ejecuta el núcleo?
+  en: On x86-64, in which ring does the kernel run?
+respuestas:
+  es:
+  - 0 | anillo 0 | cero
+  en:
+  - 0 | ring 0 | zero
+pistas:
+- es: El de más poder es el más bajo.
+  en: The most powerful is the lowest.
+explicacion:
+  es: En el 0; los programas, en el 3. Ver [[modo-usuario-y-modo-nucleo]].
+  en: In 0; programs, in 3. See [[modo-usuario-y-modo-nucleo]].

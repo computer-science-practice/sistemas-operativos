@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-una-llamada
+enunciado:
+  es: ¿Cómo sabe el núcleo qué llamada al sistema se pide?
+  en: How does the kernel know which system call is being requested?
+opciones:
+- texto:
+    es: Por el nombre de la función
+    en: By the function's name
+  porque:
+    es: El nombre solo existe en el código fuente.
+    en: The name only exists in the source code.
+- texto:
+    es: Por el nombre del programa
+    en: By the program's name
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Por la dirección a la que salta el programa
+    en: By the address the program jumps to
+  porque:
+    es: El programa no la elige.
+    en: The program does not choose it.
+- texto:
+    es: Por un número en un registro
+    en: By a number in a register
+  correcta: true
+  porque:
+    es: En x86-64, `rax`.
+    en: On x86-64, `rax`.
+pistas:
+- es: Cada llamada tiene el suyo.
+  en: Each call has its own.
+explicacion:
+  es: Ver [[pasos-de-una-llamada]].
+  en: See [[pasos-de-una-llamada]].

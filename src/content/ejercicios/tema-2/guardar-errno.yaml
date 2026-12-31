@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-mirar-errno
+enunciado:
+  es: ¿Qué problema tiene este código? `if (read(f, b, 10) == -1) { printf("fallo\n"); if (errno == EBADF)
+    … }`
+  en: What is wrong with this code? `if (read(f, b, 10) == -1) { printf("fallo\n"); if (errno == EBADF)
+    … }`
+opciones:
+- texto:
+    es: '`read` no devuelve nunca -1'
+    en: '`read` never returns -1'
+  porque:
+    es: Lo devuelve si falla.
+    en: It does if it fails.
+- texto:
+    es: Falta poner `errno` a 0 antes de `read`
+    en: '`errno` should be set to 0 before `read`'
+  porque:
+    es: No hace falta si se mira el -1.
+    en: Not needed if you check the -1.
+- texto:
+    es: '`errno` solo vale con `open`'
+    en: '`errno` only works with `open`'
+  porque:
+    es: Vale con casi todas las llamadas.
+    en: It works with almost all calls.
+- texto:
+    es: '`printf` puede cambiar `errno` antes de mirarlo'
+    en: '`printf` may change `errno` before it is looked at'
+  correcta: true
+  porque:
+    es: Hay que guardarlo antes en otra variable.
+    en: It has to be saved first in another variable.
+pistas:
+- es: ¿Qué se ejecuta entre el fallo y la comparación?
+  en: What runs between the failure and the comparison?
+explicacion:
+  es: Ver [[cuando-mirar-errno]].
+  en: See [[cuando-mirar-errno]].

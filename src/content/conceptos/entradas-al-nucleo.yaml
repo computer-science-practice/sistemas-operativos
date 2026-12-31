@@ -1,0 +1,6 @@
+nombre: { es: "Entradas al núcleo", en: "Ways into the kernel" }
+tipo: definicion
+definicion:
+  es: "Las tres formas de pasar a modo núcleo: llamada al sistema (a propósito), excepción (un fallo del programa) e interrupción (un dispositivo)."
+  en: "The three ways of moving to kernel mode: system call (on purpose), exception (a fault in the program) and interrupt (a device)."
+relacionados: [llamada-al-sistema, modo-usuario-y-modo-nucleo]

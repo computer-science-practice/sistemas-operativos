@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- posix
+enunciado:
+  es: Un programa en C solo usa funciones de POSIX y está compilado para Linux. ¿Qué hace falta para usarlo
+    en un Mac?
+  en: A C program only uses POSIX functions and is compiled for Linux. What is needed to use it on a Mac?
+opciones:
+- texto:
+    es: 'Nada: el ejecutable vale'
+    en: 'Nothing: the executable works'
+  porque:
+    es: Las llamadas al sistema tienen otros números.
+    en: System calls have other numbers.
+- texto:
+    es: Compilarlo otra vez allí
+    en: Compiling it again there
+  correcta: true
+  porque:
+    es: El código fuente vale; el ejecutable, no.
+    en: The source works; the executable does not.
+- texto:
+    es: Escribirlo de nuevo
+    en: Writing it again
+  porque:
+    es: Las funciones son las mismas.
+    en: The functions are the same.
+- texto:
+    es: Cambiarle el nombre
+    en: Changing its name
+  porque:
+    es: El nombre no importa.
+    en: The name does not matter.
+pistas:
+- es: POSIX habla de funciones, no de ejecutables.
+  en: POSIX is about functions, not executables.
+explicacion:
+  es: Ver [[posix]].
+  en: See [[posix]].

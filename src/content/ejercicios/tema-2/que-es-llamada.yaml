@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamada-al-sistema
+enunciado:
+  es: ¿Qué es una llamada al sistema?
+  en: What is a system call?
+opciones:
+- texto:
+    es: Una orden de la terminal
+    en: A terminal command
+  porque:
+    es: Es un programa, que hará varias llamadas.
+    en: It is a program, which will make several calls.
+- texto:
+    es: Un aviso de un dispositivo
+    en: A signal from a device
+  porque:
+    es: Eso es una interrupción.
+    en: That is an interrupt.
+- texto:
+    es: Una petición de un programa al núcleo
+    en: A request from a program to the kernel
+  correcta: true
+  porque:
+    es: Como leer un archivo.
+    en: Like reading a file.
+- texto:
+    es: Una función cualquiera de la biblioteca
+    en: Any library function
+  porque:
+    es: Muchas no llaman al núcleo.
+    en: Many never call the kernel.
+pistas:
+- es: ¿Quién pide y a quién?
+  en: Who asks whom?
+explicacion:
+  es: Ver [[llamada-al-sistema]].
+  en: See [[llamada-al-sistema]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bufer-de-la-biblioteca
+enunciado:
+  es: '`printf("Emitiendo\n");` y, a continuación, el programa se queda en un bucle infinito. ¿Cuándo
+    aparece el texto?'
+  en: '`printf("Emitiendo\n");` and then the program enters an infinite loop. When does the text appear?'
+opciones:
+- texto:
+    es: Al momento en los dos casos
+    en: At once in both cases
+  porque:
+    es: En un archivo espera a que se llene.
+    en: In a file it waits until it is full.
+- texto:
+    es: 'En ninguno: hace falta `fflush`'
+    en: 'In neither: `fflush` is needed'
+  porque:
+    es: En la terminal no hace falta.
+    en: On the terminal it is not needed.
+- texto:
+    es: Al momento si va a una terminal; si va a un archivo, no
+    en: At once on a terminal; not if it goes to a file
+  correcta: true
+  porque:
+    es: En una terminal, el salto de línea vacía el búfer.
+    en: On a terminal, the newline empties the buffer.
+- texto:
+    es: Al momento en un archivo; en una terminal, no
+    en: At once in a file; not on a terminal
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: El salto de línea solo cuenta en uno de los dos casos.
+  en: The newline only counts in one of the two cases.
+explicacion:
+  es: Ver [[bufer-de-la-biblioteca]].
+  en: See [[bufer-de-la-biblioteca]].

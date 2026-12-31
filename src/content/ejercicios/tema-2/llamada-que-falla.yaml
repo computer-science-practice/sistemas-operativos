@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- pasos-de-una-llamada
+- errores-y-errno
+enunciado:
+  es: Un programa llama a `open("lista.txt", O_RDONLY)` y el archivo no existe. Ordena lo que ocurre.
+  en: A program calls `open("lista.txt", O_RDONLY)` and the file does not exist. Put what happens in order.
+pasos:
+- es: La biblioteca pone el número de la llamada en `rax`
+  en: The library puts the call number in `rax`
+- es: '`syscall` pasa a modo núcleo'
+  en: '`syscall` moves to kernel mode'
+- es: El núcleo busca el archivo y no lo encuentra
+  en: The kernel looks for the file and does not find it
+- es: El núcleo deja un código de error en `rax` y vuelve
+  en: The kernel leaves an error code in `rax` and returns
+- es: La biblioteca pone `ENOENT` en `errno`
+  en: The library sets `errno` to `ENOENT`
+- es: La función devuelve -1
+  en: The function returns -1
+pistas:
+- es: '`errno` es una variable del programa, no del núcleo.'
+  en: '`errno` is a variable of the program, not the kernel.'
+explicacion:
+  es: El núcleo devuelve un número negativo; la biblioteca lo convierte en -1 y `errno`. Ver [[pasos-de-una-llamada]].
+  en: The kernel returns a negative number; the library turns it into -1 and `errno`. See [[pasos-de-una-llamada]].

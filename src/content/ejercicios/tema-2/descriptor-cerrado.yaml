@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- errores-y-errno
+- comprobar-los-argumentos
+enunciado:
+  es: Un programa cierra un archivo y después intenta leer de él. ¿Qué valor queda en `errno`?
+  en: A program closes a file and then tries to read from it. Which value is left in `errno`?
+opciones:
+- texto:
+    es: '`EACCES`'
+    en: '`EACCES`'
+  porque:
+    es: No es cuestión de permisos.
+    en: It is not about permissions.
+- texto:
+    es: '`EFAULT`'
+    en: '`EFAULT`'
+  porque:
+    es: Es de direcciones de memoria.
+    en: That one is about memory addresses.
+- texto:
+    es: '`EBADF`'
+    en: '`EBADF`'
+  correcta: true
+  porque:
+    es: Ese número ya no está abierto.
+    en: That number is no longer open.
+- texto:
+    es: '`ENOENT`'
+    en: '`ENOENT`'
+  porque:
+    es: El archivo existe; lo que falta es tenerlo abierto.
+    en: The file exists; it just is not open.
+pistas:
+- es: La F es de *file* y la D, de *descriptor*.
+  en: The F is for file and the D for descriptor.
+explicacion:
+  es: Ver [[errores-y-errno]].
+  en: See [[errores-y-errno]].

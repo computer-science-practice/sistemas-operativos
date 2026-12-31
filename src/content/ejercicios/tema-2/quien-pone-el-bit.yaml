@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-usuario-y-modo-nucleo
+- instrucciones-privilegiadas
+enunciado:
+  es: ¿Por qué cambiar el bit de modo tiene que ser privilegiado?
+  en: Why does changing the mode bit have to be privileged?
+opciones:
+- texto:
+    es: Porque solo hay un procesador
+    en: Because there is only one processor
+  porque:
+    es: No depende de cuántos haya.
+    en: It does not depend on how many there are.
+- texto:
+    es: Porque el bit está en el disco
+    en: Because the bit is on the disk
+  porque:
+    es: Está en el procesador.
+    en: It is in the processor.
+- texto:
+    es: Si no, lo cambiaría cualquiera
+    en: Otherwise anyone would change it
+  correcta: true
+  porque:
+    es: Y ya no habría ninguna protección.
+    en: And there would be no protection left.
+- texto:
+    es: Porque gasta mucho tiempo
+    en: Because it takes a long time
+  porque:
+    es: El motivo es la seguridad.
+    en: The reason is security.
+pistas:
+- es: Imagina un programa que pudiera cambiarlo.
+  en: Imagine a program that could change it.
+explicacion:
+  es: Ver [[modo-usuario-y-modo-nucleo]].
+  en: See [[modo-usuario-y-modo-nucleo]].

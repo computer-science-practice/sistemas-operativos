@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- funcion-envoltorio
+- bufer-de-la-biblioteca
+enunciado:
+  es: Ordena lo que ocurre desde que un programa llama a `printf` hasta que el texto está en el archivo.
+  en: Put in order what happens from a program calling `printf` until the text is in the file.
+pasos:
+- es: '`printf` prepara el texto en el búfer'
+  en: '`printf` prepares the text in the buffer'
+- es: El búfer se llena
+  en: The buffer fills up
+- es: La biblioteca llama a `write`
+  en: The library calls `write`
+- es: '`syscall` pasa a modo núcleo'
+  en: '`syscall` moves to kernel mode'
+- es: El núcleo copia los datos del programa
+  en: The kernel copies the data from the program
+pistas:
+- es: Mientras cabe en el búfer, no hay llamada.
+  en: As long as it fits in the buffer, there is no call.
+explicacion:
+  es: Ver [[bufer-de-la-biblioteca]].
+  en: See [[bufer-de-la-biblioteca]].
