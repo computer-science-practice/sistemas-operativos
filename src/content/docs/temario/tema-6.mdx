@@ -1,0 +1,274 @@
+---
+title: 'Tema 6. Qué es un proceso y sus estados'
+description: 'Qué guarda el sistema de cada programa en marcha, en qué estados puede estar y cómo se pasa el procesador de uno a otro.'
+sidebar:
+  label: '6. Qué es un proceso y sus estados'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El ordenador de la emisora emite, graba y contesta a la web a la vez, y sus procesadores son pocos. El sistema lo consigue repartiendo el procesador entre **procesos**. Este tema explica qué son; el siguiente, cómo se crean.
+
+## Qué es un proceso
+
+<Explica concepto="proceso">
+
+
+Un **proceso** es un programa en marcha. El **programa** es un archivo del disco, siempre igual; el proceso tiene vida: empieza, cambia y acaba.
+
+Del mismo programa puede haber muchos procesos a la vez. Si Ana abre tres terminales, hay un programa, `/bin/bash`, y tres procesos, cada uno con sus variables y su carpeta.
+
+Es como una receta y las veces que se cocina.
+
+
+</Explica>
+
+<Explica concepto="que-tiene-un-proceso">
+
+
+Cada proceso tiene:
+
+- su **memoria**: el código, los datos y la pila;
+- el valor de los **registros** del procesador, que dicen por dónde va;
+- lo que ha pedido al sistema: archivos abiertos, carpeta actual, dueño.
+
+Su memoria es solo suya. Un proceso no puede leer ni cambiar la de otro, salvo que los dos lo pidan.
+
+
+</Explica>
+
+<Explica concepto="pid">
+
+
+El núcleo da a cada proceso un número, el **PID**. Ningún otro lo tiene mientras el proceso existe; después se puede volver a usar.
+
+Todo proceso lo ha creado otro, su **padre**. El número del padre es el **PPID**. Desde C se piden con `getpid()` y `getppid()`.
+
+Los procesos forman un **árbol**. En la raíz está el proceso 1, el primero que crea el núcleo al arrancar.
+
+<Diagrama nombre="tema-6/procesos" />
+
+
+</Explica>
+
+<Explica concepto="bloque-de-control">
+
+
+El núcleo guarda una ficha de cada proceso, el **bloque de control de proceso** (en inglés, *process control block* o PCB):
+
+| Qué guarda | Para qué |
+|---|---|
+| PID, PPID y dueño | Saber quién es y qué permisos tiene |
+| Estado | Saber si puede usar el procesador |
+| Registros, con el contador de programa | Seguir donde se quedó |
+| Prioridad y tiempo gastado | Decidir a quién le toca |
+| Dónde está su memoria | Traducir sus direcciones |
+| Archivos abiertos y carpeta actual | Atender sus llamadas |
+
+Está en la memoria del núcleo: el proceso no la puede tocar. En Linux es una estructura de C llamada `task_struct`.
+
+
+</Explica>
+
+## Los estados
+
+<Explica concepto="estados-de-un-proceso">
+
+
+Un proceso no siempre está usando el procesador:
+
+| Estado | Qué hace |
+|---|---|
+| **Nuevo** | Se está creando |
+| **Listo** | Podría seguir, pero espera a que le den un procesador |
+| **En ejecución** | Está usando un procesador |
+| **Bloqueado** | Espera algo: un dato del disco, una tecla, que pase un tiempo |
+| **Terminado** | Ha acabado, y falta que alguien recoja su resultado |
+
+En ejecución hay, como mucho, un proceso por procesador. Listos y bloqueados puede haber muchos.
+
+
+</Explica>
+
+<Explica concepto="listo-o-bloqueado">
+
+
+Los dos esperan, pero cosas distintas. A uno **listo** solo le falta el procesador. Uno **bloqueado** no podría seguir aunque se lo dieran: le falta un dato o un aviso.
+
+Por eso un bloqueado no gasta procesador. El núcleo ni lo mira hasta que llega lo que espera.
+
+
+</Explica>
+
+<Explica concepto="cambios-de-estado">
+
+
+Un proceso solo cambia de estado de estas formas:
+
+<Diagrama nombre="tema-6/estados" />
+
+- **De bloqueado se pasa a listo, no a en ejecución.** Ha llegado su dato, pero el procesador lo puede tener otro.
+- **De listo no se pasa a bloqueado.** Para pedir algo hay que estar ejecutando instrucciones.
+- De en ejecución a bloqueado pasa **él mismo**, al hacer una llamada que tiene que esperar. De en ejecución a listo lo pasa **el núcleo**.
+
+
+</Explica>
+
+<Explica concepto="estados-de-linux">
+
+
+`ps` enseña el estado con una letra:
+
+| Letra | Significa |
+|---|---|
+| `R` | En ejecución **o** listo: Linux no los distingue aquí |
+| `S` | Bloqueado; una señal lo puede despertar |
+| `D` | Bloqueado sin que nada lo despierte, casi siempre por el disco |
+| `T` | Parado a propósito, por ejemplo con Ctrl+Z |
+| `Z` | Terminado, sin que su padre haya recogido el resultado (*zombi*) |
+
+Lo normal es que casi todos estén en `S`.
+
+
+</Explica>
+
+<Explica concepto="cpu-o-entrada-y-salida">
+
+
+Un proceso alterna **ráfagas** de procesador con esperas. Según lo que más haga:
+
+- **De mucho cálculo** (*CPU-bound*): comprimir un audio. Gasta entero el tiempo que le dan.
+- **De mucha entrada y salida** (*I/O-bound*): un editor de texto o un servidor. Usa el procesador un momento y se bloquea.
+
+Mezclar los dos aprovecha bien el ordenador: mientras unos esperan, otros calculan.
+
+
+</Explica>
+
+## Pasar de uno a otro
+
+<Explica concepto="cambio-de-contexto">
+
+
+Para que siga otro proceso, el núcleo hace un **cambio de contexto**:
+
+1. Guarda los registros del que estaba en su bloque de control.
+2. Cambia su estado y elige a otro.
+3. Pone la tabla de memoria del nuevo.
+4. Carga los registros del nuevo, que sigue donde se quedó.
+
+Ninguno de los dos nota nada.
+
+
+</Explica>
+
+<Explica concepto="coste-del-cambio">
+
+
+Durante el cambio no se hace trabajo útil. Cuesta unos pocos microsegundos, más algo escondido: el nuevo se encuentra la caché llena de datos del otro, y al principio va más despacio.
+
+Si cada proceso usa el procesador $q$ y cada cambio cuesta $c$, la parte del tiempo que se pierde es
+
+$$\frac{c}{q + c}$$
+
+**Ejemplo.** Con turnos de 4 ms y cambios de 5 µs se pierde 0,005 / 4,005, un 0,12 %. Con turnos de 20 µs, 5 / 25: un 20 %.
+
+
+
+</Explica>
+
+<Explica concepto="cambio-de-modo-o-de-contexto">
+
+
+No son lo mismo:
+
+- **Cambio de modo**: el mismo proceso entra en el núcleo y vuelve, en una llamada como `getpid()`. Es rápido.
+- **Cambio de contexto**: el procesador pasa a **otro** proceso. Cuesta más.
+
+Todo cambio de contexto se hace dentro del núcleo, así que necesita entrar en él. Pero muchas entradas en el núcleo acaban volviendo al mismo proceso.
+
+
+</Explica>
+
+<Explica concepto="a-la-vez-o-por-turnos">
+
+
+- **Concurrentes**: varios procesos avanzan en el mismo rato. Con un solo procesador, por turnos.
+- **En paralelo**: se ejecutan en el mismo instante, en procesadores distintos.
+
+<Diagrama nombre="tema-6/turnos" />
+
+Todo lo que va en paralelo es concurrente, pero no al revés.
+
+
+</Explica>
+
+## Procesos en la terminal
+
+<Explica concepto="ps">
+
+
+`ps` muestra los procesos. Sin opciones, los de tu terminal; con `ps aux`, todos:
+
+```text
+$ ps -l
+F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
+0 S  1000    1200    1187  0  80   0 -   979 do_wai pts/0    00:00:00 bash
+0 S  1000    1340    1200  0  80   0 -   579 hrtime pts/0    00:00:00 sleep
+0 R  1000    1352    1200  0  80   0 -  1513 -      pts/0    00:00:00 ps
+```
+
+`S` es el estado y `TIME`, el tiempo de **procesador** gastado, no el que ha pasado. Un proceso abierto hace un día puede llevar `00:00:01`.
+
+- `top` enseña lo mismo y se actualiza solo.
+- `pstree` dibuja el árbol.
+
+
+</Explica>
+
+<Explica concepto="proc">
+
+
+En Linux, el núcleo enseña sus datos como archivos en `/proc`. Hay una carpeta por proceso, con su PID:
+
+```text
+$ head -7 /proc/1200/status
+Name:	bash
+Umask:	0022
+State:	S (sleeping)
+Tgid:	1200
+Ngid:	0
+Pid:	1200
+PPid:	1187
+```
+
+No ocupan sitio en el disco: el núcleo los escribe cuando alguien los lee. `ps` saca de ahí lo que enseña.
+
+
+</Explica>
+
+<Explica concepto="segundo-plano">
+
+
+Lo normal es que el *shell* espere a que la orden acabe: va en **primer plano**. Con `&` al final va en **segundo plano**, y el *shell* sigue contigo.
+
+| | Qué hace |
+|---|---|
+| `orden &` | La empieza en segundo plano |
+| `jobs` | Las que hay en esta terminal, numeradas |
+| Ctrl+Z | **Para** la de primer plano (estado `T`) |
+| `bg %1` | La número 1 sigue, en segundo plano |
+| `fg %1` | La número 1 pasa a primer plano |
+| `wait` | Espera a que acaben las de segundo plano |
+| `$!` | El PID de la última que se ha puesto en segundo plano |
+
+Una orden en segundo plano sigue escribiendo en la pantalla, si no se redirige.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 6](../../ejercicios/tema-6/). En tu ordenador, abre una terminal y busca con `ps -l` quién es el padre de tu *shell*.

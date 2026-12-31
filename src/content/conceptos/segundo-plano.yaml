@@ -1,0 +1,6 @@
+nombre: { es: "Segundo plano", en: "Background" }
+tipo: definicion
+definicion:
+  es: "Con `&`, el shell no espera a que la orden acabe. `jobs` las muestra y `fg` trae una a primer plano."
+  en: "With `&`, the shell does not wait for the command to end. `jobs` shows them and `fg` brings one to the foreground."
+relacionados: [estados-de-linux]

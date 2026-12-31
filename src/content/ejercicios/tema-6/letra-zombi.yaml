@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- estados-de-linux
+enunciado:
+  es: ¿Con qué letra enseña `ps` un proceso zombi?
+  en: Which letter does `ps` show a zombie process with?
+respuestas:
+  es:
+  - Z
+  en:
+  - Z
+pistas:
+- es: La primera de la palabra en inglés.
+  en: The first letter of the word.
+explicacion:
+  es: Ver [[estados-de-linux]].
+  en: See [[estados-de-linux]].

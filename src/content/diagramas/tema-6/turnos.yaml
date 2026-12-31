@@ -1,0 +1,7 @@
+tipo: ciclos
+filas:
+  - { nombre: 'Un procesador|One processor', v: 'A A B B A B' }
+  - { nombre: 'Procesador 1|Processor 1', v: 'A A A . . .' }
+  - { nombre: 'Procesador 2|Processor 2', v: 'B B B . . .' }
+tonos: [A, B]
+descripcion: 'Con un procesador, A y B se turnan durante seis unidades de tiempo; con dos, cada uno usa el suyo y acaban en tres|With one processor, A and B take turns for six units of time; with two, each uses its own and they finish in three'

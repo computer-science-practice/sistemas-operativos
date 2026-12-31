@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cambios-de-estado
+- listo-o-bloqueado
+enunciado:
+  es: 'Hay un procesador. El núcleo no se lo quita a nadie: se cambia de proceso cuando el que está se
+    bloquea o acaba, y le toca al que lleva más tiempo listo (si empatan, por orden alfabético). A: llega
+    en 0 y necesita 1 de procesador, 2 de espera, 1 de procesador. B: llega en 0 y necesita 3 de procesador.
+    Escribe E si está en ejecución, L si está listo y B si está bloqueado. La columna 1 es la primera
+    unidad de tiempo.'
+  en: 'There is one processor. The kernel takes it from nobody: it changes process when the current one
+    blocks or ends, and the turn goes to the one that has been ready longest (in a tie, in alphabetical
+    order). A: it arrives at 0 and needs 1 of processor, 2 waiting, 1 of processor. B: it arrives at 0
+    and needs 3 of processor. Write E if it is running, L if it is ready and B if it is blocked. Column
+    1 is the first unit of time.'
+columnas:
+- es: Proceso
+  en: Process
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+filas:
+- - A
+  - ?E
+  - ?B
+  - ?B
+  - ?L
+  - ?E
+- - B
+  - ?L
+  - ?E
+  - ?E
+  - ?E
+  - –
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Haz primero quién usa el procesador en cada columna: solo puede haber una E.'
+  en: 'First work out who uses the processor in each column: there can only be one E.'
+explicacion:
+  es: 'El procesador lo usan, por orden: A B B B A. Ver [[cambios-de-estado]].'
+  en: 'The processor is used, in order, by: A B B B A. See [[cambios-de-estado]].'

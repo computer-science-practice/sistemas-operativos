@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bloque-de-control
+enunciado:
+  es: Si el núcleo no guardara el contador de programa en el bloque de control, ¿qué pasaría al volver
+    a un proceso?
+  en: If the kernel did not save the program counter in the control block, what would happen on going
+    back to a process?
+opciones:
+- texto:
+    es: Perdería sus variables globales
+    en: It would lose its global variables
+  porque:
+    es: Están en su memoria, que no se toca.
+    en: They are in its memory, which is not touched.
+- texto:
+    es: No se sabría por qué instrucción iba
+    en: It would not know which instruction it was at
+  correcta: true
+  porque:
+    es: El contador dice cuál es la siguiente.
+    en: The counter says which one is next.
+- texto:
+    es: Nada, el programa lo recuerda
+    en: Nothing, the program remembers it
+  porque:
+    es: El programa no sabe que lo han parado.
+    en: The program does not know it was stopped.
+- texto:
+    es: Cambiaría de PID
+    en: Its PID would change
+  porque:
+    es: Es otro dato.
+    en: That is another piece of data.
+pistas:
+- es: ¿Qué dice ese registro?
+  en: What does that register say?
+explicacion:
+  es: Ver [[bloque-de-control]].
+  en: See [[bloque-de-control]].

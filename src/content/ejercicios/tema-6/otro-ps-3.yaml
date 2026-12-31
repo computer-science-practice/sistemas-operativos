@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- ps
+- pid
+enunciado:
+  es: Esto es lo que muestra `ps -eo pid,ppid,s,comm`. ¿Cuántos descendientes tiene el proceso 520, contando
+    hijos, nietos y siguientes?
+  en: This is what `ps -eo pid,ppid,s,comm` shows. How many descendants does process 520 have, counting
+    children, grandchildren and so on?
+figura:
+  codigo:
+    es: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+    en: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: Baja por cada rama.
+  en: Go down each branch.
+explicacion:
+  es: Tres hijos `web`, el `bash` de 522 y sus dos hijos. Ver [[ps]].
+  en: Three `web` children, the `bash` of 522 and its two children. See [[ps]].

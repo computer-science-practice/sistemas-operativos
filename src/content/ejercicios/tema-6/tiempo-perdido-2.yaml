@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Cada proceso usa el procesador 4 ms seguidos y cada cambio de contexto cuesta 40 µs. ¿Qué porcentaje
+    del tiempo se pierde en cambios?
+  en: Each process uses the processor for 4 ms at a time and each context switch costs 40 µs. What percentage
+    of the time is lost in switches?
+casillas:
+- respuesta: 0.99009901
+pistas:
+- es: Divide el cambio entre el turno más el cambio, en la misma unidad.
+  en: Divide the switch by the turn plus the switch, in the same unit.
+explicacion:
+  es: 40 / (4000 + 40), con todo en µs. Ver [[coste-del-cambio]].
+  en: 40 / (4000 + 40), all in µs. See [[coste-del-cambio]].

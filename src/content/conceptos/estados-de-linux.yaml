@@ -1,0 +1,6 @@
+nombre: { es: "Estados en `ps`", en: "States in `ps`" }
+tipo: definicion
+definicion:
+  es: "`R`, en ejecución o listo; `S`, bloqueado; `D`, bloqueado sin poder despertarlo; `T`, parado; `Z`, terminado sin recoger."
+  en: "`R`, running or ready; `S`, blocked; `D`, blocked and cannot be woken; `T`, stopped; `Z`, finished but not picked up."
+relacionados: [ps, estados-de-un-proceso]

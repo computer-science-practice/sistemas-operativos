@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- a-la-vez-o-por-turnos
+enunciado:
+  es: Dos procesos que solo calculan, de 6 s cada uno. ¿Cuánto tardan en acabar los dos con un procesador
+    y con dos, sin contar los cambios?
+  en: Two processes that only compute, 6 s each. How long do both take to finish with one processor and
+    with two, ignoring switches?
+opciones:
+- texto:
+    es: 12 s y 6 s
+    en: 12 s and 6 s
+  correcta: true
+  porque:
+    es: Con uno, por turnos, hay que hacer los 12.
+    en: With one, taking turns, all 12 have to be done.
+- texto:
+    es: 6 s y 3 s
+    en: 6 s and 3 s
+  porque:
+    es: Un proceso no se reparte solo entre dos procesadores.
+    en: A process does not split itself between two processors.
+- texto:
+    es: 6 s y 6 s
+    en: 6 s and 6 s
+  porque:
+    es: Los turnos no hacen que se calcule más deprisa.
+    en: Turns do not make it compute faster.
+- texto:
+    es: 12 s y 12 s
+    en: 12 s and 12 s
+  porque:
+    es: Con dos van a la vez.
+    en: With two they run at once.
+pistas:
+- es: Concurrente no es más rápido por sí solo.
+  en: Concurrent is not faster in itself.
+explicacion:
+  es: Ver [[a-la-vez-o-por-turnos]].
+  en: See [[a-la-vez-o-por-turnos]].

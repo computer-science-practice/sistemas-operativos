@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- ps
+- pid
+enunciado:
+  es: Esto es lo que muestra `ps -eo pid,ppid,s,comm`. ¿Cuántos antepasados tiene `sort`, hasta llegar
+    al proceso 1, incluido?
+  en: This is what `ps -eo pid,ppid,s,comm` shows. How many ancestors does `sort` have, up to and including
+    process 1?
+figura:
+  codigo:
+    es: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+    en: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Sube de PPID en PPID.
+  en: Go up from PPID to PPID.
+explicacion:
+  es: 700, 522, 520 y 1. Ver [[ps]].
+  en: 700, 522, 520 and 1. See [[ps]].

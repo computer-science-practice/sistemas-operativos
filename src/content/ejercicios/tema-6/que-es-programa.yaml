@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proceso
+enunciado:
+  es: ¿Qué diferencia hay entre programa y proceso?
+  en: What is the difference between a program and a process?
+opciones:
+- texto:
+    es: El programa es de Ana y el proceso, del sistema
+    en: The program belongs to Ana and the process, to the system
+  porque:
+    es: Los dos tienen dueño.
+    en: Both have an owner.
+- texto:
+    es: El proceso es más grande
+    en: The process is larger
+  porque:
+    es: No es cuestión de tamaño.
+    en: It is not a matter of size.
+- texto:
+    es: El programa es un archivo; el proceso, ese programa en marcha
+    en: The program is a file; the process, that program running
+  correcta: true
+  porque:
+    es: Del mismo archivo salen muchos procesos.
+    en: Many processes come from the same file.
+- texto:
+    es: Ninguna, son dos nombres
+    en: None, they are two names
+  porque:
+    es: El programa sigue ahí aunque no se ejecute.
+    en: The program is still there even when not running.
+pistas:
+- es: Piensa en la receta y el plato.
+  en: Think of the recipe and the dish.
+explicacion:
+  es: Ver [[proceso]].
+  en: See [[proceso]].

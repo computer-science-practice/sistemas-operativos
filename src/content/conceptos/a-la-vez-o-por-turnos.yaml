@@ -1,0 +1,6 @@
+nombre: { es: "Concurrentes o en paralelo", en: "Concurrent or parallel" }
+tipo: regla
+definicion:
+  es: "Concurrentes: avanzan en el mismo rato, quizá por turnos. En paralelo: en el mismo instante, con varios procesadores."
+  en: "Concurrent: they make progress over the same period, perhaps taking turns. Parallel: at the same instant, with several processors."
+relacionados: [cambio-de-contexto, multiprogramacion]

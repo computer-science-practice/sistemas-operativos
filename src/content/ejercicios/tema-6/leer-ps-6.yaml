@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- estados-de-linux
+- ps
+enunciado:
+  es: Esto es lo que muestra `ps -eo pid,ppid,s,comm`. ¿A qué proceso, por su PID, hay que avisar para
+    que desaparezca el zombi?
+  en: This is what `ps -eo pid,ppid,s,comm` shows. Which process, by its PID, has to be told so that the
+    zombie disappears?
+figura:
+  codigo:
+    es: "    PID    PPID S COMMAND\n      1       0 S systemd\n    410       1 S sshd\n    988       1\
+      \ S emisora\n    990     988 D lector\n    991     988 R mezcla\n    992     988 S emite\n   1200\
+      \     410 S bash\n   1305    1200 T editor\n   1310    1200 R ps\n   1402     992 Z envio\n"
+    en: "    PID    PPID S COMMAND\n      1       0 S systemd\n    410       1 S sshd\n    988       1\
+      \ S emisora\n    990     988 D lector\n    991     988 R mezcla\n    992     988 S emite\n   1200\
+      \     410 S bash\n   1305    1200 T editor\n   1310    1200 R ps\n   1402     992 Z envio\n"
+respuestas:
+  es:
+  - '992'
+  en:
+  - '992'
+pistas:
+- es: Lo tiene que recoger su padre.
+  en: Its parent has to pick it up.
+explicacion:
+  es: El padre de `envio` es 992, `emite`. Ver [[ps]].
+  en: The parent of `envio` is 992, `emite`. See [[ps]].

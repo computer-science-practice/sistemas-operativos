@@ -1,0 +1,27 @@
+tipo: test
+dificultad: media
+conceptos:
+- cpu-o-entrada-y-salida
+enunciado:
+  es: Un editor de texto, ¿de qué tipo es?
+  en: 'A text editor: which type is it?'
+opciones:
+- texto:
+    es: De mucho cálculo
+    en: CPU-bound
+  porque:
+    es: Usa el procesador solo a ratos muy cortos.
+    en: It uses the processor only for very short moments.
+- texto:
+    es: De mucha entrada y salida
+    en: I/O-bound
+  correcta: true
+  porque:
+    es: Pasa casi todo el tiempo esperando.
+    en: It spends almost all its time waiting.
+pistas:
+- es: '¿Qué hace más: calcular o esperar?'
+  en: 'What does it do most: calculate or wait?'
+explicacion:
+  es: Ver [[cpu-o-entrada-y-salida]].
+  en: See [[cpu-o-entrada-y-salida]].

@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cambio-de-modo-o-de-contexto
+enunciado:
+  es: Escribe 1 si hay cambio de contexto y 0 si solo hay cambio de modo. Hay más procesos listos.
+  en: Write 1 if there is a context switch and 0 if there is only a mode switch. There are other ready
+    processes.
+columnas:
+- es: Qué ocurre
+  en: What happens
+- es: ¿Cambio de contexto?
+  en: Context switch?
+filas:
+- - es: '`getpid()`'
+    en: '`getpid()`'
+  - ?0
+- - es: '`read` de un dato que el núcleo ya tiene en memoria'
+    en: '`read` of data the kernel already has in memory'
+  - ?0
+- - es: '`sleep(1)`'
+    en: '`sleep(1)`'
+  - ?1
+- - es: Se acaba el turno
+    en: The turn runs out
+  - ?1
+- - es: Llega un paquete y el núcleo lo guarda; sigue el mismo proceso
+    en: A packet arrives and the kernel stores it; the same process goes on
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Sigue el mismo proceso después?
+  en: Does the same process go on afterwards?
+explicacion:
+  es: Ver [[cambio-de-modo-o-de-contexto]].
+  en: See [[cambio-de-modo-o-de-contexto]].

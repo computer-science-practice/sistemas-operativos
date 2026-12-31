@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: Un proceso llama a `read` para leer del teclado, y nadie ha escrito nada. ¿Qué cambio de estado
+    hay?
+  en: A process calls `read` to read from the keyboard, and nobody has typed anything. Which state change
+    happens?
+opciones:
+- texto:
+    es: De en ejecución a listo
+    en: From running to ready
+  porque:
+    es: Eso es cuando le quitan el procesador.
+    en: That is when the processor is taken away.
+- texto:
+    es: De en ejecución a bloqueado
+    en: From running to blocked
+  correcta: true
+  porque:
+    es: Pide un dato que no está.
+    en: It asks for data that is not there.
+- texto:
+    es: De bloqueado a listo
+    en: From blocked to ready
+  porque:
+    es: Eso es cuando llega lo que esperaba.
+    en: That is when what it was waiting for arrives.
+- texto:
+    es: De listo a en ejecución
+    en: From ready to running
+  porque:
+    es: Eso es cuando le dan el procesador.
+    en: That is when it is given the processor.
+pistas:
+- es: Piensa en qué estado estaba y qué le falta ahora.
+  en: Think about which state it was in and what it lacks now.
+explicacion:
+  es: Pide un dato que no está. Ver [[cambios-de-estado]].
+  en: It asks for data that is not there. See [[cambios-de-estado]].

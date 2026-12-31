@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- ps
+- pid
+enunciado:
+  es: Esto es lo que muestra `ps -eo pid,ppid,s,comm`. ¿Cuántos hijos tiene `emisora`?
+  en: This is what `ps -eo pid,ppid,s,comm` shows. How many children does `emisora` have?
+figura:
+  codigo:
+    es: "    PID    PPID S COMMAND\n      1       0 S systemd\n    410       1 S sshd\n    988       1\
+      \ S emisora\n    990     988 D lector\n    991     988 R mezcla\n    992     988 S emite\n   1200\
+      \     410 S bash\n   1305    1200 T editor\n   1310    1200 R ps\n   1402     992 Z envio\n"
+    en: "    PID    PPID S COMMAND\n      1       0 S systemd\n    410       1 S sshd\n    988       1\
+      \ S emisora\n    990     988 D lector\n    991     988 R mezcla\n    992     988 S emite\n   1200\
+      \     410 S bash\n   1305    1200 T editor\n   1310    1200 R ps\n   1402     992 Z envio\n"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Cuenta las líneas con su PID en la columna PPID.
+  en: Count the lines with its PID in the PPID column.
+explicacion:
+  es: Son `lector`, `mezcla` y `emite`. Ver [[ps]].
+  en: They are `lector`, `mezcla` and `emite`. See [[ps]].

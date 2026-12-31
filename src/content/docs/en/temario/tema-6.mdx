@@ -1,0 +1,273 @@
+---
+title: 'Topic 6. What a process is and its states'
+description: 'What the system keeps about each running program, which states it can be in and how the processor is handed from one to another.'
+sidebar:
+  label: '6. What a process is and its states'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The station's computer broadcasts, records and answers the website at once, and it has few processors. The system manages it by sharing the processor among **processes**. This topic explains what they are; the next one, how they are created.
+
+## What a process is
+
+<Explica concepto="proceso">
+
+
+A **process** is a running program. The **program** is a file on the disk, always the same; the process has a life: it starts, changes and ends.
+
+There can be many processes of the same program at once. If Ana opens three terminals, there is one program, `/bin/bash`, and three processes, each with its own variables and folder.
+
+It is like a recipe and the times it is cooked.
+
+
+</Explica>
+
+<Explica concepto="que-tiene-un-proceso">
+
+
+Each process has:
+
+- its **memory**: code, data and stack;
+- the values of the processor's **registers**, which say where it has got to;
+- what it has asked the system for: open files, current folder, owner.
+
+Its memory is its own. A process cannot read or change another's, unless both ask for it.
+
+
+</Explica>
+
+<Explica concepto="pid">
+
+
+The kernel gives each process a number, the **PID**. No other process has it while that one exists; afterwards it can be used again.
+
+Every process was created by another, its **parent**. The parent's number is the **PPID**. From C you ask for them with `getpid()` and `getppid()`.
+
+Processes form a **tree**. At the root is process 1, the first one the kernel creates at boot.
+
+<Diagrama nombre="tema-6/procesos" />
+
+
+</Explica>
+
+<Explica concepto="bloque-de-control">
+
+
+The kernel keeps a record of each process, the **process control block** (PCB):
+
+| What it holds | What for |
+|---|---|
+| PID, PPID and owner | Knowing who it is and what permissions it has |
+| State | Knowing whether it can use the processor |
+| Registers, with the program counter | Going on from where it stopped |
+| Priority and time spent | Deciding whose turn it is |
+| Where its memory is | Translating its addresses |
+| Open files and current folder | Serving its calls |
+
+It is in kernel memory: the process cannot touch it. On Linux it is a C structure called `task_struct`.
+
+
+</Explica>
+
+## The states
+
+<Explica concepto="estados-de-un-proceso">
+
+
+A process is not always using the processor:
+
+| State | What it does |
+|---|---|
+| **New** | It is being created |
+| **Ready** | It could go on, but is waiting to be given a processor |
+| **Running** | It is using a processor |
+| **Blocked** | It is waiting for something: data from the disk, a key, some time to pass |
+| **Finished** | It has ended, and someone has yet to pick up its result |
+
+At most one process per processor is running. There can be many ready and blocked.
+
+
+</Explica>
+
+<Explica concepto="listo-o-bloqueado">
+
+
+Both wait, but for different things. A **ready** one only lacks the processor. A **blocked** one could not go on even if it were given it: it lacks some data or a notice.
+
+That is why a blocked process uses no processor. The kernel does not even look at it until what it is waiting for arrives.
+
+
+</Explica>
+
+<Explica concepto="cambios-de-estado">
+
+
+A process only changes state in these ways:
+
+<Diagrama nombre="tema-6/estados" />
+
+- **From blocked it goes to ready, not to running.** Its data has arrived, but another process may have the processor.
+- **From ready it does not go to blocked.** To ask for something you have to be running instructions.
+- It goes from running to blocked **by itself**, on making a call that has to wait. **The kernel** moves it from running to ready.
+
+
+</Explica>
+
+<Explica concepto="estados-de-linux">
+
+
+`ps` shows the state with a letter:
+
+| Letter | It means |
+|---|---|
+| `R` | Running **or** ready: Linux does not tell them apart here |
+| `S` | Blocked; a signal can wake it |
+| `D` | Blocked and nothing can wake it, almost always because of the disk |
+| `T` | Stopped on purpose, for example with Ctrl+Z |
+| `Z` | Finished, and its parent has not picked up the result (*zombie*) |
+
+Normally almost all of them are in `S`.
+
+
+</Explica>
+
+<Explica concepto="cpu-o-entrada-y-salida">
+
+
+A process alternates **bursts** of processor with waits. Depending on what it does most:
+
+- **CPU-bound**: compressing audio. It uses up all the time it is given.
+- **I/O-bound**: a text editor or a server. It uses the processor for a moment and blocks.
+
+Mixing both makes good use of the computer: while some wait, others calculate.
+
+
+</Explica>
+
+## Going from one to another
+
+<Explica concepto="cambio-de-contexto">
+
+
+For another process to go on, the kernel does a **context switch**:
+
+1. It saves the registers of the one that was running in its control block.
+2. It changes its state and picks another.
+3. It sets the new one's memory table.
+4. It loads the new one's registers, and it goes on from where it stopped.
+
+Neither of them notices anything.
+
+
+</Explica>
+
+<Explica concepto="coste-del-cambio">
+
+
+During the switch no useful work is done. It costs a few microseconds, plus something hidden: the new process finds the cache full of the other's data, and at first it goes slower.
+
+If each process uses the processor for $q$ and each switch costs $c$, the part of the time that is lost is
+
+$$\frac{c}{q + c}$$
+
+**Example.** With turns of 4 ms and switches of 5 µs, 0.005 / 4.005 is lost, 0.12%. With turns of 20 µs, 5 / 25: 20%.
+
+
+</Explica>
+
+<Explica concepto="cambio-de-modo-o-de-contexto">
+
+
+They are not the same:
+
+- **Mode switch**: the same process enters the kernel and comes back, in a call such as `getpid()`. It is quick.
+- **Context switch**: the processor goes to **another** process. It costs more.
+
+Every context switch is done inside the kernel, so it needs to enter it. But many entries into the kernel end up going back to the same process.
+
+
+</Explica>
+
+<Explica concepto="a-la-vez-o-por-turnos">
+
+
+- **Concurrent**: several processes make progress over the same period. With a single processor, by taking turns.
+- **Parallel**: they run at the same instant, on different processors.
+
+<Diagrama nombre="tema-6/turnos" />
+
+Everything that runs in parallel is concurrent, but not the other way round.
+
+
+</Explica>
+
+## Processes in the terminal
+
+<Explica concepto="ps">
+
+
+`ps` shows processes. Without options, those of your terminal; with `ps aux`, all of them:
+
+```text
+$ ps -l
+F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
+0 S  1000    1200    1187  0  80   0 -   979 do_wai pts/0    00:00:00 bash
+0 S  1000    1340    1200  0  80   0 -   579 hrtime pts/0    00:00:00 sleep
+0 R  1000    1352    1200  0  80   0 -  1513 -      pts/0    00:00:00 ps
+```
+
+`S` is the state and `TIME`, the **processor** time spent, not the time that has passed. A process opened a day ago may show `00:00:01`.
+
+- `top` shows the same and refreshes by itself.
+- `pstree` draws the tree.
+
+
+</Explica>
+
+<Explica concepto="proc">
+
+
+On Linux, the kernel shows its data as files in `/proc`. There is a folder for each process, with its PID:
+
+```text
+$ head -7 /proc/1200/status
+Name:	bash
+Umask:	0022
+State:	S (sleeping)
+Tgid:	1200
+Ngid:	0
+Pid:	1200
+PPid:	1187
+```
+
+They take up no space on the disk: the kernel writes them when someone reads them. `ps` gets what it shows from there.
+
+
+</Explica>
+
+<Explica concepto="segundo-plano">
+
+
+Normally the shell waits for the command to end: it runs in the **foreground**. With `&` at the end it runs in the **background**, and the shell stays with you.
+
+| | What it does |
+|---|---|
+| `command &` | Starts it in the background |
+| `jobs` | Those in this terminal, numbered |
+| Ctrl+Z | **Stops** the foreground one (state `T`) |
+| `bg %1` | Number 1 goes on, in the background |
+| `fg %1` | Number 1 moves to the foreground |
+| `wait` | Waits for the background ones to end |
+| `$!` | The PID of the last one put in the background |
+
+A background command still writes on the screen, unless it is redirected.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 6](../../ejercicios/tema-6/). On your computer, open a terminal and use `ps -l` to find your shell's parent.

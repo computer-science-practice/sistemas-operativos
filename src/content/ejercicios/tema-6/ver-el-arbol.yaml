@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- ps
+enunciado:
+  es: ¿Qué orden dibuja el árbol de procesos?
+  en: Which command draws the process tree?
+respuestas:
+  es:
+  - pstree
+  en:
+  - pstree
+pistas:
+- es: '`ps` y "árbol" en inglés.'
+  en: '`ps` and "tree".'
+explicacion:
+  es: Ver [[ps]].
+  en: See [[ps]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloque-de-control
+- que-tiene-un-proceso
+enunciado:
+  es: Ana ejecuta un programa cuyo archivo es de root, sin nada especial. ¿De quién es el proceso?
+  en: Ana runs a program whose file belongs to root, with nothing special. Whose is the process?
+opciones:
+- texto:
+    es: De Ana
+    en: Ana's
+  correcta: true
+  porque:
+    es: El proceso toma el dueño de quien lo ejecuta.
+    en: The process takes its owner from whoever runs it.
+- texto:
+    es: De los dos
+    en: Both
+  porque:
+    es: Un proceso tiene un dueño.
+    en: A process has one owner.
+- texto:
+    es: De root
+    en: Root's
+  porque:
+    es: Eso es el dueño del archivo.
+    en: That is the owner of the file.
+- texto:
+    es: De nadie
+    en: Nobody's
+  porque:
+    es: Siempre tiene uno.
+    en: It always has one.
+pistas:
+- es: Con `ls`, que es de root, ¿podría Ana leer archivos ajenos?
+  en: With `ls`, which is root's, could Ana read other people's files?
+explicacion:
+  es: Ver [[bloque-de-control]].
+  en: See [[bloque-de-control]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- estados-de-un-proceso
+enunciado:
+  es: Hay 2 procesadores y 5 procesos que no esperan nada. ¿Cuántos están listos?
+  en: There are 2 processors and 5 processes that are not waiting for anything. How many are ready?
+respuestas:
+  es:
+  - 3 | tres
+  en:
+  - 3 | three
+pistas:
+- es: Dos están en ejecución.
+  en: Two are running.
+explicacion:
+  es: Ver [[estados-de-un-proceso]].
+  en: See [[estados-de-un-proceso]].

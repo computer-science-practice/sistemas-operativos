@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estados-de-linux
+enunciado:
+  es: Ana intenta acabar con un proceso que está en `D` y no lo consigue. ¿Por qué?
+  en: Ana tries to end a process that is in `D` and cannot. Why?
+opciones:
+- texto:
+    es: Ya ha acabado
+    en: It has already ended
+  porque:
+    es: Eso es `Z`.
+    en: That is `Z`.
+- texto:
+    es: Es de root
+    en: It belongs to root
+  porque:
+    es: El dueño se vería en otra columna.
+    en: The owner would be in another column.
+- texto:
+    es: Nada lo despierta aún
+    en: Nothing wakes it yet
+  correcta: true
+  porque:
+    es: Tiene que llegar su dato; en `S` sí se le puede despertar.
+    en: Its data has to arrive; in `S` it can be woken.
+- texto:
+    es: Está usando el procesador
+    en: It is using the processor
+  porque:
+    es: Eso es `R`.
+    en: That is `R`.
+pistas:
+- es: ¿Qué diferencia hay entre `S` y `D`?
+  en: What is the difference between `S` and `D`?
+explicacion:
+  es: Ver [[estados-de-linux]].
+  en: See [[estados-de-linux]].

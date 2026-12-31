@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pid
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  0'
+figura:
+  codigo:
+    es: "int main(void) {\n    pid_t a = getpid(), b = getpid();\n    printf(\"%d\\n\", a == b);\n   \
+      \ printf(\"%d\\n\", getpid() == getppid());\n    return 0;\n}"
+    en: "int main(void) {\n    pid_t a = getpid(), b = getpid();\n    printf(\"%d\\n\", a == b);\n   \
+      \ printf(\"%d\\n\", getpid() == getppid());\n    return 0;\n}"
+pistas:
+- es: El PID no cambia mientras el proceso vive.
+  en: The PID does not change while the process lives.
+explicacion:
+  es: Es siempre el mismo, y nunca el de su padre. Ver [[pid]].
+  en: It is always the same, and never its parent's. See [[pid]].

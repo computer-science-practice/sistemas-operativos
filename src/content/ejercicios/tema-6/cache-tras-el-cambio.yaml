@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Un cambio de contexto cuesta 3 µs, pero el programa tarda bastante más de lo esperado con muchos
+    cambios. ¿Por qué?
+  en: A context switch costs 3 µs, but with many switches the program takes much longer than expected.
+    Why?
+opciones:
+- texto:
+    es: Vuelve a empezar desde el principio
+    en: It starts again from the beginning
+  porque:
+    es: Sigue donde se quedó.
+    en: It goes on from where it stopped.
+- texto:
+    es: El núcleo copia toda su memoria al disco
+    en: The kernel copies all its memory to the disk
+  porque:
+    es: No hace falta copiarla.
+    en: There is no need to copy it.
+- texto:
+    es: Al volver encuentra la caché con datos de otros
+    en: On coming back it finds the cache full of others' data
+  correcta: true
+  porque:
+    es: Tiene que volver a traer los suyos de la memoria.
+    en: It has to fetch its own from memory again.
+- texto:
+    es: Pierde sus archivos abiertos
+    en: It loses its open files
+  porque:
+    es: Siguen en su bloque de control.
+    en: They stay in its control block.
+pistas:
+- es: Es un coste que no está en los 3 µs.
+  en: It is a cost that is not in the 3 µs.
+explicacion:
+  es: Ver [[coste-del-cambio]].
+  en: See [[coste-del-cambio]].

@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- segundo-plano
+enunciado:
+  es: Un guion lanza tres copias con `&` y tiene que seguir cuando acaben las tres. ¿Qué orden pone?
+  en: A script starts three copies with `&` and has to go on when all three end. Which command does it
+    use?
+respuestas:
+  es:
+  - wait
+  en:
+  - wait
+pistas:
+- es: '"Esperar", en inglés.'
+  en: It means just that.
+explicacion:
+  es: Ver [[segundo-plano]].
+  en: See [[segundo-plano]].

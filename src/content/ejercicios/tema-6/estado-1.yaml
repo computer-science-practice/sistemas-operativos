@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estados-de-un-proceso
+enunciado:
+  es: Un proceso ha pedido leer una canción del disco, y el dato aún no ha llegado. ¿En qué estado está?
+  en: A process has asked to read a song from the disk, and the data has not arrived yet. Which state
+    is it in?
+opciones:
+- texto:
+    es: Listo
+    en: Ready
+  porque:
+    es: A uno listo solo le falta el procesador.
+    en: A ready one only lacks the processor.
+- texto:
+    es: Terminado
+    en: Finished
+  porque:
+    es: Todavía no ha acabado.
+    en: It has not ended yet.
+- texto:
+    es: Nuevo
+    en: New
+  porque:
+    es: Ya existe del todo.
+    en: It already fully exists.
+- texto:
+    es: Bloqueado
+    en: Blocked
+  correcta: true
+  porque:
+    es: Le falta un dato.
+    en: It lacks some data.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Le falta un dato. Ver [[estados-de-un-proceso]].
+  en: It lacks some data. See [[estados-de-un-proceso]].

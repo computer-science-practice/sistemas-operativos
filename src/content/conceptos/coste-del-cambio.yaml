@@ -1,0 +1,6 @@
+nombre: { es: "Coste del cambio de contexto", en: "Cost of a context switch" }
+tipo: metodo
+definicion:
+  es: "Con turnos de $q$ y cambios de $c$, se pierde $c / (q + c)$ del tiempo."
+  en: "With turns of $q$ and switches of $c$, $c / (q + c)$ of the time is lost."
+relacionados: [cambio-de-contexto]

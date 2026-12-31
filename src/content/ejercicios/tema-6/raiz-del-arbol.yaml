@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pid
+enunciado:
+  es: ¿Qué PID tiene el proceso que está en la raíz del árbol de procesos?
+  en: What PID does the process at the root of the process tree have?
+respuestas:
+  es:
+  - 1 | uno
+  en:
+  - 1 | one
+pistas:
+- es: Es el primero que se crea.
+  en: It is the first one created.
+explicacion:
+  es: Ver [[pid]].
+  en: See [[pid]].

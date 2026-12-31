@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estados-de-linux
+enunciado:
+  es: Otro día, el mismo servidor tiene 20 procesos en `D` y uno en `R`. ¿Qué lo frena?
+  en: Another day, the same server has 20 processes in `D` and one in `R`. What is holding it back?
+opciones:
+- texto:
+    es: Un usuario que no escribe
+    en: A user who is not typing
+  porque:
+    es: Esperar el teclado es `S`.
+    en: Waiting for the keyboard is `S`.
+- texto:
+    es: El procesador
+    en: The processor
+  porque:
+    es: Está casi libre.
+    en: It is almost free.
+- texto:
+    es: El disco
+    en: The disk
+  correcta: true
+  porque:
+    es: '`D` es esperar un dato sin que nada los despierte, casi siempre del disco.'
+    en: '`D` is waiting for data that nothing can interrupt, almost always from the disk.'
+- texto:
+    es: Un proceso parado
+    en: A stopped process
+  porque:
+    es: Sería `T`.
+    en: It would be `T`.
+pistas:
+- es: Mira la tabla de letras.
+  en: Look at the table of letters.
+explicacion:
+  es: Ver [[estados-de-linux]].
+  en: See [[estados-de-linux]].

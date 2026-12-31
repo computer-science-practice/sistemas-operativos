@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- estados-de-un-proceso
+enunciado:
+  es: Un ordenador tiene 4 procesadores y 200 procesos. ¿Cuántos pueden estar en ejecución a la vez, como
+    mucho?
+  en: A computer has 4 processors and 200 processes. How many can be running at once, at most?
+respuestas:
+  es:
+  - 4 | cuatro
+  en:
+  - 4 | four
+pistas:
+- es: Uno por procesador.
+  en: One per processor.
+explicacion:
+  es: Ver [[estados-de-un-proceso]].
+  en: See [[estados-de-un-proceso]].

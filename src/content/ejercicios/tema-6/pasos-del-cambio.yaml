@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- cambio-de-contexto
+enunciado:
+  es: El turno de A se acaba y sigue B. Pon en orden lo que ocurre.
+  en: A's turn ends and B goes on. Put in order what happens.
+pasos:
+- es: El reloj interrumpe a A
+  en: The clock interrupts A
+- es: El núcleo guarda los registros de A
+  en: The kernel saves A's registers
+- es: A pasa a listo
+  en: A becomes ready
+- es: El núcleo elige a B
+  en: The kernel picks B
+- es: Se pone la tabla de memoria de B
+  en: B's memory table is set
+- es: Se cargan los registros de B, que sigue
+  en: B's registers are loaded, and it goes on
+pistas:
+- es: Antes de cargar lo de B hay que salvar lo de A.
+  en: Before loading B's things, A's have to be saved.
+explicacion:
+  es: Ver [[cambio-de-contexto]].
+  en: See [[cambio-de-contexto]].

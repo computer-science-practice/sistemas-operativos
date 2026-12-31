@@ -1,0 +1,6 @@
+nombre: { es: "/proc", en: "/proc" }
+tipo: definicion
+definicion:
+  es: "Carpeta en la que Linux enseña los datos de cada proceso como archivos. No está en el disco."
+  en: "Folder in which Linux shows each process's data as files. It is not on the disk."
+relacionados: [ps, bloque-de-control]

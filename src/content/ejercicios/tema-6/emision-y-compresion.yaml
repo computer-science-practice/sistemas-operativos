@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cpu-o-entrada-y-salida
+- estados-de-un-proceso
+enunciado:
+  es: En la emisora, `emite` envía un trozo cada 20 ms y calcula 1 ms cada vez; `comprime` calcula sin
+    parar. Hay un procesador. ¿Qué parte del tiempo puede usar `comprime`, sin contar los cambios?
+  en: At the station, `emite` sends a chunk every 20 ms and computes for 1 ms each time; `comprime` computes
+    non-stop. There is one processor. What part of the time can `comprime` use, ignoring switches?
+opciones:
+- texto:
+    es: El 50 %
+    en: 50%
+  porque:
+    es: '`emite` está casi siempre bloqueado.'
+    en: '`emite` is almost always blocked.'
+- texto:
+    es: Nada, hasta que `emite` acabe
+    en: None, until `emite` ends
+  porque:
+    es: Lo usa mientras `emite` espera.
+    en: It uses it while `emite` waits.
+- texto:
+    es: El 95 %
+    en: 95%
+  correcta: true
+  porque:
+    es: De cada 20 ms, 19 quedan libres.
+    en: Out of every 20 ms, 19 are free.
+- texto:
+    es: El 100 %
+    en: 100%
+  porque:
+    es: 1 ms de cada 20 es de `emite`.
+    en: 1 ms out of every 20 belongs to `emite`.
+pistas:
+- es: ¿Qué hace `emite` los otros 19 ms?
+  en: What does `emite` do in the other 19 ms?
+explicacion:
+  es: Ver [[cpu-o-entrada-y-salida]].
+  en: See [[cpu-o-entrada-y-salida]].

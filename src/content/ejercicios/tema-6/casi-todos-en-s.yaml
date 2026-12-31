@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estados-de-linux
+enunciado:
+  es: En `ps aux` casi todos los procesos están en `S`. ¿Es un problema?
+  en: In `ps aux` almost all processes are in `S`. Is it a problem?
+opciones:
+- texto:
+    es: Sí, están parados por un fallo
+    en: Yes, they are stopped by a failure
+  porque:
+    es: Parado es `T`.
+    en: Stopped is `T`.
+- texto:
+    es: No, están todos en ejecución
+    en: No, they are all running
+  porque:
+    es: Eso sería `R`.
+    en: That would be `R`.
+- texto:
+    es: No, esperan algo y no gastan procesador
+    en: No, they are waiting and use no processor
+  correcta: true
+  porque:
+    es: Es lo normal.
+    en: It is normal.
+- texto:
+    es: Sí, el ordenador va lento
+    en: Yes, the computer is slow
+  porque:
+    es: Iría lento con muchos en `R`.
+    en: It would be slow with many in `R`.
+pistas:
+- es: La S es de *sleep*.
+  en: The S is for sleep.
+explicacion:
+  es: Ver [[estados-de-linux]].
+  en: See [[estados-de-linux]].

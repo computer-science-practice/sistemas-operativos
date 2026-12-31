@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segundo-plano
+enunciado:
+  es: Ana pulsa Ctrl+Z con una orden en marcha. ¿Qué le pasa a la orden?
+  en: Ana presses Ctrl+Z with a command running. What happens to the command?
+opciones:
+- texto:
+    es: Sigue en segundo plano
+    en: It goes on in the background
+  porque:
+    es: Le falta un `bg`.
+    en: It needs a `bg`.
+- texto:
+    es: Acaba
+    en: It ends
+  porque:
+    es: Eso es Ctrl+C.
+    en: That is Ctrl+C.
+- texto:
+    es: Se deshace lo que ha hecho
+    en: What it did is undone
+  porque:
+    es: En la terminal no se deshace.
+    en: In the terminal nothing is undone.
+- texto:
+    es: Se para, y puede seguir después
+    en: It stops, and can go on later
+  correcta: true
+  porque:
+    es: Con `fg` o con `bg`.
+    en: With `fg` or `bg`.
+pistas:
+- es: Queda en estado `T`.
+  en: It is left in state `T`.
+explicacion:
+  es: Ver [[segundo-plano]].
+  en: See [[segundo-plano]].

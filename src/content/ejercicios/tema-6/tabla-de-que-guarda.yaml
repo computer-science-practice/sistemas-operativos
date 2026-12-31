@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bloque-de-control
+- que-tiene-un-proceso
+enunciado:
+  es: Escribe 1 si está en el bloque de control del proceso y 0 si está en la memoria del propio proceso.
+  en: Write 1 if it is in the process control block and 0 if it is in the process's own memory.
+columnas:
+- es: Qué
+  en: What
+- es: ¿Bloque de control?
+  en: Control block?
+filas:
+- - es: El PID
+    en: The PID
+  - ?1
+- - es: La variable `total` de su `main`
+    en: The variable `total` in its `main`
+  - ?0
+- - es: El dueño
+    en: The owner
+  - ?1
+- - es: Las instrucciones del programa
+    en: The program's instructions
+  - ?0
+- - es: La lista de archivos abiertos
+    en: The list of open files
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Puede el proceso cambiarlo directamente?
+  en: Can the process change it directly?
+explicacion:
+  es: Ver [[bloque-de-control]].
+  en: See [[bloque-de-control]].

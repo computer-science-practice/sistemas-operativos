@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambios-de-estado
+- listo-o-bloqueado
+enunciado:
+  es: ¿Por qué un proceso bloqueado, cuando llega su dato, pasa a listo y no a en ejecución?
+  en: Why does a blocked process, when its data arrives, become ready and not running?
+opciones:
+- texto:
+    es: Tiene que volver a pedir el dato
+    en: It has to ask for the data again
+  porque:
+    es: El dato ya está.
+    en: The data is already there.
+- texto:
+    es: El procesador lo puede estar usando otro
+    en: Another process may be using the processor
+  correcta: true
+  porque:
+    es: Quién sigue lo decide el núcleo después.
+    en: Who goes on is decided by the kernel afterwards.
+- texto:
+    es: El disco no puede avisar al procesador
+    en: The disk cannot notify the processor
+  porque:
+    es: Lo avisa con una interrupción.
+    en: It does, with an interrupt.
+- texto:
+    es: Ha perdido sus registros
+    en: It has lost its registers
+  porque:
+    es: Están guardados.
+    en: They are saved.
+pistas:
+- es: Tiene el dato. ¿Qué le falta aún?
+  en: It has the data. What does it still lack?
+explicacion:
+  es: Ver [[cambios-de-estado]].
+  en: See [[cambios-de-estado]].

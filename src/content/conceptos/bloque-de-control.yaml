@@ -1,0 +1,7 @@
+nombre: { es: "Bloque de control de proceso", en: "Process control block" }
+tipo: definicion
+definicion:
+  es: "La ficha que guarda el núcleo de cada proceso: PID, estado, registros, prioridad, memoria y archivos abiertos."
+  en: "The record the kernel keeps for each process: PID, state, registers, priority, memory and open files."
+alias: { es: ["PCB"], en: ["PCB"] }
+relacionados: [cambio-de-contexto]

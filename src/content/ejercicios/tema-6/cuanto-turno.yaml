@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Se acortan mucho los turnos para que el ordenador responda antes. ¿Qué se empeora?
+  en: Turns are made much shorter so that the computer responds sooner. What gets worse?
+opciones:
+- texto:
+    es: El tiempo perdido en cambios
+    en: The time lost in switches
+  correcta: true
+  porque:
+    es: Hay más cambios para el mismo trabajo.
+    en: There are more switches for the same work.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: Con turnos muy cortos, casi todo serían cambios.
+    en: With very short turns, almost everything would be switches.
+- texto:
+    es: El coste de cada cambio
+    en: The cost of each switch
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+- texto:
+    es: La memoria de cada proceso
+    en: Each process's memory
+  porque:
+    es: No depende del turno.
+    en: It does not depend on the turn.
+pistas:
+- es: Mira la fórmula con q pequeño.
+  en: Look at the formula with a small q.
+explicacion:
+  es: Ver [[coste-del-cambio]].
+  en: See [[coste-del-cambio]].

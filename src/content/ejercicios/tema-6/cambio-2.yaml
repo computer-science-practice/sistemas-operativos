@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: El reloj avisa de que el turno del proceso se ha acabado, y hay otros esperando. ¿Qué cambio de
+    estado hay?
+  en: The clock signals that the process's turn is over, and others are waiting. Which state change happens?
+opciones:
+- texto:
+    es: De bloqueado a en ejecución
+    en: From blocked to running
+  porque:
+    es: 'Ese cambio no existe: pasa antes por listo.'
+    en: 'That change does not exist: it goes through ready first.'
+- texto:
+    es: De listo a en ejecución
+    en: From ready to running
+  porque:
+    es: Eso es cuando le dan el procesador.
+    en: That is when it is given the processor.
+- texto:
+    es: De bloqueado a listo
+    en: From blocked to ready
+  porque:
+    es: Eso es cuando llega lo que esperaba.
+    en: That is when what it was waiting for arrives.
+- texto:
+    es: De en ejecución a listo
+    en: From running to ready
+  correcta: true
+  porque:
+    es: Podría seguir, pero le toca a otro.
+    en: It could go on, but it is another's turn.
+pistas:
+- es: Piensa en qué estado estaba y qué le falta ahora.
+  en: Think about which state it was in and what it lacks now.
+explicacion:
+  es: Podría seguir, pero le toca a otro. Ver [[cambios-de-estado]].
+  en: It could go on, but it is another's turn. See [[cambios-de-estado]].

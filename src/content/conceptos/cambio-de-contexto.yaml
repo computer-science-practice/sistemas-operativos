@@ -1,0 +1,6 @@
+nombre: { es: "Cambio de contexto", en: "Context switch" }
+tipo: metodo
+definicion:
+  es: "Guardar los registros de un proceso en su bloque de control y cargar los de otro."
+  en: "Saving one process's registers in its control block and loading another's."
+relacionados: [bloque-de-control, coste-del-cambio, cambio-de-modo-o-de-contexto]

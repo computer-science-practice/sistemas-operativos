@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ps
+enunciado:
+  es: Un proceso lleva abierto cinco horas y `ps` pone `00:00:02` en `TIME`. ¿Qué significa?
+  en: A process has been open for five hours and `ps` shows `00:00:02` under `TIME`. What does it mean?
+opciones:
+- texto:
+    es: Se abrió hace 2 segundos
+    en: It was opened 2 seconds ago
+  porque:
+    es: Eso está en `START`, con `ps aux`.
+    en: That is in `START`, with `ps aux`.
+- texto:
+    es: El reloj del ordenador está mal
+    en: The computer's clock is wrong
+  porque:
+    es: '`TIME` no es la hora.'
+    en: '`TIME` is not the time of day.'
+- texto:
+    es: Ha usado el procesador 2 segundos
+    en: It has used the processor for 2 seconds
+  correcta: true
+  porque:
+    es: El resto lo ha pasado esperando.
+    en: The rest it has spent waiting.
+- texto:
+    es: Le quedan 2 segundos
+    en: It has 2 seconds left
+  porque:
+    es: El sistema no lo sabe.
+    en: The system does not know.
+pistas:
+- es: ¿De qué tiempo se trata?
+  en: Which time is it?
+explicacion:
+  es: Ver [[ps]].
+  en: See [[ps]].

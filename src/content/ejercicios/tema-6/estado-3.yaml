@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estados-de-un-proceso
+enunciado:
+  es: Una terminal espera a que Ana escriba algo. ¿En qué estado está?
+  en: A terminal is waiting for Ana to type something. Which state is it in?
+opciones:
+- texto:
+    es: Terminado
+    en: Finished
+  porque:
+    es: Todavía no ha acabado.
+    en: It has not ended yet.
+- texto:
+    es: En ejecución
+    en: Running
+  porque:
+    es: No está usando un procesador.
+    en: It is not using a processor.
+- texto:
+    es: Bloqueado
+    en: Blocked
+  correcta: true
+  porque:
+    es: Sin una tecla no puede seguir.
+    en: Without a key it cannot go on.
+- texto:
+    es: Listo
+    en: Ready
+  porque:
+    es: A uno listo solo le falta el procesador.
+    en: A ready one only lacks the processor.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Sin una tecla no puede seguir. Ver [[estados-de-un-proceso]].
+  en: Without a key it cannot go on. See [[estados-de-un-proceso]].

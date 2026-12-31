@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- proc
+enunciado:
+  es: ¿Cuánto ocupa `/proc/1200/status` en el disco?
+  en: How much space does `/proc/1200/status` take on the disk?
+opciones:
+- texto:
+    es: 'Nada: el núcleo lo escribe al leerlo'
+    en: 'Nothing: the kernel writes it when read'
+  correcta: true
+  porque:
+    es: Parece un archivo, pero no está en el disco.
+    en: It looks like a file, but it is not on the disk.
+- texto:
+    es: Lo que mide el texto
+    en: As much as the text
+  porque:
+    es: No se guarda en ningún bloque.
+    en: It is not stored in any block.
+- texto:
+    es: Lo mismo que la memoria del proceso
+    en: As much as the process's memory
+  porque:
+    es: Eso no se copia al disco.
+    en: That is not copied to the disk.
+- texto:
+    es: Un bloque de 4 KiB
+    en: One 4 KiB block
+  porque:
+    es: No tiene bloques.
+    en: It has no blocks.
+pistas:
+- es: ¿Quién contesta cuando se lee?
+  en: Who answers when it is read?
+explicacion:
+  es: Ver [[proc]].
+  en: See [[proc]].

@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cpu-o-entrada-y-salida
+enunciado:
+  es: Un programa que comprime horas de audio, ¿de qué tipo es?
+  en: 'A program that compresses hours of audio: which type is it?'
+opciones:
+- texto:
+    es: De mucha entrada y salida
+    en: I/O-bound
+  porque:
+    es: Trabaja sin parar con datos que ya tiene.
+    en: It works non-stop with data it already has.
+- texto:
+    es: De mucho cálculo
+    en: CPU-bound
+  correcta: true
+  porque:
+    es: Casi no espera a nada.
+    en: It hardly waits for anything.
+pistas:
+- es: '¿Qué hace más: calcular o esperar?'
+  en: 'What does it do most: calculate or wait?'
+explicacion:
+  es: Ver [[cpu-o-entrada-y-salida]].
+  en: See [[cpu-o-entrada-y-salida]].

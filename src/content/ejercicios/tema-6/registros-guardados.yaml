@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambio-de-contexto
+enunciado:
+  es: En un cambio de contexto, ¿dónde se guardan los registros del proceso que deja el procesador?
+  en: In a context switch, where are the registers of the process leaving the processor saved?
+opciones:
+- texto:
+    es: En el disco
+    en: On the disk
+  porque:
+    es: Sería lentísimo.
+    en: It would be terribly slow.
+- texto:
+    es: En su bloque de control
+    en: In its control block
+  correcta: true
+  porque:
+    es: De ahí se cargan cuando vuelve.
+    en: They are loaded from there when it comes back.
+- texto:
+    es: No se guardan
+    en: They are not saved
+  porque:
+    es: No sabría por dónde seguir.
+    en: It would not know where to go on from.
+- texto:
+    es: En los registros del siguiente
+    en: In the next one's registers
+  porque:
+    es: Se perderían.
+    en: They would be lost.
+pistas:
+- es: ¿Dónde guarda el núcleo lo de cada proceso?
+  en: Where does the kernel keep each process's things?
+explicacion:
+  es: Ver [[cambio-de-contexto]].
+  en: See [[cambio-de-contexto]].

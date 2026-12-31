@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloque-de-control
+enunciado:
+  es: ¿Dónde está el bloque de control de un proceso?
+  en: Where is a process's control block?
+opciones:
+- texto:
+    es: En un registro del procesador
+    en: In a processor register
+  porque:
+    es: No cabe.
+    en: It does not fit.
+- texto:
+    es: En la memoria del núcleo
+    en: In kernel memory
+  correcta: true
+  porque:
+    es: El proceso no lo puede tocar.
+    en: The process cannot touch it.
+- texto:
+    es: En la pila del proceso
+    en: On the process's stack
+  porque:
+    es: Podría cambiarse los permisos.
+    en: It could change its own permissions.
+- texto:
+    es: En el archivo del programa
+    en: In the program's file
+  porque:
+    es: Habría uno solo para todos sus procesos.
+    en: There would be just one for all its processes.
+pistas:
+- es: ¿Quién lo tiene que poder cambiar?
+  en: Who must be able to change it?
+explicacion:
+  es: Ver [[bloque-de-control]].
+  en: See [[bloque-de-control]].

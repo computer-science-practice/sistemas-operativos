@@ -1,0 +1,6 @@
+nombre: { es: "ps", en: "ps" }
+tipo: definicion
+definicion:
+  es: "Muestra los procesos. `ps aux`, todos; `ps -l`, con su estado y su padre. `TIME` es el tiempo de procesador."
+  en: "It shows processes. `ps aux`, all of them; `ps -l`, with their state and parent. `TIME` is processor time."
+relacionados: [estados-de-linux, proc]

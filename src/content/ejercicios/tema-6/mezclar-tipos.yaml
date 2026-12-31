@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cpu-o-entrada-y-salida
+enunciado:
+  es: ¿Por qué conviene tener a la vez procesos de mucho cálculo y de mucha entrada y salida?
+  en: Why is it good to have CPU-bound and I/O-bound processes at once?
+opciones:
+- texto:
+    es: Mientras unos esperan, otros calculan
+    en: While some wait, others calculate
+  correcta: true
+  porque:
+    es: El procesador y los dispositivos trabajan a la vez.
+    en: The processor and the devices work at once.
+- texto:
+    es: Ocupan menos memoria
+    en: They take up less memory
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Así no hay cambios de contexto
+    en: That way there are no context switches
+  porque:
+    es: Hay más.
+    en: There are more.
+- texto:
+    es: Los de cálculo nunca pierden el procesador
+    en: CPU-bound ones never lose the processor
+  porque:
+    es: También se lo quitan.
+    en: It is taken from them too.
+pistas:
+- es: ¿Qué recurso usa más cada tipo?
+  en: Which resource does each type use most?
+explicacion:
+  es: Ver [[cpu-o-entrada-y-salida]].
+  en: See [[cpu-o-entrada-y-salida]].

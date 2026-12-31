@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- listo-o-bloqueado
+enunciado:
+  es: Un proceso está sumando números ahora mismo en el procesador 2. ¿En qué estado está?
+  en: A process is adding numbers right now on processor 2. Which state is it in?
+opciones:
+- texto:
+    es: Nuevo
+    en: New
+  porque:
+    es: Ya existe del todo.
+    en: It already fully exists.
+- texto:
+    es: En ejecución
+    en: Running
+  correcta: true
+  porque:
+    es: Está usando un procesador.
+    en: It is using a processor.
+- texto:
+    es: Listo
+    en: Ready
+  porque:
+    es: A uno listo solo le falta el procesador.
+    en: A ready one only lacks the processor.
+- texto:
+    es: Terminado
+    en: Finished
+  porque:
+    es: Todavía no ha acabado.
+    en: It has not ended yet.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Está usando un procesador. Ver [[estados-de-un-proceso]].
+  en: It is using a processor. See [[estados-de-un-proceso]].

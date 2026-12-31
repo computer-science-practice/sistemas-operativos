@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pid
+enunciado:
+  es: ¿Qué función de C da el PID del propio proceso?
+  en: Which C function gives the process's own PID?
+respuestas:
+  es:
+  - getpid | getpid()
+  en:
+  - getpid | getpid()
+pistas:
+- es: '*Get* y PID.'
+  en: Get and PID.
+explicacion:
+  es: Ver [[pid]].
+  en: See [[pid]].

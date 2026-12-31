@@ -21,7 +21,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Procesos
 
-6. Qué es un proceso y sus estados
+6. [Qué es un proceso y sus estados](tema-6/)
 7. Crear procesos: fork, exec y wait
 8. Repartir el procesador: la planificación
 9. Hilos

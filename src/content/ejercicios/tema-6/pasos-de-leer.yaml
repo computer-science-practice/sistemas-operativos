@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: Un proceso lee un dato del disco. Pon en orden lo que le ocurre.
+  en: A process reads data from the disk. Put in order what happens to it.
+pasos:
+- es: Está en ejecución y llama a `read`
+  en: It is running and calls `read`
+- es: Pasa a bloqueado
+  en: It becomes blocked
+- es: El disco avisa de que tiene el dato
+  en: The disk signals that it has the data
+- es: Pasa a listo
+  en: It becomes ready
+- es: Le toca el procesador
+  en: It gets the processor
+- es: '`read` vuelve con el dato'
+  en: '`read` returns with the data'
+pistas:
+- es: De bloqueado no se pasa directamente a en ejecución.
+  en: It does not go directly from blocked to running.
+explicacion:
+  es: Ver [[cambios-de-estado]].
+  en: See [[cambios-de-estado]].

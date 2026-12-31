@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- listo-o-bloqueado
+enunciado:
+  es: Un proceso ha llamado a `exit`, y su padre aún no ha mirado cómo ha acabado. ¿En qué estado está?
+  en: A process has called `exit`, and its parent has not yet looked at how it ended. Which state is it
+    in?
+opciones:
+- texto:
+    es: Bloqueado
+    en: Blocked
+  porque:
+    es: No espera ningún dato ni aviso.
+    en: It is not waiting for any data or notice.
+- texto:
+    es: En ejecución
+    en: Running
+  porque:
+    es: No está usando un procesador.
+    en: It is not using a processor.
+- texto:
+    es: Terminado
+    en: Finished
+  correcta: true
+  porque:
+    es: Ya no ejecutará nada más.
+    en: It will not run anything else.
+- texto:
+    es: Nuevo
+    en: New
+  porque:
+    es: Ya existe del todo.
+    en: It already fully exists.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Ya no ejecutará nada más. Ver [[estados-de-un-proceso]].
+  en: It will not run anything else. See [[estados-de-un-proceso]].

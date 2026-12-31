@@ -1,0 +1,6 @@
+nombre: { es: "Qué tiene un proceso", en: "What a process has" }
+tipo: definicion
+definicion:
+  es: "Su memoria, el valor de los registros y lo que ha pedido al sistema: archivos abiertos, carpeta actual, dueño."
+  en: "Its memory, the values of the registers and what it has asked the system for: open files, current folder, owner."
+relacionados: [proceso, bloque-de-control]

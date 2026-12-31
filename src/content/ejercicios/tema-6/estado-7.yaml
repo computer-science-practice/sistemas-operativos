@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- estados-de-un-proceso
+enunciado:
+  es: Un proceso ha llamado a `sleep(10)` hace dos segundos. ¿En qué estado está?
+  en: A process called `sleep(10)` two seconds ago. Which state is it in?
+opciones:
+- texto:
+    es: Bloqueado
+    en: Blocked
+  correcta: true
+  porque:
+    es: Espera a que pase un tiempo.
+    en: It is waiting for some time to pass.
+- texto:
+    es: Nuevo
+    en: New
+  porque:
+    es: Ya existe del todo.
+    en: It already fully exists.
+- texto:
+    es: Terminado
+    en: Finished
+  porque:
+    es: Todavía no ha acabado.
+    en: It has not ended yet.
+- texto:
+    es: Listo
+    en: Ready
+  porque:
+    es: A uno listo solo le falta el procesador.
+    en: A ready one only lacks the processor.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Espera a que pase un tiempo. Ver [[estados-de-un-proceso]].
+  en: It is waiting for some time to pass. See [[estados-de-un-proceso]].

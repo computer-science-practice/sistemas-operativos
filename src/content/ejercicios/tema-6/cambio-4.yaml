@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: El procesador queda libre y el núcleo elige a un proceso. ¿Qué cambio de estado hay?
+  en: The processor becomes free and the kernel picks a process. Which state change happens?
+opciones:
+- texto:
+    es: De listo a en ejecución
+    en: From ready to running
+  correcta: true
+  porque:
+    es: Empieza a usar el procesador.
+    en: It starts using the processor.
+- texto:
+    es: De en ejecución a listo
+    en: From running to ready
+  porque:
+    es: Eso es cuando le quitan el procesador.
+    en: That is when the processor is taken away.
+- texto:
+    es: De bloqueado a listo
+    en: From blocked to ready
+  porque:
+    es: Eso es cuando llega lo que esperaba.
+    en: That is when what it was waiting for arrives.
+- texto:
+    es: De en ejecución a bloqueado
+    en: From running to blocked
+  porque:
+    es: Eso es cuando él pide algo y tiene que esperar.
+    en: That is when it asks for something and has to wait.
+pistas:
+- es: Piensa en qué estado estaba y qué le falta ahora.
+  en: Think about which state it was in and what it lacks now.
+explicacion:
+  es: Empieza a usar el procesador. Ver [[cambios-de-estado]].
+  en: It starts using the processor. See [[cambios-de-estado]].

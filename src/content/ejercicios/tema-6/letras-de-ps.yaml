@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- estados-de-linux
+enunciado:
+  es: Escribe la letra con la que `ps` enseña cada proceso.
+  en: Write the letter `ps` shows each process with.
+columnas:
+- es: Situación
+  en: Situation
+- es: Letra
+  en: Letter
+filas:
+- - es: Suma números sin parar
+    en: It adds numbers non-stop
+  - ?R
+- - es: Listo, a la espera de un procesador
+    en: Ready, waiting for a processor
+  - ?R
+- - es: Espera una tecla
+    en: It is waiting for a key
+  - ?S
+- - es: Parado con Ctrl+Z
+    en: Stopped with Ctrl+Z
+  - ?T
+- - es: Ha acabado y nadie lo ha recogido
+    en: It has ended and nobody has picked it up
+  - ?Z
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Hay dos con la misma letra.
+  en: Two have the same letter.
+explicacion:
+  es: Ver [[estados-de-linux]].
+  en: See [[estados-de-linux]].

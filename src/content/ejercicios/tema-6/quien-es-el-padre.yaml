@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pid
+enunciado:
+  es: ¿Cómo se llama el número del proceso padre?
+  en: What is the parent process's number called?
+respuestas:
+  es:
+  - PPID
+  en:
+  - PPID
+pistas:
+- es: Es PID con una letra más, de *parent*.
+  en: It is PID with one more letter, for parent.
+explicacion:
+  es: Ver [[pid]].
+  en: See [[pid]].

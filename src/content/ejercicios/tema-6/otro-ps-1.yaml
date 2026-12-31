@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- ps
+- pid
+enunciado:
+  es: Esto es lo que muestra `ps -eo pid,ppid,s,comm`. ¿Cuántos procesos distintos del programa `web`
+    hay?
+  en: This is what `ps -eo pid,ppid,s,comm` shows. How many different processes of the program `web` are
+    there?
+figura:
+  codigo:
+    es: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+    en: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: Cada línea es un proceso.
+  en: Each line is a process.
+explicacion:
+  es: 'Un programa y cuatro procesos: 520, 521, 522 y 523. Ver [[ps]].'
+  en: 'One program and four processes: 520, 521, 522 and 523. See [[ps]].'

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Entre todos los procesos hay 90 ms de trabajo, en turnos de 10 ms que siempre se gastan enteros.
+    Detrás de cada turno, también del último, hay un cambio de 0,5 ms. ¿Cuántos milisegundos se tarda
+    en total?
+  en: All the processes together have 90 ms of work, in turns of 10 ms that are always used up. After
+    each turn, the last one too, there is a switch of 0.5 ms. How many milliseconds does it take in total?
+casillas:
+- respuesta: 94.5
+pistas:
+- es: Cuenta los turnos.
+  en: Count the turns.
+explicacion:
+  es: '9 turnos: 90 + 9 · 0,5 = 94,5 ms. Ver [[coste-del-cambio]].'
+  en: '9 turns: 90 + 9 · 0.5 = 94.5 ms. See [[coste-del-cambio]].'

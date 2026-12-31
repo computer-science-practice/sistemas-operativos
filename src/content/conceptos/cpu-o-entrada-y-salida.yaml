@@ -1,0 +1,7 @@
+nombre: { es: "Mucho cálculo o mucha entrada y salida", en: "CPU-bound or I/O-bound" }
+tipo: regla
+definicion:
+  es: "Los primeros gastan todo el tiempo que les dan; los segundos se bloquean enseguida."
+  en: "The former use all the time they are given; the latter block soon."
+alias: { es: ["CPU-bound", "I/O-bound"], en: ["CPU-bound", "I/O-bound"] }
+relacionados: [estados-de-un-proceso]

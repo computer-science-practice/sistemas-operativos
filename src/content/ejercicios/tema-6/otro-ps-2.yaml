@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- estados-de-linux
+enunciado:
+  es: Esto es lo que muestra `ps -eo pid,ppid,s,comm`. ¿Qué PID tiene el proceso que espera un dato sin
+    que nada lo pueda despertar?
+  en: This is what `ps -eo pid,ppid,s,comm` shows. What is the PID of the process waiting for data that
+    nothing can wake up?
+figura:
+  codigo:
+    es: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+    en: "    PID    PPID S COMMAND\n      1       0 S systemd\n    300       1 S cron\n    520       1\
+      \ S web\n    521     520 S web\n    522     520 R web\n    523     520 D web\n    700     522 S\
+      \ bash\n    701     700 R sort\n    702     700 S head\n    840     300 R copia\n"
+respuestas:
+  es:
+  - '523'
+  en:
+  - '523'
+pistas:
+- es: No es la `S`.
+  en: It is not the `S`.
+explicacion:
+  es: Está en `D`. Ver [[ps]].
+  en: It is in `D`. See [[ps]].

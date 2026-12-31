@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: Ana pulsa Intro y su terminal, que esperaba, ya tiene la línea. ¿Qué cambio de estado hay?
+  en: Ana presses Enter and her terminal, which was waiting, now has the line. Which state change happens?
+opciones:
+- texto:
+    es: De listo a en ejecución
+    en: From ready to running
+  porque:
+    es: Eso es cuando le dan el procesador.
+    en: That is when it is given the processor.
+- texto:
+    es: De bloqueado a en ejecución
+    en: From blocked to running
+  porque:
+    es: 'Ese cambio no existe: pasa antes por listo.'
+    en: 'That change does not exist: it goes through ready first.'
+- texto:
+    es: De en ejecución a bloqueado
+    en: From running to blocked
+  porque:
+    es: Eso es cuando él pide algo y tiene que esperar.
+    en: That is when it asks for something and has to wait.
+- texto:
+    es: De bloqueado a listo
+    en: From blocked to ready
+  correcta: true
+  porque:
+    es: Ha llegado lo que esperaba.
+    en: What it was waiting for has arrived.
+pistas:
+- es: Piensa en qué estado estaba y qué le falta ahora.
+  en: Think about which state it was in and what it lacks now.
+explicacion:
+  es: Ha llegado lo que esperaba. Ver [[cambios-de-estado]].
+  en: What it was waiting for has arrived. See [[cambios-de-estado]].

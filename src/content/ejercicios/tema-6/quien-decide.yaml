@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: ¿Cuál de estos cambios lo provoca el propio proceso?
+  en: Which of these changes is caused by the process itself?
+opciones:
+- texto:
+    es: De en ejecución a listo
+    en: From running to ready
+  porque:
+    es: Lo decide el núcleo.
+    en: The kernel decides it.
+- texto:
+    es: De bloqueado a listo
+    en: From blocked to ready
+  porque:
+    es: Lo provoca quien trae el dato.
+    en: Whoever brings the data causes it.
+- texto:
+    es: De listo a en ejecución
+    en: From ready to running
+  porque:
+    es: Lo decide el núcleo.
+    en: The kernel decides it.
+- texto:
+    es: De en ejecución a bloqueado
+    en: From running to blocked
+  correcta: true
+  porque:
+    es: Hace una llamada que tiene que esperar.
+    en: It makes a call that has to wait.
+pistas:
+- es: ¿En cuál ejecuta él la instrucción que lo provoca?
+  en: In which one does it run the instruction that causes it?
+explicacion:
+  es: Ver [[cambios-de-estado]].
+  en: See [[cambios-de-estado]].

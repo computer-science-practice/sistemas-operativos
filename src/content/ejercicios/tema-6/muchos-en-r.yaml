@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- estados-de-linux
+enunciado:
+  es: Un servidor con 4 procesadores va lento. `ps` enseña 30 procesos en `R`. ¿Qué pasa?
+  en: A server with 4 processors is slow. `ps` shows 30 processes in `R`. What is going on?
+opciones:
+- texto:
+    es: Hay 30 zombis
+    en: There are 30 zombies
+  porque:
+    es: Serían `Z`.
+    en: They would be `Z`.
+- texto:
+    es: 'Faltan procesadores: 26 esperan listos'
+    en: 'There are not enough processors: 26 wait, ready'
+  correcta: true
+  porque:
+    es: '`R` junta en ejecución y listos.'
+    en: '`R` puts running and ready together.'
+- texto:
+    es: 30 procesos se ejecutan a la vez
+    en: 30 processes run at once
+  porque:
+    es: Solo caben 4.
+    en: Only 4 fit.
+- texto:
+    es: El disco es lento
+    en: The disk is slow
+  porque:
+    es: Se verían muchos en `D`.
+    en: Many would be in `D`.
+pistas:
+- es: ¿Cuántos caben a la vez?
+  en: How many fit at once?
+explicacion:
+  es: Ver [[estados-de-linux]].
+  en: See [[estados-de-linux]].

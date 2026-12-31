@@ -1,0 +1,6 @@
+nombre: { es: "Listo o bloqueado", en: "Ready or blocked" }
+tipo: regla
+definicion:
+  es: "A uno listo solo le falta el procesador. A uno bloqueado le falta un dato o un aviso, y no podría seguir aunque lo tuviera."
+  en: "A ready one only lacks the processor. A blocked one lacks data or a notice, and could not go on even if it had it."
+relacionados: [estados-de-un-proceso]

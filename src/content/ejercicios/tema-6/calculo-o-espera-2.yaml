@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cpu-o-entrada-y-salida
+enunciado:
+  es: Un servidor web que envía páginas pequeñas, ¿de qué tipo es?
+  en: 'A web server that sends small pages: which type is it?'
+opciones:
+- texto:
+    es: De mucha entrada y salida
+    en: I/O-bound
+  correcta: true
+  porque:
+    es: Pasa casi todo el tiempo esperando.
+    en: It spends almost all its time waiting.
+- texto:
+    es: De mucho cálculo
+    en: CPU-bound
+  porque:
+    es: Usa el procesador solo a ratos muy cortos.
+    en: It uses the processor only for very short moments.
+pistas:
+- es: '¿Qué hace más: calcular o esperar?'
+  en: 'What does it do most: calculate or wait?'
+explicacion:
+  es: Ver [[cpu-o-entrada-y-salida]].
+  en: See [[cpu-o-entrada-y-salida]].

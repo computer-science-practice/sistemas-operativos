@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Un cambio de contexto cuesta 4 µs. ¿Cuántos microsegundos tiene que durar cada turno, como mínimo,
+    para que se pierda en cambios un 2 % del tiempo o menos?
+  en: A context switch costs 4 µs. How many microseconds must each turn last, at least, for 2% of the
+    time or less to be lost in switches?
+casillas:
+- respuesta: 196
+pistas:
+- es: El cambio es el 2 % de turno más cambio.
+  en: The switch is 2% of turn plus switch.
+explicacion:
+  es: q + 4 = 4 / 0,02 = 200, así que q = 196 µs. Ver [[coste-del-cambio]].
+  en: q + 4 = 4 / 0.02 = 200, so q = 196 µs. See [[coste-del-cambio]].

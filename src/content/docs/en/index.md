@@ -45,7 +45,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Processes
 
-6. What a process is and its states
+6. [What a process is and its states](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. Creating processes: fork, exec and wait
 8. Sharing the processor: scheduling
 9. Threads

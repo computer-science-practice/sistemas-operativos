@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- listo-o-bloqueado
+enunciado:
+  es: El núcleo está preparando la memoria y el bloque de control de un proceso que aún no ha empezado.
+    ¿En qué estado está?
+  en: The kernel is preparing the memory and control block of a process that has not started yet. Which
+    state is it in?
+opciones:
+- texto:
+    es: En ejecución
+    en: Running
+  porque:
+    es: No está usando un procesador.
+    en: It is not using a processor.
+- texto:
+    es: Terminado
+    en: Finished
+  porque:
+    es: Todavía no ha acabado.
+    en: It has not ended yet.
+- texto:
+    es: Bloqueado
+    en: Blocked
+  porque:
+    es: No espera ningún dato ni aviso.
+    en: It is not waiting for any data or notice.
+- texto:
+    es: Nuevo
+    en: New
+  correcta: true
+  porque:
+    es: Se está creando.
+    en: It is being created.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Se está creando. Ver [[estados-de-un-proceso]].
+  en: It is being created. See [[estados-de-un-proceso]].

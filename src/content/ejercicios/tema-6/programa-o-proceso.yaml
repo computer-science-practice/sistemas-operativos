@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- proceso
+enunciado:
+  es: Hay tres terminales abiertas con `bash`. ¿Cuántos procesos `bash` hay, como mínimo?
+  en: Three terminals are open with `bash`. How many `bash` processes are there, at least?
+respuestas:
+  es:
+  - 3 | tres
+  en:
+  - 3 | three
+pistas:
+- es: Cada terminal tiene el suyo.
+  en: Each terminal has its own.
+explicacion:
+  es: Un programa y tres procesos. Ver [[proceso]].
+  en: One program and three processes. See [[proceso]].

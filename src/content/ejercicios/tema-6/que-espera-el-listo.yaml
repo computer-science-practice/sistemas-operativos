@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- listo-o-bloqueado
+enunciado:
+  es: ¿Qué le falta a un proceso listo para seguir?
+  en: What does a ready process lack to go on?
+opciones:
+- texto:
+    es: Un dato del disco
+    en: Data from the disk
+  porque:
+    es: Entonces estaría bloqueado.
+    en: Then it would be blocked.
+- texto:
+    es: Que lo cree el núcleo
+    en: Being created by the kernel
+  porque:
+    es: Ya está creado.
+    en: It is already created.
+- texto:
+    es: Un procesador
+    en: A processor
+  correcta: true
+  porque:
+    es: Todo lo demás lo tiene.
+    en: It has everything else.
+- texto:
+    es: Que su padre lo recoja
+    en: Being picked up by its parent
+  porque:
+    es: Eso es al acabar.
+    en: That is on ending.
+pistas:
+- es: Está preparado del todo.
+  en: It is fully prepared.
+explicacion:
+  es: Ver [[listo-o-bloqueado]].
+  en: See [[listo-o-bloqueado]].

@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- estados-de-un-proceso
+- cambios-de-estado
+enunciado:
+  es: 'Hay un procesador, que solo cambia de proceso cuando el que está se bloquea o acaba, y atiende
+    por orden de llegada. A: llega en 0 y necesita 4 de procesador. B: llega en 0 y necesita 1 de procesador,
+    2 de espera, 1 de procesador. C: llega en 0 y necesita 1 de procesador, 3 de espera, 2 de procesador.
+    Suma, para todos los procesos, las unidades de tiempo que pasan en estado listo. ¿Cuánto da?'
+  en: 'There is one processor, which only changes process when the current one blocks or ends, and serves
+    in order of arrival. A: it arrives at 0 and needs 4 of processor. B: it arrives at 0 and needs 1 of
+    processor, 2 waiting, 1 of processor. C: it arrives at 0 and needs 1 of processor, 3 waiting, 2 of
+    processor. Add up, for all processes, the units of time spent in the ready state. What do you get?'
+casillas:
+- respuesta: 9
+pistas:
+- es: Dibuja una fila por proceso.
+  en: Draw one row per process.
+explicacion:
+  es: 'El procesador: A A A A B C – B – C C. Ver [[cambios-de-estado]].'
+  en: 'The processor: A A A A B C – B – C C. See [[cambios-de-estado]].'

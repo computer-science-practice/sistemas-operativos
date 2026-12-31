@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- segundo-plano
+enunciado:
+  es: '`jobs` enseña `[2]+ Stopped editor`. ¿Qué orden lo trae a primer plano?'
+  en: '`jobs` shows `[2]+ Stopped editor`. Which command brings it to the foreground?'
+respuestas:
+  es:
+  - fg %2 | fg 2 | fg
+  en:
+  - fg %2 | fg 2 | fg
+pistas:
+- es: '*Foreground*, y su número.'
+  en: Foreground, and its number.
+explicacion:
+  es: Ver [[segundo-plano]].
+  en: See [[segundo-plano]].

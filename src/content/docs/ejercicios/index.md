@@ -20,3 +20,7 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 3. [Órdenes, archivos y permisos](tema-3/) · [examen](tema-3/examen/)
 4. [Redirecciones, tuberías y filtros](tema-4/) · [examen](tema-4/examen/)
 5. [Guiones de shell](tema-5/) · [examen](tema-5/examen/)
+
+## Procesos
+
+6. [Qué es un proceso y sus estados](tema-6/) · [examen](tema-6/examen/)

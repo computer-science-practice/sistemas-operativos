@@ -1,0 +1,6 @@
+nombre: { es: "Cambio de modo o de contexto", en: "Mode switch or context switch" }
+tipo: regla
+definicion:
+  es: "En el de modo, el mismo proceso entra en el núcleo y vuelve. En el de contexto, sigue otro proceso."
+  en: "In a mode switch, the same process enters the kernel and comes back. In a context switch, another process goes on."
+relacionados: [cambio-de-contexto, cambio-de-modo]

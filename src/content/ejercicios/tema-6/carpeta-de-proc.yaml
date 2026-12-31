@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- proc
+enunciado:
+  es: ¿En qué carpeta enseña Linux los datos de cada proceso?
+  en: In which folder does Linux show each process's data?
+respuestas:
+  es:
+  - /proc | proc
+  en:
+  - /proc | proc
+pistas:
+- es: Son las cuatro primeras letras.
+  en: They are the first four letters.
+explicacion:
+  es: Ver [[proc]].
+  en: See [[proc]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-tiene-un-proceso
+enunciado:
+  es: Dos procesos del mismo programa tienen una variable global `n`. Uno la cambia a 5. ¿Qué ve el otro?
+  en: Two processes of the same program have a global variable `n`. One changes it to 5. What does the
+    other see?
+opciones:
+- texto:
+    es: Su propia `n`, sin cambiar
+    en: Its own `n`, unchanged
+  correcta: true
+  porque:
+    es: Cada proceso tiene su memoria.
+    en: Each process has its own memory.
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: No llega a tocar la del otro.
+    en: It never touches the other's.
+- texto:
+    es: Un 5
+    en: A 5
+  porque:
+    es: No comparten la memoria.
+    en: They do not share memory.
+- texto:
+    es: Un 5, si tienen el mismo dueño
+    en: A 5, if they have the same owner
+  porque:
+    es: El dueño no cambia eso.
+    en: The owner does not change that.
+pistas:
+- es: ¿Cuántas `n` hay?
+  en: How many `n` are there?
+explicacion:
+  es: Ver [[que-tiene-un-proceso]].
+  en: See [[que-tiene-un-proceso]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estados-de-un-proceso
+enunciado:
+  es: Un proceso acaba de agotar su turno y el núcleo ha puesto a otro en su sitio. ¿En qué estado está?
+  en: A process has just used up its turn and the kernel has put another in its place. Which state is
+    it in?
+opciones:
+- texto:
+    es: En ejecución
+    en: Running
+  porque:
+    es: No está usando un procesador.
+    en: It is not using a processor.
+- texto:
+    es: Terminado
+    en: Finished
+  porque:
+    es: Todavía no ha acabado.
+    en: It has not ended yet.
+- texto:
+    es: Listo
+    en: Ready
+  correcta: true
+  porque:
+    es: 'Podría seguir: le han quitado el procesador.'
+    en: 'It could go on: the processor was taken away.'
+- texto:
+    es: Bloqueado
+    en: Blocked
+  porque:
+    es: No espera ningún dato ni aviso.
+    en: It is not waiting for any data or notice.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: 'Podría seguir: le han quitado el procesador. Ver [[estados-de-un-proceso]].'
+  en: 'It could go on: the processor was taken away. See [[estados-de-un-proceso]].'

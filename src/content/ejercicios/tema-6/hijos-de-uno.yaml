@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- ps
+- grep
+enunciado:
+  es: '`procesos.txt` tiene la salida de `ps -eo pid,ppid,s,comm`: una cabecera y, en cada línea, PID,
+    PPID, estado y nombre, separados por uno o más espacios. Muestra solo los nombres de los hijos del
+    proceso 988, uno por línea y en el orden en que están.'
+  en: '`procesos.txt` has the output of `ps -eo pid,ppid,s,comm`: a header and, on each line, PID, PPID,
+    state and name, separated by one or more spaces. Show only the names of the children of process 988,
+    one per line and in the order they are in.'
+archivos:
+  procesos.txt: "    PID    PPID S COMMAND\n      1       0 S systemd\n    410       1 S sshd\n    988\
+    \       1 S emisora\n    990     988 D lector\n    991     988 R mezcla\n    992     988 S emite\n\
+    \   1200     410 S bash\n   1305    1200 T editor\n   1310    1200 R ps\n   1402     992 Z envio\n"
+otros:
+- procesos.txt: "    PID    PPID S COMMAND\n      1       0 S systemd\n    410       1 S sshd\n    988\
+    \       1 S emisora\n    990     988 D lector\n    991     988 R mezcla\n    992     988 S emite\n\
+    \   1200     410 S bash\n   1305    1200 T editor\n   1402     992 Z envio\n   1500    1200 S bash\n"
+solucion: tr -s ' ' < procesos.txt | grep '^ [0-9]* 988 ' | cut -d ' ' -f 5
+pistas:
+- es: Junta los espacios antes de usar `cut`.
+  en: Squeeze the spaces before using `cut`.
+explicacion:
+  es: Ver [[ps]].
+  en: See [[ps]].

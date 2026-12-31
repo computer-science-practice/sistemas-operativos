@@ -1,0 +1,7 @@
+nombre: { es: "PID y PPID", en: "PID and PPID" }
+tipo: definicion
+definicion:
+  es: "El PID es el número del proceso; el PPID, el de su padre. Desde C, `getpid()` y `getppid()`."
+  en: "The PID is the process's number; the PPID, its parent's. From C, `getpid()` and `getppid()`."
+alias: { es: ["identificador de proceso"], en: ["process identifier"] }
+relacionados: [proceso, ps]

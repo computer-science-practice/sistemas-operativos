@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- pid
+enunciado:
+  es: Ana apunta que un proceso tiene el PID 5120, y vuelve al día siguiente. ¿Puede ser otro proceso
+    el que lo tenga ahora?
+  en: Ana notes that a process has PID 5120, and comes back the next day. Could another process have it
+    now?
+opciones:
+- texto:
+    es: No, son únicos para siempre
+    en: No, they are unique for ever
+  porque:
+    es: Solo mientras el proceso existe.
+    en: Only while the process exists.
+- texto:
+    es: Sí, si el primero acabó
+    en: Yes, if the first one ended
+  correcta: true
+  porque:
+    es: Los números se vuelven a usar.
+    en: Numbers are used again.
+- texto:
+    es: Solo si es del mismo programa
+    en: Only if it is the same program
+  porque:
+    es: El programa no tiene que ver.
+    en: The program has nothing to do with it.
+- texto:
+    es: Sí, aunque el primero siga
+    en: Yes, even if the first is still there
+  porque:
+    es: Dos a la vez, nunca.
+    en: Two at once, never.
+pistas:
+- es: ¿Hasta cuándo es único?
+  en: Until when is it unique?
+explicacion:
+  es: Ver [[pid]].
+  en: See [[pid]].

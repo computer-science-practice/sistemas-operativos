@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cambio-de-contexto
+- coste-del-cambio
+enunciado:
+  es: En un segundo, un procesador ejecuta 50 turnos que se agotan y 150 ráfagas que acaban porque el
+    proceso se bloquea. Siempre sigue otro proceso. Cada cambio cuesta 4 µs. ¿Cuántos microsegundos se
+    pierden en ese segundo?
+  en: In one second, a processor runs 50 turns that run out and 150 bursts that end because the process
+    blocks. Another process always goes on. Each switch costs 4 µs. How many microseconds are lost in
+    that second?
+casillas:
+- respuesta: 800
+pistas:
+- es: También hay un cambio cuando un proceso se bloquea.
+  en: There is also a switch when a process blocks.
+explicacion:
+  es: (50 + 150) · 4 = 800 µs. Ver [[cambio-de-contexto]].
+  en: (50 + 150) · 4 = 800 µs. See [[cambio-de-contexto]].

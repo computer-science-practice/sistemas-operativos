@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Un procesador hace 8000 cambios de contexto por segundo, de 5 µs cada uno. ¿Cuántos milisegundos
+    de cada segundo se van en cambios?
+  en: A processor does 8000 context switches per second, 5 µs each. How many milliseconds of each second
+    go on switches?
+casillas:
+- respuesta: 40
+pistas:
+- es: 1000 µs son 1 ms.
+  en: 1000 µs are 1 ms.
+explicacion:
+  es: 8000 · 5 = 40 000 µs. Ver [[coste-del-cambio]].
+  en: 8000 · 5 = 40 000 µs. See [[coste-del-cambio]].

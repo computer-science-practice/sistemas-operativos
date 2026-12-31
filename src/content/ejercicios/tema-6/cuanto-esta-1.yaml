@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- listo-o-bloqueado
+- cambios-de-estado
+enunciado:
+  es: 'Hay un procesador. Solo se cambia de proceso cuando el que está se bloquea o acaba, y le toca al
+    que lleva más tiempo listo (si empatan, por orden alfabético). A: llega en 0 y necesita 2 de procesador,
+    3 de espera, 2 de procesador. B: llega en 0 y necesita 4 de procesador.'
+  en: 'There is one processor. It only changes process when the current one blocks or ends, and the turn
+    goes to the one that has been ready longest (in a tie, in alphabetical order). A: it arrives at 0
+    and needs 2 of processor, 3 waiting, 2 of processor. B: it arrives at 0 and needs 4 of processor.'
+casillas:
+- nombre:
+    es: Tiempo que A pasa bloqueado
+    en: Time A spends blocked
+  respuesta: 3
+- nombre:
+    es: Momento en que acaba A
+    en: Moment when A ends
+  respuesta: 8
+pistas:
+- es: Dibuja quién usa el procesador en cada unidad de tiempo.
+  en: Draw who uses the processor in each unit of time.
+explicacion:
+  es: 'El procesador: A A B B B B A A. A: E E B B B L E E. Ver [[listo-o-bloqueado]].'
+  en: 'The processor: A A B B B B A A. A: E E B B B L E E. See [[listo-o-bloqueado]].'

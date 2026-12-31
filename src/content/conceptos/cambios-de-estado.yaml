@@ -1,0 +1,9 @@
+nombre: { es: "Cambios de estado", en: "State changes" }
+tipo: metodo
+definicion:
+  es: "Listo → en ejecución (le toca), en ejecución → listo (se lo quitan), → bloqueado (espera algo) o → terminado, y bloqueado → listo (llega)."
+  en: "Ready → running (its turn), running → ready (taken away), → blocked (waits) or → finished, and blocked → ready (it arrives)."
+relacionados: [estados-de-un-proceso]
+errores:
+  - es: "Pasar de bloqueado a en ejecución sin pasar por listo."
+    en: "Going from blocked to running without passing through ready."

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- listo-o-bloqueado
+enunciado:
+  es: Un proceso tiene todo lo que necesita, pero los procesadores los usan otros. ¿En qué estado está?
+  en: A process has everything it needs, but others are using the processors. Which state is it in?
+opciones:
+- texto:
+    es: Nuevo
+    en: New
+  porque:
+    es: Ya existe del todo.
+    en: It already fully exists.
+- texto:
+    es: Listo
+    en: Ready
+  correcta: true
+  porque:
+    es: Solo le falta el procesador.
+    en: It only lacks the processor.
+- texto:
+    es: Bloqueado
+    en: Blocked
+  porque:
+    es: No espera ningún dato ni aviso.
+    en: It is not waiting for any data or notice.
+- texto:
+    es: En ejecución
+    en: Running
+  porque:
+    es: No está usando un procesador.
+    en: It is not using a processor.
+pistas:
+- es: ¿Qué le falta para seguir?
+  en: What does it lack to go on?
+explicacion:
+  es: Solo le falta el procesador. Ver [[estados-de-un-proceso]].
+  en: It only lacks the processor. See [[estados-de-un-proceso]].

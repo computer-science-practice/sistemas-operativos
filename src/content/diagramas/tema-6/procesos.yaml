@@ -1,0 +1,14 @@
+tipo: procesos
+raiz:
+  nombre: systemd
+  nota: '1'
+  tono: 4
+  hijos:
+    - { nombre: sshd, nota: '610' }
+    - nombre: bash
+      nota: '1200'
+      tono: 1
+      hijos:
+        - { nombre: emitir, nota: '1340', tono: 2 }
+        - { nombre: ps, nota: '1352', tono: 2 }
+descripcion: 'Árbol de procesos: systemd, con PID 1, tiene dos hijos, sshd y bash; bash, con PID 1200, tiene otros dos, emitir y ps|Process tree: systemd, with PID 1, has two children, sshd and bash; bash, with PID 1200, has two more, emitir and ps'

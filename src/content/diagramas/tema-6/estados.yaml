@@ -1,0 +1,16 @@
+tipo: grafo
+inicial: false
+estados:
+  'Nuevo|New': { en: [0, 0] }
+  'Listo|Ready': { en: [1, 0] }
+  'Ejecución|Running': { en: [2.4, 0] }
+  'Terminado|Finished': { en: [3.5, 0] }
+  'Bloqueado|Blocked': { en: [1.7, 1.3] }
+arcos:
+  - { de: 'Nuevo|New', a: 'Listo|Ready' }
+  - { de: 'Listo|Ready', a: 'Ejecución|Running', si: 'le toca|its turn' }
+  - { de: 'Ejecución|Running', a: 'Listo|Ready', si: 'se lo quitan|taken away' }
+  - { de: 'Ejecución|Running', a: 'Bloqueado|Blocked', si: 'espera algo|waits' }
+  - { de: 'Bloqueado|Blocked', a: 'Listo|Ready', si: 'llega|arrives' }
+  - { de: 'Ejecución|Running', a: 'Terminado|Finished', si: 'acaba|ends' }
+descripcion: 'De nuevo a listo; de listo a en ejecución cuando le toca; de en ejecución a listo si se lo quitan, a bloqueado si espera algo y a terminado si acaba; de bloqueado a listo cuando llega lo que espera|From new to ready; from ready to running when its turn comes; from running to ready if the processor is taken away, to blocked if it waits for something and to finished if it ends; from blocked to ready when what it waits for arrives'

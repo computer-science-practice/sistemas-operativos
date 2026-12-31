@@ -1,0 +1,6 @@
+nombre: { es: "Estados de un proceso", en: "Process states" }
+tipo: definicion
+definicion:
+  es: "Nuevo, listo, en ejecución, bloqueado y terminado."
+  en: "New, ready, running, blocked and finished."
+relacionados: [cambios-de-estado, listo-o-bloqueado, estados-de-linux]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segundo-plano
+enunciado:
+  es: ¿Qué hace `&` al final de una orden?
+  en: What does `&` at the end of a command do?
+opciones:
+- texto:
+    es: Oculta lo que escribe
+    en: It hides what it writes
+  porque:
+    es: Sigue escribiendo en la pantalla.
+    en: It still writes on the screen.
+- texto:
+    es: La ejecuta como root
+    en: It runs it as root
+  porque:
+    es: No cambia el dueño.
+    en: It does not change the owner.
+- texto:
+    es: La repite
+    en: It repeats it
+  porque:
+    es: Se ejecuta una vez.
+    en: It runs once.
+- texto:
+    es: El shell no la espera
+    en: The shell does not wait for it
+  correcta: true
+  porque:
+    es: Va en segundo plano.
+    en: It runs in the background.
+pistas:
+- es: ¿Puedes escribir otra orden enseguida?
+  en: Can you type another command straight away?
+explicacion:
+  es: Ver [[segundo-plano]].
+  en: See [[segundo-plano]].

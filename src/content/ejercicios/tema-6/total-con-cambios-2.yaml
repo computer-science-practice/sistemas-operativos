@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Entre todos los procesos hay 200 ms de trabajo, en turnos de 8 ms que siempre se gastan enteros.
+    Detrás de cada turno, también del último, hay un cambio de 2 ms. ¿Cuántos milisegundos se tarda en
+    total?
+  en: All the processes together have 200 ms of work, in turns of 8 ms that are always used up. After
+    each turn, the last one too, there is a switch of 2 ms. How many milliseconds does it take in total?
+casillas:
+- respuesta: 250
+pistas:
+- es: Cuenta los turnos.
+  en: Count the turns.
+explicacion:
+  es: '25 turnos: 200 + 25 · 2 = 250 ms. Ver [[coste-del-cambio]].'
+  en: '25 turns: 200 + 25 · 2 = 250 ms. See [[coste-del-cambio]].'

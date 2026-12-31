@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambios-de-estado
+enunciado:
+  es: Llega del disco el dato que un proceso esperaba. El procesador lo está usando otro. ¿Qué cambio
+    de estado hay?
+  en: The data a process was waiting for arrives from the disk. Another process is using the processor.
+    Which state change happens?
+opciones:
+- texto:
+    es: De bloqueado a listo
+    en: From blocked to ready
+  correcta: true
+  porque:
+    es: Ya no le falta nada, salvo el procesador.
+    en: It no longer lacks anything, except the processor.
+- texto:
+    es: De listo a en ejecución
+    en: From ready to running
+  porque:
+    es: Eso es cuando le dan el procesador.
+    en: That is when it is given the processor.
+- texto:
+    es: De en ejecución a bloqueado
+    en: From running to blocked
+  porque:
+    es: Eso es cuando él pide algo y tiene que esperar.
+    en: That is when it asks for something and has to wait.
+- texto:
+    es: De en ejecución a listo
+    en: From running to ready
+  porque:
+    es: Eso es cuando le quitan el procesador.
+    en: That is when the processor is taken away.
+pistas:
+- es: Piensa en qué estado estaba y qué le falta ahora.
+  en: Think about which state it was in and what it lacks now.
+explicacion:
+  es: Ya no le falta nada, salvo el procesador. Ver [[cambios-de-estado]].
+  en: It no longer lacks anything, except the processor. See [[cambios-de-estado]].

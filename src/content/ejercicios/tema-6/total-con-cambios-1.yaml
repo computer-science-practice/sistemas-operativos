@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- coste-del-cambio
+enunciado:
+  es: Entre todos los procesos hay 60 ms de trabajo, en turnos de 5 ms que siempre se gastan enteros.
+    Detrás de cada turno, también del último, hay un cambio de 1 ms. ¿Cuántos milisegundos se tarda en
+    total?
+  en: All the processes together have 60 ms of work, in turns of 5 ms that are always used up. After each
+    turn, the last one too, there is a switch of 1 ms. How many milliseconds does it take in total?
+casillas:
+- respuesta: 72
+pistas:
+- es: Cuenta los turnos.
+  en: Count the turns.
+explicacion:
+  es: '12 turnos: 60 + 12 · 1 = 72 ms. Ver [[coste-del-cambio]].'
+  en: '12 turns: 60 + 12 · 1 = 72 ms. See [[coste-del-cambio]].'

@@ -1,0 +1,6 @@
+nombre: { es: "Proceso", en: "Process" }
+tipo: definicion
+definicion:
+  es: "Un programa en marcha. De un mismo programa puede haber muchos procesos."
+  en: "A running program. There can be many processes of the same program."
+relacionados: [que-tiene-un-proceso, pid]

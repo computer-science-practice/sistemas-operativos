@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- estados-de-un-proceso
+- cambios-de-estado
+enunciado:
+  es: 'Hay un procesador, que solo cambia de proceso cuando el que está se bloquea o acaba, y atiende
+    por orden de llegada. A: llega en 0 y necesita 2 de procesador, 4 de espera, 1 de procesador. B: llega
+    en 0 y necesita 2 de procesador, 2 de espera, 1 de procesador. ¿Cuántas unidades de tiempo está libre
+    el procesador hasta que acaban todos?'
+  en: 'There is one processor, which only changes process when the current one blocks or ends, and serves
+    in order of arrival. A: it arrives at 0 and needs 2 of processor, 4 waiting, 1 of processor. B: it
+    arrives at 0 and needs 2 of processor, 2 waiting, 1 of processor. For how many units of time is the
+    processor free until all have ended?'
+casillas:
+- respuesta: 2
+pistas:
+- es: Dibuja una fila por proceso.
+  en: Draw one row per process.
+explicacion:
+  es: 'El procesador: A A B B – – A B. Ver [[cambios-de-estado]].'
+  en: 'The processor: A A B B – – A B. See [[cambios-de-estado]].'

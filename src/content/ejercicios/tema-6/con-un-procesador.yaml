@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- a-la-vez-o-por-turnos
+enunciado:
+  es: Con un solo procesador, dos procesos pueden ser…
+  en: With a single processor, two processes can be…
+opciones:
+- texto:
+    es: Concurrentes, pero no paralelos
+    en: Concurrent, but not parallel
+  correcta: true
+  porque:
+    es: Avanzan por turnos.
+    en: They make progress by turns.
+- texto:
+    es: Paralelos, pero no concurrentes
+    en: Parallel, but not concurrent
+  porque:
+    es: Lo paralelo siempre es concurrente.
+    en: Parallel is always concurrent.
+- texto:
+    es: Ninguna
+    en: Neither
+  porque:
+    es: Los dos avanzan en el mismo rato.
+    en: Both make progress over the same period.
+- texto:
+    es: Las dos cosas
+    en: Both
+  porque:
+    es: En cada instante solo va uno.
+    en: At any instant only one runs.
+pistas:
+- es: ¿Hay algún instante en que vayan los dos?
+  en: Is there any instant when both are running?
+explicacion:
+  es: Ver [[a-la-vez-o-por-turnos]].
+  en: See [[a-la-vez-o-por-turnos]].

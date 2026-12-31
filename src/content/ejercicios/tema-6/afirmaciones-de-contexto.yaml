@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambio-de-modo-o-de-contexto
+- cambio-de-contexto
+enunciado:
+  es: ¿Cuáles son ciertas? Marca todas.
+  en: Which are true? Mark all.
+opciones:
+- texto:
+    es: Una llamada al sistema puede acabar en un cambio de contexto
+    en: A system call may end in a context switch
+  correcta: true
+  porque:
+    es: Si tiene que esperar.
+    en: If it has to wait.
+- texto:
+    es: El proceso tiene que guardar sus propios registros
+    en: The process has to save its own registers
+  porque:
+    es: Lo hace el núcleo.
+    en: The kernel does it.
+- texto:
+    es: Toda llamada al sistema cambia de contexto
+    en: Every system call switches context
+  porque:
+    es: '`getpid()` vuelve al mismo proceso.'
+    en: '`getpid()` goes back to the same process.'
+- texto:
+    es: Todo cambio de contexto se hace en modo núcleo
+    en: Every context switch is done in kernel mode
+  correcta: true
+  porque:
+    es: Hay que tocar los bloques de control.
+    en: Control blocks have to be touched.
+pistas:
+- es: Busca un ejemplo que falle en cada una.
+  en: Look for a counterexample to each one.
+explicacion:
+  es: Ver [[cambio-de-modo-o-de-contexto]].
+  en: See [[cambio-de-modo-o-de-contexto]].
