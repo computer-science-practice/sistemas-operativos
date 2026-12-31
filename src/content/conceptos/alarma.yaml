@@ -1,0 +1,6 @@
+nombre: { es: "alarm", en: "alarm" }
+tipo: definicion
+definicion:
+  es: "Pide un `SIGALRM` dentro de unos segundos. Solo hay una por proceso, y `alarm(0)` la quita."
+  en: "It asks for a `SIGALRM` in a few seconds. There is only one per process, and `alarm(0)` removes it."
+relacionados: [senales-habituales]

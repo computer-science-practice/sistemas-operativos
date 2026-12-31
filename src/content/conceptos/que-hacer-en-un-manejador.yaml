@@ -1,0 +1,6 @@
+nombre: { es: "Qué se puede usar en un manejador", en: "What can be used in a handler" }
+tipo: regla
+definicion:
+  es: "Solo funciones seguras, como `write`, `_exit` o `waitpid`. `printf`, `malloc` y `exit`, no."
+  en: "Only safe functions, such as `write`, `_exit` or `waitpid`. Not `printf`, `malloc` or `exit`."
+relacionados: [marca-de-senal]

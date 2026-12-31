@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sigkill-y-sigstop
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  -1'
+figura:
+  codigo:
+    es: "int main(void) {\n    struct sigaction a = {0};\n    a.sa_handler = SIG_IGN;\n    printf(\"%d\\\
+      n\", sigaction(SIGTERM, &a, NULL));\n    printf(\"%d\\n\", sigaction(SIGKILL, &a, NULL));\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    struct sigaction a = {0};\n    a.sa_handler = SIG_IGN;\n    printf(\"%d\\\
+      n\", sigaction(SIGTERM, &a, NULL));\n    printf(\"%d\\n\", sigaction(SIGKILL, &a, NULL));\n    return\
+      \ 0;\n}"
+pistas:
+- es: '`sigaction` devuelve −1 si no puede.'
+  en: '`sigaction` returns −1 if it cannot.'
+explicacion:
+  es: Con `SIGKILL` no se puede. Ver [[sigkill-y-sigstop]].
+  en: It cannot be done with `SIGKILL`. See [[sigkill-y-sigstop]].

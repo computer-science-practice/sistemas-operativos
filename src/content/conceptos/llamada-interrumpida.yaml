@@ -1,0 +1,6 @@
+nombre: { es: "Una señal corta una llamada", en: "A signal cuts a call short" }
+tipo: regla
+definicion:
+  es: "La llamada bloqueada devuelve −1 con `EINTR`, y se repite. `SA_RESTART` lo hace solo en muchas."
+  en: "The blocked call returns −1 with `EINTR`, and is repeated. `SA_RESTART` does it by itself for many of them."
+relacionados: [errores-y-errno]

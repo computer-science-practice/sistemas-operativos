@@ -1,0 +1,35 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bloquear-senales
+- senales-no-se-cuentan
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'x
+
+  t
+
+  t
+
+  y'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"t\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGTERM);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGTERM, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGTERM);\n\
+      \    raise(SIGTERM);\n    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    raise(SIGTERM);\n\
+      \    a.sa_handler = SIG_DFL;\n    sigaction(SIGTERM, &a, NULL);\n    printf(\"y\\n\");\n    raise(SIGTERM);\n\
+      \    printf(\"z\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"t\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGTERM);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGTERM, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGTERM);\n\
+      \    raise(SIGTERM);\n    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    raise(SIGTERM);\n\
+      \    a.sa_handler = SIG_DFL;\n    sigaction(SIGTERM, &a, NULL);\n    printf(\"y\\n\");\n    raise(SIGTERM);\n\
+      \    printf(\"z\\n\");\n    return 0;\n}"
+pistas:
+- es: Cuenta las entregadas y mira cuándo se quita el manejador.
+  en: Count those delivered and see when the handler is removed.
+explicacion:
+  es: Una al desbloquear, otra al enviarla y la última acaba el proceso. Ver [[bloquear-senales]].
+  en: One on unblocking, another when sent, and the last ends the process. See [[bloquear-senales]].

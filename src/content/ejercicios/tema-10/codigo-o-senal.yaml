@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- estado-por-senal
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  1'
+figura:
+  codigo:
+    es: "int main(void) {\n    int e;\n    if (fork() == 0)\n        exit(9);\n    wait(&e);\n    printf(\"\
+      %d\\n\", WIFSIGNALED(e) ? 1 : 0);\n    if (fork() == 0)\n        raise(SIGKILL);\n    wait(&e);\n\
+      \    printf(\"%d\\n\", WIFSIGNALED(e) ? 1 : 0);\n    return 0;\n}"
+    en: "int main(void) {\n    int e;\n    if (fork() == 0)\n        exit(9);\n    wait(&e);\n    printf(\"\
+      %d\\n\", WIFSIGNALED(e) ? 1 : 0);\n    if (fork() == 0)\n        raise(SIGKILL);\n    wait(&e);\n\
+      \    printf(\"%d\\n\", WIFSIGNALED(e) ? 1 : 0);\n    return 0;\n}"
+pistas:
+- es: El 9 del primero es un código de salida.
+  en: The first one's 9 is an exit code.
+explicacion:
+  es: Solo al segundo lo acaba una señal. Ver [[estado-por-senal]].
+  en: Only the second is ended by a signal. See [[estado-por-senal]].

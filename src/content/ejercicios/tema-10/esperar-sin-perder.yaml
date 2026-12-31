@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bloquear-senales
+- llamada-interrumpida
+enunciado:
+  es: '`while (!fin) pause();` puede quedarse parado aunque la señal llegue. ¿Cuándo?'
+  en: '`while (!fin) pause();` may freeze even though the signal arrives. When?'
+opciones:
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Hay un hueco muy pequeño.
+    en: There is a very small gap.
+- texto:
+    es: Si llega entre mirar `fin` y `pause`
+    en: If it arrives between checking `fin` and `pause`
+  correcta: true
+  porque:
+    es: '`pause` empieza cuando el aviso ya ha pasado.'
+    en: '`pause` starts when the notice has already gone.'
+- texto:
+    es: Si llega antes del bucle
+    en: If it arrives before the loop
+  porque:
+    es: '`fin` ya vale 1.'
+    en: '`fin` is already 1.'
+- texto:
+    es: Si llega mientras espera en `pause`
+    en: If it arrives while waiting in `pause`
+  porque:
+    es: Entonces se corta y se mira `fin`.
+    en: Then it is cut short and `fin` is checked.
+pistas:
+- es: La señal puede llegar entre dos instrucciones.
+  en: The signal may arrive between two instructions.
+explicacion:
+  es: Ver [[llamada-interrumpida]].
+  en: See [[llamada-interrumpida]].

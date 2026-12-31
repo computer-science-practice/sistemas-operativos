@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- que-hacer-con-una-senal
+enunciado:
+  es: ¿Cómo se llama la función del programa que atiende una señal?
+  en: What is the program's function that handles a signal called?
+respuestas:
+  es:
+  - manejador | handler
+  en:
+  - handler | signal handler
+pistas:
+- es: En inglés, *handler*.
+  en: It "handles" the signal.
+explicacion:
+  es: Ver [[que-hacer-con-una-senal]].
+  en: See [[que-hacer-con-una-senal]].

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- senales-no-se-cuentan
+- sigchld
+enunciado:
+  es: Acaban 5 hijos mientras `SIGCHLD` está bloqueada. El manejador llama a `waitpid(-1, NULL, WNOHANG)`
+    una sola vez, sin bucle. Al desbloquear, ¿cuántos zombis quedan?
+  en: 5 children end while `SIGCHLD` is blocked. The handler calls `waitpid(-1, NULL, WNOHANG)` just once,
+    with no loop. On unblocking, how many zombies are left?
+casillas:
+- respuesta: 4
+pistas:
+- es: Los cinco avisos se entregan como uno.
+  en: The five notices are delivered as one.
+explicacion:
+  es: 'Se ejecuta una vez y recoge uno: quedan 4. Por eso hace falta el bucle. Ver [[sigchld]].'
+  en: 'It runs once and collects one: 4 are left. That is why the loop is needed. See [[sigchld]].'

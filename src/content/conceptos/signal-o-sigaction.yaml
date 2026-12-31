@@ -1,0 +1,6 @@
+nombre: { es: "signal o sigaction", en: "signal or sigaction" }
+tipo: regla
+definicion:
+  es: "`signal` es más corta, pero cambia de un sistema a otro. Mejor `sigaction`."
+  en: "`signal` is shorter, but changes from one system to another. `sigaction` is better."
+relacionados: [sigaction]

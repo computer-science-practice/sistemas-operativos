@@ -1,0 +1,6 @@
+nombre: { es: "Señales habituales", en: "Common signals" }
+tipo: definicion
+definicion:
+  es: "`SIGINT` (Ctrl + C), `SIGTERM` (pide acabar), `SIGKILL` (a la fuerza), `SIGSEGV` (fallo de memoria), `SIGCHLD` (ha acabado un hijo)."
+  en: "`SIGINT` (Ctrl + C), `SIGTERM` (asks to end), `SIGKILL` (by force), `SIGSEGV` (memory fault), `SIGCHLD` (a child has ended)."
+relacionados: [senal, sigkill-y-sigstop]

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senales-fork-y-exec
+enunciado:
+  es: El *shell* ignora Ctrl + C, pero las órdenes que ejecuta sí acaban con esa tecla. ¿Qué hace el hijo
+    entre `fork` y `exec`?
+  en: The shell ignores Ctrl + C, but the commands it runs do end with that key. What does the child do
+    between `fork` and `exec`?
+opciones:
+- texto:
+    es: Vuelve a poner `SIG_DFL`
+    en: It sets `SIG_DFL` again
+  correcta: true
+  porque:
+    es: Si no, la orden heredaría el "ignorar", porque `exec` lo conserva.
+    en: Otherwise the command would inherit "ignore", because `exec` keeps it.
+- texto:
+    es: Bloquea `SIGINT`
+    en: It blocks `SIGINT`
+  porque:
+    es: Así tampoco acabaría.
+    en: It would not end that way either.
+- texto:
+    es: Pone un manejador
+    en: It sets a handler
+  porque:
+    es: '`exec` lo quitaría.'
+    en: '`exec` would remove it.'
+- texto:
+    es: 'Nada: `exec` lo arregla'
+    en: 'Nothing: `exec` fixes it'
+  porque:
+    es: '`exec` solo quita los manejadores.'
+    en: '`exec` only removes handlers.'
+pistas:
+- es: Lo ignorado sobrevive a `exec`.
+  en: What is ignored outlives `exec`.
+explicacion:
+  es: Ver [[senales-fork-y-exec]].
+  en: See [[senales-fork-y-exec]].

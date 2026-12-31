@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-hacer-en-un-manejador
+enunciado:
+  es: Un programa se queda parado de vez en cuando. Su manejador llama a `malloc`. ¿Qué pasa?
+  en: A program freezes now and then. Its handler calls `malloc`. What is going on?
+opciones:
+- texto:
+    es: '`malloc` borra el manejador'
+    en: '`malloc` deletes the handler'
+  porque:
+    es: No lo toca.
+    en: It does not touch it.
+- texto:
+    es: La señal es demasiado grande
+    en: The signal is too large
+  porque:
+    es: Solo lleva un número.
+    en: It only carries a number.
+- texto:
+    es: A veces corta a otro `malloc`
+    en: Sometimes it interrupts another `malloc`
+  correcta: true
+  porque:
+    es: Los datos de `malloc` están a medias, y puede esperar para siempre.
+    en: '`malloc`''s data is half done, and it may wait for ever.'
+- texto:
+    es: Se acaba la pila
+    en: The stack runs out
+  porque:
+    es: '`malloc` no usa la pila para eso.'
+    en: '`malloc` does not use the stack for that.'
+pistas:
+- es: '"De vez en cuando" depende de dónde pille la señal.'
+  en: '"Now and then" depends on where the signal catches it.'
+explicacion:
+  es: Ver [[que-hacer-en-un-manejador]].
+  en: See [[que-hacer-en-un-manejador]].

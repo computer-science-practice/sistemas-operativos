@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sigaction
+enunciado:
+  es: ¿Qué va en el hueco para que `cierra` atienda `SIGINT`?
+  en: What goes in the gap for `cierra` to handle `SIGINT`?
+figura:
+  codigo:
+    es: "void cierra(int s) {\n    write(1, \"fin\\n\", 4);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    ____\n    sigaction(SIGINT, &a, NULL);\n    pause();\n    return 0;\n}"
+    en: "void cierra(int s) {\n    write(1, \"fin\\n\", 4);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    ____\n    sigaction(SIGINT, &a, NULL);\n    pause();\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`a.sa_handler = cierra;`'
+    en: '`a.sa_handler = cierra;`'
+  correcta: true
+  porque:
+    es: Se da el nombre de la función.
+    en: The function's name is given.
+- texto:
+    es: '`cierra(SIGINT);`'
+    en: '`cierra(SIGINT);`'
+  porque:
+    es: La ejecuta ahora.
+    en: It runs it now.
+- texto:
+    es: '`a.sa_handler = SIGINT;`'
+    en: '`a.sa_handler = SIGINT;`'
+  porque:
+    es: La señal va en `sigaction`.
+    en: The signal goes in `sigaction`.
+- texto:
+    es: '`a.sa_handler = cierra();`'
+    en: '`a.sa_handler = cierra();`'
+  porque:
+    es: Eso la llama, en vez de darla.
+    en: That calls it, instead of giving it.
+pistas:
+- es: Es la función, sin llamarla.
+  en: It is the function, without calling it.
+explicacion:
+  es: Ver [[sigaction]].
+  en: See [[sigaction]].

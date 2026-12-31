@@ -27,3 +27,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 7. [Creating processes: fork, exec and wait](tema-7/) · [exam](tema-7/examen/)
 8. [Sharing the processor: scheduling](tema-8/) · [exam](tema-8/examen/)
 9. [Threads](tema-9/) · [exam](tema-9/examen/)
+10. [Signals](tema-10/) · [exam](tema-10/examen/)

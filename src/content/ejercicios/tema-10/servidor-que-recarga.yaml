@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sigaction
+- marca-de-senal
+enunciado:
+  es: Muchos servidores leen otra vez su configuración al recibir `SIGHUP`, sin cerrarse. ¿Cómo lo consiguen?
+  en: Many servers read their configuration again on receiving `SIGHUP`, without closing. How do they
+    manage it?
+opciones:
+- texto:
+    es: El núcleo lee el archivo por ellos
+    en: The kernel reads the file for them
+  porque:
+    es: El núcleo solo entrega la señal.
+    en: The kernel only delivers the signal.
+- texto:
+    es: Con `exec` de otro programa
+    en: With `exec` of another program
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: '`SIGHUP` nunca acaba un proceso'
+    en: '`SIGHUP` never ends a process'
+  porque:
+    es: Por defecto, sí.
+    en: By default, it does.
+- texto:
+    es: Con un manejador que lo apunta
+    en: With a handler that notes it
+  correcta: true
+  porque:
+    es: El bucle ve la marca y vuelve a leer.
+    en: The loop sees the flag and reads again.
+pistas:
+- es: Por defecto acabaría.
+  en: By default it would end.
+explicacion:
+  es: Ver [[sigaction]].
+  en: See [[sigaction]].

@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- sigkill-y-sigstop
+- senales-habituales
+enunciado:
+  es: Escribe 1 si un programa puede atenderla con un manejador y 0 si no.
+  en: Write 1 if a program can handle it with a handler and 0 if not.
+columnas:
+- es: Señal
+  en: Signal
+- es: ¿Se puede?
+  en: Possible?
+filas:
+- - '`SIGINT`'
+  - ?1
+- - '`SIGKILL`'
+  - ?0
+- - '`SIGTERM`'
+  - ?1
+- - '`SIGSTOP`'
+  - ?0
+- - '`SIGCHLD`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Solo hay dos que no.
+  en: Only two cannot.
+explicacion:
+  es: Ver [[sigkill-y-sigstop]].
+  en: See [[sigkill-y-sigstop]].

@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-hacer-con-una-senal
+- bloquear-senales
+enunciado:
+  es: ¿Qué señal acaba con este proceso?
+  en: Which signal ends this process?
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    if (s == SIGUSR1)\n        write(1, \"a\\n\", 2);\n    if (s == SIGUSR2)\n\
+      \        write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction a = {0};\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    raise(SIGUSR1);\n    sigaction(SIGUSR2, &a, NULL);\n\
+      \    raise(SIGUSR2);\n    a.sa_handler = SIG_DFL;\n    sigaction(SIGUSR1, &a, NULL);\n    raise(SIGUSR2);\n\
+      \    raise(SIGTERM);\n    return 0;\n}"
+    en: "void avisa(int s) {\n    if (s == SIGUSR1)\n        write(1, \"a\\n\", 2);\n    if (s == SIGUSR2)\n\
+      \        write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction a = {0};\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    raise(SIGUSR1);\n    sigaction(SIGUSR2, &a, NULL);\n\
+      \    raise(SIGUSR2);\n    a.sa_handler = SIG_DFL;\n    sigaction(SIGUSR1, &a, NULL);\n    raise(SIGUSR2);\n\
+      \    raise(SIGTERM);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`SIGTERM`'
+    en: '`SIGTERM`'
+  correcta: true
+  porque:
+    es: Es la primera que llega sin manejador, sin ignorar y sin bloquear.
+    en: It is the first to arrive with no handler, not ignored and not blocked.
+- texto:
+    es: '`SIGUSR1`'
+    en: '`SIGUSR1`'
+  porque:
+    es: Se atiende, se ignora, está bloqueada, no llega o llega tarde.
+    en: It is handled, ignored, blocked, never arrives or arrives too late.
+- texto:
+    es: '`SIGUSR2`'
+    en: '`SIGUSR2`'
+  porque:
+    es: Se atiende, se ignora, está bloqueada, no llega o llega tarde.
+    en: It is handled, ignored, blocked, never arrives or arrives too late.
+- texto:
+    es: '`SIGINT`'
+    en: '`SIGINT`'
+  porque:
+    es: Se atiende, se ignora, está bloqueada, no llega o llega tarde.
+    en: It is handled, ignored, blocked, never arrives or arrives too late.
+pistas:
+- es: Ve señal a señal.
+  en: Go signal by signal.
+explicacion:
+  es: Ver [[que-hacer-con-una-senal]].
+  en: See [[que-hacer-con-una-senal]].

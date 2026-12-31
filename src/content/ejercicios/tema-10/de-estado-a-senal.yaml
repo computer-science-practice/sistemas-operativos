@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- estado-por-senal
+enunciado:
+  es: Tras una orden, `$?` vale 134. ¿Qué número tiene la señal que la acabó?
+  en: After a command, `$?` is 134. What is the number of the signal that ended it?
+casillas:
+- respuesta: 6
+pistas:
+- es: Quita los 128.
+  en: Take away the 128.
+explicacion:
+  es: 134 − 128 = 6. Ver [[estado-por-senal]].
+  en: 134 − 128 = 6. See [[estado-por-senal]].

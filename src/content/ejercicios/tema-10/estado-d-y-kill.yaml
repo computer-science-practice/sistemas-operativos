@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sigkill-y-sigstop
+enunciado:
+  es: Un proceso en estado `D` no acaba con `kill -9`. ¿Por qué?
+  en: A process in state `D` does not end with `kill -9`. Why?
+opciones:
+- texto:
+    es: El proceso es de otro usuario distinto
+    en: The process is some other user's
+  porque:
+    es: Eso no cambia la señal.
+    en: That does not change the signal.
+- texto:
+    es: Es un zombi
+    en: It is a zombie
+  porque:
+    es: El zombi es `Z`.
+    en: A zombie is `Z`.
+- texto:
+    es: Su espera no se puede cortar
+    en: Its wait cannot be cut short
+  correcta: true
+  porque:
+    es: Acabará al salir de esa espera.
+    en: It will end on leaving that wait.
+- texto:
+    es: Ha ignorado `SIGKILL`
+    en: It has ignored `SIGKILL`
+  porque:
+    es: No se puede ignorar.
+    en: It cannot be ignored.
+pistas:
+- es: ¿Qué significa la `D`?
+  en: What does the `D` mean?
+explicacion:
+  es: Ver [[sigkill-y-sigstop]].
+  en: See [[sigkill-y-sigstop]].

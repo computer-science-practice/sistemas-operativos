@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- alarma
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: uno
+figura:
+  codigo:
+    es: "int main(void) {\n    printf(\"uno\\n\");\n    alarm(1);\n    pause();\n    printf(\"dos\\n\"\
+      );\n    return 0;\n}"
+    en: "int main(void) {\n    printf(\"uno\\n\");\n    alarm(1);\n    pause();\n    printf(\"dos\\n\"\
+      );\n    return 0;\n}"
+pistas:
+- es: ¿Qué hace `SIGALRM` si no se prepara nada?
+  en: What does `SIGALRM` do if nothing is set up?
+explicacion:
+  es: 'Acaba el proceso: "dos" no se escribe. Ver [[alarma]].'
+  en: 'It ends the process: "dos" is not written. See [[alarma]].'

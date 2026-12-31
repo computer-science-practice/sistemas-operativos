@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- que-hacer-con-una-senal
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'x
+
+  y'
+figura:
+  codigo:
+    es: "int main(void) {\n    struct sigaction a = {0};\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGUSR1,\
+      \ &a, NULL);\n    printf(\"x\\n\");\n    raise(SIGUSR1);\n    printf(\"y\\n\");\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    struct sigaction a = {0};\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGUSR1,\
+      \ &a, NULL);\n    printf(\"x\\n\");\n    raise(SIGUSR1);\n    printf(\"y\\n\");\n    return 0;\n\
+      }"
+pistas:
+- es: La señal se ignora.
+  en: The signal is ignored.
+explicacion:
+  es: Ignorada, es como si no llegara. Ver [[que-hacer-con-una-senal]].
+  en: Ignored, it is as if it never arrived. See [[que-hacer-con-una-senal]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-envia-senales
+enunciado:
+  es: ¿Puede Eva, sin ser administradora, acabar con un proceso de Leo?
+  en: Can Eva, not being an administrator, end one of Leo's processes?
+opciones:
+- texto:
+    es: Sí, con `kill -9`
+    en: Yes, with `kill -9`
+  porque:
+    es: El permiso se mira igual.
+    en: Permission is checked all the same.
+- texto:
+    es: 'No'
+    en: 'No'
+  correcta: true
+  porque:
+    es: Solo se envía a procesos del mismo usuario.
+    en: Signals are only sent to processes of the same user.
+- texto:
+    es: Solo si está parado
+    en: Only if it is stopped
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: Sí, si sabe el PID
+    en: Yes, if the PID is known
+  porque:
+    es: No basta.
+    en: That is not enough.
+pistas:
+- es: Piensa en lo que pasaría si cualquiera pudiera.
+  en: Think of what would happen if anyone could.
+explicacion:
+  es: Ver [[quien-envia-senales]].
+  en: See [[quien-envia-senales]].

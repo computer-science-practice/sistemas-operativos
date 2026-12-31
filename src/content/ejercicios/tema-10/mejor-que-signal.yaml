@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- signal-o-sigaction
+enunciado:
+  es: ¿Qué función se recomienda en los programas nuevos para atender señales?
+  en: Which function is recommended in new programs to handle signals?
+respuestas:
+  es:
+  - sigaction | sigaction()
+  en:
+  - sigaction | sigaction()
+pistas:
+- es: '`signal` cambia de un sistema a otro.'
+  en: '`signal` changes from one system to another.'
+explicacion:
+  es: Ver [[signal-o-sigaction]].
+  en: See [[signal-o-sigaction]].

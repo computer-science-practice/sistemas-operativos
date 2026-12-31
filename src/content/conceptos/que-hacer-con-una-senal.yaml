@@ -1,0 +1,7 @@
+nombre: { es: "Las tres respuestas a una señal", en: "The three responses to a signal" }
+tipo: definicion
+definicion:
+  es: "Lo de por defecto (casi siempre, acabar), ignorarla o atenderla con un manejador."
+  en: "The default (almost always, ending), ignoring it or handling it with a handler."
+alias: { es: ["manejador, handler"], en: ["handler"] }
+relacionados: [sigaction, senal]

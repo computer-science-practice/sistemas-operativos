@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- enviar-desde-c
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  -1'
+figura:
+  codigo:
+    es: "int main(void) {\n    pid_t h = fork();\n    if (h == 0)\n        exit(0);\n    wait(NULL);\n\
+      \    printf(\"%d\\n\", kill(getpid(), 0));\n    printf(\"%d\\n\", kill(h, 0));\n    return 0;\n}"
+    en: "int main(void) {\n    pid_t h = fork();\n    if (h == 0)\n        exit(0);\n    wait(NULL);\n\
+      \    printf(\"%d\\n\", kill(getpid(), 0));\n    printf(\"%d\\n\", kill(h, 0));\n    return 0;\n}"
+pistas:
+- es: La señal 0 solo comprueba.
+  en: Signal 0 only checks.
+explicacion:
+  es: El propio proceso existe (0); el hijo ya está recogido (−1). Ver [[enviar-desde-c]].
+  en: The process itself exists (0); the child has already been collected (−1). See [[enviar-desde-c]].

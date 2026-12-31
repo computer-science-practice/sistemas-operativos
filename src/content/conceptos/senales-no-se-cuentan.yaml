@@ -1,0 +1,6 @@
+nombre: { es: "Las señales no se cuentan", en: "Signals are not counted" }
+tipo: regla
+definicion:
+  es: "Varias iguales pendientes se entregan como una sola."
+  en: "Several identical pending ones are delivered as a single one."
+relacionados: [bloquear-senales, sigchld]

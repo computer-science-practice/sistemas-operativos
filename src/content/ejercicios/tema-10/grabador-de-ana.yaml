@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- marca-de-senal
+- term-antes-que-kill
+enunciado:
+  es: El grabador de Ana tiene que cerrar bien el archivo si le piden que acabe. ¿Cómo se hace?
+  en: Ana's recorder has to close the file properly if it is asked to end. How is it done?
+opciones:
+- texto:
+    es: Ignorando `SIGTERM` en todo el programa
+    en: Ignoring `SIGTERM` in the whole program
+  porque:
+    es: No acabaría, y le llegaría `SIGKILL`.
+    en: It would not end, and `SIGKILL` would come.
+- texto:
+    es: Atendiendo `SIGKILL`
+    en: Handling `SIGKILL`
+  porque:
+    es: No se puede.
+    en: It cannot be done.
+- texto:
+    es: Atendiendo `SIGTERM` con una marca
+    en: Handling `SIGTERM` with a flag
+  correcta: true
+  porque:
+    es: El bucle la ve, cierra y acaba.
+    en: The loop sees it, closes and ends.
+- texto:
+    es: Con `alarm(0)`
+    en: With `alarm(0)`
+  porque:
+    es: Solo quita una alarma.
+    en: It only removes an alarm.
+pistas:
+- es: El manejador, lo menos posible.
+  en: The handler, as little as possible.
+explicacion:
+  es: Ver [[marca-de-senal]].
+  en: See [[marca-de-senal]].

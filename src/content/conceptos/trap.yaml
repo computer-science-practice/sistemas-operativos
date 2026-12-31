@@ -1,0 +1,6 @@
+nombre: { es: "trap", en: "trap" }
+tipo: definicion
+definicion:
+  es: "Dice qué hace un guion al recibir una señal o, con `EXIT`, al acabar."
+  en: "It says what a script does on receiving a signal or, with `EXIT`, on ending."
+relacionados: [guion]

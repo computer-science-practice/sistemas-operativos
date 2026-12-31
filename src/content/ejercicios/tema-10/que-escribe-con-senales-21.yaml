@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- senales-no-se-cuentan
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'x
+
+  y
+
+  b
+
+  b
+
+  z'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR2);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGUSR2, &a, NULL);\n    printf(\"x\\n\");\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    raise(SIGUSR2);\n    raise(SIGUSR2);\n    printf(\"y\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    raise(SIGUSR2);\n    printf(\"z\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR2);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGUSR2, &a, NULL);\n    printf(\"x\\n\");\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    raise(SIGUSR2);\n    raise(SIGUSR2);\n    printf(\"y\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    raise(SIGUSR2);\n    printf(\"z\\n\");\n    return 0;\n}"
+pistas:
+- es: Dos esperan y una llega después.
+  en: Two wait and one arrives later.
+explicacion:
+  es: Las dos que esperan se entregan como una; la última, aparte. Ver [[senales-no-se-cuentan]].
+  en: The two waiting ones are delivered as one; the last, separately. See [[senales-no-se-cuentan]].

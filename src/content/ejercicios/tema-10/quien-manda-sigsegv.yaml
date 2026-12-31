@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-envia-senales
+enunciado:
+  es: Un programa recibe `SIGSEGV` al leer un puntero que no vale. ¿Quién se la envía?
+  en: A program receives `SIGSEGV` on reading an invalid pointer. Who sends it?
+opciones:
+- texto:
+    es: Otro usuario
+    en: Another user
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: El núcleo
+    en: The kernel
+  correcta: true
+  porque:
+    es: El procesador detecta el fallo y el núcleo avisa al proceso.
+    en: The processor detects the fault and the kernel notifies the process.
+- texto:
+    es: El *shell*
+    en: The shell
+  porque:
+    es: Solo se entera al final.
+    en: It only finds out at the end.
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: Ya no interviene.
+    en: It is no longer involved.
+pistas:
+- es: ¿Quién se entera de que ha tocado memoria ajena?
+  en: Who finds out that it touched memory not its own?
+explicacion:
+  es: Ver [[quien-envia-senales]].
+  en: See [[quien-envia-senales]].

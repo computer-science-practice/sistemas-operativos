@@ -1,0 +1,380 @@
+---
+title: 'Tema 10. Señales'
+description: 'Qué es una señal, qué hace un proceso al recibirla y cómo se envían, se atienden y se bloquean desde C y desde la terminal.'
+sidebar:
+  label: '10. Señales'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana pulsa Ctrl + C y el programa que grababa se para. Nadie le ha escrito una orden: el núcleo le ha enviado una **señal**. En este tema se ve cómo se mandan y cómo prepararse para recibirlas.
+
+## Qué es una señal
+
+<Explica concepto="senal">
+
+
+Una **señal** es un aviso corto que el núcleo entrega a un proceso. Solo lleva un número: dice **qué** ha pasado, sin más datos.
+
+Llega en cualquier momento. El proceso deja lo que hacía, atiende la señal y, si no ha acabado, sigue donde estaba.
+
+
+</Explica>
+
+<Explica concepto="quien-envia-senales">
+
+
+- **El núcleo**, cuando el programa hace algo prohibido, como tocar memoria que no es suya.
+- **El teclado**: Ctrl + C y Ctrl + Z.
+- **Otro proceso**, con `kill`. Tiene que ser del mismo usuario o del administrador.
+- **El propio proceso**, por ejemplo con una alarma.
+
+
+</Explica>
+
+<Explica concepto="senales-habituales">
+
+
+| Señal | Número | Cuándo llega | Si no se hace nada |
+|---|---|---|---|
+| `SIGHUP` | 1 | Se cierra la terminal | Acaba |
+| `SIGINT` | 2 | Ctrl + C | Acaba |
+| `SIGKILL` | 9 | Alguien quiere acabarlo a la fuerza | Acaba siempre |
+| `SIGSEGV` | 11 | Toca memoria que no debe | Acaba |
+| `SIGPIPE` | 13 | Escribe en una tubería que nadie lee | Acaba |
+| `SIGALRM` | 14 | Suena su alarma | Acaba |
+| `SIGTERM` | 15 | Alguien le pide que acabe | Acaba |
+| `SIGCHLD` | 17 | Un hijo ha acabado | Nada |
+| `SIGCONT` | 18 | Le dejan seguir | Sigue |
+| `SIGSTOP` | 19 | Alguien lo para | Se para siempre |
+| `SIGTSTP` | 20 | Ctrl + Z | Se para |
+
+`SIGUSR1` (10) y `SIGUSR2` (12) no significan nada: cada programa les da el uso que quiera. Los números son los de Linux en un PC; en el código se escriben los nombres.
+
+
+</Explica>
+
+<Explica concepto="que-hacer-con-una-senal">
+
+
+Para cada señal, un proceso elige una de estas tres cosas:
+
+1. **Lo de por defecto**, `SIG_DFL`: casi siempre, acabar.
+2. **Ignorarla**, `SIG_IGN`.
+3. **Atenderla** con una función suya, el **manejador** (*handler*).
+
+
+</Explica>
+
+<Explica concepto="sigkill-y-sigstop">
+
+
+`SIGKILL` y `SIGSTOP` no se pueden ignorar, atender ni bloquear. Así siempre hay forma de acabar con un proceso o de pararlo.
+
+Ni siquiera `SIGKILL` acaba al momento con un proceso en estado `D`: espera a que salga de esa espera.
+
+
+</Explica>
+
+## Desde la terminal
+
+<Explica concepto="orden-kill">
+
+
+`kill` envía una señal al proceso que se diga. El nombre engaña: no siempre lo acaba.
+
+```bash
+kill 812            # SIGTERM: "acaba, por favor"
+kill -INT 812       # lo mismo que Ctrl + C
+kill -STOP 812      # lo para
+kill -CONT 812      # lo deja seguir
+kill -9 812         # SIGKILL: acaba a la fuerza
+```
+
+`pkill nombre` hace lo mismo con todos los procesos que se llaman así.
+
+
+</Explica>
+
+<Explica concepto="term-antes-que-kill">
+
+
+Primero se prueba con `SIGTERM`, que deja al programa guardar sus datos y cerrar. Solo si no responde, `SIGKILL`: el programa no se entera, y puede dejar archivos a medias.
+
+Es lo que hace el ordenador al apagarse: avisa a todos con `SIGTERM`, espera unos segundos y acaba con los que queden.
+
+
+</Explica>
+
+<Explica concepto="estado-por-senal">
+
+
+Si una señal acaba con una orden, el *shell* pone en `$?` **128 más el número de la señal**.
+
+| `$?` | Qué ha pasado |
+|---|---|
+| 130 | 128 + 2: Ctrl + C |
+| 137 | 128 + 9: `SIGKILL` |
+| 139 | 128 + 11: un fallo de memoria |
+| 143 | 128 + 15: `SIGTERM` |
+
+En C, el padre lo sabe con `WIFSIGNALED(e)` y `WTERMSIG(e)`.
+
+
+</Explica>
+
+<Explica concepto="trap">
+
+
+En un guion, `trap` dice qué hacer al recibir una señal. Con `EXIT`, qué hacer al acabar, sea por lo que sea:
+
+```bash
+#!/bin/bash
+trap 'rm -f borrador.txt' EXIT
+sort canciones.txt > borrador.txt
+head -n 3 borrador.txt
+```
+
+El borrador se borra aunque el guion se corte con Ctrl + C.
+
+
+</Explica>
+
+## Desde C
+
+<Explica concepto="enviar-desde-c">
+
+
+`kill(pid, señal)` envía una señal a otro proceso, y `raise(señal)`, a uno mismo:
+
+```c
+pid_t h = fork();
+if (h == 0) {
+    pause();
+    exit(0);
+}
+kill(h, SIGTERM);
+int e;
+waitpid(h, &e, 0);
+if (WIFSIGNALED(e))
+    printf("acabado por la señal %d\n", WTERMSIG(e));
+```
+
+```text
+acabado por la señal 15
+```
+
+`pause()` se bloquea hasta que llegue una señal.
+
+Con la señal 0, `kill` no envía nada: solo comprueba si el proceso existe.
+
+
+</Explica>
+
+<Explica concepto="sigaction">
+
+
+`sigaction` dice qué función atiende una señal:
+
+```c
+void avisa(int s) {
+    write(1, "recibida\n", 9);
+}
+
+int main(void) {
+    struct sigaction a = {0};
+    a.sa_handler = avisa;
+    sigaction(SIGUSR1, &a, NULL);
+    raise(SIGUSR1);
+    raise(SIGUSR1);
+    printf("sigo aquí\n");
+    return 0;
+}
+```
+
+```text
+recibida
+recibida
+sigo aquí
+```
+
+El manejador recibe el número de la señal: así, uno solo puede atender varias. Al volver, el programa sigue donde estaba.
+
+En `sa_handler` se puede poner también `SIG_IGN` o `SIG_DFL`.
+
+
+</Explica>
+
+<Explica concepto="signal-o-sigaction">
+
+
+`signal(SIGUSR1, avisa)` es la forma antigua y corta. Sus detalles cambian de un sistema a otro: en algunos, tras la primera señal, el manejador se quita solo. En programas nuevos se usa `sigaction`.
+
+
+</Explica>
+
+<Explica concepto="que-hacer-en-un-manejador">
+
+
+El manejador puede cortar al programa **en cualquier instrucción**, incluso a mitad de un `printf` o de un `malloc`. Si llama a la misma función, puede dejar sus datos mal.
+
+Dentro solo se usan las funciones que la norma da por seguras, como `write`, `_exit`, `kill` o `waitpid`. `printf`, `malloc` y `exit` **no** lo son.
+
+
+</Explica>
+
+<Explica concepto="marca-de-senal">
+
+
+Lo más sencillo es que el manejador solo **apunte** que ha llegado la señal, y que el programa lo mire cuando le venga bien:
+
+```c
+volatile sig_atomic_t salir = 0;
+
+void apunta(int s) {
+    salir = 1;
+}
+
+int main(void) {
+    struct sigaction a = {0};
+    a.sa_handler = apunta;
+    sigaction(SIGTERM, &a, NULL);
+    int n = 0;
+    while (!salir) {
+        n++;
+        if (n == 3)
+            raise(SIGTERM);
+    }
+    printf("cerrando tras %d vueltas\n", n);
+    return 0;
+}
+```
+
+```text
+cerrando tras 3 vueltas
+```
+
+- `sig_atomic_t` es un tipo que se escribe de una vez, sin quedar a medias.
+- `volatile` avisa al compilador de que la variable cambia por sorpresa: así la lee cada vez.
+
+
+</Explica>
+
+<Explica concepto="alarma">
+
+
+`alarm(n)` pide al núcleo un `SIGALRM` dentro de `n` segundos. `alarm(0)` la quita. Solo hay **una** por proceso: otra llamada cambia la anterior y devuelve los segundos que le faltaban.
+
+```c
+alarm(20);
+printf("%u\n", alarm(5));
+printf("%u\n", alarm(0));
+printf("%u\n", alarm(0));
+```
+
+```text
+20
+5
+0
+```
+
+Sirve para no esperar para siempre: si en 5 segundos no hay respuesta, llega la señal.
+
+
+</Explica>
+
+## Bloquear señales
+
+<Explica concepto="bloquear-senales">
+
+
+**Bloquear** una señal es pedir que se retrase. No se pierde: queda **pendiente** hasta que se desbloquee.
+
+```c
+void avisa(int s) {
+    write(1, "señal\n", 7);
+}
+
+int main(void) {
+    struct sigaction a = {0};
+    a.sa_handler = avisa;
+    sigaction(SIGUSR1, &a, NULL);
+    sigset_t g;
+    sigemptyset(&g);
+    sigaddset(&g, SIGUSR1);
+    sigprocmask(SIG_BLOCK, &g, NULL);
+    raise(SIGUSR1);
+    printf("todavía no\n");
+    sigprocmask(SIG_UNBLOCK, &g, NULL);
+    printf("fin\n");
+    return 0;
+}
+```
+
+```text
+todavía no
+señal
+fin
+```
+
+Se usa para proteger un trozo que no debe cortarse a medias. **Ignorar** es distinto: la señal ignorada se pierde.
+
+
+</Explica>
+
+<Explica concepto="senales-no-se-cuentan">
+
+
+Las señales normales **no se cuentan**. Si llegan tres iguales mientras están bloqueadas, al desbloquear se entrega **una**: el núcleo solo apunta "pendiente, sí o no".
+
+Mientras se ejecuta un manejador, su propia señal queda bloqueada. Por eso no se corta a sí mismo.
+
+
+</Explica>
+
+<Explica concepto="sigchld">
+
+
+Cuando acaba un hijo, el padre recibe `SIGCHLD`. Así puede recogerlo sin quedarse esperando con `wait`.
+
+Como las señales no se cuentan, una puede valer por varios hijos. El manejador los recoge **en un bucle**:
+
+```c
+void recoge(int s) {
+    while (waitpid(-1, NULL, WNOHANG) > 0)
+        ;
+}
+```
+
+`WNOHANG` hace que `waitpid` no se bloquee si no hay ninguno acabado.
+
+
+</Explica>
+
+<Explica concepto="senales-fork-y-exec">
+
+
+| | Manejadores | Ignoradas | Bloqueadas | Pendientes |
+|---|---|---|---|---|
+| Tras `fork` | Se copian | Se copian | Se copian | El hijo empieza sin ninguna |
+| Tras `exec` | Vuelven a lo de por defecto | Siguen ignoradas | Siguen bloqueadas | Siguen pendientes |
+
+Con `exec` los manejadores no pueden seguir: su código ya no está en memoria.
+
+
+</Explica>
+
+<Explica concepto="llamada-interrumpida">
+
+
+Si llega una señal con manejador mientras el proceso está bloqueado en `read`, por ejemplo, la llamada puede cortarse: devuelve −1 con `errno` igual a `EINTR`. No es un fallo, y basta con repetirla.
+
+Con la opción `SA_RESTART` en `sa_flags`, el núcleo repite solo muchas de esas llamadas. `pause` y `sleep` se cortan siempre.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 10](../../ejercicios/tema-10/).

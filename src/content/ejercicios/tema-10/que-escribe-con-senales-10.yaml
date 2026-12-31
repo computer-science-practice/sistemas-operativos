@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bloquear-senales
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'x
+
+  y'
+figura:
+  codigo:
+    es: "int main(void) {\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGTERM);\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    printf(\"x\\n\");\n    raise(SIGTERM);\n    printf(\"y\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    printf(\"z\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGTERM);\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    printf(\"x\\n\");\n    raise(SIGTERM);\n    printf(\"y\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    printf(\"z\\n\");\n    return 0;\n}"
+pistas:
+- es: 'No hay manejador: ¿qué pasa al desbloquear?'
+  en: 'There is no handler: what happens on unblocking?'
+explicacion:
+  es: La señal esperaba y, al entregarse, acaba el proceso. Ver [[bloquear-senales]].
+  en: The signal was waiting and, once delivered, ends the process. See [[bloquear-senales]].

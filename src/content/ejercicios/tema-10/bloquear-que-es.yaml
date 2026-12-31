@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloquear-senales
+enunciado:
+  es: ¿Qué pasa con una señal bloqueada que llega?
+  en: What happens to a blocked signal that arrives?
+opciones:
+- texto:
+    es: Se pierde
+    en: It is lost
+  porque:
+    es: Eso es ignorarla.
+    en: That is ignoring it.
+- texto:
+    es: Vuelve a quien la envió
+    en: It goes back to the sender
+  porque:
+    es: No vuelve.
+    en: It does not go back.
+- texto:
+    es: Acaba el proceso
+    en: It ends the process
+  porque:
+    es: Todavía no se entrega.
+    en: It is not delivered yet.
+- texto:
+    es: Queda pendiente
+    en: It stays pending
+  correcta: true
+  porque:
+    es: Se entrega al desbloquear.
+    en: It is delivered on unblocking.
+pistas:
+- es: Bloquear es retrasar.
+  en: Blocking is delaying.
+explicacion:
+  es: Ver [[bloquear-senales]].
+  en: See [[bloquear-senales]].

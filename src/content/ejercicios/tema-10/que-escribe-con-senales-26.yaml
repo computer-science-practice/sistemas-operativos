@@ -1,0 +1,36 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- senales-no-se-cuentan
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'b
+
+  b
+
+  x
+
+  a
+
+  y'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    if (s == SIGUSR1)\n        write(1, \"a\\n\", 2);\n    if (s == SIGUSR2)\n\
+      \        write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction a = {0};\n    sigset_t\
+      \ g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR1);\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1,\
+      \ &a, NULL);\n    sigaction(SIGUSR2, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n\
+      \    raise(SIGUSR2);\n    raise(SIGUSR1);\n    raise(SIGUSR2);\n    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    printf(\"y\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    if (s == SIGUSR1)\n        write(1, \"a\\n\", 2);\n    if (s == SIGUSR2)\n\
+      \        write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction a = {0};\n    sigset_t\
+      \ g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR1);\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1,\
+      \ &a, NULL);\n    sigaction(SIGUSR2, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n\
+      \    raise(SIGUSR2);\n    raise(SIGUSR1);\n    raise(SIGUSR2);\n    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    printf(\"y\\n\");\n    return 0;\n}"
+pistas:
+- es: Solo se juntan las que esperan.
+  en: Only the waiting ones are merged.
+explicacion:
+  es: Las dos `SIGUSR2` se atienden; las dos `SIGUSR1` se entregan como una. Ver [[senales-no-se-cuentan]].
+  en: Both `SIGUSR2` are handled; the two `SIGUSR1` are delivered as one. See [[senales-no-se-cuentan]].

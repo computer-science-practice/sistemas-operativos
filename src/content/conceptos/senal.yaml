@@ -1,0 +1,7 @@
+nombre: { es: "Señal", en: "Signal" }
+tipo: definicion
+definicion:
+  es: "Un aviso corto, con solo un número, que el núcleo entrega a un proceso en cualquier momento."
+  en: "A short notice, with just a number, that the kernel delivers to a process at any time."
+alias: { es: ["signal"], en: ["signal"] }
+relacionados: [que-hacer-con-una-senal, quien-envia-senales]

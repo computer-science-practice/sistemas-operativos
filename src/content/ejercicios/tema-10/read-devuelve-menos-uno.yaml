@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- llamada-interrumpida
+enunciado:
+  es: '`read` devuelve −1 con `errno` igual a `EINTR`. ¿Qué se hace?'
+  en: '`read` returns −1 with `errno` equal to `EINTR`. What should be done?'
+opciones:
+- texto:
+    es: Leer con otro búfer
+    en: Read with another buffer
+  porque:
+    es: El búfer no tiene la culpa.
+    en: The buffer is not to blame.
+- texto:
+    es: Repetir la llamada
+    en: Repeat the call
+  correcta: true
+  porque:
+    es: Solo la ha cortado una señal.
+    en: A signal has just cut it short.
+- texto:
+    es: Acabar el programa
+    en: End the program
+  porque:
+    es: No es un fallo.
+    en: It is not a failure.
+- texto:
+    es: Cerrar el archivo
+    en: Close the file
+  porque:
+    es: El archivo está bien.
+    en: The file is fine.
+pistas:
+- es: Viene de "interrumpida".
+  en: It comes from "interrupted".
+explicacion:
+  es: Ver [[llamada-interrumpida]].
+  en: See [[llamada-interrumpida]].

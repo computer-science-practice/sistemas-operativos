@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- alarma
+enunciado:
+  es: En el segundo 5 se llama a `alarm(10)` y en el segundo 9, a `alarm(20)`.
+  en: At second 5 `alarm(10)` is called and at second 9, `alarm(20)`.
+casillas:
+- nombre:
+    es: ¿Qué devuelve la segunda?
+    en: What does the second return?
+  respuesta: 6
+- nombre:
+    es: ¿En qué segundo llega `SIGALRM`?
+    en: At which second does `SIGALRM` arrive?
+  respuesta: 29
+pistas:
+- es: Solo hay una alarma por proceso.
+  en: There is only one alarm per process.
+explicacion:
+  es: 5 + 10 − 9 = 6 y 9 + 20 = 29. Ver [[alarma]].
+  en: 5 + 10 − 9 = 6 and 9 + 20 = 29. See [[alarma]].

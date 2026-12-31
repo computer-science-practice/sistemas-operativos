@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- senales-habituales
+enunciado:
+  es: '`cat enorme.log | head -n 1` acaba enseguida, aunque el archivo sea enorme. ¿Por qué se para `cat`?'
+  en: '`cat huge.log | head -n 1` ends at once, even though the file is huge. Why does `cat` stop?'
+opciones:
+- texto:
+    es: '`head` lo mata con `kill`'
+    en: '`head` kills it with `kill`'
+  porque:
+    es: '`head` solo acaba.'
+    en: '`head` just ends.'
+- texto:
+    es: Ha llegado al final del archivo
+    en: It reached the end of the file
+  porque:
+    es: Es enorme.
+    en: It is huge.
+- texto:
+    es: Recibe `SIGPIPE`
+    en: It receives `SIGPIPE`
+  correcta: true
+  porque:
+    es: '`head` ya ha acabado y nadie lee la tubería.'
+    en: '`head` has ended and nobody reads the pipe.'
+- texto:
+    es: Recibe `SIGINT`
+    en: It receives `SIGINT`
+  porque:
+    es: Nadie ha pulsado Ctrl + C.
+    en: Nobody pressed Ctrl + C.
+pistas:
+- es: Escribe en una tubería que nadie lee.
+  en: It writes to a pipe nobody reads.
+explicacion:
+  es: Ver [[senales-habituales]].
+  en: See [[senales-habituales]].

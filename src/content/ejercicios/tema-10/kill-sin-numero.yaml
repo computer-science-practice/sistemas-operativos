@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- orden-kill
+enunciado:
+  es: ¿Qué señal envía `kill 812`?
+  en: Which signal does `kill 812` send?
+respuestas:
+  es:
+  - SIGTERM | TERM | 15
+  en:
+  - SIGTERM | TERM | 15
+pistas:
+- es: Es la que pide acabar con educación.
+  en: It is the one that politely asks to end.
+explicacion:
+  es: Ver [[orden-kill]].
+  en: See [[orden-kill]].

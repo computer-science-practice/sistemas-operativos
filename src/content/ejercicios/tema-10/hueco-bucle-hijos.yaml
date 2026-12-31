@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sigchld
+enunciado:
+  es: ¿Qué va en el hueco para que no queden zombis ni se bloquee?
+  en: What goes in the gap so that no zombies are left and it does not block?
+figura:
+  codigo:
+    es: "void f(int s) {\n    ____\n        ;\n}\n\nint main(void) {\n    signal(SIGCHLD, f);\n    return\
+      \ 0;\n}"
+    en: "void f(int s) {\n    ____\n        ;\n}\n\nint main(void) {\n    signal(SIGCHLD, f);\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`while (waitpid(-1, NULL, 0) > 0)`'
+    en: '`while (waitpid(-1, NULL, 0) > 0)`'
+  porque:
+    es: Se bloquea si queda alguno en marcha.
+    en: It blocks if any is still running.
+- texto:
+    es: '`if (waitpid(-1, NULL, WNOHANG) > 0)`'
+    en: '`if (waitpid(-1, NULL, WNOHANG) > 0)`'
+  porque:
+    es: Recoge solo uno.
+    en: It collects only one.
+- texto:
+    es: '`while (waitpid(-1, NULL, WNOHANG) > 0)`'
+    en: '`while (waitpid(-1, NULL, WNOHANG) > 0)`'
+  correcta: true
+  porque:
+    es: Recoge todos los que hayan acabado.
+    en: It collects all those that have ended.
+- texto:
+    es: '`while (kill(-1, SIGKILL) > 0)`'
+    en: '`while (kill(-1, SIGKILL) > 0)`'
+  porque:
+    es: Eso intenta acabar con todos los procesos.
+    en: That tries to end every process.
+pistas:
+- es: Un aviso puede valer por varios hijos.
+  en: One notice may stand for several children.
+explicacion:
+  es: Ver [[sigchld]].
+  en: See [[sigchld]].

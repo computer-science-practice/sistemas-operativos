@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- marca-de-senal
+enunciado:
+  es: ¿Para qué sirve `volatile` en la marca que pone un manejador?
+  en: What is `volatile` for in the flag a handler sets?
+opciones:
+- texto:
+    es: Bloquea la señal
+    en: It blocks the signal
+  porque:
+    es: Eso lo hace `sigprocmask`.
+    en: '`sigprocmask` does that.'
+- texto:
+    es: Se borra al acabar
+    en: It is deleted at the end
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: La comparten los hijos
+    en: Children share it
+  porque:
+    es: Cada proceso tiene su copia.
+    en: Each process has its own copy.
+- texto:
+    es: El programa la lee cada vez
+    en: The program reads it every time
+  correcta: true
+  porque:
+    es: Sin ella, el compilador podría mirarla una sola vez.
+    en: Without it, the compiler might look at it just once.
+pistas:
+- es: El compilador no ve que cambie en el bucle.
+  en: The compiler does not see it change in the loop.
+explicacion:
+  es: Ver [[marca-de-senal]].
+  en: See [[marca-de-senal]].

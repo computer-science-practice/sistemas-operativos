@@ -1,0 +1,6 @@
+nombre: { es: "sigaction", en: "sigaction" }
+tipo: definicion
+definicion:
+  es: "Dice qué función atiende una señal, o que se ignore."
+  en: "It says which function handles a signal, or that it should be ignored."
+relacionados: [que-hacer-en-un-manejador, signal-o-sigaction]

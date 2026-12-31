@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- bloquear-senales
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'x
+
+  a
+
+  y'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR1);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n\
+      \    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    printf(\"y\\n\");\n    return\
+      \ 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR1);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n\
+      \    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    printf(\"y\\n\");\n    return\
+      \ 0;\n}"
+pistas:
+- es: Bloqueada, la señal espera.
+  en: Blocked, the signal waits.
+explicacion:
+  es: Se entrega al desbloquear, antes de seguir. Ver [[bloquear-senales]].
+  en: It is delivered on unblocking, before going on. See [[bloquear-senales]].

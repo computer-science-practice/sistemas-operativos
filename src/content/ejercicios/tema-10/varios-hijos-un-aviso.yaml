@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sigchld
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4'
+figura:
+  codigo:
+    es: "int main(void) {\n    for (int i = 0; i < 4; i++)\n        if (fork() == 0)\n            exit(0);\n\
+      \    sleep(1);\n    int n = 0;\n    while (waitpid(-1, NULL, WNOHANG) > 0)\n        n++;\n    printf(\"\
+      %d\\n\", n);\n    return 0;\n}"
+    en: "int main(void) {\n    for (int i = 0; i < 4; i++)\n        if (fork() == 0)\n            exit(0);\n\
+      \    sleep(1);\n    int n = 0;\n    while (waitpid(-1, NULL, WNOHANG) > 0)\n        n++;\n    printf(\"\
+      %d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: Tras un segundo, los cuatro han acabado.
+  en: After one second, all four have ended.
+explicacion:
+  es: El bucle los recoge a todos, y después `waitpid` devuelve −1. Ver [[sigchld]].
+  en: The loop collects them all, and then `waitpid` returns −1. See [[sigchld]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloquear-senales
+enunciado:
+  es: Al guardar la lista no debe atenderse `SIGTERM`, pero después sí. ¿Qué va en el hueco?
+  en: While saving the list `SIGTERM` must not be handled, but afterwards it must. What goes in the gap?
+figura:
+  codigo:
+    es: "void guarda(void) {\n}\n\nint main(void) {\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g,\
+      \ SIGTERM);\n    ____\n    guarda();\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    return 0;\n}"
+    en: "void guarda(void) {\n}\n\nint main(void) {\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g,\
+      \ SIGTERM);\n    ____\n    guarda();\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`sigprocmask(SIG_BLOCK, &g, NULL);`'
+    en: '`sigprocmask(SIG_BLOCK, &g, NULL);`'
+  correcta: true
+  porque:
+    es: La señal espera hasta el final.
+    en: The signal waits until the end.
+- texto:
+    es: '`signal(SIGTERM, SIG_IGN);`'
+    en: '`signal(SIGTERM, SIG_IGN);`'
+  porque:
+    es: La señal se perdería.
+    en: The signal would be lost.
+- texto:
+    es: '`sigprocmask(SIG_UNBLOCK, &g, NULL);`'
+    en: '`sigprocmask(SIG_UNBLOCK, &g, NULL);`'
+  porque:
+    es: Ya está desbloqueada.
+    en: It is already unblocked.
+- texto:
+    es: '`signal(SIGTERM, SIG_DFL);`'
+    en: '`signal(SIGTERM, SIG_DFL);`'
+  porque:
+    es: Acabaría el proceso a medias.
+    en: It would end the process halfway.
+pistas:
+- es: Retrasarla, no perderla.
+  en: Delay it, do not lose it.
+explicacion:
+  es: Ver [[bloquear-senales]].
+  en: See [[bloquear-senales]].

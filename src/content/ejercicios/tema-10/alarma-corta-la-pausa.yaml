@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- alarma
+- llamada-interrumpida
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'alarma
+
+  -1
+
+  1'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"alarma\\n\", 7);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGALRM, &a, NULL);\n    alarm(1);\n    printf(\"\
+      %d\\n\", pause());\n    printf(\"%d\\n\", errno == EINTR);\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"alarma\\n\", 7);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGALRM, &a, NULL);\n    alarm(1);\n    printf(\"\
+      %d\\n\", pause());\n    printf(\"%d\\n\", errno == EINTR);\n    return 0;\n}"
+pistas:
+- es: '`pause` se corta cuando vuelve el manejador.'
+  en: '`pause` is cut short when the handler returns.'
+explicacion:
+  es: '`pause` devuelve −1 con `EINTR`. Ver [[alarma]].'
+  en: '`pause` returns −1 with `EINTR`. See [[alarma]].'

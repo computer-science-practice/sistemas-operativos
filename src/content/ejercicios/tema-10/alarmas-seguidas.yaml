@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- alarma
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '10
+
+  30'
+figura:
+  codigo:
+    es: "int main(void) {\n    alarm(60);\n    alarm(10);\n    printf(\"%u\\n\", alarm(30));\n    printf(\"\
+      %u\\n\", alarm(0));\n    return 0;\n}"
+    en: "int main(void) {\n    alarm(60);\n    alarm(10);\n    printf(\"%u\\n\", alarm(30));\n    printf(\"\
+      %u\\n\", alarm(0));\n    return 0;\n}"
+pistas:
+- es: Cada una sustituye a la anterior.
+  en: Each one replaces the previous one.
+explicacion:
+  es: '`alarm(30)` devuelve lo que le faltaba a la de 10, y `alarm(0)`, lo de la de 30. Ver [[alarma]].'
+  en: '`alarm(30)` returns what the 10 one had left, and `alarm(0)`, that of the 30 one. See [[alarma]].'

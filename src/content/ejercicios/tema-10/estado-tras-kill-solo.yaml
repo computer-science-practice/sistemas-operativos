@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- orden-kill
+- estado-por-senal
+enunciado:
+  es: ¿Qué escribe este guion?
+  en: What does this script write?
+salida: '143'
+figura:
+  codigo:
+    es: 'bash -c ''kill $$''
+
+      echo $?'
+    en: 'bash -c ''kill $$''
+
+      echo $?'
+pistas:
+- es: ¿Qué señal envía `kill` si no se dice?
+  en: Which signal does `kill` send if none is given?
+explicacion:
+  es: '`SIGTERM` es la 15: 128 + 15 = 143. Ver [[orden-kill]].'
+  en: '`SIGTERM` is 15: 128 + 15 = 143. See [[orden-kill]].'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- sigkill-y-sigstop
+- term-antes-que-kill
+enunciado:
+  es: Un programa sigue ahí tras `kill 812`. ¿Qué es lo más probable?
+  en: A program is still there after `kill 812`. What is most likely?
+opciones:
+- texto:
+    es: Que le falte memoria
+    en: That it lacks memory
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: Que el PID se haya reiniciado
+    en: That the PID has restarted
+  porque:
+    es: Los PID no se reinician.
+    en: PIDs do not restart.
+- texto:
+    es: Que ignore o atienda `SIGTERM`
+    en: That it ignores or handles `SIGTERM`
+  correcta: true
+  porque:
+    es: 'Es una petición: el programa decide.'
+    en: 'It is a request: the program decides.'
+- texto:
+    es: Que haya que repetirlo 9 veces
+    en: That it must be repeated 9 times
+  porque:
+    es: El 9 es otra señal.
+    en: 9 is another signal.
+pistas:
+- es: '`SIGTERM` se puede evitar.'
+  en: '`SIGTERM` can be avoided.'
+explicacion:
+  es: Ver [[term-antes-que-kill]].
+  en: See [[term-antes-que-kill]].

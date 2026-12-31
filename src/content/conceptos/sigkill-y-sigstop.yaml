@@ -1,0 +1,6 @@
+nombre: { es: "SIGKILL y SIGSTOP", en: "SIGKILL and SIGSTOP" }
+tipo: regla
+definicion:
+  es: "No se pueden ignorar, atender ni bloquear."
+  en: "They cannot be ignored, handled or blocked."
+relacionados: [term-antes-que-kill]

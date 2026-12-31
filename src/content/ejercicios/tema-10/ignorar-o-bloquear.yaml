@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bloquear-senales
+enunciado:
+  es: Llega `SIGUSR1` mientras se guarda un archivo. ¿Qué diferencia hay entre haberla ignorado y haberla
+    bloqueado?
+  en: '`SIGUSR1` arrives while a file is being saved. What is the difference between having ignored it
+    and having blocked it?'
+opciones:
+- texto:
+    es: Bloqueada, acaba el proceso
+    en: Blocked, it ends the process
+  porque:
+    es: No se entrega.
+    en: It is not delivered.
+- texto:
+    es: Ignorada, se atenderá después
+    en: Ignored, it will be handled later
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Una se pierde y otra espera.
+    en: One is lost and the other waits.
+- texto:
+    es: Bloqueada, se atenderá después
+    en: Blocked, it will be handled later
+  correcta: true
+  porque:
+    es: Ignorada, se pierde.
+    en: Ignored, it is lost.
+pistas:
+- es: ¿Cuál de las dos se acuerda?
+  en: Which of the two remembers?
+explicacion:
+  es: Ver [[bloquear-senales]].
+  en: See [[bloquear-senales]].

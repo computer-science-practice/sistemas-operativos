@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- bloquear-senales
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: x
+figura:
+  codigo:
+    es: "int main(void) {\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR1);\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    raise(SIGUSR1);\n    printf(\"x\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR1);\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    raise(SIGUSR1);\n    printf(\"x\\n\");\n    return 0;\n}"
+pistas:
+- es: ¿Se llega a entregar?
+  en: Is it ever delivered?
+explicacion:
+  es: Se queda pendiente hasta que el programa acaba. Ver [[bloquear-senales]].
+  en: It stays pending until the program ends. See [[bloquear-senales]].

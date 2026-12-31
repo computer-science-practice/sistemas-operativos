@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- senales-fork-y-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'a
+
+  fin'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    sigset_t g;\n    sigemptyset(&g);\n\
+      \    sigaddset(&g, SIGUSR1);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n    pid_t\
+      \ h = fork();\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    if (h == 0)\n        exit(0);\n    wait(NULL);\n\
+      \    printf(\"fin\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    sigset_t g;\n    sigemptyset(&g);\n\
+      \    sigaddset(&g, SIGUSR1);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n    pid_t\
+      \ h = fork();\n    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    if (h == 0)\n        exit(0);\n    wait(NULL);\n\
+      \    printf(\"fin\\n\");\n    return 0;\n}"
+pistas:
+- es: ¿Hereda el hijo lo pendiente?
+  en: Does the child inherit what is pending?
+explicacion:
+  es: 'Lo pendiente no se hereda: solo escribe la "a" el padre. Ver [[senales-fork-y-exec]].'
+  en: 'What is pending is not inherited: only the parent writes the "a". See [[senales-fork-y-exec]].'

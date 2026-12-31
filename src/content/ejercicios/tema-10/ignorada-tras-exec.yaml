@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- senales-fork-y-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: b
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGTERM, &a, NULL);\n    a.sa_handler = avisa;\n\
+      \    sigaction(SIGUSR1, &a, NULL);\n    execlp(\"bash\", \"bash\", \"-c\", \"kill -TERM $$; echo\
+      \ b; kill -USR1 $$; echo c\", NULL);\n    return 1;\n}"
+    en: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGTERM, &a, NULL);\n    a.sa_handler = avisa;\n\
+      \    sigaction(SIGUSR1, &a, NULL);\n    execlp(\"bash\", \"bash\", \"-c\", \"kill -TERM $$; echo\
+      \ b; kill -USR1 $$; echo c\", NULL);\n    return 1;\n}"
+pistas:
+- es: Tras `exec`, lo ignorado sigue ignorado y los manejadores se quitan.
+  en: After `exec`, what is ignored stays ignored and handlers are removed.
+explicacion:
+  es: '`SIGTERM` no hace nada; `SIGUSR1` vuelve a lo de por defecto y acaba el programa nuevo. Ver [[senales-fork-y-exec]].'
+  en: '`SIGTERM` does nothing; `SIGUSR1` goes back to the default and ends the new program. See [[senales-fork-y-exec]].'

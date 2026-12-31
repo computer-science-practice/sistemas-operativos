@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- alarma
+- llamada-interrumpida
+enunciado:
+  es: Un programa llama a `alarm(5)`, con manejador y sin `SA_RESTART`, y después a `read` del teclado.
+    Nadie escribe nada. ¿Qué pasa a los 5 segundos?
+  en: A program calls `alarm(5)`, with a handler and without `SA_RESTART`, and then `read` from the keyboard.
+    Nobody types anything. What happens after 5 seconds?
+opciones:
+- texto:
+    es: '`read` sigue esperando'
+    en: '`read` keeps waiting'
+  porque:
+    es: Eso, con `SA_RESTART`.
+    en: That is with `SA_RESTART`.
+- texto:
+    es: '`read` devuelve 0'
+    en: '`read` returns 0'
+  porque:
+    es: Eso es el final de la entrada.
+    en: That is the end of the input.
+- texto:
+    es: '`read` devuelve −1'
+    en: '`read` returns −1'
+  correcta: true
+  porque:
+    es: La señal la corta, con `EINTR`.
+    en: The signal cuts it short, with `EINTR`.
+- texto:
+    es: Acaba el programa
+    en: The program ends
+  porque:
+    es: Hay manejador.
+    en: There is a handler.
+pistas:
+- es: Es una forma de no esperar para siempre.
+  en: It is a way of not waiting for ever.
+explicacion:
+  es: Ver [[alarma]].
+  en: See [[alarma]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- senales-no-se-cuentan
+enunciado:
+  es: Se está ejecutando el manejador de `SIGUSR1` y llega otra `SIGUSR1`. ¿Qué pasa?
+  en: The handler for `SIGUSR1` is running and another `SIGUSR1` arrives. What happens?
+opciones:
+- texto:
+    es: El manejador empieza otra vez desde dentro
+    en: The handler starts again from inside
+  porque:
+    es: No se corta a sí mismo.
+    en: It does not interrupt itself.
+- texto:
+    es: Espera a que acabe el manejador
+    en: It waits for the handler to end
+  correcta: true
+  porque:
+    es: Mientras se ejecuta, su señal está bloqueada.
+    en: While it runs, its signal is blocked.
+- texto:
+    es: El proceso acaba en ese momento
+    en: The process ends at that moment
+  porque:
+    es: Hay manejador.
+    en: There is a handler.
+- texto:
+    es: La señal se pierde siempre
+    en: The signal is always lost
+  porque:
+    es: Queda pendiente.
+    en: It stays pending.
+pistas:
+- es: Su propia señal está bloqueada.
+  en: Its own signal is blocked.
+explicacion:
+  es: Ver [[senales-no-se-cuentan]].
+  en: See [[senales-no-se-cuentan]].

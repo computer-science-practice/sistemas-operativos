@@ -27,3 +27,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 7. [Crear procesos: fork, exec y wait](tema-7/) · [examen](tema-7/examen/)
 8. [Repartir el procesador: la planificación](tema-8/) · [examen](tema-8/examen/)
 9. [Hilos](tema-9/) · [examen](tema-9/examen/)
+10. [Señales](tema-10/) · [examen](tema-10/examen/)

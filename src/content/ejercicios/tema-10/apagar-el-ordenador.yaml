@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- term-antes-que-kill
+enunciado:
+  es: Ordena lo que hace el sistema con los programas al apagar el ordenador.
+  en: Put in order what the system does with programs when the computer shuts down.
+pasos:
+- es: Envía `SIGTERM` a todos
+  en: It sends `SIGTERM` to them all
+- es: Los programas guardan y cierran
+  en: The programs save and close
+- es: Tras unos segundos, mira cuáles quedan
+  en: After a few seconds, it checks which are left
+- es: Envía `SIGKILL` a esos
+  en: It sends `SIGKILL` to those
+pistas:
+- es: Primero, con educación.
+  en: Politely first.
+explicacion:
+  es: Ver [[term-antes-que-kill]].
+  en: See [[term-antes-que-kill]].

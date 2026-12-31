@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- estado-por-senal
+- senales-habituales
+enunciado:
+  es: Escribe el número de la señal que acabó con cada orden, o 0 si no fue una señal.
+  en: Write the number of the signal that ended each command, or 0 if it was not a signal.
+columnas:
+- '`$?`'
+- es: Señal
+  en: Signal
+filas:
+- - '137'
+  - ?9
+- - '1'
+  - ?0
+- - '141'
+  - ?13
+- - '130'
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Resta 128.
+  en: Subtract 128.
+explicacion:
+  es: Ver [[estado-por-senal]].
+  en: See [[estado-por-senal]].

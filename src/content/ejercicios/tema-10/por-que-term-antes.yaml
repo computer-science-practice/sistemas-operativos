@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- term-antes-que-kill
+enunciado:
+  es: ¿Por qué conviene probar con `SIGTERM` antes que con `SIGKILL`?
+  en: Why is it better to try `SIGTERM` before `SIGKILL`?
+opciones:
+- texto:
+    es: '`SIGKILL` acaba también con el padre'
+    en: '`SIGKILL` also ends the parent'
+  porque:
+    es: Solo con el proceso indicado.
+    en: Only with the given process.
+- texto:
+    es: '`SIGTERM` es más rápida'
+    en: '`SIGTERM` is faster'
+  porque:
+    es: No va de velocidad.
+    en: It is not about speed.
+- texto:
+    es: '`SIGKILL` no siempre se puede enviar'
+    en: '`SIGKILL` cannot always be sent'
+  porque:
+    es: Se puede igual que la otra.
+    en: It can, just like the other.
+- texto:
+    es: El programa puede guardar y cerrar
+    en: The program can save and close
+  correcta: true
+  porque:
+    es: Con `SIGKILL` no se entera.
+    en: With `SIGKILL` it never finds out.
+pistas:
+- es: ¿Qué pierde el que no se entera?
+  en: What does the one that never finds out lose?
+explicacion:
+  es: Ver [[term-antes-que-kill]].
+  en: See [[term-antes-que-kill]].

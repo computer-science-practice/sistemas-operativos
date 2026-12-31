@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-kill
+enunciado:
+  es: ¿Qué hace la orden `kill`?
+  en: What does the `kill` command do?
+opciones:
+- texto:
+    es: Cierra la terminal
+    en: It closes the terminal
+  porque:
+    es: No.
+    en: No.
+- texto:
+    es: Acaba siempre el proceso
+    en: It always ends the process
+  porque:
+    es: '`kill -CONT` lo deja seguir.'
+    en: '`kill -CONT` lets it go on.'
+- texto:
+    es: Envía una señal
+    en: It sends a signal
+  correcta: true
+  porque:
+    es: Lo que pase depende de la señal y del proceso.
+    en: What happens depends on the signal and the process.
+- texto:
+    es: Borra el programa
+    en: It deletes the program
+  porque:
+    es: No toca archivos.
+    en: It touches no files.
+pistas:
+- es: El nombre engaña.
+  en: The name is misleading.
+explicacion:
+  es: Ver [[orden-kill]].
+  en: See [[orden-kill]].

@@ -1,0 +1,6 @@
+nombre: { es: "kill y raise en C", en: "kill and raise in C" }
+tipo: definicion
+definicion:
+  es: "`kill(pid, señal)` la envía a un proceso y `raise(señal)`, a uno mismo. `pause()` espera a que llegue una."
+  en: "`kill(pid, signal)` sends it to a process and `raise(signal)`, to oneself. `pause()` waits for one to arrive."
+relacionados: [orden-kill, sigaction]

@@ -1,0 +1,33 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- que-hacer-con-una-senal
+- bloquear-senales
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'i
+
+  x
+
+  y'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"i\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGINT);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGINT, &a, NULL);\n    raise(SIGINT);\n    printf(\"x\\n\");\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    raise(SIGINT);\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGINT, &a, NULL);\n\
+      \    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    raise(SIGINT);\n    printf(\"y\\n\");\n    return\
+      \ 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"i\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    sigset_t g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGINT);\n    a.sa_handler\
+      \ = avisa;\n    sigaction(SIGINT, &a, NULL);\n    raise(SIGINT);\n    printf(\"x\\n\");\n    sigprocmask(SIG_BLOCK,\
+      \ &g, NULL);\n    raise(SIGINT);\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGINT, &a, NULL);\n\
+      \    sigprocmask(SIG_UNBLOCK, &g, NULL);\n    raise(SIGINT);\n    printf(\"y\\n\");\n    return\
+      \ 0;\n}"
+pistas:
+- es: Sigue el estado de `SIGINT` paso a paso.
+  en: Follow the state of `SIGINT` step by step.
+explicacion:
+  es: La pendiente se tira al ignorarla, y la última no hace nada. Ver [[que-hacer-con-una-senal]].
+  en: The pending one is discarded on ignoring it, and the last does nothing. See [[que-hacer-con-una-senal]].

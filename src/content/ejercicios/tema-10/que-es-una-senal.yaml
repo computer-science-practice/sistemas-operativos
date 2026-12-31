@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- senal
+enunciado:
+  es: ¿Qué información lleva una señal normal?
+  en: What information does a normal signal carry?
+opciones:
+- texto:
+    es: El resultado de un hijo
+    en: A child's result
+  porque:
+    es: Eso lo da `wait`.
+    en: '`wait` gives that.'
+- texto:
+    es: Un texto
+    en: A text
+  porque:
+    es: No lleva texto.
+    en: It carries no text.
+- texto:
+    es: Un archivo
+    en: A file
+  porque:
+    es: No lleva archivos.
+    en: It carries no files.
+- texto:
+    es: Solo su número
+    en: Just its number
+  correcta: true
+  porque:
+    es: Dice qué ha pasado, sin más datos.
+    en: It says what has happened, with no more data.
+pistas:
+- es: Es un aviso muy corto.
+  en: It is a very short notice.
+explicacion:
+  es: Ver [[senal]].
+  en: See [[senal]].

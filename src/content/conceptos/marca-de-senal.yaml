@@ -1,0 +1,6 @@
+nombre: { es: "Apuntar que ha llegado", en: "Noting that it has arrived" }
+tipo: metodo
+definicion:
+  es: "El manejador pone a 1 una `volatile sig_atomic_t`, y el programa la mira cuando le viene bien."
+  en: "The handler sets a `volatile sig_atomic_t` to 1, and the program checks it when it suits it."
+relacionados: [que-hacer-en-un-manejador]

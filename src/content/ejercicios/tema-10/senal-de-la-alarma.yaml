@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- alarma
+enunciado:
+  es: ¿Qué señal llega cuando se cumple el tiempo de `alarm`?
+  en: Which signal arrives when `alarm`'s time is up?
+respuestas:
+  es:
+  - SIGALRM | ALRM | 14
+  en:
+  - SIGALRM | ALRM | 14
+pistas:
+- es: Se llama casi como la función.
+  en: It is named almost like the function.
+explicacion:
+  es: Ver [[alarma]].
+  en: See [[alarma]].

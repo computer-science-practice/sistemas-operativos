@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- senales-fork-y-exec
+enunciado:
+  es: '`SIGUSR1` tiene manejador, `SIGINT` se ignora y `SIGTERM` está bloqueada. Escribe 1 si sigue igual
+    y 0 si no.'
+  en: '`SIGUSR1` has a handler, `SIGINT` is ignored and `SIGTERM` is blocked. Write 1 if it stays the
+    same and 0 if not.'
+columnas:
+- es: Qué
+  en: What
+- es: Tras `fork`
+  en: After `fork`
+- es: Tras `exec`
+  en: After `exec`
+filas:
+- - es: Manejador de `SIGUSR1`
+    en: '`SIGUSR1`''s handler'
+  - ?1
+  - ?0
+- - es: '`SIGINT` ignorada'
+    en: '`SIGINT` ignored'
+  - ?1
+  - ?1
+- - es: '`SIGTERM` bloqueada'
+    en: '`SIGTERM` blocked'
+  - ?1
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: '`exec` quita de la memoria el código del manejador.'
+  en: '`exec` removes the handler''s code from memory.'
+explicacion:
+  es: Ver [[senales-fork-y-exec]].
+  en: See [[senales-fork-y-exec]].

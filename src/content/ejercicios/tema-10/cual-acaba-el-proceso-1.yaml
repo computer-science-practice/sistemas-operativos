@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-hacer-con-una-senal
+- bloquear-senales
+enunciado:
+  es: ¿Qué señal acaba con este proceso?
+  en: Which signal ends this process?
+figura:
+  codigo:
+    es: "int main(void) {\n    struct sigaction a = {0};\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGTERM,\
+      \ &a, NULL);\n    raise(SIGTERM);\n    raise(SIGINT);\n    return 0;\n}"
+    en: "int main(void) {\n    struct sigaction a = {0};\n    a.sa_handler = SIG_IGN;\n    sigaction(SIGTERM,\
+      \ &a, NULL);\n    raise(SIGTERM);\n    raise(SIGINT);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`SIGUSR2`'
+    en: '`SIGUSR2`'
+  porque:
+    es: Se atiende, se ignora, está bloqueada, no llega o llega tarde.
+    en: It is handled, ignored, blocked, never arrives or arrives too late.
+- texto:
+    es: '`SIGUSR1`'
+    en: '`SIGUSR1`'
+  porque:
+    es: Se atiende, se ignora, está bloqueada, no llega o llega tarde.
+    en: It is handled, ignored, blocked, never arrives or arrives too late.
+- texto:
+    es: '`SIGTERM`'
+    en: '`SIGTERM`'
+  porque:
+    es: Se atiende, se ignora, está bloqueada, no llega o llega tarde.
+    en: It is handled, ignored, blocked, never arrives or arrives too late.
+- texto:
+    es: '`SIGINT`'
+    en: '`SIGINT`'
+  correcta: true
+  porque:
+    es: Es la primera que llega sin manejador, sin ignorar y sin bloquear.
+    en: It is the first to arrive with no handler, not ignored and not blocked.
+pistas:
+- es: Ve señal a señal.
+  en: Go signal by signal.
+explicacion:
+  es: Ver [[que-hacer-con-una-senal]].
+  en: See [[que-hacer-con-una-senal]].

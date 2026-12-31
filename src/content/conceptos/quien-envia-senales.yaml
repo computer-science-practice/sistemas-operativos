@@ -1,0 +1,6 @@
+nombre: { es: "Quién envía señales", en: "Who sends signals" }
+tipo: regla
+definicion:
+  es: "El núcleo, el teclado, otro proceso del mismo usuario o el propio proceso."
+  en: "The kernel, the keyboard, another process of the same user or the process itself."
+relacionados: [senal, orden-kill, enviar-desde-c]

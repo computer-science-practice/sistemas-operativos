@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-hacer-en-un-manejador
+enunciado:
+  es: ¿Por qué no se debe usar `printf` en un manejador?
+  en: Why should `printf` not be used in a handler?
+opciones:
+- texto:
+    es: Puede cortar a otro `printf` a medias
+    en: It may interrupt another `printf` halfway
+  correcta: true
+  porque:
+    es: Y dejar mal el búfer que comparten.
+    en: And leave the buffer they share in a bad state.
+- texto:
+    es: Un manejador no puede escribir
+    en: A handler cannot write
+  porque:
+    es: Puede, con `write`.
+    en: It can, with `write`.
+- texto:
+    es: '`printf` envía otra señal'
+    en: '`printf` sends another signal'
+  porque:
+    es: No envía ninguna.
+    en: It sends none.
+- texto:
+    es: Es demasiado rápida
+    en: It is too fast
+  porque:
+    es: No va de velocidad.
+    en: It is not about speed.
+pistas:
+- es: La señal llega en cualquier instrucción.
+  en: The signal arrives at any instruction.
+explicacion:
+  es: Ver [[que-hacer-en-un-manejador]].
+  en: See [[que-hacer-en-un-manejador]].

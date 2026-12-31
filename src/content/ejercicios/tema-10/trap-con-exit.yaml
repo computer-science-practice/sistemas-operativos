@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- trap
+enunciado:
+  es: ¿Qué escribe este guion?
+  en: What does this script write?
+salida: 'uno
+
+  limpio'
+figura:
+  codigo:
+    es: 'trap ''echo limpio'' EXIT
+
+      echo uno
+
+      exit 3
+
+      echo dos'
+    en: 'trap ''echo limpio'' EXIT
+
+      echo uno
+
+      exit 3
+
+      echo dos'
+pistas:
+- es: También vale si se sale antes.
+  en: It also applies on leaving early.
+explicacion:
+  es: '`exit` corta el guion, y al acabar se ejecuta lo de `trap`. Ver [[trap]].'
+  en: '`exit` cuts the script short, and on ending what `trap` says runs. See [[trap]].'

@@ -1,0 +1,380 @@
+---
+title: 'Topic 10. Signals'
+description: 'What a signal is, what a process does when it receives one and how signals are sent, handled and blocked from C and from the terminal.'
+sidebar:
+  label: '10. Signals'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana presses Ctrl + C and the program that was recording stops. Nobody has written it a command: the kernel has sent it a **signal**. This topic shows how they are sent and how to get ready to receive them.
+
+## What a signal is
+
+<Explica concepto="senal">
+
+
+A **signal** is a short notice the kernel delivers to a process. It only carries a number: it says **what** has happened, with no more data.
+
+It arrives at any time. The process leaves what it was doing, deals with the signal and, if it has not ended, goes on where it was.
+
+
+</Explica>
+
+<Explica concepto="quien-envia-senales">
+
+
+- **The kernel**, when the program does something forbidden, such as touching memory that is not its own.
+- **The keyboard**: Ctrl + C and Ctrl + Z.
+- **Another process**, with `kill`. It must belong to the same user or to the administrator.
+- **The process itself**, for example with an alarm.
+
+
+</Explica>
+
+<Explica concepto="senales-habituales">
+
+
+| Signal | Number | When it arrives | If nothing is done |
+|---|---|---|---|
+| `SIGHUP` | 1 | The terminal is closed | It ends |
+| `SIGINT` | 2 | Ctrl + C | It ends |
+| `SIGKILL` | 9 | Someone wants to end it by force | It always ends |
+| `SIGSEGV` | 11 | It touches memory it should not | It ends |
+| `SIGPIPE` | 13 | It writes to a pipe nobody reads | It ends |
+| `SIGALRM` | 14 | Its alarm goes off | It ends |
+| `SIGTERM` | 15 | Someone asks it to end | It ends |
+| `SIGCHLD` | 17 | A child has ended | Nothing |
+| `SIGCONT` | 18 | It is allowed to go on | It goes on |
+| `SIGSTOP` | 19 | Someone stops it | It always stops |
+| `SIGTSTP` | 20 | Ctrl + Z | It stops |
+
+`SIGUSR1` (10) and `SIGUSR2` (12) mean nothing: each program uses them as it likes. The numbers are those of Linux on a PC; in code, the names are written.
+
+
+</Explica>
+
+<Explica concepto="que-hacer-con-una-senal">
+
+
+For each signal, a process chooses one of these three things:
+
+1. **The default**, `SIG_DFL`: almost always, ending.
+2. **Ignoring it**, `SIG_IGN`.
+3. **Handling it** with a function of its own, the **handler**.
+
+
+</Explica>
+
+<Explica concepto="sigkill-y-sigstop">
+
+
+`SIGKILL` and `SIGSTOP` cannot be ignored, handled or blocked. That way there is always a means of ending a process or stopping it.
+
+Not even `SIGKILL` ends a process in state `D` at once: it waits for it to come out of that wait.
+
+
+</Explica>
+
+## From the terminal
+
+<Explica concepto="orden-kill">
+
+
+`kill` sends a signal to the process given. The name is misleading: it does not always end it.
+
+```bash
+kill 812            # # SIGTERM: "please end"
+kill -INT 812       # # the same as Ctrl + C
+kill -STOP 812      # # stops it
+kill -CONT 812      # # lets it go on
+kill -9 812         # # SIGKILL: ends it by force
+```
+
+`pkill name` does the same with all the processes with that name.
+
+
+</Explica>
+
+<Explica concepto="term-antes-que-kill">
+
+
+`SIGTERM` is tried first, as it lets the program save its data and close. Only if it does not respond, `SIGKILL`: the program never finds out, and may leave files half written.
+
+That is what the computer does when it shuts down: it warns everyone with `SIGTERM`, waits a few seconds and ends those that are left.
+
+
+</Explica>
+
+<Explica concepto="estado-por-senal">
+
+
+If a signal ends a command, the shell sets `$?` to **128 plus the signal's number**.
+
+| `$?` | What happened |
+|---|---|
+| 130 | 128 + 2: Ctrl + C |
+| 137 | 128 + 9: `SIGKILL` |
+| 139 | 128 + 11: a memory fault |
+| 143 | 128 + 15: `SIGTERM` |
+
+In C, the parent finds out with `WIFSIGNALED(e)` and `WTERMSIG(e)`.
+
+
+</Explica>
+
+<Explica concepto="trap">
+
+
+In a script, `trap` says what to do on receiving a signal. With `EXIT`, what to do when it ends, for whatever reason:
+
+```bash
+#!/bin/bash
+trap 'rm -f borrador.txt' EXIT
+sort canciones.txt > borrador.txt
+head -n 3 borrador.txt
+```
+
+The draft is deleted even if the script is cut short with Ctrl + C.
+
+
+</Explica>
+
+## From C
+
+<Explica concepto="enviar-desde-c">
+
+
+`kill(pid, signal)` sends a signal to another process, and `raise(signal)`, to oneself:
+
+```c
+pid_t h = fork();
+if (h == 0) {
+    pause();
+    exit(0);
+}
+kill(h, SIGTERM);
+int e;
+waitpid(h, &e, 0);
+if (WIFSIGNALED(e))
+    printf("acabado por la señal %d\n", WTERMSIG(e));
+```
+
+```text
+acabado por la señal 15
+```
+
+`pause()` blocks until a signal arrives.
+
+With signal 0, `kill` sends nothing: it only checks whether the process exists.
+
+
+</Explica>
+
+<Explica concepto="sigaction">
+
+
+`sigaction` says which function handles a signal:
+
+```c
+void avisa(int s) {
+    write(1, "recibida\n", 9);
+}
+
+int main(void) {
+    struct sigaction a = {0};
+    a.sa_handler = avisa;
+    sigaction(SIGUSR1, &a, NULL);
+    raise(SIGUSR1);
+    raise(SIGUSR1);
+    printf("sigo aquí\n");
+    return 0;
+}
+```
+
+```text
+recibida
+recibida
+sigo aquí
+```
+
+The handler receives the signal's number: that way, a single one can handle several. When it returns, the program goes on where it was.
+
+`sa_handler` can also be set to `SIG_IGN` or `SIG_DFL`.
+
+
+</Explica>
+
+<Explica concepto="signal-o-sigaction">
+
+
+`signal(SIGUSR1, avisa)` is the old, short way. Its details change from one system to another: on some, after the first signal, the handler removes itself. New programs use `sigaction`.
+
+
+</Explica>
+
+<Explica concepto="que-hacer-en-un-manejador">
+
+
+The handler can interrupt the program **at any instruction**, even in the middle of a `printf` or a `malloc`. If it calls the same function, it may leave its data in a bad state.
+
+Inside it, only the functions the standard declares safe are used, such as `write`, `_exit`, `kill` or `waitpid`. `printf`, `malloc` and `exit` are **not**.
+
+
+</Explica>
+
+<Explica concepto="marca-de-senal">
+
+
+The simplest thing is for the handler just to **note down** that the signal has arrived, and for the program to check when it suits it:
+
+```c
+volatile sig_atomic_t salir = 0;
+
+void apunta(int s) {
+    salir = 1;
+}
+
+int main(void) {
+    struct sigaction a = {0};
+    a.sa_handler = apunta;
+    sigaction(SIGTERM, &a, NULL);
+    int n = 0;
+    while (!salir) {
+        n++;
+        if (n == 3)
+            raise(SIGTERM);
+    }
+    printf("cerrando tras %d vueltas\n", n);
+    return 0;
+}
+```
+
+```text
+cerrando tras 3 vueltas
+```
+
+- `sig_atomic_t` is a type that is written in one go, never left half done.
+- `volatile` warns the compiler that the variable changes by surprise: that way it is read every time.
+
+
+</Explica>
+
+<Explica concepto="alarma">
+
+
+`alarm(n)` asks the kernel for a `SIGALRM` in `n` seconds. `alarm(0)` removes it. There is only **one** per process: another call replaces the previous one and returns the seconds it had left.
+
+```c
+alarm(20);
+printf("%u\n", alarm(5));
+printf("%u\n", alarm(0));
+printf("%u\n", alarm(0));
+```
+
+```text
+20
+5
+0
+```
+
+It is used to avoid waiting for ever: if there is no answer in 5 seconds, the signal arrives.
+
+
+</Explica>
+
+## Blocking signals
+
+<Explica concepto="bloquear-senales">
+
+
+**Blocking** a signal is asking for it to be delayed. It is not lost: it stays **pending** until it is unblocked.
+
+```c
+void avisa(int s) {
+    write(1, "señal\n", 7);
+}
+
+int main(void) {
+    struct sigaction a = {0};
+    a.sa_handler = avisa;
+    sigaction(SIGUSR1, &a, NULL);
+    sigset_t g;
+    sigemptyset(&g);
+    sigaddset(&g, SIGUSR1);
+    sigprocmask(SIG_BLOCK, &g, NULL);
+    raise(SIGUSR1);
+    printf("todavía no\n");
+    sigprocmask(SIG_UNBLOCK, &g, NULL);
+    printf("fin\n");
+    return 0;
+}
+```
+
+```text
+todavía no
+señal
+fin
+```
+
+It is used to protect a piece that must not be cut halfway. **Ignoring** is different: an ignored signal is lost.
+
+
+</Explica>
+
+<Explica concepto="senales-no-se-cuentan">
+
+
+Normal signals are **not counted**. If three identical ones arrive while they are blocked, **one** is delivered on unblocking: the kernel only notes "pending, yes or no".
+
+While a handler runs, its own signal is blocked. That is why it does not interrupt itself.
+
+
+</Explica>
+
+<Explica concepto="sigchld">
+
+
+When a child ends, the parent receives `SIGCHLD`. That way it can collect it without waiting in `wait`.
+
+As signals are not counted, one may stand for several children. The handler collects them **in a loop**:
+
+```c
+void recoge(int s) {
+    while (waitpid(-1, NULL, WNOHANG) > 0)
+        ;
+}
+```
+
+`WNOHANG` makes `waitpid` not block if none has ended.
+
+
+</Explica>
+
+<Explica concepto="senales-fork-y-exec">
+
+
+| | Handlers | Ignored | Blocked | Pending |
+|---|---|---|---|---|
+| After `fork` | Copied | Copied | Copied | The child starts with none |
+| After `exec` | Back to the default | Still ignored | Still blocked | Still pending |
+
+With `exec` handlers cannot stay: their code is no longer in memory.
+
+
+</Explica>
+
+<Explica concepto="llamada-interrumpida">
+
+
+If a signal with a handler arrives while the process is blocked in `read`, for example, the call may be cut short: it returns −1 with `errno` equal to `EINTR`. It is not a failure, and repeating it is enough.
+
+With the `SA_RESTART` option in `sa_flags`, the kernel repeats many of those calls by itself. `pause` and `sleep` are always cut short.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 10](../../ejercicios/tema-10/).

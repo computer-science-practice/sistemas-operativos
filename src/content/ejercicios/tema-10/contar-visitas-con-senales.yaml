@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senales-no-se-cuentan
+enunciado:
+  es: 'Un programa quiere contar visitas: cada una le envía `SIGUSR1`, y el manejador suma 1. ¿Qué falla?'
+  en: 'A program wants to count visits: each sends it `SIGUSR1`, and the handler adds 1. What goes wrong?'
+opciones:
+- texto:
+    es: Puede contar de menos
+    en: It may count too few
+  correcta: true
+  porque:
+    es: Varias seguidas pueden entregarse como una.
+    en: Several in a row may be delivered as one.
+- texto:
+    es: '`SIGUSR1` acaba siempre el proceso'
+    en: '`SIGUSR1` always ends the process'
+  porque:
+    es: Hay manejador.
+    en: There is a handler.
+- texto:
+    es: Un manejador no puede sumar
+    en: A handler cannot add
+  porque:
+    es: Puede.
+    en: It can.
+- texto:
+    es: Puede contar de más
+    en: It may count too many
+  porque:
+    es: Nunca se entregan más de las enviadas.
+    en: More than were sent are never delivered.
+pistas:
+- es: El núcleo solo apunta "sí" o "no".
+  en: The kernel only notes "yes" or "no".
+explicacion:
+  es: Ver [[senales-no-se-cuentan]].
+  en: See [[senales-no-se-cuentan]].

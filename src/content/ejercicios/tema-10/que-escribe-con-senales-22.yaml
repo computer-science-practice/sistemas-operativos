@@ -1,0 +1,40 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bloquear-senales
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'a
+
+  a
+
+  x
+
+  b
+
+  y
+
+  a'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    if (s == SIGUSR1)\n        write(1, \"a\\n\", 2);\n    if (s == SIGUSR2)\n\
+      \        write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction a = {0};\n    sigset_t\
+      \ g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR2);\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1,\
+      \ &a, NULL);\n    sigaction(SIGUSR2, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n\
+      \    raise(SIGUSR2);\n    raise(SIGUSR1);\n    raise(SIGUSR2);\n    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    a.sa_handler = SIG_DFL;\n    sigaction(SIGUSR2, &a, NULL);\n    printf(\"y\\n\"\
+      );\n    raise(SIGUSR1);\n    raise(SIGUSR2);\n    printf(\"z\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    if (s == SIGUSR1)\n        write(1, \"a\\n\", 2);\n    if (s == SIGUSR2)\n\
+      \        write(1, \"b\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction a = {0};\n    sigset_t\
+      \ g;\n    sigemptyset(&g);\n    sigaddset(&g, SIGUSR2);\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1,\
+      \ &a, NULL);\n    sigaction(SIGUSR2, &a, NULL);\n    sigprocmask(SIG_BLOCK, &g, NULL);\n    raise(SIGUSR1);\n\
+      \    raise(SIGUSR2);\n    raise(SIGUSR1);\n    raise(SIGUSR2);\n    printf(\"x\\n\");\n    sigprocmask(SIG_UNBLOCK,\
+      \ &g, NULL);\n    a.sa_handler = SIG_DFL;\n    sigaction(SIGUSR2, &a, NULL);\n    printf(\"y\\n\"\
+      );\n    raise(SIGUSR1);\n    raise(SIGUSR2);\n    printf(\"z\\n\");\n    return 0;\n}"
+pistas:
+- es: Va una bloqueada y otra no.
+  en: One is blocked and the other is not.
+explicacion:
+  es: Al desbloquear sale una "b". Después `SIGUSR2` acaba el proceso. Ver [[bloquear-senales]].
+  en: On unblocking one "b" comes out. Then `SIGUSR2` ends the process. See [[bloquear-senales]].

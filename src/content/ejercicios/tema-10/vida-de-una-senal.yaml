@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- senal
+- sigaction
+enunciado:
+  es: Ordena lo que pasa cuando llega una señal con manejador.
+  en: Put in order what happens when a signal with a handler arrives.
+pasos:
+- es: Otro proceso llama a `kill`
+  en: Another process calls `kill`
+- es: El núcleo apunta que hay una señal
+  en: The kernel notes there is a signal
+- es: El proceso deja lo que hacía
+  en: The process leaves what it was doing
+- es: Se ejecuta el manejador
+  en: The handler runs
+- es: El programa sigue donde estaba
+  en: The program goes on where it was
+pistas:
+- es: La señal pasa por el núcleo.
+  en: The signal goes through the kernel.
+explicacion:
+  es: Ver [[senal]].
+  en: See [[senal]].

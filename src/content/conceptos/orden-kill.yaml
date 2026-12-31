@@ -1,0 +1,9 @@
+nombre: { es: "kill", en: "kill" }
+tipo: definicion
+definicion:
+  es: "Orden que envía una señal a un proceso. Sin decir cuál, `SIGTERM`."
+  en: "Command that sends a signal to a process. If none is given, `SIGTERM`."
+relacionados: [senales-habituales, pid]
+errores:
+  - es: "Creer que `kill` siempre acaba el proceso: solo envía la señal."
+    en: "Believing `kill` always ends the process: it only sends the signal."

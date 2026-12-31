@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sigchld
+- senales-habituales
+enunciado:
+  es: ¿Qué señal recibe un proceso cuando acaba un hijo suyo?
+  en: Which signal does a process receive when a child of its ends?
+respuestas:
+  es:
+  - SIGCHLD | CHLD | 17
+  en:
+  - SIGCHLD | CHLD | 17
+pistas:
+- es: Viene de *child*.
+  en: It comes from "child".
+explicacion:
+  es: Ver [[sigchld]].
+  en: See [[sigchld]].

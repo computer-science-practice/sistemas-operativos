@@ -1,0 +1,6 @@
+nombre: { es: "Señales con fork y exec", en: "Signals with fork and exec" }
+tipo: regla
+definicion:
+  es: "`fork` copia los manejadores. `exec` los quita, pero las ignoradas siguen ignoradas."
+  en: "`fork` copies the handlers. `exec` removes them, but ignored signals stay ignored."
+relacionados: [fork, exec]

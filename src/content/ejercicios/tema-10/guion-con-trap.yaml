@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- trap
+enunciado:
+  es: ¿Qué escribe este guion?
+  en: What does this script write?
+salida: 'uno
+
+  dos
+
+  adiós'
+figura:
+  codigo:
+    es: 'trap ''echo adiós'' EXIT
+
+      echo uno
+
+      echo dos'
+    en: 'trap ''echo adiós'' EXIT
+
+      echo uno
+
+      echo dos'
+pistas:
+- es: '`EXIT` es al acabar.'
+  en: '`EXIT` is on ending.'
+explicacion:
+  es: Lo de `trap` se ejecuta lo último. Ver [[trap]].
+  en: What `trap` says runs last. See [[trap]].

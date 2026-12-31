@@ -25,7 +25,7 @@ A full explanation of each topic in the subject.
 7. [Creating processes: fork, exec and wait](tema-7/)
 8. [Sharing the processor: scheduling](tema-8/)
 9. [Threads](tema-9/)
-10. Signals
+10. [Signals](tema-10/)
 
 ## Memory
 

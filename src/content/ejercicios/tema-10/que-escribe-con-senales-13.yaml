@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- que-hacer-con-una-senal
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: x
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    printf(\"x\\n\");\n\
+      \    raise(SIGUSR2);\n    printf(\"y\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    printf(\"x\\n\");\n\
+      \    raise(SIGUSR2);\n    printf(\"y\\n\");\n    return 0;\n}"
+pistas:
+- es: El manejador es para otra señal.
+  en: The handler is for another signal.
+explicacion:
+  es: 'De `SIGUSR2` nadie se ocupa: acaba el proceso. Ver [[que-hacer-con-una-senal]].'
+  en: 'Nobody takes care of `SIGUSR2`: the process ends. See [[que-hacer-con-una-senal]].'

@@ -1,0 +1,7 @@
+nombre: { es: "Bloquear una señal", en: "Blocking a signal" }
+tipo: definicion
+definicion:
+  es: "Retrasarla con `sigprocmask`: queda pendiente hasta que se desbloquee. Ignorada, se pierde."
+  en: "Delaying it with `sigprocmask`: it stays pending until it is unblocked. Ignored, it is lost."
+alias: { es: ["señal pendiente"], en: ["pending signal"] }
+relacionados: [senales-no-se-cuentan]

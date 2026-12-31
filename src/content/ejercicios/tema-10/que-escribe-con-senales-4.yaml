@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- sigaction
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'a
+
+  a
+
+  x'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    raise(SIGUSR1);\n\
+      \    raise(SIGUSR1);\n    printf(\"x\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    raise(SIGUSR1);\n\
+      \    raise(SIGUSR1);\n    printf(\"x\\n\");\n    return 0;\n}"
+pistas:
+- es: El manejador no se quita solo.
+  en: The handler does not remove itself.
+explicacion:
+  es: Se ejecuta una vez por señal. Ver [[sigaction]].
+  en: It runs once per signal. See [[sigaction]].

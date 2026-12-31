@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- senales-habituales
+- orden-kill
+enunciado:
+  es: Leo quiere que un programa se pare un rato y luego siga. ¿Qué señales envía?
+  en: Leo wants a program to stop for a while and then go on. Which signals does Leo send?
+opciones:
+- texto:
+    es: '`SIGKILL` y luego `SIGCONT`'
+    en: '`SIGKILL` and then `SIGCONT`'
+  porque:
+    es: De la primera no se vuelve.
+    en: There is no way back from the first.
+- texto:
+    es: '`SIGTERM` y luego `SIGCONT`'
+    en: '`SIGTERM` and then `SIGCONT`'
+  porque:
+    es: La primera lo acaba.
+    en: The first ends it.
+- texto:
+    es: '`SIGSTOP` y luego `SIGCONT`'
+    en: '`SIGSTOP` and then `SIGCONT`'
+  correcta: true
+  porque:
+    es: Lo paran y lo dejan seguir.
+    en: They stop it and let it go on.
+- texto:
+    es: '`SIGINT` y luego `SIGHUP`'
+    en: '`SIGINT` and then `SIGHUP`'
+  porque:
+    es: Las dos lo acaban.
+    en: Both end it.
+pistas:
+- es: Una para y otra continúa.
+  en: One stops and the other continues.
+explicacion:
+  es: Ver [[senales-habituales]].
+  en: See [[senales-habituales]].

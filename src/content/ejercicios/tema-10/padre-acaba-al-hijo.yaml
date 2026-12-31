@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- enviar-desde-c
+- estado-por-senal
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: padre
+figura:
+  codigo:
+    es: "int main(void) {\n    pid_t h = fork();\n    if (h == 0) {\n        pause();\n        printf(\"\
+      hijo\\n\");\n        exit(0);\n    }\n    kill(h, SIGKILL);\n    wait(NULL);\n    printf(\"padre\\\
+      n\");\n    return 0;\n}"
+    en: "int main(void) {\n    pid_t h = fork();\n    if (h == 0) {\n        pause();\n        printf(\"\
+      hijo\\n\");\n        exit(0);\n    }\n    kill(h, SIGKILL);\n    wait(NULL);\n    printf(\"padre\\\
+      n\");\n    return 0;\n}"
+pistas:
+- es: El hijo no puede hacer nada con `SIGKILL`.
+  en: The child can do nothing about `SIGKILL`.
+explicacion:
+  es: El hijo acaba sin llegar a escribir. Ver [[enviar-desde-c]].
+  en: The child ends without getting to write. See [[enviar-desde-c]].

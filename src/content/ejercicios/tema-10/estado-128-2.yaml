@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- estado-por-senal
+enunciado:
+  es: Una orden acaba por `SIGTERM` (15). ¿Qué vale `$?` en el *shell*?
+  en: A command ends because of `SIGTERM` (15). What is `$?` in the shell?
+casillas:
+- respuesta: 143
+pistas:
+- es: Es 128 más algo.
+  en: It is 128 plus something.
+explicacion:
+  es: 128 + 15. Ver [[estado-por-senal]].
+  en: 128 + 15. See [[estado-por-senal]].

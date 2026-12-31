@@ -1,0 +1,6 @@
+nombre: { es: "Primero SIGTERM", en: "SIGTERM first" }
+tipo: regla
+definicion:
+  es: "`SIGTERM` deja al programa cerrar bien. `SIGKILL` no, así que se usa solo si no responde."
+  en: "`SIGTERM` lets the program close properly. `SIGKILL` does not, so it is used only if there is no response."
+relacionados: [orden-kill, sigkill-y-sigstop]

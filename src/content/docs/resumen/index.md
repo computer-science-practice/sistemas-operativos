@@ -25,7 +25,7 @@ Versión condensada de cada tema, pensada para repasar.
 7. [Crear procesos: fork, exec y wait](tema-7/)
 8. [Repartir el procesador: la planificación](tema-8/)
 9. [Hilos](tema-9/)
-10. Señales
+10. [Señales](tema-10/)
 
 ## Memoria
 

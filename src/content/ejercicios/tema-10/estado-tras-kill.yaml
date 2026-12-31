@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- estado-por-senal
+- orden-kill
+enunciado:
+  es: ¿Qué escribe este guion?
+  en: What does this script write?
+salida: '137'
+figura:
+  codigo:
+    es: 'bash -c ''kill -9 $$''
+
+      echo $?'
+    en: 'bash -c ''kill -9 $$''
+
+      echo $?'
+pistas:
+- es: 128 más el número.
+  en: 128 plus the number.
+explicacion:
+  es: 128 + 9 = 137. Ver [[estado-por-senal]].
+  en: 128 + 9 = 137. See [[estado-por-senal]].

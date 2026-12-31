@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- marca-de-senal
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '6'
+figura:
+  codigo:
+    es: "volatile sig_atomic_t veces = 0;\n\nvoid cuenta(int s) {\n    veces++;\n}\n\nint main(void) {\n\
+      \    struct sigaction a = {0};\n    a.sa_handler = cuenta;\n    sigaction(SIGUSR1, &a, NULL);\n\
+      \    int n = 0;\n    while (veces < 3) {\n        n += 2;\n        raise(SIGUSR1);\n    }\n    printf(\"\
+      %d\\n\", n);\n    return 0;\n}"
+    en: "volatile sig_atomic_t veces = 0;\n\nvoid cuenta(int s) {\n    veces++;\n}\n\nint main(void) {\n\
+      \    struct sigaction a = {0};\n    a.sa_handler = cuenta;\n    sigaction(SIGUSR1, &a, NULL);\n\
+      \    int n = 0;\n    while (veces < 3) {\n        n += 2;\n        raise(SIGUSR1);\n    }\n    printf(\"\
+      %d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: Cada vuelta envía una señal.
+  en: Each round sends one signal.
+explicacion:
+  es: Tres vueltas, de 2 en 2. Ver [[marca-de-senal]].
+  en: Three rounds, 2 at a time. See [[marca-de-senal]].

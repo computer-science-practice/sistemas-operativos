@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- enviar-desde-c
+enunciado:
+  es: ¿Qué función bloquea el proceso hasta que llegue una señal?
+  en: Which function blocks the process until a signal arrives?
+respuestas:
+  es:
+  - pause | pause()
+  en:
+  - pause | pause()
+pistas:
+- es: '"Pausa", en inglés.'
+  en: Like the button on a player.
+explicacion:
+  es: Ver [[enviar-desde-c]].
+  en: See [[enviar-desde-c]].

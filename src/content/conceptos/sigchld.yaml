@@ -1,0 +1,6 @@
+nombre: { es: "SIGCHLD", en: "SIGCHLD" }
+tipo: metodo
+definicion:
+  es: "Avisa de que ha acabado un hijo. El manejador los recoge en un bucle con `waitpid(-1, NULL, WNOHANG)`."
+  en: "It says a child has ended. The handler collects them in a loop with `waitpid(-1, NULL, WNOHANG)`."
+relacionados: [waitpid, zombi, senales-no-se-cuentan]

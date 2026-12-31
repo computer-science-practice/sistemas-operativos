@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senales-fork-y-exec
+enunciado:
+  es: El programa ignora `SIGINT`, pero la orden que ejecuta el hijo tiene que acabar con Ctrl + C. ¿Qué
+    va en el hueco?
+  en: The program ignores `SIGINT`, but the command the child runs has to end with Ctrl + C. What goes
+    in the gap?
+figura:
+  codigo:
+    es: "int main(void) {\n    signal(SIGINT, SIG_IGN);\n    if (fork() == 0) {\n        ____\n      \
+      \  execlp(\"sort\", \"sort\", NULL);\n        _exit(127);\n    }\n    wait(NULL);\n    return 0;\n\
+      }"
+    en: "int main(void) {\n    signal(SIGINT, SIG_IGN);\n    if (fork() == 0) {\n        ____\n      \
+      \  execlp(\"sort\", \"sort\", NULL);\n        _exit(127);\n    }\n    wait(NULL);\n    return 0;\n\
+      }"
+opciones:
+- texto:
+    es: '`kill(getppid(), SIGINT);`'
+    en: '`kill(getppid(), SIGINT);`'
+  porque:
+    es: Se la envía al padre.
+    en: It sends it to the parent.
+- texto:
+    es: '`raise(SIGINT);`'
+    en: '`raise(SIGINT);`'
+  porque:
+    es: 'No cambia nada: está ignorada.'
+    en: 'It changes nothing: it is ignored.'
+- texto:
+    es: '`signal(SIGINT, SIG_DFL);`'
+    en: '`signal(SIGINT, SIG_DFL);`'
+  correcta: true
+  porque:
+    es: Vuelve a lo de por defecto antes de `exec`.
+    en: It goes back to the default before `exec`.
+- texto:
+    es: '`signal(SIGINT, SIG_IGN);`'
+    en: '`signal(SIGINT, SIG_IGN);`'
+  porque:
+    es: La orden también la ignoraría.
+    en: The command would ignore it too.
+pistas:
+- es: '`exec` conserva lo ignorado.'
+  en: '`exec` keeps what is ignored.'
+explicacion:
+  es: Ver [[senales-fork-y-exec]].
+  en: See [[senales-fork-y-exec]].

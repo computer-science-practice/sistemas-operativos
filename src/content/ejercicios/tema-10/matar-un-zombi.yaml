@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sigkill-y-sigstop
+- sigchld
+enunciado:
+  es: Hay un zombi y Leo prueba `kill -9` con su PID. ¿Qué pasa?
+  en: There is a zombie and Leo tries `kill -9` with its PID. What happens?
+opciones:
+- texto:
+    es: Acaba también su padre
+    en: Its parent ends too
+  porque:
+    es: La señal es solo para ese proceso.
+    en: The signal is only for that process.
+- texto:
+    es: 'Nada: ya ha acabado'
+    en: 'Nothing: it has already ended'
+  correcta: true
+  porque:
+    es: Desaparece cuando lo recoge su padre.
+    en: It goes away when its parent collects it.
+- texto:
+    es: Vuelve a ejecutarse
+    en: It runs again
+  porque:
+    es: Un proceso acabado no vuelve.
+    en: An ended process does not come back.
+- texto:
+    es: Desaparece
+    en: It goes away
+  porque:
+    es: No queda nada que acabar.
+    en: There is nothing left to end.
+pistas:
+- es: ¿Se puede acabar algo que ya ha acabado?
+  en: Can something that has already ended be ended?
+explicacion:
+  es: Ver [[sigkill-y-sigstop]].
+  en: See [[sigkill-y-sigstop]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- trap
+enunciado:
+  es: ¿Para qué se pone `trap 'rm -f $tmp' EXIT` al principio de un guion?
+  en: Why is `trap 'rm -f $tmp' EXIT` placed at the start of a script?
+opciones:
+- texto:
+    es: Para borrar el archivo ahora mismo
+    en: To delete the file right now
+  porque:
+    es: Se ejecuta al acabar.
+    en: It runs at the end.
+- texto:
+    es: Para borrar el archivo acabe como acabe
+    en: To delete the file however it ends
+  correcta: true
+  porque:
+    es: Vale también si falla o se corta con Ctrl + C.
+    en: It also works if it fails or is cut short with Ctrl + C.
+- texto:
+    es: Para que `rm` pregunte antes de borrar
+    en: So that `rm` asks before deleting
+  porque:
+    es: '`-f` no pregunta.'
+    en: '`-f` does not ask.'
+- texto:
+    es: Para que el guion no pueda acabar nunca
+    en: So that the script can never end
+  porque:
+    es: Acaba igual.
+    en: It ends all the same.
+pistas:
+- es: '`EXIT` vale para cualquier final.'
+  en: '`EXIT` applies to any ending.'
+explicacion:
+  es: Ver [[trap]].
+  en: See [[trap]].

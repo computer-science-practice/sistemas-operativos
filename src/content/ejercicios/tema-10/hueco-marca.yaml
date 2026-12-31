@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- marca-de-senal
+- que-hacer-en-un-manejador
+enunciado:
+  es: ¿Qué conviene poner en el manejador?
+  en: What is best placed in the handler?
+figura:
+  codigo:
+    es: "volatile sig_atomic_t fin = 0;\n\nvoid f(int s) {\n    ____\n}\n\nint main(void) {\n    signal(SIGTERM,\
+      \ f);\n    while (!fin)\n        pause();\n    printf(\"adiós\\n\");\n    return 0;\n}"
+    en: "volatile sig_atomic_t fin = 0;\n\nvoid f(int s) {\n    ____\n}\n\nint main(void) {\n    signal(SIGTERM,\
+      \ f);\n    while (!fin)\n        pause();\n    printf(\"adiós\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`exit(0);`'
+    en: '`exit(0);`'
+  porque:
+    es: '`exit` no es segura ahí.'
+    en: '`exit` is not safe there.'
+- texto:
+    es: '`while (1);`'
+    en: '`while (1);`'
+  porque:
+    es: No volvería nunca.
+    en: It would never return.
+- texto:
+    es: '`printf("adiós\n");`'
+    en: '`printf("adiós\n");`'
+  porque:
+    es: '`printf` no es segura ahí.'
+    en: '`printf` is not safe there.'
+- texto:
+    es: '`fin = 1;`'
+    en: '`fin = 1;`'
+  correcta: true
+  porque:
+    es: Solo apunta, y el bucle acaba.
+    en: It just notes it, and the loop ends.
+pistas:
+- es: Lo menos posible.
+  en: As little as possible.
+explicacion:
+  es: Ver [[marca-de-senal]].
+  en: See [[marca-de-senal]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- llamada-interrumpida
+enunciado:
+  es: '`read` puede cortarse por una señal. ¿Qué va en el hueco para repetirla solo entonces?'
+  en: '`read` may be cut short by a signal. What goes in the gap to repeat it only then?'
+figura:
+  codigo:
+    es: "int main(void) {\n    char t[80];\n    ssize_t n;\n    do\n        n = read(0, t, 80);\n    while\
+      \ (____);\n    return n < 0;\n}"
+    en: "int main(void) {\n    char t[80];\n    ssize_t n;\n    do\n        n = read(0, t, 80);\n    while\
+      \ (____);\n    return n < 0;\n}"
+opciones:
+- texto:
+    es: '`n == 0`'
+    en: '`n == 0`'
+  porque:
+    es: Eso es el final de la entrada.
+    en: That is the end of the input.
+- texto:
+    es: '`n < 0`'
+    en: '`n < 0`'
+  porque:
+    es: Repite con cualquier error, quizá para siempre.
+    en: It repeats on any error, maybe for ever.
+- texto:
+    es: '`errno == EINTR`'
+    en: '`errno == EINTR`'
+  porque:
+    es: '`errno` solo vale si ha fallado.'
+    en: '`errno` only counts if it failed.'
+- texto:
+    es: '`n < 0 && errno == EINTR`'
+    en: '`n < 0 && errno == EINTR`'
+  correcta: true
+  porque:
+    es: Repite si la cortó una señal.
+    en: It repeats if a signal cut it short.
+pistas:
+- es: Hay que mirar dos cosas.
+  en: Two things must be checked.
+explicacion:
+  es: Ver [[llamada-interrumpida]].
+  en: See [[llamada-interrumpida]].

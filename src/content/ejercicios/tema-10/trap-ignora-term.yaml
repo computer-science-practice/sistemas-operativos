@@ -1,0 +1,37 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- trap
+- que-hacer-con-una-senal
+enunciado:
+  es: ¿Qué escribe este guion?
+  en: What does this script write?
+salida: 'sigo
+
+  fin'
+figura:
+  codigo:
+    es: 'trap '''' TERM
+
+      kill -TERM $$
+
+      echo sigo
+
+      trap ''echo fin'' EXIT
+
+      exit 0'
+    en: 'trap '''' TERM
+
+      kill -TERM $$
+
+      echo sigo
+
+      trap ''echo fin'' EXIT
+
+      exit 0'
+pistas:
+- es: Con comillas vacías, la señal se ignora.
+  en: With empty quotes, the signal is ignored.
+explicacion:
+  es: '`SIGTERM` se ignora, y `EXIT` se atiende al acabar. Ver [[trap]].'
+  en: '`SIGTERM` is ignored, and `EXIT` is handled on ending. See [[trap]].'

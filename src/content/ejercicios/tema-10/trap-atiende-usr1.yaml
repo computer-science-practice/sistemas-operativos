@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- trap
+enunciado:
+  es: ¿Qué escribe este guion?
+  en: What does this script write?
+salida: 'aviso
+
+  sigo'
+figura:
+  codigo:
+    es: 'trap ''echo aviso'' USR1
+
+      kill -USR1 $$
+
+      echo sigo'
+    en: 'trap ''echo aviso'' USR1
+
+      kill -USR1 $$
+
+      echo sigo'
+pistas:
+- es: '`$$` es el PID del propio guion.'
+  en: '`$$` is the script''s own PID.'
+explicacion:
+  es: Atiende la señal y sigue. Ver [[trap]].
+  en: It handles the signal and goes on. See [[trap]].

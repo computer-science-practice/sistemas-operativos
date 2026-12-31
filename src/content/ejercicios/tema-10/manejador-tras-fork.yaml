@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- senales-fork-y-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'a
+
+  a
+
+  fin'
+figura:
+  codigo:
+    es: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    if (fork() == 0) {\n\
+      \        raise(SIGUSR1);\n        exit(0);\n    }\n    wait(NULL);\n    raise(SIGUSR1);\n    printf(\"\
+      fin\\n\");\n    return 0;\n}"
+    en: "void avisa(int s) {\n    write(1, \"a\\n\", 2);\n}\n\nint main(void) {\n    struct sigaction\
+      \ a = {0};\n    a.sa_handler = avisa;\n    sigaction(SIGUSR1, &a, NULL);\n    if (fork() == 0) {\n\
+      \        raise(SIGUSR1);\n        exit(0);\n    }\n    wait(NULL);\n    raise(SIGUSR1);\n    printf(\"\
+      fin\\n\");\n    return 0;\n}"
+pistas:
+- es: El hijo hereda el manejador.
+  en: The child inherits the handler.
+explicacion:
+  es: Lo ejecuta el hijo y, después, el padre. Ver [[senales-fork-y-exec]].
+  en: The child runs it and, afterwards, so does the parent. See [[senales-fork-y-exec]].

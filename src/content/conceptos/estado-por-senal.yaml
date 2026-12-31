@@ -1,0 +1,6 @@
+nombre: { es: "Acabado por una señal", en: "Ended by a signal" }
+tipo: regla
+definicion:
+  es: "En el *shell*, `$?` vale 128 más el número de la señal. En C, `WIFSIGNALED` y `WTERMSIG`."
+  en: "In the shell, `$?` is 128 plus the signal's number. In C, `WIFSIGNALED` and `WTERMSIG`."
+relacionados: [estado-de-salida, estado-de-un-hijo]
