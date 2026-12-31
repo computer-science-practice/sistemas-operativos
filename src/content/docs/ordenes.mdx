@@ -1,0 +1,113 @@
+---
+title: Órdenes y llamadas
+description: Las órdenes de la terminal y las funciones de C que usa la asignatura, con un ejemplo o con lo que devuelven si fallan.
+---
+
+Lo que más se usa, para consultar mientras practicas. Las órdenes se pueden probar en la [terminal](../terminal/). La explicación completa está en cada
+ficha; en Linux, `man grep` o `man 2 fork` la dan entera.
+
+## Mirar
+
+| Orden | Qué hace | Ejemplo y lo que sale | Más |
+|---|---|---|---|
+| `ls -l` | Lista una carpeta, con permisos y tamaños; `-a`, también lo oculto | `ls musica`<br/>→ `directos` `jazz.txt` `rock.txt` | [[orden-ls\|ficha]] |
+| `cat f` | Escribe un archivo entero | `cat notas.txt`<br/>→ `Llamar al puerto.` `Revisar la antena.` `Comprar cable.` | [[ver-un-archivo\|ficha]] |
+| `head -n 2 f` | Las primeras líneas; `tail`, las últimas | `tail -n 1 notas.txt`<br/>→ `Comprar cable.` | [[head-y-tail\|ficha]] |
+| `pwd` | En qué carpeta estás; `cd` te lleva a otra | `cd musica; ls`<br/>→ `directos` `jazz.txt` `rock.txt` | [[carpeta-actual\|ficha]] |
+| `find d -name "*.x"` | Busca archivos por nombre, tipo o tamaño | `find musica -name "p*"`<br/>→ `musica/directos/puerto.txt` | [[buscar-con-find\|ficha]] |
+| `readlink f` | A dónde lleva un enlace simbólico | `ln -s notas.txt n; readlink n`<br/>→ `notas.txt` | [[enlace-simbolico\|ficha]] |
+
+## Cambiar archivos
+
+| Orden | Qué hace | Ejemplo y lo que sale | Más |
+|---|---|---|---|
+| `mkdir d` | Crea una carpeta; `-p`, también las de en medio | `mkdir -p a/b; ls a`<br/>→ `b` | [[crear-archivos-y-carpetas\|ficha]] |
+| `cp a b` | Copia; `-r`, carpetas | `cp notas.txt n2.txt; ls n*`<br/>→ `n2.txt` `notas.txt` | [[copiar\|ficha]] |
+| `mv a b` | Mueve o cambia el nombre | `mv notas.txt musica; ls musica`<br/>→ `directos` `jazz.txt` `notas.txt` `rock.txt` | [[mover-y-cambiar-el-nombre\|ficha]] |
+| `rm f` | Borra, sin papelera; `-r`, carpetas | `rm notas.txt; ls`<br/>→ `emitir.sh` `musica` `registros` | [[borrar\|ficha]] |
+| `ln a b` | Otro nombre para el mismo archivo; `-s`, enlace simbólico | `ln notas.txt n; cat n`<br/>→ `Llamar al puerto.` `Revisar la antena.` `Comprar cable.` | [[enlace-duro\|ficha]] |
+| `chmod 640 f` | Cambia los permisos | `chmod 640 notas.txt; ls -l notas.txt \| cut -c 1-10`<br/>→ `-rw-r-----` | [[chmod\|ficha]] |
+
+## Filtros
+
+| Orden | Qué hace | Ejemplo y lo que sale | Más |
+|---|---|---|---|
+| `grep x f` | Las líneas que contienen `x`; `-v`, las que no; `-c`, cuántas | `grep Boya musica/rock.txt`<br/>→ `Boya;Marea baja;187` | [[grep\|ficha]] |
+| `sort f` | Ordena; `-n`, como números; `-r`, al revés | `sort notas.txt`<br/>→ `Comprar cable.` `Llamar al puerto.` `Revisar la antena.` | [[sort\|ficha]] |
+| `uniq` | Junta las líneas iguales seguidas; `-c`, además las cuenta | `cut -d ";" -f 1 musica/rock.txt \| sort \| uniq`<br/>→ `Boya` `Faro` `Norte` | [[uniq\|ficha]] |
+| `cut -d ";" -f 2 f` | Una columna | `cut -d ";" -f 2 musica/jazz.txt`<br/>→ `Azul` `Lento` | [[cut\|ficha]] |
+| `tr a b` | Cambia unos caracteres por otros | `echo faro \| tr a-z A-Z`<br/>→ `FARO` | [[tr\|ficha]] |
+| `sed "s/a/b/"` | Cambia un texto por otro | `echo mar en calma \| sed "s/mar/aire/"`<br/>→ `aire en calma` | [[sed\|ficha]] |
+| `wc -l f` | Cuenta líneas; `-w`, palabras; `-c`, bytes | `cat notas.txt \| wc -l`<br/>→ `3` | [[wc\|ficha]] |
+| `xargs a` | Pasa a `a` lo que lee, como argumentos | `echo musica registros \| xargs ls -d`<br/>→ `musica` `registros` | [[xargs\|ficha]] |
+
+## Unir órdenes
+
+| Orden | Qué hace | Ejemplo y lo que sale | Más |
+|---|---|---|---|
+| `a \| b` | Lo que escribe `a` lo lee `b` | `ls registros \| head -n 1`<br/>→ `lunes.log` | [[tuberia\|ficha]] |
+| `a > f` | La salida, a un archivo; con `>>`, al final | `echo ola > f; echo mar >> f; cat f`<br/>→ `ola` `mar` | [[redirigir-la-salida\|ficha]] |
+| `a 2> f` | Los errores, a un archivo | `ls nada 2> f; wc -l < f`<br/>→ `1` | [[redirigir-los-errores\|ficha]] |
+| `a && b` | `b`, solo si `a` va bien; con `\|\|`, solo si va mal | `test -f notas.txt && echo existe`<br/>→ `existe` | [[y-si-va-bien\|ficha]] |
+| `$(a)` | Pone aquí lo que escribe `a` | `echo "Hay $(ls musica \| wc -l)"`<br/>→ `Hay 3` | [[sustitucion-de-ordenes\|ficha]] |
+| `$?` | El estado de la última orden: 0 es que ha ido bien | `grep -q Lola notas.txt; echo $?`<br/>→ `1` | [[estado-de-salida\|ficha]] |
+
+## Desde C
+
+Casi todas dejan el motivo del fallo en `errno`; `perror` lo escribe. Las de hilos lo devuelven.
+
+### Procesos
+
+| Función y cabecera | Qué hace | Si falla | Más |
+|---|---|---|---|
+| `fork()`<br/>`unistd.h` | Crea un proceso igual. Devuelve 0 al hijo y su PID al padre | -1 | [[fork\|ficha]] |
+| `execvp(p, args)`<br/>`unistd.h` | Cambia el programa del proceso; `args` acaba en `NULL` | -1 (si va bien, no vuelve) | [[familia-exec\|ficha]] |
+| `waitpid(pid, &e, 0)`<br/>`sys/wait.h` | Espera a un hijo; con `WNOHANG`, solo mira | -1 | [[waitpid\|ficha]] |
+| `exit(n)`<br/>`stdlib.h` | Termina con el estado `n` | — | [[exit\|ficha]] |
+| `getpid()`<br/>`unistd.h` | El PID propio; `getppid`, el del padre | — | [[quien-soy\|ficha]] |
+
+### Señales
+
+| Función y cabecera | Qué hace | Si falla | Más |
+|---|---|---|---|
+| `sigaction(s, &a, NULL)`<br/>`signal.h` | Dice qué hacer al recibir una señal | -1 | [[sigaction\|ficha]] |
+| `kill(pid, s)`<br/>`signal.h` | Manda una señal | -1 | [[enviar-desde-c\|ficha]] |
+| `alarm(n)`<br/>`unistd.h` | Manda `SIGALRM` dentro de `n` segundos | — | [[alarma\|ficha]] |
+| `sigprocmask(…)`<br/>`signal.h` | Bloquea señales un rato | -1 | [[bloquear-senales\|ficha]] |
+
+### Archivos
+
+| Función y cabecera | Qué hace | Si falla | Más |
+|---|---|---|---|
+| `open(f, modo, permisos)`<br/>`fcntl.h` | Abre y da un descriptor | -1 | [[open\|ficha]] |
+| `read(fd, p, n)`<br/>`unistd.h` | Lee hasta `n` bytes; 0 es el final | -1 | [[read\|ficha]] |
+| `write(fd, p, n)`<br/>`unistd.h` | Escribe hasta `n` bytes y dice cuántos | -1 | [[write\|ficha]] |
+| `lseek(fd, n, SEEK_SET)`<br/>`unistd.h` | Cambia la posición | -1 | [[lseek\|ficha]] |
+| `close(fd)`<br/>`unistd.h` | Cierra | -1 | [[close\|ficha]] |
+| `stat(f, &s)`<br/>`sys/stat.h` | Tamaño, permisos, dueño e inodo | -1 | [[stat\|ficha]] |
+| `opendir(d)`<br/>`dirent.h` | Abre una carpeta; `readdir` da cada nombre | `NULL` | [[leer-una-carpeta\|ficha]] |
+| `dup2(a, b)`<br/>`unistd.h` | Hace que `b` sea lo mismo que `a` | -1 | [[dup2\|ficha]] |
+| `pipe(t)`<br/>`unistd.h` | Crea una tubería: se lee de `t[0]` y se escribe en `t[1]` | -1 | [[pipe\|ficha]] |
+
+### Hilos
+
+| Función y cabecera | Qué hace | Si falla | Más |
+|---|---|---|---|
+| `pthread_create(&h, NULL, f, x)`<br/>`pthread.h` | Crea un hilo que ejecuta `f(x)` | el número del error | [[pthread-create\|ficha]] |
+| `pthread_join(h, &r)`<br/>`pthread.h` | Espera a un hilo y recoge lo que devuelve | el número del error | [[pthread-join\|ficha]] |
+| `pthread_mutex_lock(&m)`<br/>`pthread.h` | Cierra un mutex; si ya lo está, espera | el número del error | [[mutex\|ficha]] |
+| `pthread_mutex_trylock(&m)`<br/>`pthread.h` | Lo intenta, sin esperar | `EBUSY` | [[trylock\|ficha]] |
+| `pthread_cond_wait(&c, &m)`<br/>`pthread.h` | Suelta el mutex y duerme; al volver, lo tiene | el número del error | [[variable-de-condicion\|ficha]] |
+| `pthread_cond_signal(&c)`<br/>`pthread.h` | Despierta a uno; `broadcast`, a todos | el número del error | [[signal-o-broadcast\|ficha]] |
+| `sem_wait(&s)`<br/>`semaphore.h` | Resta 1; si vale 0, espera | -1 | [[semaforos-en-c\|ficha]] |
+| `sem_post(&s)`<br/>`semaphore.h` | Suma 1 y despierta a uno | -1 | [[semaforos-en-c\|ficha]] |
+
+### Memoria compartida y mensajes
+
+| Función y cabecera | Qué hace | Si falla | Más |
+|---|---|---|---|
+| `mmap(NULL, n, …)`<br/>`sys/mman.h` | Pide un trozo de memoria, compartido o con un archivo | `MAP_FAILED` | [[mmap\|ficha]] |
+| `shm_open(nombre, …)`<br/>`sys/mman.h` | Abre memoria compartida con nombre | -1 | [[memoria-compartida-con-nombre\|ficha]] |
+| `mq_open(nombre, …)`<br/>`mqueue.h` | Abre una cola de mensajes | -1 | [[cola-de-mensajes\|ficha]] |
+| `mq_send(q, p, n, prio)`<br/>`mqueue.h` | Mete un mensaje; si está llena, espera | -1 | [[cola-llena-o-vacia\|ficha]] |
+| `mq_receive(q, p, n, &prio)`<br/>`mqueue.h` | Saca el de más prioridad; si está vacía, espera | -1 | [[prioridad-de-un-mensaje\|ficha]] |

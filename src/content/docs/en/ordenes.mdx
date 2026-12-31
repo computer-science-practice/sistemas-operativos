@@ -1,0 +1,113 @@
+---
+title: Commands and calls
+description: The terminal commands and C functions used in the subject, with an example or with what they return on failure.
+---
+
+What is used most, to look up while you practise. The commands can be tried in the [terminal](../terminal/). The full explanation is in each card; on
+Linux, `man grep` or `man 2 fork` give all of it.
+
+## Looking
+
+| Command | What it does | Example and output | More |
+|---|---|---|---|
+| `ls -l` | Lists a folder, with permissions and sizes; `-a`, hidden files too | `ls musica`<br/>→ `directos` `jazz.txt` `rock.txt` | [[orden-ls\|card]] |
+| `cat f` | Writes a whole file | `cat notas.txt`<br/>→ `Llamar al puerto.` `Revisar la antena.` `Comprar cable.` | [[ver-un-archivo\|card]] |
+| `head -n 2 f` | The first lines; `tail`, the last ones | `tail -n 1 notas.txt`<br/>→ `Comprar cable.` | [[head-y-tail\|card]] |
+| `pwd` | Which folder you are in; `cd` takes you to another | `cd musica; ls`<br/>→ `directos` `jazz.txt` `rock.txt` | [[carpeta-actual\|card]] |
+| `find d -name "*.x"` | Finds files by name, type or size | `find musica -name "p*"`<br/>→ `musica/directos/puerto.txt` | [[buscar-con-find\|card]] |
+| `readlink f` | Where a symbolic link leads | `ln -s notas.txt n; readlink n`<br/>→ `notas.txt` | [[enlace-simbolico\|card]] |
+
+## Changing files
+
+| Command | What it does | Example and output | More |
+|---|---|---|---|
+| `mkdir d` | Creates a folder; `-p`, those in between too | `mkdir -p a/b; ls a`<br/>→ `b` | [[crear-archivos-y-carpetas\|card]] |
+| `cp a b` | Copies; `-r`, folders | `cp notas.txt n2.txt; ls n*`<br/>→ `n2.txt` `notas.txt` | [[copiar\|card]] |
+| `mv a b` | Moves or renames | `mv notas.txt musica; ls musica`<br/>→ `directos` `jazz.txt` `notas.txt` `rock.txt` | [[mover-y-cambiar-el-nombre\|card]] |
+| `rm f` | Deletes, with no recycle bin; `-r`, folders | `rm notas.txt; ls`<br/>→ `emitir.sh` `musica` `registros` | [[borrar\|card]] |
+| `ln a b` | Another name for the same file; `-s`, symbolic link | `ln notas.txt n; cat n`<br/>→ `Llamar al puerto.` `Revisar la antena.` `Comprar cable.` | [[enlace-duro\|card]] |
+| `chmod 640 f` | Changes the permissions | `chmod 640 notas.txt; ls -l notas.txt \| cut -c 1-10`<br/>→ `-rw-r-----` | [[chmod\|card]] |
+
+## Filters
+
+| Command | What it does | Example and output | More |
+|---|---|---|---|
+| `grep x f` | The lines containing `x`; `-v`, those that do not; `-c`, how many | `grep Boya musica/rock.txt`<br/>→ `Boya;Marea baja;187` | [[grep\|card]] |
+| `sort f` | Sorts; `-n`, as numbers; `-r`, reversed | `sort notas.txt`<br/>→ `Comprar cable.` `Llamar al puerto.` `Revisar la antena.` | [[sort\|card]] |
+| `uniq` | Joins equal consecutive lines; `-c`, also counts them | `cut -d ";" -f 1 musica/rock.txt \| sort \| uniq`<br/>→ `Boya` `Faro` `Norte` | [[uniq\|card]] |
+| `cut -d ";" -f 2 f` | One column | `cut -d ";" -f 2 musica/jazz.txt`<br/>→ `Azul` `Lento` | [[cut\|card]] |
+| `tr a b` | Changes some characters for others | `echo faro \| tr a-z A-Z`<br/>→ `FARO` | [[tr\|card]] |
+| `sed "s/a/b/"` | Changes one text for another | `echo mar en calma \| sed "s/mar/aire/"`<br/>→ `aire en calma` | [[sed\|card]] |
+| `wc -l f` | Counts lines; `-w`, words; `-c`, bytes | `cat notas.txt \| wc -l`<br/>→ `3` | [[wc\|card]] |
+| `xargs a` | Passes what it reads to `a`, as arguments | `echo musica registros \| xargs ls -d`<br/>→ `musica` `registros` | [[xargs\|card]] |
+
+## Joining commands
+
+| Command | What it does | Example and output | More |
+|---|---|---|---|
+| `a \| b` | What `a` writes, `b` reads | `ls registros \| head -n 1`<br/>→ `lunes.log` | [[tuberia\|card]] |
+| `a > f` | The output, to a file; with `>>`, at the end | `echo ola > f; echo mar >> f; cat f`<br/>→ `ola` `mar` | [[redirigir-la-salida\|card]] |
+| `a 2> f` | Errors, to a file | `ls nada 2> f; wc -l < f`<br/>→ `1` | [[redirigir-los-errores\|card]] |
+| `a && b` | `b`, only if `a` goes well; with `\|\|`, only if it does not | `test -f notas.txt && echo existe`<br/>→ `existe` | [[y-si-va-bien\|card]] |
+| `$(a)` | Puts here what `a` writes | `echo "Hay $(ls musica \| wc -l)"`<br/>→ `Hay 3` | [[sustitucion-de-ordenes\|card]] |
+| `$?` | The status of the last command: 0 means it went well | `grep -q Lola notas.txt; echo $?`<br/>→ `1` | [[estado-de-salida\|card]] |
+
+## From C
+
+Almost all leave the reason for the failure in `errno`; `perror` writes it. The thread ones return it.
+
+### Processes
+
+| Function and header | What it does | On failure | More |
+|---|---|---|---|
+| `fork()`<br/>`unistd.h` | Creates an identical process. Returns 0 to the child and its PID to the parent | -1 | [[fork\|card]] |
+| `execvp(p, args)`<br/>`unistd.h` | Changes the process's program; `args` ends in `NULL` | -1 (if it works, it does not return) | [[familia-exec\|card]] |
+| `waitpid(pid, &e, 0)`<br/>`sys/wait.h` | Waits for a child; with `WNOHANG`, it only checks | -1 | [[waitpid\|card]] |
+| `exit(n)`<br/>`stdlib.h` | Ends with status `n` | — | [[exit\|card]] |
+| `getpid()`<br/>`unistd.h` | Its own PID; `getppid`, the parent's | — | [[quien-soy\|card]] |
+
+### Signals
+
+| Function and header | What it does | On failure | More |
+|---|---|---|---|
+| `sigaction(s, &a, NULL)`<br/>`signal.h` | Says what to do on receiving a signal | -1 | [[sigaction\|card]] |
+| `kill(pid, s)`<br/>`signal.h` | Sends a signal | -1 | [[enviar-desde-c\|card]] |
+| `alarm(n)`<br/>`unistd.h` | Sends `SIGALRM` in `n` seconds | — | [[alarma\|card]] |
+| `sigprocmask(…)`<br/>`signal.h` | Blocks signals for a while | -1 | [[bloquear-senales\|card]] |
+
+### Files
+
+| Function and header | What it does | On failure | More |
+|---|---|---|---|
+| `open(f, mode, permissions)`<br/>`fcntl.h` | Opens and gives a descriptor | -1 | [[open\|card]] |
+| `read(fd, p, n)`<br/>`unistd.h` | Reads up to `n` bytes; 0 is the end | -1 | [[read\|card]] |
+| `write(fd, p, n)`<br/>`unistd.h` | Writes up to `n` bytes and says how many | -1 | [[write\|card]] |
+| `lseek(fd, n, SEEK_SET)`<br/>`unistd.h` | Changes the position | -1 | [[lseek\|card]] |
+| `close(fd)`<br/>`unistd.h` | Closes | -1 | [[close\|card]] |
+| `stat(f, &s)`<br/>`sys/stat.h` | Size, permissions, owner and inode | -1 | [[stat\|card]] |
+| `opendir(d)`<br/>`dirent.h` | Opens a folder; `readdir` gives each name | `NULL` | [[leer-una-carpeta\|card]] |
+| `dup2(a, b)`<br/>`unistd.h` | Makes `b` the same as `a` | -1 | [[dup2\|card]] |
+| `pipe(t)`<br/>`unistd.h` | Creates a pipe: read from `t[0]` and write to `t[1]` | -1 | [[pipe\|card]] |
+
+### Threads
+
+| Function and header | What it does | On failure | More |
+|---|---|---|---|
+| `pthread_create(&h, NULL, f, x)`<br/>`pthread.h` | Creates a thread that runs `f(x)` | the error number | [[pthread-create\|card]] |
+| `pthread_join(h, &r)`<br/>`pthread.h` | Waits for a thread and collects what it returns | the error number | [[pthread-join\|card]] |
+| `pthread_mutex_lock(&m)`<br/>`pthread.h` | Locks a mutex; if it already is, waits | the error number | [[mutex\|card]] |
+| `pthread_mutex_trylock(&m)`<br/>`pthread.h` | Tries, without waiting | `EBUSY` | [[trylock\|card]] |
+| `pthread_cond_wait(&c, &m)`<br/>`pthread.h` | Releases the mutex and sleeps; on return, it holds it | the error number | [[variable-de-condicion\|card]] |
+| `pthread_cond_signal(&c)`<br/>`pthread.h` | Wakes one; `broadcast`, all | the error number | [[signal-o-broadcast\|card]] |
+| `sem_wait(&s)`<br/>`semaphore.h` | Subtracts 1; if it is 0, waits | -1 | [[semaforos-en-c\|card]] |
+| `sem_post(&s)`<br/>`semaphore.h` | Adds 1 and wakes one | -1 | [[semaforos-en-c\|card]] |
+
+### Shared memory and messages
+
+| Function and header | What it does | On failure | More |
+|---|---|---|---|
+| `mmap(NULL, n, …)`<br/>`sys/mman.h` | Asks for a piece of memory, shared or with a file | `MAP_FAILED` | [[mmap\|card]] |
+| `shm_open(name, …)`<br/>`sys/mman.h` | Opens named shared memory | -1 | [[memoria-compartida-con-nombre\|card]] |
+| `mq_open(name, …)`<br/>`mqueue.h` | Opens a message queue | -1 | [[cola-de-mensajes\|card]] |
+| `mq_send(q, p, n, prio)`<br/>`mqueue.h` | Puts a message in; if it is full, waits | -1 | [[cola-llena-o-vacia\|card]] |
+| `mq_receive(q, p, n, &prio)`<br/>`mqueue.h` | Takes out the highest-priority one; if it is empty, waits | -1 | [[prioridad-de-un-mensaje\|card]] |
