@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- seguido-o-a-saltos
+enunciado:
+  es: ¿Por qué un SSD lee a saltos mucho mejor que un disco de platos?
+  en: Why does an SSD do scattered reading much better than a spinning disk?
+opciones:
+- texto:
+    es: Va dentro del procesador
+    en: It is inside the processor
+  porque:
+    es: Va aparte.
+    en: It is separate.
+- texto:
+    es: Usa espera activa siempre
+    en: It always uses polling
+  porque:
+    es: No es por eso.
+    en: That is not why.
+- texto:
+    es: No tiene que mover nada
+    en: It has nothing to move
+  correcta: true
+  porque:
+    es: Ni brazo ni platos.
+    en: No arm and no platters.
+- texto:
+    es: Guarda menos datos
+    en: It holds less data
+  porque:
+    es: El tamaño no influye.
+    en: Size has no influence.
+pistas:
+- es: ¿Qué tarda más en un disco de platos?
+  en: What takes longest on a spinning disk?
+explicacion:
+  es: Ver [[seguido-o-a-saltos]].
+  en: See [[seguido-o-a-saltos]].

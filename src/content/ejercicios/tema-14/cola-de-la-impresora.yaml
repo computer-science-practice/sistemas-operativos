@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cola-de-impresion
+enunciado:
+  es: Ana y Leo imprimen a la vez y las hojas no se mezclan. ¿Por qué?
+  en: Ana and Leo print at once and the sheets do not get mixed up. Why?
+opciones:
+- texto:
+    es: Los trabajos esperan en una cola
+    en: Jobs wait in a queue
+  correcta: true
+  porque:
+    es: Un solo proceso los imprime por orden.
+    en: A single process prints them in order.
+- texto:
+    es: El segundo recibe un error
+    en: The second gets an error
+  porque:
+    es: Los dos se imprimen.
+    en: Both get printed.
+- texto:
+    es: La impresora tiene dos salidas
+    en: The printer has two outputs
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Usan espera activa
+    en: They use polling
+  porque:
+    es: Eso no ordena trabajos.
+    en: That does not put jobs in order.
+pistas:
+- es: '*Spooling*.'
+  en: Spooling.
+explicacion:
+  es: Ver [[cola-de-impresion]].
+  en: See [[cola-de-impresion]].

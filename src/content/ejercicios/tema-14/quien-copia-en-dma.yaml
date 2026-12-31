@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dma
+enunciado:
+  es: Con DMA, ¿quién copia los datos a la memoria?
+  en: With DMA, who copies the data to memory?
+opciones:
+- texto:
+    es: El procesador
+    en: The processor
+  porque:
+    es: Queda libre para otra cosa.
+    en: It is free to do something else.
+- texto:
+    es: El *shell*
+    en: The shell
+  porque:
+    es: No interviene.
+    en: It is not involved.
+- texto:
+    es: El dispositivo
+    en: The device
+  correcta: true
+  porque:
+    es: Sin pasar por el procesador.
+    en: Without going through the processor.
+- texto:
+    es: El programa
+    en: The program
+  porque:
+    es: Está bloqueado.
+    en: It is blocked.
+pistas:
+- es: '"Acceso directo".'
+  en: '"Direct access".'
+explicacion:
+  es: Ver [[dma]].
+  en: See [[dma]].

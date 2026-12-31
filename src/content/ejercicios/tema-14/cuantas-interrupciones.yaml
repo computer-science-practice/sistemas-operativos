@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- dma
+- interrupciones-de-dispositivo
+enunciado:
+  es: Se leen 16 bloques de 512 bytes. ¿Cuántas interrupciones hay?
+  en: 16 blocks of 512 bytes are read. How many interrupts are there?
+casillas:
+- nombre:
+    es: Con una por byte
+    en: With one per byte
+  respuesta: 8192
+- nombre:
+    es: Con DMA, una por bloque
+    en: With DMA, one per block
+  respuesta: 16
+pistas:
+- es: 16 · 512.
+  en: 16 · 512.
+explicacion:
+  es: 16 · 512 = 8192. Ver [[dma]].
+  en: 16 · 512 = 8192. See [[dma]].

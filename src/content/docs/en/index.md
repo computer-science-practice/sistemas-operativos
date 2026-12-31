@@ -59,7 +59,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Files and devices
 
-14. Input and output
+14. [Input and output](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
 15. Using files from C
 16. Directories, links and protection
 17. How a file is stored on disk

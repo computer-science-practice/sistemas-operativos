@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- bloques-o-caracteres
+enunciado:
+  es: Escribe B si es de bloques y C si es de caracteres.
+  en: Write B if it is a block device and C if it is a character one.
+columnas:
+- es: Dispositivo
+  en: Device
+- es: Tipo
+  en: Type
+filas:
+- - es: Teclado
+    en: Keyboard
+  - ?C
+- - SSD
+  - ?B
+- - es: Micrófono
+    en: Microphone
+  - ?C
+- - es: Memoria USB
+    en: USB stick
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Se puede ir directamente a un punto?
+  en: Can you go straight to a given point?
+explicacion:
+  es: Ver [[bloques-o-caracteres]].
+  en: See [[bloques-o-caracteres]].

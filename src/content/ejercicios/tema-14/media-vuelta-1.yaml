@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tiempo-de-un-disco
+enunciado:
+  es: Un disco gira a 6000 vueltas por minuto.
+  en: A disk spins at 6000 turns per minute.
+casillas:
+- nombre:
+    es: Milisegundos por vuelta
+    en: Milliseconds per turn
+  respuesta: 10
+- nombre:
+    es: Espera media por el giro, en ms
+    en: Average rotation wait, in ms
+  respuesta: 5
+pistas:
+- es: Un minuto son 60 000 ms.
+  en: A minute is 60,000 ms.
+explicacion:
+  es: 60 000 / 6000 = 10 ms; la mitad, de media. Ver [[tiempo-de-un-disco]].
+  en: 60,000 / 6000 = 10 ms; half of it, on average. See [[tiempo-de-un-disco]].

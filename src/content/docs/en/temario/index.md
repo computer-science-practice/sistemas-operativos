@@ -35,7 +35,7 @@ A full explanation of each topic in the subject.
 
 ## Files and devices
 
-14. Input and output
+14. [Input and output](tema-14/)
 15. Using files from C
 16. Directories, links and protection
 17. How a file is stored on disk

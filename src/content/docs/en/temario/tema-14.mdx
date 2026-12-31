@@ -1,0 +1,242 @@
+---
+title: 'Topic 14. Input and output'
+description: 'How the system talks to devices: who waits for whom, why everything looks like a file and what buffers are for.'
+sidebar:
+  label: '14. Input and output'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The station uses a disk, a microphone, a network card and a printer. Each device works in its own way and all of them are extremely slow compared with the processor. The system makes them look alike and keeps the processor from waiting for them.
+
+## Devices
+
+<Explica concepto="controladora">
+
+
+A device is not connected directly to the processor. In between is the **controller**: a circuit that handles the device and offers the system a few **registers**:
+
+- **commands**: "read", "write";
+- **status**: "busy", "ready", "error";
+- **data**.
+
+The **driver** is the piece of the kernel that knows how to use those registers. The controller is a circuit; the driver, a program.
+
+
+</Explica>
+
+<Explica concepto="bloques-o-caracteres">
+
+
+| | Block | Character |
+|---|---|---|
+| Read | In fixed-size chunks | Byte by byte, as they arrive |
+| Can you go to a given point? | Yes | No |
+| Examples | Disk, SSD, USB stick | Keyboard, microphone, terminal |
+
+Network cards are a separate case: they work with packets and are used with other functions.
+
+
+</Explica>
+
+<Explica concepto="dispositivos-como-archivos">
+
+
+On Linux, almost all devices appear as files in `/dev`. They are used with the same calls: `open`, `read`, `write` and `close`. A program can write to a file, to the screen or to a printer without changing anything.
+
+Some are not a real device:
+
+| File | What it does |
+|---|---|
+| `/dev/null` | It swallows what is written; when read, it is empty |
+| `/dev/zero` | It gives endless zeros |
+| `/dev/urandom` | It gives random bytes |
+
+In `ls -l`, the first letter is `b` for block devices and `c` for character ones.
+
+
+</Explica>
+
+## Who waits for whom
+
+<Explica concepto="espera-activa">
+
+
+The simplest way: the processor asks the status register again and again until the device is ready. This is **polling**, or busy waiting.
+
+It uses processor without doing anything useful. It only pays off if the answer comes at once, in less time than an interrupt costs.
+
+
+</Explica>
+
+<Explica concepto="interrupciones-de-dispositivo">
+
+
+With **interrupts**, the processor gives the command and goes off to do something else. When the device finishes, it sends an electrical signal: the **interrupt**. The processor leaves what it was doing, runs the piece of the driver that handles it and goes back.
+
+Each interrupt costs something. If there were one per byte on a fast disk, there would be no time for anything else.
+
+
+</Explica>
+
+<Explica concepto="dma">
+
+
+With **DMA** (direct memory access), the device copies the data to memory itself, without going through the processor. There is **one** interrupt when the whole block is finished.
+
+**Example.** To read 4096 bytes: with one interrupt per byte there would be 4096; with DMA, 1.
+
+
+</Explica>
+
+<Explica concepto="que-forma-conviene">
+
+
+| Method | Who copies | Interrupts | Best for |
+|---|---|---|---|
+| Polling | Processor | None | Almost immediate answers |
+| Interrupts | Processor | One per piece of data | Little data: a keyboard |
+| DMA | Device | One per block | A lot of data: disk, network |
+
+
+</Explica>
+
+<Explica concepto="pasos-de-una-lectura">
+
+
+A program calls `read` to read from the disk:
+
+1. The program enters the kernel.
+2. The kernel checks whether it already has that data in memory. If so, it copies it and finishes.
+3. If not, the driver gives the command to the controller, and the process **blocks**.
+4. Meanwhile, the processor runs another process.
+5. The device copies the data to memory by DMA and sends an interrupt.
+6. The kernel makes the process ready.
+7. When its turn comes, it copies the data to its memory, and `read` returns how many bytes there are.
+
+
+</Explica>
+
+<Explica concepto="capas-de-la-entrada-y-salida">
+
+
+| Layer | Takes care of |
+|---|---|
+| Program and library | `printf`, `fread` |
+| Common part of the kernel | Names, permissions, buffers |
+| Drivers | What is specific to each device |
+| Part that handles interrupts | Waking up whoever was waiting |
+| Device | The work |
+
+Thanks to the common part, a new device only needs its driver to be written.
+
+
+</Explica>
+
+## Buffers
+
+<Explica concepto="bufer-de-datos">
+
+
+A **buffer** is a piece of memory where data waits between whoever produces it and whoever uses it. It serves to match different speeds: the disk gives the song in bursts, and the speaker needs it without a break.
+
+**Example.** The station sends 16,000 bytes per second and has a buffer of 80,000. If the disk gets stuck, it can go on for 5 seconds.
+
+
+</Explica>
+
+<Explica concepto="cache-de-disco">
+
+
+Linux keeps in free memory what it has read from the disk: it is the **page cache**. If someone requests it again, the disk is not needed.
+
+It also keeps what is **written**: `write` finishes as soon as the data is in that cache, and the kernel takes it to the disk a little later.
+
+
+</Explica>
+
+<Explica concepto="escribir-de-verdad">
+
+
+If the power goes out before the kernel saves the cache, that data **is lost**, even though `write` went well.
+
+- `fsync(fd)` waits until a file is really on the disk.
+- The `sync` command does so with everything.
+
+That is why a USB stick has to be ejected before removing it: ejecting saves what is pending.
+
+
+</Explica>
+
+<Explica concepto="doble-bufer">
+
+
+With **two** buffers, the device fills one while the program uses the other, and then they swap. That way neither waits for the other if they are about equally fast. It is used in sound, video and graphics.
+
+
+</Explica>
+
+<Explica concepto="cola-de-impresion">
+
+
+A printer can only deal with one job. If two programs wrote at once, the jobs would come out mixed up. The solution is ***spooling***: each leaves its job in a queue, on disk, and a single process prints them in order.
+
+
+</Explica>
+
+## Waiting or not
+
+<Explica concepto="bloqueante-o-no">
+
+
+| Kind | What the call does |
+|---|---|
+| **Blocking** | It does not return until it has data. It is the normal one |
+| **Non-blocking** | It returns at once; if there is no data, with the error `EAGAIN` |
+| **Asynchronous** | It returns at once and the system gives notice when the operation has finished |
+
+The difference between the last two: with non-blocking you have to ask again; with asynchronous, the work goes on by itself.
+
+
+</Explica>
+
+<Explica concepto="esperar-a-varios">
+
+
+A server deals with many connections and does not know which will speak first. If it blocks reading from one, it does not serve the rest.
+
+`poll` (and `epoll`, for a great many) waits for **several at once**: it blocks until one of them has data and says which. It is another option, besides one thread per connection.
+
+
+</Explica>
+
+## How long a disk takes
+
+<Explica concepto="tiempo-de-un-disco">
+
+
+On a spinning disk, reading a block takes three times:
+
+1. **Seek**: moving the arm to the track.
+2. **Rotation**: waiting for the data to come round. On average, **half a turn**.
+3. **Transfer**: reading it.
+
+**Example.** At 7200 turns per minute, one turn lasts 60,000 / 7200 = 8.33 ms, and the average wait is 4.17 ms. With a 9 ms seek and 0.1 ms of reading, that is 13.27 ms.
+
+
+</Explica>
+
+<Explica concepto="seguido-o-a-saltos">
+
+
+On a spinning disk, reading 1000 **consecutive** blocks pays for the seek and the rotation once; reading them **scattered**, a thousand times. It can be a hundred times slower.
+
+An **SSD** has no arm or platters: it takes about 100 µs wherever it goes. Even so, consecutive reading suits it better too.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 14](../../ejercicios/tema-14/).

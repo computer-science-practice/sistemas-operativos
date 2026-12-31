@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- seguido-o-a-saltos
+- tiempo-de-un-disco
+enunciado:
+  es: Cada bloque tarda 0,05 ms en leerse. La búsqueda son 7 ms y la espera media por el giro, 3 ms. ¿Cuántos
+    ms tarda en leer 1000 bloques?
+  en: Each block takes 0.05 ms to read. The seek is 7 ms and the average rotation wait, 3 ms. How many
+    ms does it take to read 1000 blocks?
+casillas:
+- nombre:
+    es: Seguidos
+    en: Consecutive
+  respuesta: 60
+- nombre:
+    es: A saltos
+    en: Scattered
+  respuesta: 10050
+pistas:
+- es: Seguidos, la búsqueda y el giro se pagan una vez.
+  en: Consecutive, the seek and the rotation are paid once.
+explicacion:
+  es: 10 + 50 = 60 y 1000 · 10,05 = 10 050. Ver [[seguido-o-a-saltos]].
+  en: 10 + 50 = 60 and 1000 · 10.05 = 10,050. See [[seguido-o-a-saltos]].

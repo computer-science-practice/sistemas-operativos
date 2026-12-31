@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cache-de-disco
+enunciado:
+  es: Leer un archivo de 1 GB tarda 8 s la primera vez y 0,2 s la segunda. ¿Por qué?
+  en: Reading a 1 GB file takes 8 s the first time and 0.2 s the second. Why?
+opciones:
+- texto:
+    es: El procesador va más rápido
+    en: The processor goes faster
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+- texto:
+    es: Estaba en la caché de páginas
+    en: It was in the page cache
+  correcta: true
+  porque:
+    es: La segunda vez no se usa el disco.
+    en: The second time the disk is not used.
+- texto:
+    es: El disco se ha calentado
+    en: The disk has warmed up
+  porque:
+    es: No influye tanto.
+    en: That has no such influence.
+- texto:
+    es: '`read` lee menos bytes'
+    en: '`read` reads fewer bytes'
+  porque:
+    es: Lee los mismos.
+    en: It reads the same.
+pistas:
+- es: ¿Qué hace Linux con la memoria libre?
+  en: What does Linux do with free memory?
+explicacion:
+  es: Ver [[cache-de-disco]].
+  en: See [[cache-de-disco]].

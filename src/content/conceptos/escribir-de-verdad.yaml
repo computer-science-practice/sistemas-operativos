@@ -1,0 +1,7 @@
+nombre: { es: "Que llegue al disco", en: "Getting it to the disk" }
+tipo: regla
+definicion:
+  es: "`write` acaba cuando los datos están en la caché. `fsync` espera a que estén en el disco."
+  en: "`write` finishes when the data is in the cache. `fsync` waits until it is on the disk."
+alias: { es: ["fsync, sync"], en: ["fsync, sync"] }
+relacionados: [cache-de-disco, bufer-de-la-biblioteca]

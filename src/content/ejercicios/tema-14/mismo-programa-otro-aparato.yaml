@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dispositivos-como-archivos
+- capas-de-la-entrada-y-salida
+enunciado:
+  es: ¿Por qué `cat` puede leer de un archivo, del teclado o de un disco sin cambiar su código?
+  en: Why can `cat` read from a file, the keyboard or a disk without changing its code?
+opciones:
+- texto:
+    es: Todos se usan con las mismas llamadas
+    en: They are all used with the same calls
+  correcta: true
+  porque:
+    es: Lo distinto queda en los *drivers*.
+    en: What differs stays in the drivers.
+- texto:
+    es: '`cat` lleva dentro un *driver* para cada uno'
+    en: '`cat` carries a driver for each inside'
+  porque:
+    es: Los tiene el núcleo.
+    en: The kernel has them.
+- texto:
+    es: Se compila de nuevo para cada aparato
+    en: It is compiled again for each device
+  porque:
+    es: Es el mismo programa.
+    en: It is the same program.
+- texto:
+    es: 'Solo lee archivos: lo demás se copia antes'
+    en: 'It only reads files: the rest is copied first'
+  porque:
+    es: No hace falta copiar.
+    en: No copying is needed.
+pistas:
+- es: '`open`, `read`, `write` y `close`.'
+  en: '`open`, `read`, `write` and `close`.'
+explicacion:
+  es: Ver [[dispositivos-como-archivos]].
+  en: See [[dispositivos-como-archivos]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-de-verdad
+- cache-de-disco
+enunciado:
+  es: Una base de datos hace `fsync` en cada operación y va lenta. ¿Qué se arriesga si se quita?
+  en: A database calls `fsync` on each operation and is slow. What is at risk if it is removed?
+opciones:
+- texto:
+    es: Que el disco se llene antes
+    en: The disk filling up sooner
+  porque:
+    es: Se guarda lo mismo.
+    en: The same is saved.
+- texto:
+    es: 'Nada: el núcleo ya lo hace'
+    en: 'Nothing: the kernel already does it'
+  porque:
+    es: Lo hace, pero más tarde.
+    en: It does, but later.
+- texto:
+    es: Que se mezclen los usuarios
+    en: Users getting mixed up
+  porque:
+    es: '`fsync` no trata de eso.'
+    en: '`fsync` is not about that.'
+- texto:
+    es: Perder las últimas operaciones
+    en: Losing the latest operations
+  correcta: true
+  porque:
+    es: Estarían en la caché al irse la luz.
+    en: They would be in the cache when the power goes out.
+pistas:
+- es: ¿Qué garantiza `fsync`?
+  en: What does `fsync` guarantee?
+explicacion:
+  es: Ver [[escribir-de-verdad]].
+  en: See [[escribir-de-verdad]].

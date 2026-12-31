@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cache-de-disco
+enunciado:
+  es: El 90 % de las lecturas están en la caché de páginas, y cuestan 0,01 ms. Las demás van al disco,
+    y cuestan 5 ms. ¿Cuántos ms tarda una lectura, de media?
+  en: 90% of reads are in the page cache, and take 0.01 ms. The rest go to the disk, and take 5 ms. How
+    many ms does a read take, on average?
+casillas:
+- respuesta: 0.509
+pistas:
+- es: Media con pesos 0,9 y 0,1.
+  en: Average with weights 0.9 and 0.1.
+explicacion:
+  es: 0,9 · 0,01 + 0,1 · 5 = 0,509. Ver [[cache-de-disco]].
+  en: 0.9 · 0.01 + 0.1 · 5 = 0.509. See [[cache-de-disco]].

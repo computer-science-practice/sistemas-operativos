@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-de-un-disco
+enunciado:
+  es: 'Un disco tarda 11 ms de media en leer un bloque: 7 ms son de búsqueda y leer el bloque cuesta casi
+    nada. ¿A cuántas vueltas por minuto gira?'
+  en: 'A disk takes 11 ms on average to read a block: 7 ms are the seek and reading the block takes almost
+    nothing. How many turns per minute does it spin at?'
+casillas:
+- respuesta: 7500
+pistas:
+- es: Los 4 ms que quedan son media vuelta.
+  en: The remaining 4 ms are half a turn.
+explicacion:
+  es: 'Una vuelta, 8 ms: 60 000 / 8 = 7500. Ver [[tiempo-de-un-disco]].'
+  en: 'One turn, 8 ms: 60,000 / 8 = 7500. See [[tiempo-de-un-disco]].'

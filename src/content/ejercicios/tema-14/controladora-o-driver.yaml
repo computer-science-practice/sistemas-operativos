@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controladora
+enunciado:
+  es: ¿Qué es una controladora?
+  en: What is a controller?
+opciones:
+- texto:
+    es: Un archivo de `/dev`
+    en: A file in `/dev`
+  porque:
+    es: Es de metal.
+    en: It is made of metal.
+- texto:
+    es: Un circuito que maneja un aparato
+    en: A circuit that handles a device
+  correcta: true
+  porque:
+    es: El *driver* es el programa que la usa.
+    en: The driver is the program that uses it.
+- texto:
+    es: Un proceso que siempre está en marcha
+    en: A process that is always running
+  porque:
+    es: No es un proceso.
+    en: It is not a process.
+- texto:
+    es: Un programa del núcleo
+    en: A kernel program
+  porque:
+    es: Eso es el *driver*.
+    en: That is the driver.
+pistas:
+- es: ¿Se puede tocar?
+  en: Can you touch it?
+explicacion:
+  es: Ver [[controladora]].
+  en: See [[controladora]].

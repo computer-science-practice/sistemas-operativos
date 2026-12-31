@@ -1,0 +1,6 @@
+nombre: { es: "Interrupción de un dispositivo", en: "Device interrupt" }
+tipo: definicion
+definicion:
+  es: "Aviso del dispositivo de que ha acabado. El procesador, mientras, hace otra cosa."
+  en: "Notice from the device that it has finished. Meanwhile, the processor does something else."
+relacionados: [espera-activa, dma, entradas-al-nucleo]

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- dispositivos-como-archivos
+enunciado:
+  es: ¿A qué archivo se envía lo que no se quiere guardar ni ver?
+  en: Which file is output sent to when it is not to be kept or seen?
+respuestas:
+  es:
+  - /dev/null | dev/null
+  en:
+  - /dev/null | dev/null
+pistas:
+- es: Significa "nulo".
+  en: It means "nothing".
+explicacion:
+  es: Ver [[dispositivos-como-archivos]].
+  en: See [[dispositivos-como-archivos]].

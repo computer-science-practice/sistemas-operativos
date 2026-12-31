@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- seguido-o-a-saltos
+- tiempo-de-un-disco
+enunciado:
+  es: Un archivo de 200 bloques está partido en 5 trozos seguidos. Búsqueda, 8 ms; media vuelta, 4 ms;
+    leer un bloque, 0,1 ms.
+  en: A file of 200 blocks is split into 5 consecutive pieces. Seek, 8 ms; half a turn, 4 ms; reading
+    a block, 0.1 ms.
+casillas:
+- nombre:
+    es: ¿Cuántos ms tarda en leerse?
+    en: How many ms does it take to read?
+  respuesta: 80
+- nombre:
+    es: ¿Y si estuviera en un solo trozo?
+    en: And if it were in a single piece?
+  respuesta: 32
+pistas:
+- es: Una búsqueda y un giro por trozo.
+  en: One seek and one rotation per piece.
+explicacion:
+  es: 5 · 12 + 20 = 80 y 12 + 20 = 32. Ver [[seguido-o-a-saltos]].
+  en: 5 · 12 + 20 = 80 and 12 + 20 = 32. See [[seguido-o-a-saltos]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- controladora
+enunciado:
+  es: ¿Cómo se llama el trozo del núcleo que sabe usar un aparato concreto?
+  en: What is the piece of the kernel that knows how to use a given device called?
+respuestas:
+  es:
+  - driver | controlador | un driver
+  en:
+  - driver | a driver | device driver
+pistas:
+- es: Lo instalan muchos aparatos nuevos.
+  en: Many new devices install one.
+explicacion:
+  es: Ver [[driver]].
+  en: See [[driver]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-de-impresion
+enunciado:
+  es: ¿Qué gana un programa cuando la impresión va por *spooling*?
+  en: What does a program gain when printing goes through spooling?
+opciones:
+- texto:
+    es: Imprime más deprisa cada hoja
+    en: Each sheet prints faster
+  porque:
+    es: La impresora va igual.
+    en: The printer goes at the same speed.
+- texto:
+    es: Usa la impresora sin *driver*
+    en: It uses the printer without a driver
+  porque:
+    es: Hace falta.
+    en: It is needed.
+- texto:
+    es: Sigue sin esperar a la impresora
+    en: It goes on without waiting for the printer
+  correcta: true
+  porque:
+    es: Deja el trabajo en el disco y continúa.
+    en: It leaves the job on disk and continues.
+- texto:
+    es: No necesita permisos para imprimir
+    en: It needs no permission to print
+  porque:
+    es: Eso no cambia.
+    en: That does not change.
+pistas:
+- es: ¿A quién entrega el trabajo?
+  en: Who does it hand the job to?
+explicacion:
+  es: Ver [[cola-de-impresion]].
+  en: See [[cola-de-impresion]].

@@ -59,7 +59,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Archivos y dispositivos
 
-14. Entrada y salida
+14. [Entrada y salida](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. Usar archivos desde C
 16. Directorios, enlaces y protección
 17. Cómo se guarda un archivo en el disco

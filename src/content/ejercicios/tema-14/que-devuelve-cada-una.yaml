@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- bloqueante-o-no
+enunciado:
+  es: Se lee de una conexión en la que todavía no hay datos. Escribe 1 si es verdad y 0 si no.
+  en: A connection with no data yet is read. Write 1 if it is true and 0 if not.
+columnas:
+- es: Forma
+  en: Kind
+- es: ¿Vuelve al momento?
+  en: Returns at once?
+- es: ¿Hay que volver a pedirlo?
+  en: Must it be asked again?
+filas:
+- - es: Bloqueante
+    en: Blocking
+  - ?0
+  - ?0
+- - es: No bloqueante
+    en: Non-blocking
+  - ?1
+  - ?1
+- - es: Asíncrona
+    en: Asynchronous
+  - ?1
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Solo una deja el trabajo sin hacer.
+  en: Only one leaves the work undone.
+explicacion:
+  es: Ver [[bloqueante-o-no]].
+  en: See [[bloqueante-o-no]].

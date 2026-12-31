@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo de un disco de platos", en: "Time of a spinning disk" }
+tipo: metodo
+definicion:
+  es: "Búsqueda, media vuelta y transferencia."
+  en: "Seek, half a turn and transfer."
+relacionados: [seguido-o-a-saltos]

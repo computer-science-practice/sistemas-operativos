@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- esperar-a-varios
+enunciado:
+  es: Un solo hilo tiene que atender 200 conexiones. ¿Qué usa para no quedarse esperando a una?
+  en: A single thread has to serve 200 connections. What does it use so as not to be stuck waiting for
+    one?
+opciones:
+- texto:
+    es: '`fsync`'
+    en: '`fsync`'
+  porque:
+    es: Eso guarda en el disco.
+    en: That saves to disk.
+- texto:
+    es: '`read` en la primera'
+    en: '`read` on the first'
+  porque:
+    es: Se bloquearía en ella.
+    en: It would block on it.
+- texto:
+    es: '`poll`'
+    en: '`poll`'
+  correcta: true
+  porque:
+    es: Avisa en cuanto alguna tiene datos.
+    en: It gives notice as soon as one has data.
+- texto:
+    es: '`sleep`'
+    en: '`sleep`'
+  porque:
+    es: Dormir no dice cuál tiene datos.
+    en: Sleeping does not say which has data.
+pistas:
+- es: Hay que esperar a varias a la vez.
+  en: Several have to be waited for at once.
+explicacion:
+  es: Ver [[esperar-a-varios]].
+  en: See [[esperar-a-varios]].

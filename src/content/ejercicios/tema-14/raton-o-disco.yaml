@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-forma-conviene
+enunciado:
+  es: ¿Qué forma conviene para un ratón, que da pocos datos de vez en cuando?
+  en: Which method is best for a mouse, which gives little data now and then?
+opciones:
+- texto:
+    es: Interrupciones
+    en: Interrupts
+  correcta: true
+  porque:
+    es: Avisa cuando se mueve, y son pocas.
+    en: It gives notice when it moves, and there are few.
+- texto:
+    es: Espera activa
+    en: Polling
+  porque:
+    es: El procesador preguntaría casi siempre para nada.
+    en: The processor would nearly always be asking for nothing.
+- texto:
+    es: '*Spooling*'
+    en: Spooling
+  porque:
+    es: Eso es para trabajos en cola.
+    en: That is for queued jobs.
+- texto:
+    es: DMA de bloques grandes
+    en: DMA with large blocks
+  porque:
+    es: No hay bloques que copiar.
+    en: There are no blocks to copy.
+pistas:
+- es: Pocos datos y sin saber cuándo.
+  en: Little data and no telling when.
+explicacion:
+  es: Ver [[que-forma-conviene]].
+  en: See [[que-forma-conviene]].

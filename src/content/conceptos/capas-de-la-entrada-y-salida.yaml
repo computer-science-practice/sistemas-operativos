@@ -1,0 +1,6 @@
+nombre: { es: "Capas de la entrada y salida", en: "Input and output layers" }
+tipo: regla
+definicion:
+  es: "Programa, parte común del núcleo, *drivers*, interrupciones y dispositivo."
+  en: "Program, common part of the kernel, drivers, interrupts and device."
+relacionados: [driver, controladora]

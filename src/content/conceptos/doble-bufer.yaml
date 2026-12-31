@@ -1,0 +1,6 @@
+nombre: { es: "Doble búfer", en: "Double buffer" }
+tipo: metodo
+definicion:
+  es: "Uno se llena mientras el otro se usa, y se cambian."
+  en: "One is filled while the other is used, and they swap."
+relacionados: [bufer-de-datos]

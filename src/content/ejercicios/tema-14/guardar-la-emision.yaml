@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-de-verdad
+enunciado:
+  es: El programa apunta cada donación con `fprintf` en un archivo. ¿Qué hace falta para que no se pierda
+    aunque se vaya la luz?
+  en: The program notes each donation in a file with `fprintf`. What is needed so that it is not lost
+    even if the power goes out?
+opciones:
+- texto:
+    es: Solo `fsync`
+    en: Only `fsync`
+  porque:
+    es: No ve lo que hay en el búfer de la biblioteca.
+    en: It does not see what is in the library's buffer.
+- texto:
+    es: Solo `fflush`
+    en: Only `fflush`
+  porque:
+    es: Se queda en la caché del núcleo.
+    en: It stays in the kernel's cache.
+- texto:
+    es: 'Nada: ya está en el disco'
+    en: 'Nothing: it is already on disk'
+  porque:
+    es: Está en dos sitios de paso.
+    en: It is in two staging places.
+- texto:
+    es: '`fflush` y después `fsync`'
+    en: '`fflush` and then `fsync`'
+  correcta: true
+  porque:
+    es: Primero sale del búfer de la biblioteca y después, de la caché del núcleo.
+    en: First it leaves the library's buffer and then, the kernel's cache.
+pistas:
+- es: Hay dos memorias intermedias en el camino.
+  en: There are two buffers on the way.
+explicacion:
+  es: Ver [[escribir-de-verdad]].
+  en: See [[escribir-de-verdad]].

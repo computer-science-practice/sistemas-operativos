@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bufer-de-datos
+enunciado:
+  es: El disco puede tardar hasta 3 segundos en responder y la canción gasta 40 KB por segundo. ¿Cuántos
+    KB tiene que tener el búfer para que no se corte?
+  en: The disk can take up to 3 seconds to answer and the song uses 40 KB per second. How many KB must
+    the buffer have so that it does not cut out?
+casillas:
+- respuesta: 120
+pistas:
+- es: Lo que se gasta en 3 segundos.
+  en: What is used in 3 seconds.
+explicacion:
+  es: 3 · 40 = 120. Ver [[bufer-de-datos]].
+  en: 3 · 40 = 120. See [[bufer-de-datos]].

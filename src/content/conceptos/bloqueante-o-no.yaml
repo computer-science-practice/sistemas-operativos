@@ -1,0 +1,6 @@
+nombre: { es: "Bloqueante, no bloqueante y asíncrona", en: "Blocking, non-blocking and asynchronous" }
+tipo: regla
+definicion:
+  es: "Esperar a los datos, volver con `EAGAIN` si no hay, o volver y recibir un aviso al acabar."
+  en: "Waiting for the data, returning with `EAGAIN` if there is none, or returning and getting a notice at the end."
+relacionados: [esperar-a-varios]

@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cache-de-disco
+- escribir-de-verdad
+enunciado:
+  es: Un programa escribe 1000 líneas, y todas caben en un bloque. Guardar en el disco cuesta 10 ms. ¿Cuántos
+    ms se van en el disco?
+  en: A program writes 1000 lines, and they all fit in one block. Saving to disk takes 10 ms. How many
+    ms go on the disk?
+casillas:
+- nombre:
+    es: Con `fsync` tras cada línea
+    en: With `fsync` after each line
+  respuesta: 10000
+- nombre:
+    es: Con un solo `fsync` al final
+    en: With a single `fsync` at the end
+  respuesta: 10
+pistas:
+- es: Uno por `fsync`.
+  en: One per `fsync`.
+explicacion:
+  es: 1000 · 10 = 10 000. A cambio, con uno solo se pierde todo si se va la luz antes. Ver [[escribir-de-verdad]].
+  en: 1000 · 10 = 10,000. In exchange, with just one everything is lost if the power goes out earlier.
+    See [[escribir-de-verdad]].

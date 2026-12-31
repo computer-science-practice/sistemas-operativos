@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- dispositivos-como-archivos
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What is seen on the screen?
+salida: 'dos
+
+  tres'
+figura:
+  codigo:
+    es: 'echo uno > /dev/null
+
+      echo dos
+
+      cat /dev/null
+
+      echo tres'
+    en: 'echo uno > /dev/null
+
+      echo dos
+
+      cat /dev/null
+
+      echo tres'
+pistas:
+- es: '`/dev/null` está siempre vacío.'
+  en: '`/dev/null` is always empty.'
+explicacion:
+  es: 'Se ve: dos, tres. Ver [[dispositivos-como-archivos]].'
+  en: 'It shows: dos, tres. See [[dispositivos-como-archivos]].'

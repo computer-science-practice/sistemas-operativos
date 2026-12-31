@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- interrupciones-de-dispositivo
+enunciado:
+  es: Leo escribe 240 letras por minuto y el teclado envía una interrupción al pulsar y otra al soltar.
+    ¿Cuántas interrupciones hay por segundo?
+  en: Leo types 240 letters per minute and the keyboard sends one interrupt on pressing and another on
+    releasing. How many interrupts are there per second?
+casillas:
+- respuesta: 8
+pistas:
+- es: Dos por letra.
+  en: Two per letter.
+explicacion:
+  es: '480 / 60 = 8: casi nada para el procesador. Ver [[interrupciones-de-dispositivo]].'
+  en: '480 / 60 = 8: almost nothing for the processor. See [[interrupciones-de-dispositivo]].'

@@ -1,0 +1,6 @@
+nombre: { es: "De bloques o de caracteres", en: "Block or character" }
+tipo: regla
+definicion:
+  es: "De bloques: se lee por trozos y se puede ir a cualquiera. De caracteres: los bytes llegan uno tras otro."
+  en: "Block: it is read in chunks and you can go to any of them. Character: bytes arrive one after another."
+relacionados: [dispositivos-como-archivos]

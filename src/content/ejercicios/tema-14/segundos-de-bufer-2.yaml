@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bufer-de-datos
+enunciado:
+  es: La emisora envía 32000 bytes por segundo y tiene lleno un búfer de 240000. Si el disco se para,
+    ¿cuántos segundos sigue sonando?
+  en: The station sends 32000 bytes per second and has a full buffer of 240000. If the disk stops, for
+    how many seconds does it keep playing?
+casillas:
+- respuesta: 7.5
+pistas:
+- es: Divide.
+  en: Divide.
+explicacion:
+  es: 240000 / 32000 = 7,5. Ver [[bufer-de-datos]].
+  en: 240000 / 32000 = 7.5. See [[bufer-de-datos]].

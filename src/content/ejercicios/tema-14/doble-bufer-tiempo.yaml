@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- doble-bufer
+enunciado:
+  es: Leer un bloque del disco cuesta 6 ms y usarlo, 4 ms. Hay que leer y usar 10 bloques.
+  en: Reading a block from disk takes 6 ms and using it, 4 ms. 10 blocks have to be read and used.
+casillas:
+- nombre:
+    es: Con un búfer, sin poder solaparse, en ms
+    en: With one buffer, with no overlap, in ms
+  respuesta: 100
+- nombre:
+    es: Con dos, leyendo uno mientras se usa el otro, en ms
+    en: With two, reading one while the other is used, in ms
+  respuesta: 64
+pistas:
+- es: Con dos manda lo más lento, menos al final.
+  en: With two the slowest decides, except at the end.
+explicacion:
+  es: '10 · (6 + 4) = 100. Con dos: 10 lecturas seguidas y el último uso, 60 + 4. Ver [[doble-bufer]].'
+  en: '10 · (6 + 4) = 100. With two: 10 reads in a row and the last use, 60 + 4. See [[doble-bufer]].'

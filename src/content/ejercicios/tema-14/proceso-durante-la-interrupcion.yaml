@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interrupciones-de-dispositivo
+- pasos-de-una-lectura
+enunciado:
+  es: Llega la interrupción del disco que esperaba A, y en el procesador está B. ¿Quién la atiende?
+  en: The disk interrupt A was waiting for arrives, and B is on the processor. Who handles it?
+opciones:
+- texto:
+    es: B, con su propio código
+    en: B, with its own code
+  porque:
+    es: B no se entera.
+    en: B does not notice.
+- texto:
+    es: A, que se ejecuta al instante
+    en: A, which runs at once
+  porque:
+    es: Solo pasa a listo.
+    en: It just becomes ready.
+- texto:
+    es: Nadie, hasta que B acabe
+    en: Nobody, until B ends
+  porque:
+    es: Las interrupciones no esperan a eso.
+    en: Interrupts do not wait for that.
+- texto:
+    es: El núcleo, cortando un momento a B
+    en: The kernel, briefly interrupting B
+  correcta: true
+  porque:
+    es: Pone A en listo, y B puede seguir.
+    en: It makes A ready, and B can go on.
+pistas:
+- es: El manejador es parte del núcleo.
+  en: The handler is part of the kernel.
+explicacion:
+  es: Ver [[interrupciones-de-dispositivo]].
+  en: See [[interrupciones-de-dispositivo]].

@@ -1,0 +1,7 @@
+nombre: { es: "Espera activa", en: "Polling" }
+tipo: definicion
+definicion:
+  es: "Preguntar una y otra vez si el dispositivo ha acabado. Gasta procesador."
+  en: "Asking again and again whether the device has finished. It uses up processor."
+alias: { es: ["polling"], en: ["busy waiting"] }
+relacionados: [interrupciones-de-dispositivo, que-forma-conviene]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- espera-activa
+enunciado:
+  es: ¿Qué hace el procesador en la espera activa?
+  en: What does the processor do when polling?
+opciones:
+- texto:
+    es: Copia los datos por DMA
+    en: It copies the data by DMA
+  porque:
+    es: En el DMA no copia el procesador.
+    en: With DMA the processor does not copy.
+- texto:
+    es: Ejecuta otro proceso
+    en: It runs another process
+  porque:
+    es: Eso, con interrupciones.
+    en: That is with interrupts.
+- texto:
+    es: Pregunta sin parar si ya está
+    en: It keeps asking whether it is done
+  correcta: true
+  porque:
+    es: Y no hace nada útil mientras.
+    en: And does nothing useful meanwhile.
+- texto:
+    es: Se apaga hasta el aviso
+    en: It turns off until the notice
+  porque:
+    es: No hay aviso.
+    en: There is no notice.
+pistas:
+- es: Es "activa" porque no descansa.
+  en: It never rests.
+explicacion:
+  es: Ver [[espera-activa]].
+  en: See [[espera-activa]].

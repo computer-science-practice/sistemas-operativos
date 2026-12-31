@@ -1,0 +1,244 @@
+---
+title: 'Tema 14. Entrada y salida'
+description: 'Cómo habla el sistema con los dispositivos: quién espera a quién, por qué todo parece un archivo y para qué sirven las memorias intermedias.'
+sidebar:
+  label: '14. Entrada y salida'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La emisora usa un disco, un micrófono, una tarjeta de red y una impresora. Cada aparato funciona a su manera y todos son lentísimos comparados con el procesador. El sistema los hace parecidos entre sí y evita que el procesador se quede esperándolos.
+
+## Los dispositivos
+
+<Explica concepto="controladora">
+
+
+Un dispositivo no se conecta directamente al procesador. En medio está la **controladora**: un circuito que maneja el aparato y ofrece al sistema unos **registros**:
+
+- de **órdenes**: "lee", "escribe";
+- de **estado**: "ocupado", "listo", "error";
+- de **datos**.
+
+El **driver** es el trozo del núcleo que sabe usar esos registros. La controladora es un circuito; el *driver*, un programa.
+
+
+</Explica>
+
+<Explica concepto="bloques-o-caracteres">
+
+
+| | De bloques | De caracteres |
+|---|---|---|
+| Se leen | Por trozos de tamaño fijo | Byte a byte, según llegan |
+| ¿Se puede ir a un punto? | Sí | No |
+| Ejemplos | Disco, SSD, memoria USB | Teclado, micrófono, terminal |
+
+Las tarjetas de red van aparte: trabajan con paquetes y se usan con otras funciones.
+
+
+</Explica>
+
+<Explica concepto="dispositivos-como-archivos">
+
+
+En Linux, casi todos los dispositivos aparecen como archivos en `/dev`. Se usan con las mismas llamadas: `open`, `read`, `write` y `close`. Un programa puede escribir en un archivo, en la pantalla o en una impresora sin cambiar nada.
+
+Algunos no son un aparato de verdad:
+
+| Archivo | Qué hace |
+|---|---|
+| `/dev/null` | Se traga lo que se escribe; al leer, está vacío |
+| `/dev/zero` | Da ceros sin fin |
+| `/dev/urandom` | Da bytes al azar |
+
+En `ls -l`, la primera letra es `b` si es de bloques y `c` si es de caracteres.
+
+
+</Explica>
+
+## Quién espera a quién
+
+<Explica concepto="espera-activa">
+
+
+La forma más simple: el procesador pregunta una y otra vez al registro de estado hasta que el dispositivo está listo. Es la **espera activa** (*polling*).
+
+Gasta procesador sin hacer nada útil. Compensa solo si la respuesta llega enseguida, en menos tiempo del que cuesta una interrupción.
+
+
+</Explica>
+
+<Explica concepto="interrupciones-de-dispositivo">
+
+
+Con **interrupciones**, el procesador da la orden y se va a otra cosa. Cuando el dispositivo acaba, envía una señal eléctrica: la **interrupción**. El procesador deja lo que hacía, ejecuta el trozo del *driver* que la atiende y vuelve.
+
+Cada interrupción cuesta algo. Si hubiera una por byte en un disco rápido, no habría tiempo para nada más.
+
+
+</Explica>
+
+<Explica concepto="dma">
+
+
+Con **DMA** (acceso directo a memoria), el dispositivo copia él mismo los datos a la memoria, sin pasar por el procesador. Hay **una** interrupción al acabar el bloque entero.
+
+**Ejemplo.** Para leer 4096 bytes: con una interrupción por byte serían 4096; con DMA, 1.
+
+
+</Explica>
+
+<Explica concepto="que-forma-conviene">
+
+
+| Forma | Quién copia | Interrupciones | Conviene |
+|---|---|---|---|
+| Espera activa | Procesador | Ninguna | Respuesta casi inmediata |
+| Interrupciones | Procesador | Una por dato | Pocos datos: un teclado |
+| DMA | Dispositivo | Una por bloque | Muchos datos: disco, red |
+
+
+</Explica>
+
+<Explica concepto="pasos-de-una-lectura">
+
+
+Un programa llama a `read` para leer del disco:
+
+1. El programa entra en el núcleo.
+2. El núcleo mira si ya tiene esos datos en memoria. Si los tiene, los copia y acaba.
+3. Si no, el *driver* da la orden a la controladora, y el proceso se **bloquea**.
+4. Mientras, el procesador ejecuta otro proceso.
+5. El dispositivo copia los datos a la memoria por DMA y envía una interrupción.
+6. El núcleo pone el proceso en listo.
+7. Cuando le toca, copia los datos a su memoria, y `read` devuelve cuántos bytes hay.
+
+
+</Explica>
+
+<Explica concepto="capas-de-la-entrada-y-salida">
+
+
+| Capa | Se ocupa de |
+|---|---|
+| Programa y biblioteca | `printf`, `fread` |
+| Parte común del núcleo | Nombres, permisos, memorias intermedias |
+| *Drivers* | Lo propio de cada aparato |
+| Parte que atiende interrupciones | Despertar a quien esperaba |
+| Dispositivo | El trabajo |
+
+Gracias a la parte común, para un aparato nuevo solo hay que escribir su *driver*.
+
+
+</Explica>
+
+## Memorias intermedias
+
+<Explica concepto="bufer-de-datos">
+
+
+Un **búfer** es un trozo de memoria donde los datos esperan entre quien los produce y quien los usa. Sirve para juntar velocidades distintas: el disco da la canción a golpes, y el altavoz la necesita sin parar.
+
+**Ejemplo.** La emisora envía 16 000 bytes por segundo y tiene un búfer de 80 000. Si el disco se atasca, puede seguir 5 segundos.
+
+
+
+</Explica>
+
+<Explica concepto="cache-de-disco">
+
+
+Linux guarda en la memoria libre lo que ha leído del disco: es la **caché de páginas**. Si alguien vuelve a pedirlo, no hace falta el disco.
+
+También guarda lo que se **escribe**: `write` acaba en cuanto los datos están en esa caché, y el núcleo los lleva al disco un poco después.
+
+
+</Explica>
+
+<Explica concepto="escribir-de-verdad">
+
+
+Si se va la luz antes de que el núcleo guarde la caché, esos datos **se pierden**, aunque `write` haya ido bien.
+
+- `fsync(fd)` espera a que un archivo esté de verdad en el disco.
+- La orden `sync` lo hace con todo.
+
+Por eso hay que expulsar una memoria USB antes de quitarla: expulsar guarda lo pendiente.
+
+
+</Explica>
+
+<Explica concepto="doble-bufer">
+
+
+Con **dos** búferes, el dispositivo llena uno mientras el programa usa el otro, y luego se cambian. Así ninguno espera al otro si los dos van parecidos de rápidos. Se usa en sonido, vídeo y gráficos.
+
+
+</Explica>
+
+<Explica concepto="cola-de-impresion">
+
+
+Una impresora solo puede atender un trabajo. Si dos programas escribieran a la vez, saldrían mezclados. La solución es el ***spooling***: cada uno deja su trabajo en una cola, en el disco, y un solo proceso los imprime por orden.
+
+
+</Explica>
+
+## Esperar o no
+
+<Explica concepto="bloqueante-o-no">
+
+
+| Forma | Qué hace la llamada |
+|---|---|
+| **Bloqueante** | No vuelve hasta tener datos. Es la normal |
+| **No bloqueante** | Vuelve al momento; si no hay datos, con el error `EAGAIN` |
+| **Asíncrona** | Vuelve al momento y el sistema avisa cuando la operación ha acabado |
+
+La diferencia entre las dos últimas: con la no bloqueante hay que volver a preguntar; con la asíncrona, el trabajo sigue solo.
+
+
+</Explica>
+
+<Explica concepto="esperar-a-varios">
+
+
+Un servidor atiende muchas conexiones y no sabe cuál hablará antes. Si se bloquea leyendo de una, no atiende al resto.
+
+`poll` (y `epoll`, para muchísimas) espera a **varias a la vez**: se bloquea hasta que alguna tenga datos y dice cuál. Es otra opción, además de un hilo por conexión.
+
+
+</Explica>
+
+## Cuánto tarda un disco
+
+<Explica concepto="tiempo-de-un-disco">
+
+
+En un disco de platos, leer un bloque son tres tiempos:
+
+1. **Búsqueda**: mover el brazo hasta la pista.
+2. **Giro**: esperar a que llegue el dato. De media, **media vuelta**.
+3. **Transferencia**: leerlo.
+
+**Ejemplo.** A 7200 vueltas por minuto, una vuelta dura 60 000 / 7200 = 8,33 ms, y la espera media es 4,17 ms. Con una búsqueda de 9 ms y 0,1 ms de lectura, son 13,27 ms.
+
+
+
+</Explica>
+
+<Explica concepto="seguido-o-a-saltos">
+
+
+En un disco de platos, leer 1000 bloques **seguidos** paga la búsqueda y el giro una vez; leerlos **a saltos**, mil veces. Puede ser cien veces más lento.
+
+Un **SSD** no tiene brazo ni platos: tarda unos 100 µs vaya donde vaya. Aun así, leer seguido también le va mejor.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 14](../../ejercicios/tema-14/).

@@ -1,0 +1,6 @@
+nombre: { es: "Pasos de una lectura", en: "Steps of a read" }
+tipo: metodo
+definicion:
+  es: "Entrar en el núcleo, mirar la caché, dar la orden, bloquearse, interrupción, listo, copiar y volver."
+  en: "Enter the kernel, check the cache, give the command, block, interrupt, ready, copy and return."
+relacionados: [cache-de-disco, dma, cambios-de-estado]

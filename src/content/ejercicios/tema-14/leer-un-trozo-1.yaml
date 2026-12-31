@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tiempo-de-un-disco
+enunciado:
+  es: Disco de 6000 vueltas por minuto, con 8 ms de búsqueda y 100 MB por segundo de lectura. ¿Cuántos
+    ms tarda de media en leer 4 KB seguidos? (1 MB = 1000 KB)
+  en: Disk at 6000 turns per minute, with a 8 ms seek and 100 MB per second reading. How many ms does
+    it take on average to read 4 KB in a row? (1 MB = 1000 KB)
+casillas:
+- respuesta: 13.04
+pistas:
+- es: Búsqueda, media vuelta y transferencia.
+  en: Seek, half a turn and transfer.
+explicacion:
+  es: 8 + 5 + 0,04 = 13,04. Ver [[tiempo-de-un-disco]].
+  en: 8 + 5 + 0.04 = 13.04. See [[tiempo-de-un-disco]].

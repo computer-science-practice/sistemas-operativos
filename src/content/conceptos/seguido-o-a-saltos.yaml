@@ -1,0 +1,6 @@
+nombre: { es: "Leer seguido o a saltos", en: "Consecutive or scattered reading" }
+tipo: regla
+definicion:
+  es: "En un disco de platos, a saltos se paga la búsqueda y el giro cada vez. Un SSD no tiene ese problema."
+  en: "On a spinning disk, scattered reading pays for the seek and the rotation each time. An SSD does not have that problem."
+relacionados: [tiempo-de-un-disco]

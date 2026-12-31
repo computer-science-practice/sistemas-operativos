@@ -1,0 +1,6 @@
+nombre: { es: "Controladora", en: "Controller" }
+tipo: definicion
+definicion:
+  es: "Circuito que maneja un dispositivo y ofrece registros de órdenes, de estado y de datos."
+  en: "Circuit that handles a device and offers command, status and data registers."
+relacionados: [driver]

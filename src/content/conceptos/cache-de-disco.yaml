@@ -1,0 +1,6 @@
+nombre: { es: "Caché de páginas", en: "Page cache" }
+tipo: definicion
+definicion:
+  es: "Lo leído y escrito en el disco se queda en la memoria libre para no repetir el viaje."
+  en: "What is read from and written to the disk stays in free memory so as not to repeat the trip."
+relacionados: [escribir-de-verdad, mirar-la-memoria]

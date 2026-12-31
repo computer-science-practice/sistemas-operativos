@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloqueante-o-no
+enunciado:
+  es: Un programa llama a `read` del teclado, sin nada especial, y nadie escribe. ¿Qué pasa?
+  en: A program calls `read` from the keyboard, with nothing special, and nobody types. What happens?
+opciones:
+- texto:
+    es: Devuelve ceros
+    en: It returns zeros
+  porque:
+    es: No inventa datos.
+    en: It does not make up data.
+- texto:
+    es: Se bloquea hasta que haya algo
+    en: It blocks until there is something
+  correcta: true
+  porque:
+    es: Es la forma normal.
+    en: It is the normal way.
+- texto:
+    es: Devuelve `EAGAIN`
+    en: It returns `EAGAIN`
+  porque:
+    es: Eso, si es no bloqueante.
+    en: That is if it is non-blocking.
+- texto:
+    es: Gasta todo el procesador
+    en: It uses up all the processor
+  porque:
+    es: Bloqueado, no gasta.
+    en: Blocked, it uses none.
+pistas:
+- es: ¿Es bloqueante o no?
+  en: Is it blocking or not?
+explicacion:
+  es: Ver [[bloqueante-o-no]].
+  en: See [[bloqueante-o-no]].

@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- capas-de-la-entrada-y-salida
+enunciado:
+  es: Ordena las capas por las que pasa un `printf`, desde el programa.
+  en: Put in order the layers a `printf` goes through, starting from the program.
+pasos:
+- es: La biblioteca de C
+  en: The C library
+- es: La parte común del núcleo
+  en: The common part of the kernel
+- es: El *driver*
+  en: The driver
+- es: La controladora
+  en: The controller
+- es: El aparato
+  en: The device
+pistas:
+- es: De lo general a lo particular.
+  en: From the general to the particular.
+explicacion:
+  es: Ver [[capas-de-la-entrada-y-salida]].
+  en: See [[capas-de-la-entrada-y-salida]].

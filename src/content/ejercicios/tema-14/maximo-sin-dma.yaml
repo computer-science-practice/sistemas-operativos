@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- interrupciones-de-dispositivo
+- que-forma-conviene
+enunciado:
+  es: Atender una interrupción cuesta 4 µs y cada una trae 8 bytes. ¿Cuántos MB por segundo se pueden
+    leer, como mucho, sin que quede procesador para nada más? (1 MB = 1 000 000 bytes)
+  en: Handling an interrupt costs 4 µs and each brings 8 bytes. How many MB per second can be read, at
+    most, leaving no processor for anything else? (1 MB = 1,000,000 bytes)
+casillas:
+- respuesta: 2
+pistas:
+- es: ¿Cuántas interrupciones caben en un segundo?
+  en: How many interrupts fit in a second?
+explicacion:
+  es: '250 000 interrupciones · 8 bytes = 2 MB. Un disco da cientos: hace falta DMA. Ver [[que-forma-conviene]].'
+  en: '250,000 interrupts · 8 bytes = 2 MB. A disk gives hundreds: DMA is needed. See [[que-forma-conviene]].'

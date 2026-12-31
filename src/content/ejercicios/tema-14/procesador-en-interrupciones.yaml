@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- interrupciones-de-dispositivo
+- dma
+enunciado:
+  es: Un dispositivo da 100 000 bytes por segundo, con una interrupción por byte, y atender cada una cuesta
+    2 µs. ¿Qué porcentaje del procesador se va en eso?
+  en: A device gives 100,000 bytes per second, with one interrupt per byte, and handling each costs 2
+    µs. What percentage of the processor goes on that?
+casillas:
+- respuesta: 20
+pistas:
+- es: ¿Cuántos segundos cuesta atender las de un segundo?
+  en: How many seconds does handling one second's worth take?
+explicacion:
+  es: 100 000 · 2 µs = 0,2 s de cada segundo. Ver [[interrupciones-de-dispositivo]].
+  en: 100,000 · 2 µs = 0.2 s of every second. See [[interrupciones-de-dispositivo]].

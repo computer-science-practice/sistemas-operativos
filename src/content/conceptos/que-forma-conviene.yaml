@@ -1,0 +1,6 @@
+nombre: { es: "Qué forma conviene", en: "Which method is best" }
+tipo: regla
+definicion:
+  es: "Espera activa, si responde enseguida; interrupciones, con pocos datos; DMA, con muchos."
+  en: "Polling, if it answers at once; interrupts, with little data; DMA, with a lot."
+relacionados: [espera-activa, interrupciones-de-dispositivo, dma]

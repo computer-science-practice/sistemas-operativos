@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bufer-de-datos
+enunciado:
+  es: ¿Para qué sirve el búfer entre el disco y el altavoz?
+  en: What is the buffer between the disk and the speaker for?
+opciones:
+- texto:
+    es: Para ahorrar disco
+    en: To save disk space
+  porque:
+    es: No lo ahorra.
+    en: It does not save any.
+- texto:
+    es: Para que la canción suene más alto
+    en: To make the song play louder
+  porque:
+    es: No cambia el sonido.
+    en: It does not change the sound.
+- texto:
+    es: Para juntar velocidades distintas
+    en: To match different speeds
+  correcta: true
+  porque:
+    es: El disco da a golpes; el altavoz pide sin parar.
+    en: The disk gives in bursts; the speaker requests non-stop.
+- texto:
+    es: Para no usar memoria
+    en: To avoid using memory
+  porque:
+    es: Es memoria.
+    en: It is memory.
+pistas:
+- es: Uno va a trompicones.
+  en: One goes in fits and starts.
+explicacion:
+  es: Ver [[bufer-de-datos]].
+  en: See [[bufer-de-datos]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- esperar-a-varios
+enunciado:
+  es: Un servidor tiene 5000 conexiones, casi todas calladas. Cada hilo reserva 64 KiB. ¿Cuántos MiB ocupan
+    los hilos? Con dos decimales.
+  en: A server has 5000 connections, almost all silent. Each thread reserves 64 KiB. How many MiB do the
+    threads take up? With two decimals.
+casillas:
+- nombre:
+    es: Con un hilo por conexión
+    en: With one thread per connection
+  respuesta: 312.5
+- nombre:
+    es: Con 4 hilos y `poll`
+    en: With 4 threads and `poll`
+  respuesta: 0.25
+pistas:
+- es: Multiplica y divide entre 1024.
+  en: Multiply and divide by 1024.
+explicacion:
+  es: 5000 · 64 / 1024 y 4 · 64 / 1024. Ver [[esperar-a-varios]].
+  en: 5000 · 64 / 1024 and 4 · 64 / 1024. See [[esperar-a-varios]].

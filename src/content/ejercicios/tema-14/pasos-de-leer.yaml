@@ -1,0 +1,26 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- pasos-de-una-lectura
+enunciado:
+  es: Ordena lo que pasa al leer del disco algo que no está en memoria.
+  en: Put in order what happens on reading from disk something that is not in memory.
+pasos:
+- es: El programa llama a `read`
+  en: The program calls `read`
+- es: El *driver* da la orden
+  en: The driver gives the command
+- es: El proceso se bloquea
+  en: The process blocks
+- es: El dispositivo copia los datos por DMA
+  en: The device copies the data by DMA
+- es: Llega la interrupción
+  en: The interrupt arrives
+- es: El proceso pasa a listo
+  en: The process becomes ready
+pistas:
+- es: El proceso duerme mientras el disco trabaja.
+  en: The process sleeps while the disk works.
+explicacion:
+  es: Ver [[pasos-de-una-lectura]].
+  en: See [[pasos-de-una-lectura]].

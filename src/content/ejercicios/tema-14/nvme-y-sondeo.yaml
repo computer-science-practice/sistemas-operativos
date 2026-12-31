@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- espera-activa
+- que-forma-conviene
+enunciado:
+  es: Con discos cada vez más rápidos, algunos sistemas vuelven a la espera activa. ¿Por qué?
+  en: With ever faster disks, some systems go back to polling. Why?
+opciones:
+- texto:
+    es: Los discos nuevos ya no saben enviar interrupciones
+    en: New disks can no longer send interrupts
+  porque:
+    es: Sí saben.
+    en: They can.
+- texto:
+    es: El DMA ya no funciona con los discos rápidos
+    en: DMA no longer works with fast disks
+  porque:
+    es: Se sigue usando.
+    en: It is still used.
+- texto:
+    es: La espera activa no gasta nada de procesador
+    en: Polling uses no processor at all
+  porque:
+    es: Lo gasta entero mientras espera.
+    en: It uses all of it while waiting.
+- texto:
+    es: La respuesta llega antes que lo que cuesta interrumpir
+    en: The answer comes sooner than an interrupt would take
+  correcta: true
+  porque:
+    es: Y no compensa cambiar de proceso.
+    en: And switching process does not pay off.
+pistas:
+- es: Compara lo que cuesta cada cosa.
+  en: Compare what each thing costs.
+explicacion:
+  es: Ver [[espera-activa]].
+  en: See [[espera-activa]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tiempo-de-un-disco
+enunciado:
+  es: Disco de 10000 vueltas por minuto, con 5 ms de búsqueda y 128 MB por segundo de lectura. ¿Cuántos
+    ms tarda de media en leer 512 KB seguidos? (1 MB = 1000 KB)
+  en: Disk at 10000 turns per minute, with a 5 ms seek and 128 MB per second reading. How many ms does
+    it take on average to read 512 KB in a row? (1 MB = 1000 KB)
+casillas:
+- respuesta: 12
+pistas:
+- es: Búsqueda, media vuelta y transferencia.
+  en: Seek, half a turn and transfer.
+explicacion:
+  es: 5 + 3 + 4 = 12. Ver [[tiempo-de-un-disco]].
+  en: 5 + 3 + 4 = 12. See [[tiempo-de-un-disco]].

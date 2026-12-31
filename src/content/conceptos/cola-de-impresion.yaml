@@ -1,0 +1,7 @@
+nombre: { es: "Spooling", en: "Spooling" }
+tipo: definicion
+definicion:
+  es: "Los trabajos esperan en una cola y un solo proceso los pasa al dispositivo."
+  en: "Jobs wait in a queue and a single process passes them to the device."
+alias: { es: ["spooling"], en: ["spooling"] }
+relacionados: [demonio]

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- dma
+enunciado:
+  es: Con DMA, preparar cada bloque de 4 KB y atender su interrupción cuesta 10 µs de procesador. Se leen
+    200 MB por segundo. ¿Qué porcentaje del procesador se gasta? (1 MB = 1000 KB)
+  en: With DMA, preparing each 4 KB block and handling its interrupt costs 10 µs of processor. 200 MB
+    per second are read. What percentage of the processor is used? (1 MB = 1000 KB)
+casillas:
+- respuesta: 50
+pistas:
+- es: ¿Cuántos bloques hay por segundo?
+  en: How many blocks are there per second?
+explicacion:
+  es: 50 000 bloques · 10 µs = 0,5 s. Con bloques más grandes sería menos. Ver [[dma]].
+  en: 50,000 blocks · 10 µs = 0.5 s. With larger blocks it would be less. See [[dma]].

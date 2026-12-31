@@ -1,0 +1,6 @@
+nombre: { es: "DMA", en: "DMA" }
+tipo: definicion
+definicion:
+  es: "El dispositivo copia los datos a la memoria sin el procesador, con una sola interrupción al final."
+  en: "The device copies the data to memory without the processor, with a single interrupt at the end."
+relacionados: [interrupciones-de-dispositivo, que-forma-conviene]

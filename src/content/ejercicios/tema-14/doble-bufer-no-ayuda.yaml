@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- doble-bufer
+enunciado:
+  es: El programa usa cada bloque en 1 ms, y el disco tarda 20 ms en leerlo. ¿Cuánto mejora un doble búfer?
+  en: The program uses each block in 1 ms, and the disk takes 20 ms to read it. How much does a double
+    buffer help?
+opciones:
+- texto:
+    es: Va el doble de rápido
+    en: It goes twice as fast
+  porque:
+    es: Solo si los dos van parecidos.
+    en: Only if the two are about equal.
+- texto:
+    es: Va más lento
+    en: It goes slower
+  porque:
+    es: No empeora.
+    en: It does not get worse.
+- texto:
+    es: 'Casi nada: manda el disco'
+    en: 'Almost nothing: the disk decides'
+  correcta: true
+  porque:
+    es: De 21 ms por bloque a 20.
+    en: From 21 ms per block to 20.
+- texto:
+    es: Va 20 veces más rápido
+    en: It goes 20 times faster
+  porque:
+    es: El disco no cambia.
+    en: The disk does not change.
+pistas:
+- es: ¿Cuánto se ahorra en cada bloque?
+  en: How much is saved on each block?
+explicacion:
+  es: Ver [[doble-bufer]].
+  en: See [[doble-bufer]].

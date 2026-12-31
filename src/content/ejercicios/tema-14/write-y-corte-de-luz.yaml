@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- escribir-de-verdad
+- cache-de-disco
+enunciado:
+  es: Un programa hace `write`, que va bien, y se va la luz al segundo. ¿Están los datos en el disco?
+  en: A program calls `write`, which goes well, and the power goes out a second later. Is the data on
+    the disk?
+opciones:
+- texto:
+    es: Sí, seguro
+    en: Yes, certainly
+  porque:
+    es: '`write` no espera al disco.'
+    en: '`write` does not wait for the disk.'
+- texto:
+    es: Puede que no
+    en: Maybe not
+  correcta: true
+  porque:
+    es: '`write` acaba en la caché; hacía falta `fsync`.'
+    en: '`write` finishes in the cache; `fsync` was needed.'
+- texto:
+    es: No, nunca
+    en: No, never
+  porque:
+    es: A veces ya le ha dado tiempo.
+    en: Sometimes there has been time.
+- texto:
+    es: Solo si es un SSD
+    en: Only if it is an SSD
+  porque:
+    es: Pasa igual.
+    en: The same happens.
+pistas:
+- es: ¿Adónde llega `write`?
+  en: Where does `write` get to?
+explicacion:
+  es: Ver [[escribir-de-verdad]].
+  en: See [[escribir-de-verdad]].

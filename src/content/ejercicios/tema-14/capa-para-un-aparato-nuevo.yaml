@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capas-de-la-entrada-y-salida
+enunciado:
+  es: Sale un modelo nuevo de tarjeta de sonido. ¿Qué hay que cambiar en Linux?
+  en: A new model of sound card comes out. What has to change in Linux?
+opciones:
+- texto:
+    es: Solo su *driver*
+    en: Only its driver
+  correcta: true
+  porque:
+    es: Lo demás es común.
+    en: The rest is common.
+- texto:
+    es: Los programas de sonido
+    en: The sound programs
+  porque:
+    es: Usan las mismas llamadas.
+    en: They use the same calls.
+- texto:
+    es: El planificador
+    en: The scheduler
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: La biblioteca de C
+    en: The C library
+  porque:
+    es: No sabe de aparatos.
+    en: It knows nothing about devices.
+pistas:
+- es: ¿Qué capa conoce los detalles?
+  en: Which layer knows the details?
+explicacion:
+  es: Ver [[capas-de-la-entrada-y-salida]].
+  en: See [[capas-de-la-entrada-y-salida]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- dispositivos-como-archivos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4
+
+  0'
+figura:
+  codigo:
+    es: "int main(void) {\n    char t[10];\n    int fd = open(\"/dev/null\", O_RDWR);\n    printf(\"%zd\\\
+      n\", write(fd, \"hola\", 4));\n    printf(\"%zd\\n\", read(fd, t, 10));\n    close(fd);\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    char t[10];\n    int fd = open(\"/dev/null\", O_RDWR);\n    printf(\"%zd\\\
+      n\", write(fd, \"hola\", 4));\n    printf(\"%zd\\n\", read(fd, t, 10));\n    close(fd);\n    return\
+      \ 0;\n}"
+pistas:
+- es: Se traga todo, y al leer está vacío.
+  en: It swallows everything, and is empty when read.
+explicacion:
+  es: '`write` dice que ha escrito 4 bytes; `read` da 0, como al final de un archivo. Ver [[dispositivos-como-archivos]].'
+  en: '`write` says it has written 4 bytes; `read` gives 0, as at the end of a file. See [[dispositivos-como-archivos]].'

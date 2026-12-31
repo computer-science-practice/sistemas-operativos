@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bloqueante-o-no
+enunciado:
+  es: ¿En qué se diferencia una lectura no bloqueante de una asíncrona?
+  en: How does a non-blocking read differ from an asynchronous one?
+opciones:
+- texto:
+    es: La asíncrona espera a los datos
+    en: The asynchronous one waits for the data
+  porque:
+    es: Eso es la bloqueante.
+    en: That is the blocking one.
+- texto:
+    es: 'Ninguna: son sinónimos'
+    en: 'In nothing: they are synonyms'
+  porque:
+    es: Las dos vuelven al momento, pero no hacen lo mismo.
+    en: Both return at once, but they do not do the same.
+- texto:
+    es: La no bloqueante no puede fallar
+    en: The non-blocking one cannot fail
+  porque:
+    es: Falla con `EAGAIN`.
+    en: It fails with `EAGAIN`.
+- texto:
+    es: La asíncrona se hace sola y avisa
+    en: The asynchronous one gets done and gives notice
+  correcta: true
+  porque:
+    es: Con la no bloqueante, si no hay datos hay que volver a pedirlos.
+    en: With the non-blocking one, if there is no data it must be requested again.
+pistas:
+- es: ¿Qué pasa con el trabajo cuando la llamada vuelve?
+  en: What happens to the work when the call returns?
+explicacion:
+  es: Ver [[bloqueante-o-no]].
+  en: See [[bloqueante-o-no]].

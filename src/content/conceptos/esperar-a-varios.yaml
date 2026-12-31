@@ -1,0 +1,7 @@
+nombre: { es: "poll", en: "poll" }
+tipo: definicion
+definicion:
+  es: "Espera a que alguna de varias entradas tenga datos y dice cuál."
+  en: "It waits until one of several inputs has data and says which."
+alias: { es: ["epoll"], en: ["epoll"] }
+relacionados: [bloqueante-o-no]

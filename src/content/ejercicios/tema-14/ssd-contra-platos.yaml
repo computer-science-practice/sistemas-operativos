@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- seguido-o-a-saltos
+enunciado:
+  es: Hay que leer 500 bloques a saltos, uno detrás de otro. ¿Cuántos ms tarda cada disco?
+  en: 500 scattered blocks have to be read, one after another. How many ms does each disk take?
+casillas:
+- nombre:
+    es: SSD, a 0,1 ms por bloque
+    en: SSD, at 0.1 ms per block
+  respuesta: 50
+- nombre:
+    es: De platos, a 12 ms por bloque
+    en: Spinning, at 12 ms per block
+  respuesta: 6000
+pistas:
+- es: Multiplica.
+  en: Multiply.
+explicacion:
+  es: 120 veces más lento. Ver [[seguido-o-a-saltos]].
+  en: 120 times slower. See [[seguido-o-a-saltos]].

@@ -1,0 +1,7 @@
+nombre: { es: "Los dispositivos como archivos", en: "Devices as files" }
+tipo: definicion
+definicion:
+  es: "Están en `/dev` y se usan con `open`, `read`, `write` y `close`. `/dev/null` se traga lo que recibe."
+  en: "They are in `/dev` and are used with `open`, `read`, `write` and `close`. `/dev/null` swallows what it receives."
+alias: { es: ["/dev/null"], en: ["/dev/null"] }
+relacionados: [bloques-o-caracteres]

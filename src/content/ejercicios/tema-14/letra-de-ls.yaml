@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloques-o-caracteres
+- dispositivos-como-archivos
+enunciado:
+  es: '`ls -l` muestra `crw-rw-rw- … /dev/zero`. ¿Qué significa la `c`?'
+  en: '`ls -l` shows `crw-rw-rw- … /dev/zero`. What does the `c` mean?'
+opciones:
+- texto:
+    es: Copia
+    en: Copy
+  porque:
+    es: No existe esa letra.
+    en: There is no such letter.
+- texto:
+    es: Dispositivo de caracteres
+    en: Character device
+  correcta: true
+  porque:
+    es: La `b` es de bloques.
+    en: '`b` is for block.'
+- texto:
+    es: Archivo comprimido
+    en: Compressed file
+  porque:
+    es: No tiene letra.
+    en: It has no letter.
+- texto:
+    es: Carpeta
+    en: Folder
+  porque:
+    es: Es la `d`.
+    en: That is `d`.
+pistas:
+- es: Hay dos clases de dispositivos.
+  en: There are two kinds of devices.
+explicacion:
+  es: Ver [[bloques-o-caracteres]].
+  en: See [[bloques-o-caracteres]].

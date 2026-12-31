@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- que-forma-conviene
+- dma
+enunciado:
+  es: Para leer un bloque de 1000 bytes, de byte en byte si no hay DMA.
+  en: To read a 1000-byte block, byte by byte if there is no DMA.
+columnas:
+- es: Forma
+  en: Method
+- es: Interrupciones
+  en: Interrupts
+- es: ¿Copia el procesador?
+  en: Does the processor copy?
+filas:
+- - es: Espera activa
+    en: Polling
+  - ?0
+  - ?1
+- - es: Una interrupción por byte
+    en: One interrupt per byte
+  - ?1000
+  - ?1
+- - DMA
+  - ?1
+  - ?0
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: En la segunda columna, 1 es sí y 0, no.
+  en: In the second column, 1 is yes and 0, no.
+explicacion:
+  es: Ver [[que-forma-conviene]].
+  en: See [[que-forma-conviene]].

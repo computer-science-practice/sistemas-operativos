@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pasos-de-una-lectura
+enunciado:
+  es: Un proceso espera 8 ms al disco. ¿En qué estado está y quién usa el procesador?
+  en: A process waits 8 ms for the disk. What state is it in and who uses the processor?
+opciones:
+- texto:
+    es: Bloqueado, y lo usa otro
+    en: Blocked, and another uses it
+  correcta: true
+  porque:
+    es: Vuelve a listo con la interrupción.
+    en: It goes back to ready with the interrupt.
+- texto:
+    es: En ejecución, y lo usa él
+    en: Running, and it uses it
+  porque:
+    es: No tiene nada que hacer.
+    en: It has nothing to do.
+- texto:
+    es: Zombi, y no lo usa nadie
+    en: Zombie, and nobody uses it
+  porque:
+    es: No ha acabado.
+    en: It has not ended.
+- texto:
+    es: Listo, y lo usa el disco
+    en: Ready, and the disk uses it
+  porque:
+    es: El disco no usa el procesador.
+    en: The disk does not use the processor.
+pistas:
+- es: ¿Puede avanzar sin los datos?
+  en: Can it make progress without the data?
+explicacion:
+  es: Ver [[pasos-de-una-lectura]].
+  en: See [[pasos-de-una-lectura]].

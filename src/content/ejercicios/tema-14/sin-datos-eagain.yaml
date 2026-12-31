@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bloqueante-o-no
+enunciado:
+  es: '`fcntl` hace aquí que la lectura no bloquee, y en la tubería no hay nada. ¿Qué escribe?'
+  en: '`fcntl` here makes reading non-blocking, and there is nothing in the pipe. What does it write?'
+salida: -1 1
+figura:
+  codigo:
+    es: "int main(void) {\n    int p[2];\n    char t[10];\n    pipe(p);\n    fcntl(p[0], F_SETFL, O_NONBLOCK);\n\
+      \    ssize_t n = read(p[0], t, 10);\n    printf(\"%zd %d\\n\", n, errno == EAGAIN);\n    return\
+      \ 0;\n}"
+    en: "int main(void) {\n    int p[2];\n    char t[10];\n    pipe(p);\n    fcntl(p[0], F_SETFL, O_NONBLOCK);\n\
+      \    ssize_t n = read(p[0], t, 10);\n    printf(\"%zd %d\\n\", n, errno == EAGAIN);\n    return\
+      \ 0;\n}"
+pistas:
+- es: Vuelve al momento, con un error.
+  en: It returns at once, with an error.
+explicacion:
+  es: 'Devuelve −1 con `EAGAIN`: "vuelve a probar". Ver [[bloqueante-o-no]].'
+  en: 'It returns −1 with `EAGAIN`: "try again". See [[bloqueante-o-no]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escribir-de-verdad
+enunciado:
+  es: ¿Por qué hay que expulsar una memoria USB antes de quitarla?
+  en: Why does a USB stick have to be ejected before removing it?
+opciones:
+- texto:
+    es: Para que se enfríe
+    en: So that it cools down
+  porque:
+    es: No va de temperatura.
+    en: It is not about temperature.
+- texto:
+    es: Puede haber datos sin guardar
+    en: There may be unsaved data
+  correcta: true
+  porque:
+    es: Siguen en la caché de la memoria.
+    en: It is still in the memory cache.
+- texto:
+    es: Para cerrar la sesión
+    en: To log out
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: Se borra entera al quitarla
+    en: It is wholly erased on removal
+  porque:
+    es: Lo ya guardado se queda.
+    en: What is already saved stays.
+pistas:
+- es: '`write` acaba antes de llegar al aparato.'
+  en: '`write` finishes before reaching the device.'
+explicacion:
+  es: Ver [[escribir-de-verdad]].
+  en: See [[escribir-de-verdad]].

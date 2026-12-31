@@ -1,0 +1,7 @@
+nombre: { es: "Búfer", en: "Buffer" }
+tipo: definicion
+definicion:
+  es: "Memoria donde los datos esperan entre quien los produce y quien los usa."
+  en: "Memory where data waits between whoever produces it and whoever uses it."
+alias: { es: ["buffer"], en: ["buffer"] }
+relacionados: [doble-bufer, cache-de-disco]

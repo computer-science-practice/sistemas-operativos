@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- espera-activa
+- que-forma-conviene
+enunciado:
+  es: Un dispositivo responde a los 3 µs. Con espera activa, el procesador pasa ese rato preguntando.
+    Con interrupción, atenderla y los cambios cuestan 8 µs. ¿Cuántos µs de procesador se ahorran por petición
+    con la forma mejor?
+  en: A device answers after 3 µs. With polling, the processor spends that time asking. With an interrupt,
+    handling it and the switches cost 8 µs. How many µs of processor per request does the better method
+    save?
+casillas:
+- respuesta: 5
+pistas:
+- es: ¿Cuál gasta menos?
+  en: Which uses less?
+explicacion:
+  es: '8 − 3 = 5: aquí compensa preguntar. Ver [[espera-activa]].'
+  en: '8 − 3 = 5: here polling pays off. See [[espera-activa]].'

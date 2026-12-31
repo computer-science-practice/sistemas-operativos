@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- interrupciones-de-dispositivo
+enunciado:
+  es: ¿Cómo se llama el aviso que envía un dispositivo al acabar?
+  en: What is the notice a device sends on finishing called?
+respuestas:
+  es:
+  - interrupción | interrupcion | una interrupción
+  en:
+  - interrupt | an interrupt
+pistas:
+- es: Corta lo que hacía el procesador.
+  en: It breaks into what the processor was doing.
+explicacion:
+  es: Ver [[interrupciones-de-dispositivo]].
+  en: See [[interrupciones-de-dispositivo]].
