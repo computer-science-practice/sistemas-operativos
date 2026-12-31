@@ -27,6 +27,18 @@ también puede variar: compáralo con la guía docente de la tuya.
 - **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
   una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **[Ejercicios](ejercicios/)**: 60 o 100 por tema, de nivel fácil, medio y difícil, con pistas y corrección al momento. Escribes órdenes
+  que se ejecutan en la página, dices qué muestra un programa y rellenas tablas. Cada tema tiene además un examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Terminal](terminal/)**: para probar las órdenes de la asignatura sin instalar nada.
+- **[Órdenes y llamadas](ordenes/)**: consulta rápida de las órdenes y de las funciones de C que se usan.
+- **[Proyectos](proyectos/)**: tu propia terminal y una emisora con hilos, en C, con pruebas y solución.
+- **[Recursos](recursos/)**: libros abiertos, vídeos y herramientas gratuitas.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
 
 Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
