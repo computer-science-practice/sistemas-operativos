@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- efecto-convoy
+enunciado:
+  es: ¿Con qué forma de repartir aparece el efecto convoy?
+  en: Which way of sharing shows the convoy effect?
+opciones:
+- texto:
+    es: Por turnos
+    en: Round robin
+  porque:
+    es: El largo solo gasta su turno.
+    en: The long one only uses its turn.
+- texto:
+    es: Por orden de llegada
+    en: First come, first served
+  correcta: true
+  porque:
+    es: Uno largo hace esperar a todos.
+    en: A long one makes everyone wait.
+- texto:
+    es: Con todas
+    en: All of them
+  porque:
+    es: Depende de quién pasa delante.
+    en: It depends on who goes ahead.
+- texto:
+    es: El más corto primero
+    en: Shortest job first
+  porque:
+    es: El corto pasa delante.
+    en: The short one goes ahead.
+pistas:
+- es: ¿Dónde puede quedarse uno corto detrás de uno muy largo?
+  en: Where can a short one get stuck behind a very long one?
+explicacion:
+  es: Ver [[efecto-convoy]].
+  en: See [[efecto-convoy]].

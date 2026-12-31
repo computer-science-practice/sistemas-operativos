@@ -1,0 +1,51 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- por-llegada
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuál es el tiempo de vuelta de cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2 |
+
+    | B | 1 | 3 |
+
+    | C | 2 | 2 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. What is the turnaround time of each?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2 |
+
+    | B | 1 | 3 |
+
+    | C | 2 | 2 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 2
+- nombre:
+    es: B
+    en: B
+  respuesta: 4
+- nombre:
+    es: C
+    en: C
+  respuesta: 5
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–5, C 5–7. Ver [[por-llegada]].'
+  en: 'The processor: A 0–2, B 2–5, C 5–7. See [[por-llegada]].'

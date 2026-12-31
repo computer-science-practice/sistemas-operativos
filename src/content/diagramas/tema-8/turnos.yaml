@@ -1,0 +1,7 @@
+tipo: ciclos
+desde: 0
+filas:
+  - { nombre: A, v: 'E E - - - E E - E E' }
+  - { nombre: B, v: '. - E E - - - E' }
+  - { nombre: C, v: '. . - - E' }
+descripcion: 'Con turnos de 2: A de 0 a 2, B de 2 a 4, C de 4 a 5, A de 5 a 7, B de 7 a 8 y A de 8 a 10|With turns of 2: A from 0 to 2, B from 2 to 4, C from 4 to 5, A from 5 to 7, B from 7 to 8 and A from 8 to 10'

@@ -1,0 +1,54 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-turnos
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 2. Entre paréntesis, el tiempo que pasa bloqueado;
+    cada proceso espera a su propio dispositivo. Si a la vez uno agota su turno y otro pasa a listo, se
+    pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿Cuánto espera
+    cada uno?
+
+
+    | Proceso | Llega | Procesador y esperas |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (4), 2 |
+
+    | B | 1 | 6 |
+
+    | C | 1 | 1, (2), 1 |'
+  en: 'One processor shares round robin, with quantum 2. In brackets, the time it is blocked; each process
+    waits for its own device. If at once one uses up its turn and another becomes ready, the latter goes
+    into the queue first. If two become ready at once, alphabetical order. How long does each wait?
+
+
+    | Process | Arrives | Processor and waits |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (4), 2 |
+
+    | B | 1 | 6 |
+
+    | C | 1 | 1, (2), 1 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 1
+- nombre:
+    es: B
+    en: B
+  respuesta: 5
+- nombre:
+    es: C
+    en: C
+  respuesta: 5
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–4, C 4–5, B 5–7, A 7–9, C 9–10, B 10–12. Ver [[por-turnos]].'
+  en: 'The processor: A 0–2, B 2–4, C 4–5, B 5–7, A 7–9, C 9–10, B 10–12. See [[por-turnos]].'

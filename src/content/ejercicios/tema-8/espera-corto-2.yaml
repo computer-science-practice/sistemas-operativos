@@ -1,0 +1,51 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- el-mas-corto
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Si empatan, va antes el que lleva más
+    tiempo listo y, después, por orden alfabético. ¿Cuánto espera cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 3 |'
+  en: 'One processor shares shortest job first, without preemption. In a tie, the one that has been ready
+    longest goes first and, after that, alphabetical order. How long does each wait?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 3 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 5
+- nombre:
+    es: B
+    en: B
+  respuesta: 0
+- nombre:
+    es: C
+    en: C
+  respuesta: 2
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: B 0–2, C 2–5, A 5–9. Ver [[el-mas-corto]].'
+  en: 'The processor: B 0–2, C 2–5, A 5–9. See [[el-mas-corto]].'

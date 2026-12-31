@@ -1,0 +1,6 @@
+nombre: { es: "Detalles de los turnos", en: "Details of round robin" }
+tipo: metodo
+definicion:
+  es: "Quien acaba antes deja paso, y el siguiente recibe un turno entero. En un empate, aquí se pone antes el que llega."
+  en: "Whoever ends early makes way, and the next gets a whole turn. In a tie, here the one that arrives goes first."
+relacionados: [por-turnos]

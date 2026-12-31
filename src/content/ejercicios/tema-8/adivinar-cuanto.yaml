@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-del-mas-corto
+enunciado:
+  es: ¿Cuál es la mayor dificultad de usar el más corto primero en un ordenador de verdad?
+  en: What is the greatest difficulty in using shortest job first on a real computer?
+opciones:
+- texto:
+    es: Solo admite tres procesos
+    en: It only allows three processes
+  porque:
+    es: No hay límite.
+    en: There is no limit.
+- texto:
+    es: Da la peor espera media
+    en: It gives the worst average waiting
+  porque:
+    es: Da la mejor.
+    en: It gives the best.
+- texto:
+    es: No se sabe cuánto va a durar cada uno
+    en: How long each will last is unknown
+  correcta: true
+  porque:
+    es: Solo se puede estimar.
+    en: It can only be estimated.
+- texto:
+    es: Hace falta más de un procesador
+    en: It needs more than one processor
+  porque:
+    es: Sirve con uno.
+    en: One is enough.
+pistas:
+- es: ¿Qué dato necesita?
+  en: What data does it need?
+explicacion:
+  es: Ver [[problemas-del-mas-corto]].
+  en: See [[problemas-del-mas-corto]].

@@ -1,0 +1,53 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- por-turnos
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 1. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿Cuál es
+    el tiempo de respuesta de cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 3 |
+
+    | C | 0 | 3 |'
+  en: 'One processor shares round robin, with quantum 1. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. What
+    is the response time of each?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 3 |
+
+    | C | 0 | 3 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 0
+- nombre:
+    es: B
+    en: B
+  respuesta: 1
+- nombre:
+    es: C
+    en: C
+  respuesta: 2
+pistas:
+- es: La primera vez que usa el procesador, menos la llegada.
+  en: The first time it uses the processor, minus its arrival.
+explicacion:
+  es: 'El procesador: A 0–1, B 1–2, C 2–3, A 3–4, B 4–5, C 5–6, A 6–7, B 7–8, C 8–9. Ver [[por-turnos]].'
+  en: 'The processor: A 0–1, B 1–2, C 2–3, A 3–4, B 4–5, C 5–6, A 6–7, B 7–8, C 8–9. See [[por-turnos]].'

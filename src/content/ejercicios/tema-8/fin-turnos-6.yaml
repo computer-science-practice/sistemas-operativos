@@ -1,0 +1,60 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- por-turnos
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 3. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿En qué
+    momento acaba cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 1 | 6 |
+
+    | C | 2 | 4 |
+
+    | D | 3 | 2 |'
+  en: 'One processor shares round robin, with quantum 3. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. At what
+    moment does each end?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 1 | 6 |
+
+    | C | 2 | 4 |
+
+    | D | 3 | 2 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 3
+- nombre:
+    es: B
+    en: B
+  respuesta: 14
+- nombre:
+    es: C
+    en: C
+  respuesta: 15
+- nombre:
+    es: D
+    en: D
+  respuesta: 11
+pistas:
+- es: Haz una línea de tiempo del procesador.
+  en: Make a timeline of the processor.
+explicacion:
+  es: 'El procesador: A 0–3, B 3–6, C 6–9, D 9–11, B 11–14, C 14–15. Ver [[por-turnos]].'
+  en: 'The processor: A 0–3, B 3–6, C 6–9, D 9–11, B 11–14, C 14–15. See [[por-turnos]].'

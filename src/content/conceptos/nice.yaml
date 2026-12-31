@@ -1,0 +1,6 @@
+nombre: { es: "nice", en: "nice" }
+tipo: definicion
+definicion:
+  es: "Ajuste de la prioridad en Linux, de −20 (más procesador) a 19 (menos). Bajarlo es cosa de root."
+  en: "Priority setting on Linux, from −20 (more processor) to 19 (less). Lowering it is for root."
+relacionados: [prioridad, linux-reparte-justo]

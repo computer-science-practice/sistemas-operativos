@@ -1,0 +1,6 @@
+nombre: { es: "El reparto de Linux", en: "How Linux shares" }
+tipo: definicion
+definicion:
+  es: "Procura que cada proceso reciba una parte justa del procesador según su nice. Hay clases de prioridad fija para lo urgente."
+  en: "It tries to give each process a fair share of the processor according to its nice. There are fixed-priority classes for urgent things."
+relacionados: [nice, planificador]

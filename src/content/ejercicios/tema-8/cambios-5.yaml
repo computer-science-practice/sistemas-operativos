@@ -1,0 +1,42 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-turnos
+- coste-del-cambio
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 2. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿Cuántas
+    veces pasa el procesador de un proceso a otro distinto?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 0 | 4 |
+
+    | C | 0 | 1 |'
+  en: 'One processor shares round robin, with quantum 2. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. How
+    many times does the processor go from one process to a different one?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 0 | 4 |
+
+    | C | 0 | 1 |'
+casillas:
+- respuesta: 5
+pistas:
+- es: 'Si solo queda uno listo, sigue él: no hay cambio.'
+  en: 'If only one is ready, it goes on: there is no switch.'
+explicacion:
+  es: 'El procesador: A 0–2, B 2–4, C 4–5, A 5–7, B 7–9, A 9–11. Ver [[por-turnos]].'
+  en: 'The processor: A 0–2, B 2–4, C 4–5, A 5–7, B 7–9, A 9–11. See [[por-turnos]].'

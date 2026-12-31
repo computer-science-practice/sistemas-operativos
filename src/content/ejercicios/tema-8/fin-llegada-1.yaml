@@ -1,0 +1,50 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- por-llegada
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿En qué momento acaba cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 3 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. At what moment does each end?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 3 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 4
+- nombre:
+    es: B
+    en: B
+  respuesta: 6
+- nombre:
+    es: C
+    en: C
+  respuesta: 9
+pistas:
+- es: Haz una línea de tiempo del procesador.
+  en: Make a timeline of the processor.
+explicacion:
+  es: 'El procesador: A 0–4, B 4–6, C 6–9. Ver [[por-llegada]].'
+  en: 'The processor: A 0–4, B 4–6, C 6–9. See [[por-llegada]].'

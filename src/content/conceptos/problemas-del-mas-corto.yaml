@@ -1,0 +1,7 @@
+nombre: { es: "Problemas del más corto", en: "Trouble with shortest first" }
+tipo: regla
+definicion:
+  es: "Hay que estimar cuánto dura cada uno, y los largos pueden sufrir inanición."
+  en: "How long each lasts has to be estimated, and long ones may starve."
+alias: { es: ["inanición"], en: ["starvation"] }
+relacionados: [el-mas-corto, prioridad]

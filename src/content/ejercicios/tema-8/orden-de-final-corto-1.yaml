@@ -1,0 +1,45 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- el-mas-corto
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Si empatan, va antes el que lleva más
+    tiempo listo y, después, por orden alfabético. Pon los procesos en el orden en que acaban.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 4 |'
+  en: 'One processor shares shortest job first, without preemption. In a tie, the one that has been ready
+    longest goes first and, after that, alphabetical order. Put the processes in the order in which they
+    end.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 4 |'
+pasos:
+- es: B
+  en: B
+- es: C
+  en: C
+- es: A
+  en: A
+pistas:
+- es: El que llega antes no siempre acaba antes.
+  en: The one that arrives first does not always end first.
+explicacion:
+  es: B 0–2, C 2–6, A 6–11. Ver [[el-mas-corto]].
+  en: B 0–2, C 2–6, A 6–11. See [[el-mas-corto]].

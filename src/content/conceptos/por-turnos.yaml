@@ -1,0 +1,7 @@
+nombre: { es: "Por turnos", en: "Round robin" }
+tipo: metodo
+definicion:
+  es: "Una cola en la que cada uno usa el procesador un quantum como mucho y, si no ha acabado, vuelve al final."
+  en: "A queue in which each uses the processor for at most a quantum and, if it has not ended, goes to the back."
+alias: { es: ["quantum"], en: ["quantum"] }
+relacionados: [detalles-de-los-turnos, cuanto-dura-el-turno]

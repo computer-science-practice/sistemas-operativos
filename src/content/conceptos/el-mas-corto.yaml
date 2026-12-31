@@ -1,0 +1,7 @@
+nombre: { es: "El más corto primero", en: "Shortest job first" }
+tipo: metodo
+definicion:
+  es: "Al quedar libre el procesador, sigue el listo que menos necesita. Da la menor espera media si llegan a la vez."
+  en: "When the processor becomes free, the ready one that needs least goes on. It gives the lowest average waiting if they arrive at once."
+alias: { es: ["SJF"], en: ["SJF"] }
+relacionados: [problemas-del-mas-corto]

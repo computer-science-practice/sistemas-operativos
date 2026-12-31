@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nice
+enunciado:
+  es: ¿Cuál de estos procesos recibe más procesador?
+  en: Which of these processes gets more processor?
+opciones:
+- texto:
+    es: El de nice −5
+    en: The one with nice −5
+  correcta: true
+  porque:
+    es: Cuanto más bajo, más recibe.
+    en: The lower, the more it gets.
+- texto:
+    es: El de nice 10
+    en: The one with nice 10
+  porque:
+    es: Deja pasar a otros.
+    en: It lets others through.
+- texto:
+    es: El de nice 0
+    en: The one with nice 0
+  porque:
+    es: Es lo normal.
+    en: That is the normal one.
+- texto:
+    es: El de nice 19
+    en: The one with nice 19
+  porque:
+    es: Es el que menos recibe.
+    en: It gets the least.
+pistas:
+- es: El más "amable" cede el paso.
+  en: The "nicest" one gives way.
+explicacion:
+  es: Ver [[nice]].
+  en: See [[nice]].

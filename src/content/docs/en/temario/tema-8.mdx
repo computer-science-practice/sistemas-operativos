@@ -1,0 +1,225 @@
+---
+title: 'Topic 8. Sharing the processor: scheduling'
+description: 'Whose turn it is to use the processor: in order of arrival, shortest first or by turns, and how to measure which does better.'
+sidebar:
+  label: '8. Sharing the processor: scheduling'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The station has more ready processes than processors. Someone has to decide whose turn it is. If it decides badly, the broadcast is cut even if the computer has time to spare.
+
+This topic looks at three simple ways to share **one** processor.
+
+## Who decides and when
+
+<Explica concepto="planificador">
+
+
+The **scheduler** is the part of the kernel that picks, among the ready processes, which goes on. Those waiting for their turn form the **ready queue**.
+
+It decides at four moments:
+
+1. The process blocks.
+2. The process ends.
+3. Its turn runs out.
+4. Another becomes ready.
+
+
+</Explica>
+
+<Explica concepto="quitar-el-procesador">
+
+
+- **Non-preemptive**: the process goes on until it blocks or ends. The kernel only decides in cases 1 and 2.
+- **Preemptive**: the kernel can take the processor away at any time, thanks to the clock interrupt.
+
+Without preemption, a program with an infinite loop would keep the processor for ever. All desktop systems and phones use preemption.
+
+
+</Explica>
+
+## How it is measured
+
+<Explica concepto="medidas-de-un-proceso">
+
+
+For each process you measure:
+
+| Measure | How it is worked out |
+|---|---|
+| **Turnaround time** | When it ends − when it arrived |
+| **Waiting time** | How long it has been **ready**, without a processor |
+| **Response time** | When it first uses the processor − when it arrived |
+
+If the process never blocks, its waiting time is the turnaround minus the processor time it needs.
+
+The time it spends **blocked** is not waiting time: there it does not lack the processor.
+
+
+</Explica>
+
+<Explica concepto="que-se-busca">
+
+
+For a set of processes you look at the **average**, and also:
+
+- **processor utilisation**: what part of the time it is busy;
+- **throughput**: how many processes end per unit of time.
+
+You cannot have everything. Someone in front of the screen wants a quick response; someone compressing a thousand audio files at night wants them finished as soon as possible, and does not care which goes first.
+
+
+</Explica>
+
+## Three ways to share
+
+The examples use these three processes, which only compute:
+
+| Process | Arrives at | Needs |
+|---|---|---|
+| A | 0 | 6 |
+| B | 1 | 3 |
+| C | 2 | 1 |
+
+<Explica concepto="por-llegada">
+
+
+**First come, first served** (FCFS). It is a queue, without preemption: whoever arrives first goes first and carries on until it blocks or ends.
+
+<Diagrama nombre="tema-8/llegada" />
+
+E is "running" and the dash, "ready, waiting" (E comes from the Spanish word). They wait 0, 5 and 7: on average, 4.
+
+
+</Explica>
+
+<Explica concepto="efecto-convoy">
+
+
+The trouble with order of arrival: if a long one arrives first, **all the short ones wait behind**. C needs 1 and waits 7. It is called the **convoy effect**, like cars behind a lorry.
+
+
+</Explica>
+
+<Explica concepto="el-mas-corto">
+
+
+**Shortest job first** (SJF). When the processor becomes free, the ready process that needs least goes on. Here, without preemption.
+
+<Diagrama nombre="tema-8/corto" />
+
+When A ends, B and C are there, and C is shorter. They wait 0, 6 and 4: on average, 3.33.
+
+If they all arrive at once, no other way gives a lower average waiting time.
+
+
+</Explica>
+
+<Explica concepto="problemas-del-mas-corto">
+
+
+- **You do not know** how long a process will take. It is estimated from how long it took other times.
+- **Starvation**: if short ones keep arriving, a long one may never run.
+
+
+</Explica>
+
+<Explica concepto="por-turnos">
+
+
+**Round robin**. Like the arrival queue, but each uses the processor for at most one **quantum**, $q$. If it has not ended, it goes to the back of the queue.
+
+With $q = 2$:
+
+<Diagrama nombre="tema-8/turnos" />
+
+| | First come | Shortest | Round robin |
+|---|---|---|---|
+| Average waiting | 4 | 3.33 | 3.33 |
+| Average response | 4 | 3.33 | 1 |
+
+They all start soon: round robin stands out in **response**.
+
+
+</Explica>
+
+<Explica concepto="detalles-de-los-turnos">
+
+
+- If a process ends or blocks before using up its turn, another goes on at once. The one coming in gets a **whole** turn.
+- If at the same moment one uses up its turn and another arrives, here the one that **arrives** goes into the queue first. It is a convention; the exercises say so.
+- If only one process is ready, it goes on.
+
+
+</Explica>
+
+<Explica concepto="cuanto-dura-el-turno">
+
+
+- **Very large quantum**: nobody uses it up, and it is the same as first come, first served.
+- **Very small quantum**: quick response, but almost all the time goes on context switches.
+
+With $n$ ready processes, nobody waits more than $(n - 1) \cdot q$ to use the processor again, ignoring switches.
+
+A few milliseconds is usual: much more than a context switch, and quite a bit less than a person notices.
+
+
+</Explica>
+
+## Processes that block
+
+<Explica concepto="planificar-con-esperas">
+
+
+Almost all processes block now and then. When their data arrives, **they go back to the end of the ready queue**.
+
+A needs 2 of processor, 3 waiting and 2 of processor; B, 4 of processor. They arrive at 0. First come, first served:
+
+<Diagrama nombre="tema-8/esperas" />
+
+B in a cell means blocked. They end at 8 and 6. One after another, without using A's wait, it would take 11.
+
+
+</Explica>
+
+## On a real system
+
+<Explica concepto="prioridad">
+
+
+Not all processes are equally urgent. A **priority** is a number that says who goes ahead. The risk is starvation of the last ones; it is avoided by slowly raising the priority of those that have waited a long time, which is called **aging**.
+
+
+</Explica>
+
+<Explica concepto="nice">
+
+
+On Linux, a user adjusts priority with the **nice** value, from −20 (more processor) to 19 (less). The normal one is 0. The higher it is, the "nicer" the process: it lets the others through.
+
+```bash
+nice -n 10 comprime musica/      # la empieza con nice 10
+renice -n 15 -p 1340             # cambia el de un proceso en marcha
+```
+
+Anyone can **raise** that of their own processes. Lowering it is for root.
+
+
+</Explica>
+
+<Explica concepto="linux-reparte-justo">
+
+
+Linux uses none of the three ways as they are. It keeps count of how much processor each one has used and tries to give everyone their **fair** share, larger or smaller according to *nice*. A process that is blocked for long has used little, so when it wakes its turn comes soon.
+
+There are also classes with fixed priority for what cannot wait, such as sound. Radio Marejada's broadcasters would go there.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 8](../../ejercicios/tema-8/). Always draw the ready queue on the side: almost all mistakes come from there.

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuanto-dura-el-turno
+enunciado:
+  es: Hay 9 procesos que solo calculan, por turnos de 20 ms. Los cambios no cuestan nada. Uno acaba de
+    gastar su turno. ¿Cuántos milisegundos pasan hasta que vuelve a usar el procesador?
+  en: There are 9 processes that only compute, with turns of 20 ms. Switches cost nothing. One has just
+    used up its turn. How many milliseconds go by until it uses the processor again?
+casillas:
+- respuesta: 160
+pistas:
+- es: Antes van todos los demás.
+  en: All the others go first.
+explicacion:
+  es: 8 · 20 = 160 ms. Ver [[cuanto-dura-el-turno]].
+  en: 8 · 20 = 160 ms. See [[cuanto-dura-el-turno]].

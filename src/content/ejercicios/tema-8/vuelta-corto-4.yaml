@@ -1,0 +1,59 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- el-mas-corto
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Si empatan, va antes el que lleva más
+    tiempo listo y, después, por orden alfabético. ¿Cuál es el tiempo de vuelta de cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 3 | 5 |
+
+    | C | 4 | 2 |
+
+    | D | 5 | 3 |'
+  en: 'One processor shares shortest job first, without preemption. In a tie, the one that has been ready
+    longest goes first and, after that, alphabetical order. What is the turnaround time of each?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 3 | 5 |
+
+    | C | 4 | 2 |
+
+    | D | 5 | 3 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 6
+- nombre:
+    es: B
+    en: B
+  respuesta: 13
+- nombre:
+    es: C
+    en: C
+  respuesta: 4
+- nombre:
+    es: D
+    en: D
+  respuesta: 6
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–6, C 6–8, D 8–11, B 11–16. Ver [[el-mas-corto]].'
+  en: 'The processor: A 0–6, C 6–8, D 8–11, B 11–16. See [[el-mas-corto]].'

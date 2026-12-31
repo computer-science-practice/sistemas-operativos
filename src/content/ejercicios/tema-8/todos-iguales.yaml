@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- por-turnos
+- por-llegada
+enunciado:
+  es: Diez procesos iguales llegan a la vez y solo calculan. ¿Qué pasa con la vuelta media si se pasa
+    de llegada a turnos muy cortos, sin coste de cambio?
+  en: Ten equal processes arrive at once and only compute. What happens to the average turnaround when
+    going from first come, first served to very short turns, with free switches?
+opciones:
+- texto:
+    es: 'Sube: todos acaban casi al final'
+    en: 'It goes up: they all end near the end'
+  correcta: true
+  porque:
+    es: Por llegada, el primero acaba en 1/10 del total.
+    en: With first come, the first ends at 1/10 of the total.
+- texto:
+    es: Baja, porque responden antes
+    en: It goes down, because they respond sooner
+  porque:
+    es: Eso es la respuesta, no la vuelta.
+    en: That is response, not turnaround.
+- texto:
+    es: No cambia
+    en: It does not change
+  porque:
+    es: Cambia el momento en que acaba cada uno.
+    en: The moment each ends changes.
+- texto:
+    es: Baja a la mitad
+    en: It halves
+  porque:
+    es: Ninguno acaba antes que el primero de la cola.
+    en: None ends sooner than the first in the queue.
+pistas:
+- es: ¿Cuándo acaba el primero en cada caso?
+  en: When does the first end in each case?
+explicacion:
+  es: Ver [[por-turnos]].
+  en: See [[por-turnos]].

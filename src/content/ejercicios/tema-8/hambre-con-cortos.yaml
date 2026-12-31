@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- problemas-del-mas-corto
+enunciado:
+  es: Con el más corto primero, llega un proceso de 2 cada 2 unidades y hay uno de 10 esperando. ¿Cuándo
+    se ejecuta el de 10?
+  en: With shortest job first, a process of 2 arrives every 2 units and one of 10 is waiting. When does
+    the one of 10 run?
+opciones:
+- texto:
+    es: Después del primero
+    en: After the first one
+  porque:
+    es: Ya ha llegado otro corto.
+    en: Another short one has already arrived.
+- texto:
+    es: Tras 10 unidades
+    en: After 10 units
+  porque:
+    es: No cuenta lo que ha esperado.
+    en: How long it has waited does not count.
+- texto:
+    es: En cuanto haya cinco cortos
+    en: As soon as there are five short ones
+  porque:
+    es: No se suman.
+    en: They are not added up.
+- texto:
+    es: Nunca, mientras sigan llegando
+    en: Never, as long as they keep arriving
+  correcta: true
+  porque:
+    es: Siempre hay uno más corto listo.
+    en: There is always a shorter one ready.
+pistas:
+- es: Mira qué hay listo cada vez que queda libre el procesador.
+  en: Look at what is ready each time the processor becomes free.
+explicacion:
+  es: Ver [[problemas-del-mas-corto]].
+  en: See [[problemas-del-mas-corto]].

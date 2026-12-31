@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- nice
+enunciado:
+  es: Ana, sin ser root, quiere que su proceso reciba más procesador del normal. ¿Qué pasa con `renice
+    -n -5 -p 1340`?
+  en: Ana, without being root, wants her process to get more processor than normal. What happens with
+    `renice -n -5 -p 1340`?
+opciones:
+- texto:
+    es: Funciona
+    en: It works
+  porque:
+    es: Todos lo harían.
+    en: Everyone would do it.
+- texto:
+    es: Recibe menos procesador
+    en: It gets less processor
+  porque:
+    es: Eso sería con un número positivo.
+    en: That would be with a positive number.
+- texto:
+    es: El proceso acaba
+    en: The process ends
+  porque:
+    es: '`renice` no acaba con nadie.'
+    en: '`renice` ends nobody.'
+- texto:
+    es: No le deja
+    en: It does not let her
+  correcta: true
+  porque:
+    es: Bajar el nice es cosa de root.
+    en: Lowering nice is for root.
+pistas:
+- es: ¿Qué pasaría si todos pudieran?
+  en: What would happen if everybody could?
+explicacion:
+  es: Ver [[nice]].
+  en: See [[nice]].

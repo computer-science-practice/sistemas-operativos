@@ -1,0 +1,41 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- por-llegada
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuál es la espera media? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 1 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. What is the average waiting time? If needed, with two
+    decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 6 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 1 |'
+casillas:
+- respuesta: 4.67
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–6, B 6–8, C 8–9. Cada uno: A 0, B 6, C 8. La suma es 14, entre 3. Ver [[por-llegada]].'
+  en: 'The processor: A 0–6, B 6–8, C 8–9. Each one: A 0, B 6, C 8. The sum is 14, divided by 3. See [[por-llegada]].'

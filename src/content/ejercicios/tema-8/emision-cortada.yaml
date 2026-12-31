@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- linux-reparte-justo
+- prioridad
+enunciado:
+  es: La emisión necesita 1 ms de procesador cada 20 ms, sin falta. Hay 40 procesos calculando por turnos
+    de 4 ms, todos iguales. ¿Qué pasa?
+  en: The broadcast needs 1 ms of processor every 20 ms, without fail. There are 40 processes computing
+    in turns of 4 ms, all equal. What happens?
+opciones:
+- texto:
+    es: 'Se corta: puede esperar hasta 160 ms'
+    en: 'It is cut: it may wait up to 160 ms'
+  correcta: true
+  porque:
+    es: 40 · 4 = 160. Necesita una prioridad mayor.
+    en: 40 · 4 = 160. It needs a higher priority.
+- texto:
+    es: 'Va bien: solo necesita un 5 %'
+    en: 'It is fine: it only needs 5%'
+  porque:
+    es: Lo que falla es cuándo le toca.
+    en: What fails is when its turn comes.
+- texto:
+    es: 'Se corta: falta procesador en total'
+    en: 'It is cut: there is not enough processor overall'
+  porque:
+    es: Con prioridad sobraría.
+    en: With priority there would be plenty.
+- texto:
+    es: 'Va bien: los turnos son cortos'
+    en: 'It is fine: turns are short'
+  porque:
+    es: Son cortos, pero hay 40 delante.
+    en: They are short, but 40 go ahead.
+pistas:
+- es: ¿Cuánto tarda en volver a tocarle?
+  en: How long until its turn comes again?
+explicacion:
+  es: Ver [[linux-reparte-justo]].
+  en: See [[linux-reparte-justo]].

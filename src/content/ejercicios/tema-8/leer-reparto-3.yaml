@@ -1,0 +1,39 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- medidas-de-un-proceso
+enunciado:
+  es: E es en ejecución y el guion, listo (B en una casilla, bloqueado). Cada columna es una unidad de
+    tiempo. Di las medidas de A.
+  en: E is running and the hyphen, ready (B in a cell, blocked). Each column is a unit of time. Give the
+    measures of A.
+casillas:
+- nombre:
+    es: Vuelta
+    en: Turnaround
+  respuesta: 9
+- nombre:
+    es: Espera
+    en: Waiting
+  respuesta: 3
+- nombre:
+    es: Respuesta
+    en: Response
+  respuesta: 0
+figura:
+  diagrama:
+    tipo: ciclos
+    desde: 0
+    filas:
+    - nombre: A
+      v: E E B B B - - - E
+    - nombre: B
+      v: '- - E E - - E E'
+    - nombre: C
+      v: . . - - E E
+pistas:
+- es: El proceso llega en su primera casilla que no está vacía.
+  en: The process arrives at its first non-empty cell.
+explicacion:
+  es: A llega en 0, empieza en 0 y acaba en 9. Ver [[medidas-de-un-proceso]].
+  en: A arrives at 0, starts at 0 and ends at 9. See [[medidas-de-un-proceso]].

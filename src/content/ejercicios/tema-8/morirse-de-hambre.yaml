@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- problemas-del-mas-corto
+enunciado:
+  es: ¿Cómo se llama que un proceso no llegue nunca a usar el procesador porque otros pasan siempre delante?
+  en: What is it called when a process never gets to use the processor because others always go ahead?
+respuestas:
+  es:
+  - inanición | inanicion
+  en:
+  - starvation
+pistas:
+- es: Es "morirse de hambre".
+  en: It is dying of hunger.
+explicacion:
+  es: Ver [[problemas-del-mas-corto]].
+  en: See [[problemas-del-mas-corto]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- linux-reparte-justo
+enunciado:
+  es: Dos procesos que solo calculan se reparten un procesador en partes justas. Uno tiene peso 1024 y
+    otro, 512. ¿Qué porcentaje del procesador recibe cada uno? Con dos decimales.
+  en: Two processes that only compute share a processor fairly. One has weight 1024 and the other, 512.
+    What percentage of the processor does each get? With two decimals.
+casillas:
+- nombre:
+    es: El de 1024
+    en: The 1024 one
+  respuesta: 66.67
+- nombre:
+    es: El de 512
+    en: The 512 one
+  respuesta: 33.33
+pistas:
+- es: Cada uno recibe su peso entre la suma de los pesos.
+  en: Each gets its weight divided by the sum of the weights.
+explicacion:
+  es: 1024 / 1536 y 512 / 1536. Ver [[linux-reparte-justo]].
+  en: 1024 / 1536 and 512 / 1536. See [[linux-reparte-justo]].

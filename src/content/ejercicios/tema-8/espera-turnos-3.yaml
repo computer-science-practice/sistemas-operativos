@@ -1,0 +1,53 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- por-turnos
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 2. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿Cuánto
+    espera cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 5 |'
+  en: 'One processor shares round robin, with quantum 2. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. How
+    long does each wait?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 5 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 4
+- nombre:
+    es: B
+    en: B
+  respuesta: 2
+- nombre:
+    es: C
+    en: C
+  respuesta: 6
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–4, C 4–6, A 6–8, C 8–11. Ver [[por-turnos]].'
+  en: 'The processor: A 0–2, B 2–4, C 4–6, A 6–8, C 8–11. See [[por-turnos]].'

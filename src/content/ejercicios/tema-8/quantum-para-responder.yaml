@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-dura-el-turno
+enunciado:
+  es: Hay 25 procesos listos, por turnos, y se quiere que ninguno espere más de 120 ms entre dos turnos
+    suyos. Los cambios no cuestan. ¿Cuál es el quantum más largo que vale, en milisegundos?
+  en: There are 25 ready processes, round robin, and none should wait more than 120 ms between two of
+    its turns. Switches cost nothing. What is the longest quantum that works, in milliseconds?
+casillas:
+- respuesta: 5
+pistas:
+- es: Delante de cada uno van otros 24.
+  en: 24 others go ahead of each.
+explicacion:
+  es: 24 · q = 120, así que q = 5 ms. Ver [[cuanto-dura-el-turno]].
+  en: 24 · q = 120, so q = 5 ms. See [[cuanto-dura-el-turno]].

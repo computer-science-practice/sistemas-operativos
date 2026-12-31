@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- nice
+enunciado:
+  es: ¿Qué valor de nice tiene un proceso normal?
+  en: What nice value does a normal process have?
+respuestas:
+  es:
+  - 0 | cero
+  en:
+  - 0 | zero
+pistas:
+- es: Está entre −20 y 19.
+  en: It is between −20 and 19.
+explicacion:
+  es: Ver [[nice]].
+  en: See [[nice]].

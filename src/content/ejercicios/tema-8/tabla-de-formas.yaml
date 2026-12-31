@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- por-llegada
+- el-mas-corto
+- por-turnos
+enunciado:
+  es: Escribe 1 si es cierto y 0 si no, para cada forma de repartir (el más corto, sin expulsión).
+  en: Write 1 if it is true and 0 if not, for each way of sharing (shortest first, without preemption).
+columnas:
+- es: Afirmación
+  en: Statement
+- es: Llegada
+  en: Arrival
+- es: Corto
+  en: Shortest
+- es: Turnos
+  en: Turns
+filas:
+- - es: Usa el reloj para quitar el procesador
+    en: It uses the clock to take the processor away
+  - ?0
+  - ?0
+  - ?1
+- - es: Necesita saber cuánto dura cada proceso
+    en: It needs to know how long each process lasts
+  - ?0
+  - ?1
+  - ?0
+- - es: Un proceso puede no ejecutarse nunca aunque todos acaben
+    en: A process may never run even though they all end
+  - ?0
+  - ?1
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Piensa en procesos que no dejan de llegar.
+  en: Think of processes that keep arriving.
+explicacion:
+  es: En las colas, tarde o temprano toca. Ver [[problemas-del-mas-corto]].
+  en: In queues, your turn comes sooner or later. See [[problemas-del-mas-corto]].

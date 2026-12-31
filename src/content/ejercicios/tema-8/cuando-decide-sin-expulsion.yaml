@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- quitar-el-procesador
+- planificador
+enunciado:
+  es: Sin expulsión, ¿en qué momentos decide el planificador? Marca todas.
+  en: Without preemption, at which moments does the scheduler decide? Mark all.
+opciones:
+- texto:
+    es: Cuando llega un proceso más corto
+    en: When a shorter process arrives
+  porque:
+    es: Tiene que esperar.
+    en: It has to wait.
+- texto:
+    es: Cuando el proceso se bloquea
+    en: When the process blocks
+  correcta: true
+  porque:
+    es: Deja libre el procesador.
+    en: It frees the processor.
+- texto:
+    es: Cuando interrumpe el reloj
+    en: When the clock interrupts
+  porque:
+    es: No se le quita a nadie.
+    en: It is taken from nobody.
+- texto:
+    es: Cuando el proceso acaba
+    en: When the process ends
+  correcta: true
+  porque:
+    es: Deja libre el procesador.
+    en: It frees the processor.
+pistas:
+- es: ¿Cuándo queda libre el procesador por sí solo?
+  en: When does the processor become free by itself?
+explicacion:
+  es: Ver [[quitar-el-procesador]].
+  en: See [[quitar-el-procesador]].

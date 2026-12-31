@@ -1,0 +1,47 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- el-mas-corto
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Si empatan, va antes el que lleva más
+    tiempo listo y, después, por orden alfabético. ¿Cuál es la espera media? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 2 | 4 |
+
+    | C | 4 | 1 |
+
+    | D | 5 | 4 |'
+  en: 'One processor shares shortest job first, without preemption. In a tie, the one that has been ready
+    longest goes first and, after that, alphabetical order. What is the average waiting time? If needed,
+    with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 2 | 4 |
+
+    | C | 4 | 1 |
+
+    | D | 5 | 4 |'
+casillas:
+- respuesta: 4
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–7, C 7–8, B 8–12, D 12–16. Cada uno: A 0, B 6, C 3, D 7. La suma es 16, entre
+    4. Ver [[el-mas-corto]].'
+  en: 'The processor: A 0–7, C 7–8, B 8–12, D 12–16. Each one: A 0, B 6, C 3, D 7. The sum is 16, divided
+    by 4. See [[el-mas-corto]].'

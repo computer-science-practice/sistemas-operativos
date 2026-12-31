@@ -1,0 +1,35 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- que-se-busca
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuál es el rendimiento, en procesos por unidad de tiempo?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2 |
+
+    | B | 0 | 3 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. What is the throughput, in processes per unit of time?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2 |
+
+    | B | 0 | 3 |'
+casillas:
+- respuesta: 0.4
+pistas:
+- es: Procesos acabados entre tiempo total.
+  en: Processes ended divided by total time.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–5. 2 procesos en 5. Ver [[que-se-busca]].'
+  en: 'The processor: A 0–2, B 2–5. 2 processes in 5. See [[que-se-busca]].'

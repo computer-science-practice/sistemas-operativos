@@ -1,0 +1,82 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- por-turnos
+- planificador
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 3. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. Escribe
+    quién usa el procesador en cada unidad de tiempo, empezando por la 0. Pon un guion si está libre.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 6 |
+
+    | C | 0 | 2 |'
+  en: 'One processor shares round robin, with quantum 3. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. Write
+    who uses the processor in each unit of time, starting from 0. Put a hyphen if it is free.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 6 |
+
+    | C | 0 | 2 |'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?A
+  - ?A
+  - ?B
+  - ?B
+  - ?B
+  - ?C
+  - ?C
+  - ?B
+  - ?B
+  - ?B
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta al lado la cola de listos.
+  en: Write the ready queue on the side.
+explicacion:
+  es: A 0–3, B 3–6, C 6–8, B 8–11. Ver [[por-turnos]].
+  en: A 0–3, B 3–6, C 6–8, B 8–11. See [[por-turnos]].

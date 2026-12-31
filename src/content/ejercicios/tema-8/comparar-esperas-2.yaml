@@ -1,0 +1,60 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-llegada
+- el-mas-corto
+- por-turnos
+enunciado:
+  es: 'Calcula la espera media con las tres formas de repartir, sin expulsión las dos primeras. Si a la
+    vez uno agota su turno y otro pasa a listo, se pone antes en la cola el segundo. Si dos pasan a listo
+    a la vez, por orden alfabético.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 1 | 5 |
+
+    | C | 2 | 2 |
+
+    | D | 3 | 1 |'
+  en: 'Work out the average waiting time with the three ways to share, the first two without preemption.
+    If at once one uses up its turn and another becomes ready, the latter goes into the queue first. If
+    two become ready at once, alphabetical order.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 4 |
+
+    | B | 1 | 5 |
+
+    | C | 2 | 2 |
+
+    | D | 3 | 1 |'
+casillas:
+- nombre:
+    es: Por orden de llegada
+    en: First come, first served
+  respuesta: 4.5
+- nombre:
+    es: El más corto primero
+    en: Shortest job first
+  respuesta: 2.5
+- nombre:
+    es: Por turnos, con quantum 2
+    en: Round robin, quantum 2
+  respuesta: 4.25
+pistas:
+- es: Haz las tres líneas de tiempo.
+  en: Make the three timelines.
+explicacion:
+  es: 'Llegada: A 0–4, B 4–9, C 9–11, D 11–12. Corto: A 0–4, D 4–5, C 5–7, B 7–12. Turnos: A 0–2, B 2–4,
+    C 4–6, A 6–8, D 8–9, B 9–12. Ver [[medidas-de-un-proceso]].'
+  en: 'Arrival: A 0–4, B 4–9, C 9–11, D 11–12. Shortest: A 0–4, D 4–5, C 5–7, B 7–12. Turns: A 0–2, B
+    2–4, C 4–6, A 6–8, D 8–9, B 9–12. See [[medidas-de-un-proceso]].'

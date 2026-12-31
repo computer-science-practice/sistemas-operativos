@@ -1,0 +1,46 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- por-llegada
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Entre paréntesis, el tiempo que pasa
+    bloqueado; cada proceso espera a su propio dispositivo. Si dos pasan a listo a la vez, va antes el
+    primero por orden alfabético. Pon los procesos en el orden en que acaban.
+
+
+    | Proceso | Llega | Procesador y esperas |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3, (4), 1 |
+
+    | B | 1 | 1, (2), 3 |
+
+    | C | 2 | 4 |'
+  en: 'One processor shares first come, first served, without preemption. In brackets, the time it is
+    blocked; each process waits for its own device. If two become ready at once, the first in alphabetical
+    order goes first. Put the processes in the order in which they end.
+
+
+    | Process | Arrives | Processor and waits |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3, (4), 1 |
+
+    | B | 1 | 1, (2), 3 |
+
+    | C | 2 | 4 |'
+pasos:
+- es: C
+  en: C
+- es: B
+  en: B
+- es: A
+  en: A
+pistas:
+- es: El que llega antes no siempre acaba antes.
+  en: The one that arrives first does not always end first.
+explicacion:
+  es: A 0–3, B 3–4, C 4–8, B 8–11, A 11–12. Ver [[por-llegada]].
+  en: A 0–3, B 3–4, C 4–8, B 8–11, A 11–12. See [[por-llegada]].

@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-dura-el-turno
+- coste-del-cambio
+enunciado:
+  es: Un proceso típico usa el procesador 6 ms y se bloquea. Un cambio de contexto cuesta 0,2 ms y se
+    hace al acabarse un turno o al bloquearse un proceso. ¿Qué porcentaje del tiempo es trabajo útil con
+    cada quantum? Con un decimal.
+  en: A typical process uses the processor for 6 ms and blocks. A context switch costs 0.2 ms and is done
+    when a turn runs out or a process blocks. What percentage of the time is useful work with each quantum?
+    With one decimal.
+casillas:
+- nombre:
+    es: Con 10 ms
+    en: With 10 ms
+  respuesta: 96.8
+- nombre:
+    es: Con 1 ms
+    en: With 1 ms
+  respuesta: 83.3
+pistas:
+- es: Con 10 ms, el proceso se bloquea antes de agotar el turno.
+  en: With 10 ms, the process blocks before using up its turn.
+explicacion:
+  es: '6 / 6,2 y, con 1 ms, seis turnos: 6 / 7,2. Ver [[cuanto-dura-el-turno]].'
+  en: '6 / 6.2 and, with 1 ms, six turns: 6 / 7.2. See [[cuanto-dura-el-turno]].'

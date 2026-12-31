@@ -1,0 +1,38 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuanto-dura-el-turno
+- por-turnos
+enunciado:
+  es: 'Un procesador reparte por turnos, con un quantum por decidir. Si a la vez uno agota su turno y
+    otro pasa a listo, se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético.
+    Se quiere que B acabe en el momento 6 o antes. ¿Cuál es el mayor quantum entero que lo consigue?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 8 |
+
+    | B | 0 | 3 |'
+  en: 'One processor shares round robin, with a quantum yet to be chosen. If at once one uses up its turn
+    and another becomes ready, the latter goes into the queue first. If two become ready at once, alphabetical
+    order. B should end at moment 6 or before. What is the largest whole quantum that achieves it?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 8 |
+
+    | B | 0 | 3 |'
+casillas:
+- respuesta: 3
+pistas:
+- es: 'Prueba con todos: un quantum mayor puede ir mejor que uno menor.'
+  en: 'Try them all: a larger quantum may do better than a smaller one.'
+explicacion:
+  es: 'Con 3: A 0–3, B 3–6, A 6–11. Con 4 acaba en 7. Ver [[cuanto-dura-el-turno]].'
+  en: 'With 3: A 0–3, B 3–6, A 6–11. With 4 it ends at 7. See [[cuanto-dura-el-turno]].'

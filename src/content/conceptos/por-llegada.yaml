@@ -1,0 +1,7 @@
+nombre: { es: "Por orden de llegada", en: "First come, first served" }
+tipo: metodo
+definicion:
+  es: "Una cola sin expulsión: quien llega antes va antes."
+  en: "A queue without preemption: whoever arrives first goes first."
+alias: { es: ["FCFS"], en: ["FCFS"] }
+relacionados: [efecto-convoy, por-turnos]

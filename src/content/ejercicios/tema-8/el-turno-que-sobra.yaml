@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- detalles-de-los-turnos
+enunciado:
+  es: Con quantum 4, un proceso acaba tras usar 1. ¿Cuánto puede usar el siguiente, como mucho?
+  en: With quantum 4, a process ends after using 1. How much can the next one use, at most?
+respuestas:
+  es:
+  - 4 | cuatro
+  en:
+  - 4 | four
+pistas:
+- es: El turno no se hereda.
+  en: Turns are not inherited.
+explicacion:
+  es: Ver [[detalles-de-los-turnos]].
+  en: See [[detalles-de-los-turnos]].

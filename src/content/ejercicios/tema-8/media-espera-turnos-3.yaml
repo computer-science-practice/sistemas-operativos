@@ -1,0 +1,48 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-turnos
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 4. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. ¿Cuál es
+    la espera media? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 8 |
+
+    | B | 1 | 4 |
+
+    | C | 2 | 9 |
+
+    | D | 3 | 5 |'
+  en: 'One processor shares round robin, with quantum 4. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. What
+    is the average waiting time? If needed, with two decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 8 |
+
+    | B | 1 | 4 |
+
+    | C | 2 | 9 |
+
+    | D | 3 | 5 |'
+casillas:
+- respuesta: 11.75
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–4, B 4–8, C 8–12, D 12–16, A 16–20, C 20–24, D 24–25, C 25–26. Cada uno: A 12,
+    B 3, C 15, D 17. La suma es 47, entre 4. Ver [[por-turnos]].'
+  en: 'The processor: A 0–4, B 4–8, C 8–12, D 12–16, A 16–20, C 20–24, D 24–25, C 25–26. Each one: A 12,
+    B 3, C 15, D 17. The sum is 47, divided by 4. See [[por-turnos]].'

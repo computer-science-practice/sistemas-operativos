@@ -1,0 +1,7 @@
+nombre: { es: "Prioridad", en: "Priority" }
+tipo: definicion
+definicion:
+  es: "Un número que dice quién pasa delante. El envejecimiento sube la de los que llevan mucho esperando."
+  en: "A number that says who goes ahead. Aging raises that of those that have waited long."
+alias: { es: ["envejecimiento"], en: ["aging"] }
+relacionados: [nice, problemas-del-mas-corto]

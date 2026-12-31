@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- medidas-de-un-proceso
+enunciado:
+  es: Un proceso llega en 4 y acaba en 15. ¿Cuál es su tiempo de vuelta?
+  en: A process arrives at 4 and ends at 15. What is its turnaround time?
+respuestas:
+  es:
+  - '11'
+  en:
+  - '11'
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 15 − 4 = 11. Ver [[medidas-de-un-proceso]].
+  en: 15 − 4 = 11. See [[medidas-de-un-proceso]].

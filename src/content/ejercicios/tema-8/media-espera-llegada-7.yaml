@@ -1,0 +1,48 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- por-llegada
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Entre paréntesis, el tiempo que pasa
+    bloqueado; cada proceso espera a su propio dispositivo. Si dos pasan a listo a la vez, va antes el
+    primero por orden alfabético. ¿Cuál es la espera media? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Procesador y esperas |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (2), 1 |
+
+    | B | 1 | 3 |
+
+    | C | 2 | 1, (3), 2 |
+
+    | D | 3 | 1 |'
+  en: 'One processor shares first come, first served, without preemption. In brackets, the time it is
+    blocked; each process waits for its own device. If two become ready at once, the first in alphabetical
+    order goes first. What is the average waiting time? If needed, with two decimals.
+
+
+    | Process | Arrives | Processor and waits |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (2), 1 |
+
+    | B | 1 | 3 |
+
+    | C | 2 | 1, (3), 2 |
+
+    | D | 3 | 1 |'
+casillas:
+- respuesta: 2.5
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–5, C 5–6, D 6–7, A 7–8, libre 8–9, C 9–11. Cada uno: A 3, B 1, C 3, D
+    3. La suma es 10, entre 4. Ver [[por-llegada]].'
+  en: 'The processor: A 0–2, B 2–5, C 5–6, D 6–7, A 7–8, free 8–9, C 9–11. Each one: A 3, B 1, C 3, D
+    3. The sum is 10, divided by 4. See [[por-llegada]].'

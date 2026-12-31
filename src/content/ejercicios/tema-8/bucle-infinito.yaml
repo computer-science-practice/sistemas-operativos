@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quitar-el-procesador
+enunciado:
+  es: Un programa entra en un bucle infinito y el ordenador sigue respondiendo. ¿Por qué?
+  en: A program enters an infinite loop and the computer keeps responding. Why?
+opciones:
+- texto:
+    es: Va por orden de llegada
+    en: It goes by order of arrival
+  porque:
+    es: Entonces se quedaría el procesador.
+    en: Then it would keep the processor.
+- texto:
+    es: Hay expulsión
+    en: There is preemption
+  correcta: true
+  porque:
+    es: El reloj devuelve el control al núcleo.
+    en: The clock gives control back to the kernel.
+- texto:
+    es: El bucle se bloquea solo
+    en: The loop blocks by itself
+  porque:
+    es: No pide nada.
+    en: It asks for nothing.
+- texto:
+    es: El núcleo borra el programa
+    en: The kernel deletes the program
+  porque:
+    es: No lo toca.
+    en: It does not touch it.
+pistas:
+- es: ¿Puede el núcleo quitarle el procesador?
+  en: Can the kernel take the processor away?
+explicacion:
+  es: Ver [[quitar-el-procesador]].
+  en: See [[quitar-el-procesador]].

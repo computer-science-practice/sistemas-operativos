@@ -1,0 +1,6 @@
+nombre: { es: "Uso y rendimiento", en: "Utilisation and throughput" }
+tipo: definicion
+definicion:
+  es: "Uso: parte del tiempo que el procesador está ocupado. Rendimiento: procesos que acaban por unidad de tiempo."
+  en: "Utilisation: part of the time the processor is busy. Throughput: processes that end per unit of time."
+relacionados: [medidas-de-un-proceso]

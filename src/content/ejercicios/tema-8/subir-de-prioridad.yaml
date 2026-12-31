@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prioridad
+enunciado:
+  es: ¿Para qué sirve el envejecimiento?
+  en: What is aging for?
+opciones:
+- texto:
+    es: Para acabar con los procesos viejos
+    en: To end old processes
+  porque:
+    es: No acaba con nadie.
+    en: It ends nobody.
+- texto:
+    es: Para medir cuánto tarda cada uno
+    en: To measure how long each takes
+  porque:
+    es: Eso es el tiempo de vuelta.
+    en: That is the turnaround time.
+- texto:
+    es: Para dar menos turno a los nuevos
+    en: To give new ones shorter turns
+  porque:
+    es: No cambia los turnos.
+    en: It does not change turns.
+- texto:
+    es: Para que nadie espere para siempre
+    en: So that nobody waits for ever
+  correcta: true
+  porque:
+    es: Sube la prioridad del que lleva mucho esperando.
+    en: It raises the priority of those that have waited long.
+pistas:
+- es: ¿Qué problema tienen los de prioridad baja?
+  en: What trouble do low-priority ones have?
+explicacion:
+  es: Ver [[prioridad]].
+  en: See [[prioridad]].

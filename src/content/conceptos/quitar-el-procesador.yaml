@@ -1,0 +1,6 @@
+nombre: { es: "Con o sin expulsión", en: "Preemptive or not" }
+tipo: regla
+definicion:
+  es: "Con expulsión, el núcleo puede quitar el procesador en cualquier momento. Sin ella, el proceso sigue hasta que se bloquea o acaba."
+  en: "With preemption, the kernel can take the processor away at any time. Without it, the process goes on until it blocks or ends."
+relacionados: [planificador, por-turnos]

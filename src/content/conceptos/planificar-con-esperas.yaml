@@ -1,0 +1,6 @@
+nombre: { es: "Procesos que se bloquean", en: "Processes that block" }
+tipo: metodo
+definicion:
+  es: "Mientras uno está bloqueado, otro usa el procesador. Al volver, se pone al final de la cola de listos."
+  en: "While one is blocked, another uses the processor. On coming back, it goes to the end of the ready queue."
+relacionados: [cambios-de-estado, por-llegada]

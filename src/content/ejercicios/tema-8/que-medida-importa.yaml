@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- medidas-de-un-proceso
+- que-se-busca
+enunciado:
+  es: Ana pulsa una tecla en su editor. ¿Qué medida nota más?
+  en: Ana presses a key in her editor. Which measure does she notice most?
+opciones:
+- texto:
+    es: El tiempo de vuelta
+    en: Turnaround time
+  porque:
+    es: El editor no va a acabar.
+    en: The editor is not going to end.
+- texto:
+    es: El tiempo de respuesta
+    en: Response time
+  correcta: true
+  porque:
+    es: Es lo que tarda en reaccionar.
+    en: It is how long it takes to react.
+- texto:
+    es: El rendimiento
+    en: Throughput
+  porque:
+    es: Importa en trabajos por lotes.
+    en: It matters for batch jobs.
+- texto:
+    es: El uso del procesador
+    en: Processor utilisation
+  porque:
+    es: Eso no se nota al teclear.
+    en: That is not noticed when typing.
+pistas:
+- es: ¿Qué espera ver?
+  en: What does she expect to see?
+explicacion:
+  es: Ver [[medidas-de-un-proceso]].
+  en: See [[medidas-de-un-proceso]].

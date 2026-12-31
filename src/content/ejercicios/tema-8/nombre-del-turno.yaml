@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- por-turnos
+enunciado:
+  es: ¿Cómo se llama el tiempo máximo que usa el procesador cada proceso en el reparto por turnos?
+  en: What is the longest time each process uses the processor for in round robin called?
+respuestas:
+  es:
+  - quantum | cuanto
+  en:
+  - quantum
+pistas:
+- es: Es una palabra latina, también de la física.
+  en: It is a Latin word, also used in physics.
+explicacion:
+  es: Ver [[por-turnos]].
+  en: See [[por-turnos]].

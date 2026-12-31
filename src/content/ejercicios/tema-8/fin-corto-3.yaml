@@ -1,0 +1,58 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- el-mas-corto
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Si empatan, va antes el que lleva más
+    tiempo listo y, después, por orden alfabético. ¿En qué momento acaba cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 2 | 4 |
+
+    | C | 4 | 1 |
+
+    | D | 5 | 4 |'
+  en: 'One processor shares shortest job first, without preemption. In a tie, the one that has been ready
+    longest goes first and, after that, alphabetical order. At what moment does each end?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 7 |
+
+    | B | 2 | 4 |
+
+    | C | 4 | 1 |
+
+    | D | 5 | 4 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 7
+- nombre:
+    es: B
+    en: B
+  respuesta: 12
+- nombre:
+    es: C
+    en: C
+  respuesta: 8
+- nombre:
+    es: D
+    en: D
+  respuesta: 16
+pistas:
+- es: Haz una línea de tiempo del procesador.
+  en: Make a timeline of the processor.
+explicacion:
+  es: 'El procesador: A 0–7, C 7–8, B 8–12, D 12–16. Ver [[el-mas-corto]].'
+  en: 'The processor: A 0–7, C 7–8, B 8–12, D 12–16. See [[el-mas-corto]].'

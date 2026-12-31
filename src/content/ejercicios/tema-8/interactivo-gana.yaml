@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- linux-reparte-justo
+- cpu-o-entrada-y-salida
+enunciado:
+  es: En Linux, un editor que casi siempre está bloqueado compite con uno que comprime sin parar. Llega
+    una tecla. ¿Por qué responde enseguida el editor?
+  en: On Linux, an editor that is almost always blocked competes with one that compresses non-stop. A
+    key arrives. Why does the editor respond at once?
+opciones:
+- texto:
+    es: Ha usado menos procesador que su parte
+    en: It has used less processor than its share
+  correcta: true
+  porque:
+    es: Por eso le toca pronto.
+    en: That is why its turn comes soon.
+- texto:
+    es: Se reparte por orden de llegada
+    en: It is first come, first served
+  porque:
+    es: Entonces iría detrás.
+    en: Then it would go behind.
+- texto:
+    es: Los editores tienen nice −20
+    en: Editors have nice −20
+  porque:
+    es: Tienen 0, como todos.
+    en: They have 0, like the rest.
+- texto:
+    es: El otro se bloquea al llegar la tecla
+    en: The other one blocks when the key arrives
+  porque:
+    es: No espera nada.
+    en: It is waiting for nothing.
+pistas:
+- es: Linux lleva la cuenta de algo.
+  en: Linux keeps count of something.
+explicacion:
+  es: Ver [[linux-reparte-justo]].
+  en: See [[linux-reparte-justo]].

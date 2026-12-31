@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-mas-corto
+enunciado:
+  es: Todos los procesos llegan a la vez. ¿Qué reparto da la menor espera media?
+  en: All processes arrive at once. Which way of sharing gives the lowest average waiting time?
+opciones:
+- texto:
+    es: El más largo primero
+    en: Longest job first
+  porque:
+    es: Es la peor.
+    en: It is the worst.
+- texto:
+    es: Por turnos
+    en: Round robin
+  porque:
+    es: Alarga la espera de todos los que no acaban en un turno.
+    en: It lengthens the wait of all those that do not end in one turn.
+- texto:
+    es: Por orden de llegada
+    en: First come, first served
+  porque:
+    es: Uno largo delante la sube.
+    en: A long one in front raises it.
+- texto:
+    es: El más corto primero
+    en: Shortest job first
+  correcta: true
+  porque:
+    es: Los cortos hacen esperar poco a los demás.
+    en: Short ones make the others wait little.
+pistas:
+- es: ¿A quién conviene quitar de en medio antes?
+  en: Who is it best to get out of the way first?
+explicacion:
+  es: Ver [[el-mas-corto]].
+  en: See [[el-mas-corto]].

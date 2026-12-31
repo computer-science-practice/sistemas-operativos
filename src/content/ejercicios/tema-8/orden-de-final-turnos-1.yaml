@@ -1,0 +1,52 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- por-turnos
+enunciado:
+  es: 'Un procesador reparte por turnos, con quantum 2. Si a la vez uno agota su turno y otro pasa a listo,
+    se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético. Pon los
+    procesos en el orden en que acaban.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 4 |
+
+    | D | 0 | 1 |'
+  en: 'One processor shares round robin, with quantum 2. If at once one uses up its turn and another becomes
+    ready, the latter goes into the queue first. If two become ready at once, alphabetical order. Put
+    the processes in the order in which they end.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 5 |
+
+    | B | 0 | 2 |
+
+    | C | 0 | 4 |
+
+    | D | 0 | 1 |'
+pasos:
+- es: B
+  en: B
+- es: D
+  en: D
+- es: C
+  en: C
+- es: A
+  en: A
+pistas:
+- es: El que llega antes no siempre acaba antes.
+  en: The one that arrives first does not always end first.
+explicacion:
+  es: A 0–2, B 2–4, C 4–6, D 6–7, A 7–9, C 9–11, A 11–12. Ver [[por-turnos]].
+  en: A 0–2, B 2–4, C 4–6, D 6–7, A 7–9, C 9–11, A 11–12. See [[por-turnos]].

@@ -1,0 +1,51 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- por-llegada
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuánto espera cada uno?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 4 |
+
+    | C | 0 | 2 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. How long does each wait?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 0 | 4 |
+
+    | C | 0 | 2 |'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 0
+- nombre:
+    es: B
+    en: B
+  respuesta: 3
+- nombre:
+    es: C
+    en: C
+  respuesta: 7
+pistas:
+- es: La espera es el tiempo en listo.
+  en: Waiting is the time spent ready.
+explicacion:
+  es: 'El procesador: A 0–3, B 3–7, C 7–9. Ver [[por-llegada]].'
+  en: 'The processor: A 0–3, B 3–7, C 7–9. See [[por-llegada]].'

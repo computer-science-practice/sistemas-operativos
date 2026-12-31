@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuanto-dura-el-turno
+- por-llegada
+enunciado:
+  es: ¿A qué se parece el reparto por turnos si el quantum es mayor que lo que necesita cualquier proceso?
+  en: What does round robin become if the quantum is larger than any process needs?
+opciones:
+- texto:
+    es: A uno con prioridades
+    en: One with priorities
+  porque:
+    es: Todos valen lo mismo.
+    en: They are all equal.
+- texto:
+    es: Al reparto por llegada
+    en: First come, first served
+  correcta: true
+  porque:
+    es: Nadie agota su turno.
+    en: Nobody uses up their turn.
+- texto:
+    es: Al más corto primero
+    en: Shortest job first
+  porque:
+    es: Sigue siendo una cola.
+    en: It is still a queue.
+- texto:
+    es: A uno sin cola
+    en: One with no queue
+  porque:
+    es: La cola sigue igual.
+    en: The queue stays the same.
+pistas:
+- es: ¿Cuándo se quita el procesador?
+  en: When is the processor taken away?
+explicacion:
+  es: Ver [[cuanto-dura-el-turno]].
+  en: See [[cuanto-dura-el-turno]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- planificar-con-esperas
+enunciado:
+  es: A un proceso bloqueado le llega su dato. En un reparto por llegada, ¿dónde se pone?
+  en: A blocked process gets its data. With first come, first served, where does it go?
+opciones:
+- texto:
+    es: Al principio de la cola
+    en: At the front of the queue
+  porque:
+    es: Los demás estaban antes.
+    en: The others were there first.
+- texto:
+    es: Donde estaba antes de bloquearse
+    en: Where it was before blocking
+  porque:
+    es: Entonces no estaba en la cola.
+    en: It was not in the queue then.
+- texto:
+    es: En el procesador
+    en: On the processor
+  porque:
+    es: Lo puede tener otro.
+    en: Another may have it.
+- texto:
+    es: Al final de la cola de listos
+    en: At the back of the ready queue
+  correcta: true
+  porque:
+    es: Como si acabara de llegar.
+    en: As if it had just arrived.
+pistas:
+- es: No se guarda el sitio.
+  en: Places are not kept.
+explicacion:
+  es: Ver [[planificar-con-esperas]].
+  en: See [[planificar-con-esperas]].

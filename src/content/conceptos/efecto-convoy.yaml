@@ -1,0 +1,6 @@
+nombre: { es: "Efecto convoy", en: "Convoy effect" }
+tipo: definicion
+definicion:
+  es: "Por orden de llegada, muchos cortos esperan detrás de uno largo."
+  en: "With first come, first served, many short ones wait behind a long one."
+relacionados: [por-llegada]

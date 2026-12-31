@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- planificador
+enunciado:
+  es: ¿Entre qué procesos elige el planificador?
+  en: Which processes does the scheduler pick from?
+opciones:
+- texto:
+    es: Los bloqueados
+    en: The blocked ones
+  porque:
+    es: No podrían seguir.
+    en: They could not go on.
+- texto:
+    es: Los listos
+    en: The ready ones
+  correcta: true
+  porque:
+    es: Solo a ellos les falta el procesador.
+    en: They are the only ones that just lack the processor.
+- texto:
+    es: Todos
+    en: All of them
+  porque:
+    es: Muchos esperan algo.
+    en: Many are waiting for something.
+- texto:
+    es: Los terminados
+    en: The finished ones
+  porque:
+    es: Ya no se ejecutan.
+    en: They no longer run.
+pistas:
+- es: ¿Quién puede seguir ahora mismo?
+  en: Who can go on right now?
+explicacion:
+  es: Ver [[planificador]].
+  en: See [[planificador]].

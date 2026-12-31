@@ -1,0 +1,227 @@
+---
+title: 'Tema 8. Repartir el procesador: la planificación'
+description: 'A quién le toca el procesador: por orden de llegada, el más corto primero o por turnos, y cómo se mide cuál va mejor.'
+sidebar:
+  label: '8. Repartir el procesador: la planificación'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En la emisora hay más procesos listos que procesadores. Alguien tiene que decidir a quién le toca. Si decide mal, la emisión se corta aunque el ordenador tenga tiempo de sobra.
+
+Este tema ve tres formas sencillas de repartir **un** procesador.
+
+## Quién decide y cuándo
+
+<Explica concepto="planificador">
+
+
+El **planificador** es la parte del núcleo que elige, entre los procesos listos, cuál sigue. Los que esperan su turno forman la **cola de listos**.
+
+Decide en cuatro momentos:
+
+1. El proceso se bloquea.
+2. El proceso acaba.
+3. Se le acaba el turno.
+4. Otro pasa a listo.
+
+
+</Explica>
+
+<Explica concepto="quitar-el-procesador">
+
+
+- **Sin expulsión** (*non-preemptive*): el proceso sigue hasta que se bloquea o acaba. El núcleo solo decide en los casos 1 y 2.
+- **Con expulsión** (*preemptive*): el núcleo se lo puede quitar en cualquier momento, gracias a la interrupción del reloj.
+
+Sin expulsión, un programa con un bucle infinito se quedaría el procesador para siempre. Todos los sistemas de escritorio y los móviles usan expulsión.
+
+
+</Explica>
+
+## Cómo se mide
+
+<Explica concepto="medidas-de-un-proceso">
+
+
+De cada proceso se miden:
+
+| Medida | Cómo se calcula |
+|---|---|
+| **Tiempo de vuelta** | Cuándo acaba − cuándo llegó |
+| **Tiempo de espera** | Cuánto ha estado **listo**, sin procesador |
+| **Tiempo de respuesta** | Cuándo usa el procesador por primera vez − cuándo llegó |
+
+Si el proceso no se bloquea nunca, la espera es la vuelta menos lo que necesita de procesador.
+
+El tiempo que pasa **bloqueado** no es espera: ahí no le falta el procesador.
+
+
+</Explica>
+
+<Explica concepto="que-se-busca">
+
+
+De un conjunto de procesos se mira la **media**, y también:
+
+- el **uso del procesador**: qué parte del tiempo está ocupado;
+- el **rendimiento**: cuántos procesos acaban por unidad de tiempo.
+
+No se puede tener todo. Quien está delante de la pantalla quiere una respuesta rápida; quien comprime mil audios de noche quiere que acaben cuanto antes, y le da igual cuál va primero.
+
+
+</Explica>
+
+## Tres formas de repartir
+
+Los ejemplos usan estos tres procesos, que solo calculan:
+
+| Proceso | Llega en | Necesita |
+|---|---|---|
+| A | 0 | 6 |
+| B | 1 | 3 |
+| C | 2 | 1 |
+
+<Explica concepto="por-llegada">
+
+
+**Por orden de llegada** (en inglés, FCFS, *first come, first served*). Es una cola, sin expulsión: quien llega antes va antes y sigue hasta que se bloquea o acaba.
+
+<Diagrama nombre="tema-8/llegada" />
+
+E es "en ejecución" y la raya, "listo, esperando". Esperan 0, 5 y 7: de media, 4.
+
+
+</Explica>
+
+<Explica concepto="efecto-convoy">
+
+
+El problema de ir por llegada: si uno largo llega antes, **todos los cortos esperan detrás**. C necesita 1 y espera 7. Se llama **efecto convoy**, como los coches detrás de un camión.
+
+
+</Explica>
+
+<Explica concepto="el-mas-corto">
+
+
+**El más corto primero** (SJF, *shortest job first*). Cuando el procesador queda libre, sigue el listo que necesita menos. Aquí, sin expulsión.
+
+<Diagrama nombre="tema-8/corto" />
+
+Al acabar A están B y C, y C es más corto. Esperan 0, 6 y 4: de media, 3,33.
+
+Si todos llegan a la vez, ninguna otra forma da una espera media menor.
+
+
+
+</Explica>
+
+<Explica concepto="problemas-del-mas-corto">
+
+
+- **No se sabe** cuánto va a tardar un proceso. Se estima con lo que ha tardado otras veces.
+- **Inanición**: si no dejan de llegar cortos, uno largo puede no ejecutarse nunca.
+
+
+</Explica>
+
+<Explica concepto="por-turnos">
+
+
+**Por turnos** (*round robin*). Como la cola de llegada, pero cada uno usa el procesador como mucho un **quantum**, $q$. Si no ha acabado, se pone al final de la cola.
+
+Con $q = 2$:
+
+<Diagrama nombre="tema-8/turnos" />
+
+| | Por llegada | El más corto | Por turnos |
+|---|---|---|---|
+| Espera media | 4 | 3,33 | 3,33 |
+| Respuesta media | 4 | 3,33 | 1 |
+
+Todos empiezan pronto: por turnos destaca en la **respuesta**.
+
+
+</Explica>
+
+<Explica concepto="detalles-de-los-turnos">
+
+
+- Si un proceso acaba o se bloquea antes de gastar su turno, sigue otro enseguida. El que entra recibe un turno **entero**.
+- Si en el mismo momento uno agota su turno y otro llega, aquí se pone antes en la cola el que **llega**. Es un convenio; los enunciados lo dicen.
+- Si solo hay un proceso listo, sigue él.
+
+
+</Explica>
+
+<Explica concepto="cuanto-dura-el-turno">
+
+
+- **Quantum muy grande**: nadie lo agota, y es lo mismo que ir por llegada.
+- **Quantum muy pequeño**: respuesta rápida, pero casi todo el tiempo se va en cambios de contexto.
+
+Con $n$ procesos listos, nadie espera más de $(n - 1) \cdot q$ para volver a usar el procesador, sin contar los cambios.
+
+Lo habitual son unos pocos milisegundos: mucho más que un cambio de contexto, y bastante menos de lo que nota una persona.
+
+
+</Explica>
+
+## Procesos que se bloquean
+
+<Explica concepto="planificar-con-esperas">
+
+
+Casi todos los procesos se bloquean a ratos. Cuando su dato llega, **vuelven al final de la cola de listos**.
+
+A necesita 2 de procesador, 3 de espera y 2 de procesador; B, 4 de procesador. Llegan en 0. Por orden de llegada:
+
+<Diagrama nombre="tema-8/esperas" />
+
+B marca bloqueado. Cada uno acaba en 8 y en 6. Uno detrás de otro, sin aprovechar la espera de A, harían falta 11.
+
+
+
+</Explica>
+
+## En un sistema real
+
+<Explica concepto="prioridad">
+
+
+No todos los procesos corren la misma prisa. Una **prioridad** es un número que dice quién pasa delante. El riesgo es la inanición de los últimos; se evita subiendo poco a poco la prioridad del que lleva mucho esperando, lo que se llama **envejecimiento** (*aging*).
+
+
+</Explica>
+
+<Explica concepto="nice">
+
+
+En Linux, un usuario ajusta la prioridad con el valor **nice**, de −20 (más procesador) a 19 (menos). Lo normal es 0. *Nice* es "amable": cuanto más alto, más deja pasar a los demás.
+
+```bash
+nice -n 10 comprime musica/      # la empieza con nice 10
+renice -n 15 -p 1340             # cambia el de un proceso en marcha
+```
+
+Cualquiera puede **subir** el de sus procesos. Bajarlo es cosa de root.
+
+
+</Explica>
+
+<Explica concepto="linux-reparte-justo">
+
+
+Linux no usa ninguna de las tres formas tal cual. Lleva la cuenta de cuánto procesador ha usado cada uno y procura que todos reciban su parte **justa**, mayor o menor según el *nice*. Quien pasa mucho tiempo bloqueado ha usado poco, así que cuando despierta le toca pronto.
+
+Hay además unas clases de prioridad fija para lo que no puede esperar, como el sonido. Los emisores de Radio Marejada irían ahí.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 8](../../ejercicios/tema-8/). Dibuja siempre la cola de listos al lado: casi todos los fallos vienen de ahí.

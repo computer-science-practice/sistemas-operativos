@@ -1,0 +1,84 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- el-mas-corto
+- planificador
+enunciado:
+  es: 'Un procesador reparte el más corto primero, sin expulsión. Entre paréntesis, el tiempo que pasa
+    bloqueado; cada proceso espera a su propio dispositivo. Si empatan, va antes el que lleva más tiempo
+    listo y, después, por orden alfabético. Escribe quién usa el procesador en cada unidad de tiempo,
+    empezando por la 0. Pon un guion si está libre.
+
+
+    | Proceso | Llega | Procesador y esperas |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (1), 4 |
+
+    | B | 0 | 3, (2), 1 |
+
+    | C | 1 | 1 |'
+  en: 'One processor shares shortest job first, without preemption. In brackets, the time it is blocked;
+    each process waits for its own device. In a tie, the one that has been ready longest goes first and,
+    after that, alphabetical order. Write who uses the processor in each unit of time, starting from 0.
+    Put a hyphen if it is free.
+
+
+    | Process | Arrives | Processor and waits |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (1), 4 |
+
+    | B | 0 | 3, (2), 1 |
+
+    | C | 1 | 1 |'
+columnas:
+- es: Tiempo
+  en: Time
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+filas:
+- - es: Procesador
+    en: Processor
+  - ?A
+  - ?A
+  - ?C
+  - ?B
+  - ?B
+  - ?B
+  - ?A
+  - ?A
+  - ?A
+  - ?A
+  - ?B
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Apunta al lado la cola de listos.
+  en: Write the ready queue on the side.
+explicacion:
+  es: A 0–2, C 2–3, B 3–6, A 6–10, B 10–11. Ver [[el-mas-corto]].
+  en: A 0–2, C 2–3, B 3–6, A 6–10, B 10–11. See [[el-mas-corto]].

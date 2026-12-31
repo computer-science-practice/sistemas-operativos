@@ -1,0 +1,47 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- por-llegada
+- medidas-de-un-proceso
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Si dos pasan a listo a la vez, va antes
+    el primero por orden alfabético. ¿Cuál es el tiempo medio de vuelta? Si hace falta, con dos decimales.
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 2 | 6 |
+
+    | C | 4 | 4 |
+
+    | D | 6 | 5 |'
+  en: 'One processor shares first come, first served, without preemption. If two become ready at once,
+    the first in alphabetical order goes first. What is the average turnaround time? If needed, with two
+    decimals.
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 3 |
+
+    | B | 2 | 6 |
+
+    | C | 4 | 4 |
+
+    | D | 6 | 5 |'
+casillas:
+- respuesta: 7.75
+pistas:
+- es: Fin menos llegada.
+  en: End minus arrival.
+explicacion:
+  es: 'El procesador: A 0–3, B 3–9, C 9–13, D 13–18. Cada uno: A 3, B 7, C 9, D 12. La suma es 31, entre
+    4. Ver [[por-llegada]].'
+  en: 'The processor: A 0–3, B 3–9, C 9–13, D 13–18. Each one: A 3, B 7, C 9, D 12. The sum is 31, divided
+    by 4. See [[por-llegada]].'

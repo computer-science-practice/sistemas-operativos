@@ -1,0 +1,38 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- que-se-busca
+enunciado:
+  es: 'Un procesador reparte por orden de llegada, sin expulsión. Entre paréntesis, el tiempo que pasa
+    bloqueado; cada proceso espera a su propio dispositivo. Si dos pasan a listo a la vez, va antes el
+    primero por orden alfabético. ¿Qué porcentaje del tiempo está ocupado el procesador hasta que acaban
+    todos?
+
+
+    | Proceso | Llega | Procesador y esperas |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (5), 1 |
+
+    | B | 0 | 1, (2), 2 |'
+  en: 'One processor shares first come, first served, without preemption. In brackets, the time it is
+    blocked; each process waits for its own device. If two become ready at once, the first in alphabetical
+    order goes first. What percentage of the time is the processor busy until all have ended?
+
+
+    | Process | Arrives | Processor and waits |
+
+    | --- | --- | --- |
+
+    | A | 0 | 2, (5), 1 |
+
+    | B | 0 | 1, (2), 2 |'
+casillas:
+- respuesta: 75
+pistas:
+- es: Tiempo ocupado entre tiempo total.
+  en: Busy time divided by total time.
+explicacion:
+  es: 'El procesador: A 0–2, B 2–3, libre 3–5, B 5–7, A 7–8. 6 de 8. Ver [[que-se-busca]].'
+  en: 'The processor: A 0–2, B 2–3, free 3–5, B 5–7, A 7–8. 6 out of 8. See [[que-se-busca]].'

@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- medidas-de-un-proceso
+enunciado:
+  es: Un proceso llega en 0, acaba en 20, usa el procesador 6 y pasa 9 bloqueado. ¿Cuánto espera?
+  en: A process arrives at 0, ends at 20, uses the processor for 6 and is blocked for 9. How long does
+    it wait?
+respuestas:
+  es:
+  - 5 | cinco
+  en:
+  - 5 | five
+pistas:
+- es: La espera es solo el tiempo en listo.
+  en: Waiting is only the time spent ready.
+explicacion:
+  es: 20 − 6 − 9 = 5. Ver [[medidas-de-un-proceso]].
+  en: 20 − 6 − 9 = 5. See [[medidas-de-un-proceso]].

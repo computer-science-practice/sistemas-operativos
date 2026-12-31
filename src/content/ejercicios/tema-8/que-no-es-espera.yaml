@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- medidas-de-un-proceso
+enunciado:
+  es: Un proceso está bloqueado 5 unidades, listo 3 y en ejecución 4. ¿Cuánto espera?
+  en: A process is blocked for 5 units, ready for 3 and running for 4. How long does it wait?
+respuestas:
+  es:
+  - 3 | tres
+  en:
+  - 3 | three
+pistas:
+- es: Solo cuenta el tiempo en el que le falta el procesador.
+  en: Only the time when it lacks the processor counts.
+explicacion:
+  es: Ver [[medidas-de-un-proceso]].
+  en: See [[medidas-de-un-proceso]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-dura-el-turno
+enunciado:
+  es: Hay 21 procesos que solo calculan, por turnos de 4 ms. Cada cambio cuesta 0,1 ms. Uno acaba de gastar
+    su turno. ¿Cuántos milisegundos pasan hasta que vuelve a usar el procesador?
+  en: There are 21 processes that only compute, with turns of 4 ms. Each switch costs 0.1 ms. One has
+    just used up its turn. How many milliseconds go by until it uses the processor again?
+casillas:
+- respuesta: 82.1
+pistas:
+- es: Hay un cambio antes de cada uno de los demás y otro antes de volver a él.
+  en: There is a switch before each of the others and another before coming back to it.
+explicacion:
+  es: 20 · 4 + 21 · 0,1 = 82,1 ms. Ver [[cuanto-dura-el-turno]].
+  en: 20 · 4 + 21 · 0.1 = 82.1 ms. See [[cuanto-dura-el-turno]].

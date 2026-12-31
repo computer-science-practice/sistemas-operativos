@@ -1,0 +1,9 @@
+nombre: { es: "Vuelta, espera y respuesta", en: "Turnaround, waiting and response" }
+tipo: definicion
+definicion:
+  es: "Vuelta: fin − llegada. Espera: tiempo en listo. Respuesta: primera vez que usa el procesador − llegada."
+  en: "Turnaround: end − arrival. Waiting: time in ready. Response: first time it uses the processor − arrival."
+relacionados: [que-se-busca]
+errores:
+  - es: "Contar como espera el tiempo que está bloqueado."
+    en: "Counting blocked time as waiting time."

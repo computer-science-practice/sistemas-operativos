@@ -1,0 +1,6 @@
+nombre: { es: "Cuánto dura el quantum", en: "How long the quantum lasts" }
+tipo: regla
+definicion:
+  es: "Enorme: es por llegada. Minúsculo: casi todo son cambios de contexto. Con $n$ listos se espera como mucho $(n - 1) \\cdot q$."
+  en: "Huge: it is first come, first served. Tiny: almost all context switches. With $n$ ready, the wait is at most $(n - 1) \\cdot q$."
+relacionados: [por-turnos, coste-del-cambio]

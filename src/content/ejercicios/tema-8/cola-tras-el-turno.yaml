@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- detalles-de-los-turnos
+enunciado:
+  es: Por turnos, en la cola están B y C, y A agota el suyo cuando llega D. Con el convenio del tema,
+    ¿cómo queda la cola antes de elegir?
+  en: 'Round robin: B and C are in the queue, and A uses up its turn just as D arrives. With this topic''s
+    convention, what is the queue like before picking?'
+opciones:
+- texto:
+    es: D, B, C, A
+    en: D, B, C, A
+  porque:
+    es: D no se cuela delante.
+    en: D does not jump ahead.
+- texto:
+    es: A, B, C, D
+    en: A, B, C, D
+  porque:
+    es: A se pone detrás.
+    en: A goes behind.
+- texto:
+    es: B, C, A, D
+    en: B, C, A, D
+  porque:
+    es: Es el otro convenio.
+    en: That is the other convention.
+- texto:
+    es: B, C, D, A
+    en: B, C, D, A
+  correcta: true
+  porque:
+    es: El que llega se pone antes que el que agota su turno.
+    en: The one arriving goes before the one that used up its turn.
+pistas:
+- es: ¿Quién va antes en el empate?
+  en: Who goes first in the tie?
+explicacion:
+  es: Ver [[detalles-de-los-turnos]].
+  en: See [[detalles-de-los-turnos]].

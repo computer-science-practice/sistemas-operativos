@@ -1,0 +1,7 @@
+nombre: { es: "Planificador", en: "Scheduler" }
+tipo: definicion
+definicion:
+  es: "La parte del núcleo que elige, entre los procesos listos, cuál usa el procesador."
+  en: "The part of the kernel that picks, among the ready processes, which uses the processor."
+alias: { es: ["cola de listos"], en: ["ready queue"] }
+relacionados: [quitar-el-procesador, mecanismo-y-politica]

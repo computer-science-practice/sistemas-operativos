@@ -1,0 +1,42 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuanto-dura-el-turno
+- por-turnos
+enunciado:
+  es: 'Un procesador reparte por turnos, con un quantum por decidir. Si a la vez uno agota su turno y
+    otro pasa a listo, se pone antes en la cola el segundo. Si dos pasan a listo a la vez, por orden alfabético.
+    Se quiere que C acabe en el momento 12 o antes. ¿Cuál es el mayor quantum entero que lo consigue?
+
+
+    | Proceso | Llega | Necesita |
+
+    | --- | --- | --- |
+
+    | A | 0 | 9 |
+
+    | B | 0 | 9 |
+
+    | C | 0 | 4 |'
+  en: 'One processor shares round robin, with a quantum yet to be chosen. If at once one uses up its turn
+    and another becomes ready, the latter goes into the queue first. If two become ready at once, alphabetical
+    order. C should end at moment 12 or before. What is the largest whole quantum that achieves it?
+
+
+    | Process | Arrives | Needs |
+
+    | --- | --- | --- |
+
+    | A | 0 | 9 |
+
+    | B | 0 | 9 |
+
+    | C | 0 | 4 |'
+casillas:
+- respuesta: 4
+pistas:
+- es: 'Prueba con todos: un quantum mayor puede ir mejor que uno menor.'
+  en: 'Try them all: a larger quantum may do better than a smaller one.'
+explicacion:
+  es: 'Con 4: A 0–4, B 4–8, C 8–12, A 12–16, B 16–20, A 20–21, B 21–22. Con 5 acaba en 14. Ver [[cuanto-dura-el-turno]].'
+  en: 'With 4: A 0–4, B 4–8, C 8–12, A 12–16, B 16–20, A 20–21, B 21–22. With 5 it ends at 14. See [[cuanto-dura-el-turno]].'
