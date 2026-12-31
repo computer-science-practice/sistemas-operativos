@@ -45,6 +45,6 @@ A condensed version of each topic, for revision.
 
 19. [Race conditions and mutual exclusion](tema-19/)
 20. [Semaphores](tema-20/)
-21. Mutexes, condition variables and classic problems
+21. [Mutexes, condition variables and classic problems](tema-21/)
 22. Deadlocks
 23. Shared memory and messages

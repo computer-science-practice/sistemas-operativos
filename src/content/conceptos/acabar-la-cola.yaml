@@ -1,0 +1,6 @@
+nombre: { es: "Avisar de que ya no hay más", en: "Saying that there is no more" }
+tipo: metodo
+definicion:
+  es: "Un valor especial por consumidor, o una variable y `broadcast`."
+  en: "A special value per consumer, or a variable and `broadcast`."
+relacionados: [productor-y-consumidor, signal-o-broadcast]

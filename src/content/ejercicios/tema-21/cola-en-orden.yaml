@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- productor-consumidor-con-condiciones
+- bufer-circular
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '10
+
+  20
+
+  30
+
+  40'
+figura:
+  codigo:
+    es: "enum { N = 2 };\nint v[N], ini, fin, n;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t\
+      \ hueco = PTHREAD_COND_INITIALIZER, dato = PTHREAD_COND_INITIALIZER;\n\nvoid mete(int x) {\n   \
+      \ pthread_mutex_lock(&m);\n    while (n == N)\n        pthread_cond_wait(&hueco, &m);\n    v[fin]\
+      \ = x;\n    fin = (fin + 1) % N;\n    n++;\n    pthread_cond_signal(&dato);\n    pthread_mutex_unlock(&m);\n\
+      }\n\nint saca(void) {\n    pthread_mutex_lock(&m);\n    while (n == 0)\n        pthread_cond_wait(&dato,\
+      \ &m);\n    int x = v[ini];\n    ini = (ini + 1) % N;\n    n--;\n    pthread_cond_signal(&hueco);\n\
+      \    pthread_mutex_unlock(&m);\n    return x;\n}\n\nvoid *productor(void *arg) {\n    for (int i\
+      \ = 1; i <= 4; i++)\n        mete(i * 10);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h;\n    pthread_create(&h, NULL, productor, NULL);\n    for (int i = 0; i < 4; i++)\n        printf(\"\
+      %d\\n\", saca());\n    pthread_join(h, NULL);\n    return 0;\n}"
+    en: "enum { N = 2 };\nint v[N], ini, fin, n;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t\
+      \ hueco = PTHREAD_COND_INITIALIZER, dato = PTHREAD_COND_INITIALIZER;\n\nvoid mete(int x) {\n   \
+      \ pthread_mutex_lock(&m);\n    while (n == N)\n        pthread_cond_wait(&hueco, &m);\n    v[fin]\
+      \ = x;\n    fin = (fin + 1) % N;\n    n++;\n    pthread_cond_signal(&dato);\n    pthread_mutex_unlock(&m);\n\
+      }\n\nint saca(void) {\n    pthread_mutex_lock(&m);\n    while (n == 0)\n        pthread_cond_wait(&dato,\
+      \ &m);\n    int x = v[ini];\n    ini = (ini + 1) % N;\n    n--;\n    pthread_cond_signal(&hueco);\n\
+      \    pthread_mutex_unlock(&m);\n    return x;\n}\n\nvoid *productor(void *arg) {\n    for (int i\
+      \ = 1; i <= 4; i++)\n        mete(i * 10);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h;\n    pthread_create(&h, NULL, productor, NULL);\n    for (int i = 0; i < 4; i++)\n        printf(\"\
+      %d\\n\", saca());\n    pthread_join(h, NULL);\n    return 0;\n}"
+pistas:
+- es: Un productor y un consumidor. ¿Puede cambiar el orden?
+  en: One producer and one consumer. Can the order change?
+explicacion:
+  es: El búfer respeta el orden de llegada, aunque solo quepan 2. Ver [[productor-consumidor-con-condiciones]].
+  en: The buffer keeps the order of arrival, even though only 2 fit. See [[productor-consumidor-con-condiciones]].

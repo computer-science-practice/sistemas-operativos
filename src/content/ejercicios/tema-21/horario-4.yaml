@@ -1,0 +1,57 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lectores-y-escritores
+- hambre
+enunciado:
+  es: Si un escritor espera, los lectores que llegan después se quedan detrás. ¿En qué milisegundo entra
+    cada uno?
+  en: If a writer is waiting, readers that arrive later stay behind it. At which millisecond does each
+    one get in?
+columnas:
+- es: Hilo
+  en: Thread
+- es: Llega
+  en: Arrives
+- es: Está dentro
+  en: Stays inside
+- es: Entra
+  en: Gets in
+filas:
+- - es: Escritor 1
+    en: Writer 1
+  - '0'
+  - '3'
+  - ?0
+- - es: Lector 1
+    en: Reader 1
+  - '1'
+  - '4'
+  - ?3
+- - es: Escritor 2
+    en: Writer 2
+  - '2'
+  - '2'
+  - ?7
+- - es: Lector 2
+    en: Reader 2
+  - '2'
+  - '5'
+  - ?9
+- - es: Lector 3
+    en: Reader 3
+  - '4'
+  - '1'
+  - ?9
+casillas:
+- texto
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: Al salir el primer escritor, mira quién llegó antes.
+  en: When the first writer leaves, see who arrived earlier.
+explicacion:
+  es: El lector 1 llegó antes que el escritor 2; los otros dos, no. Ver [[lectores-y-escritores]].
+  en: Reader 1 arrived before writer 2; the other two did not. See [[lectores-y-escritores]].

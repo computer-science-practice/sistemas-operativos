@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- mutex
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '24'
+figura:
+  codigo:
+    es: "int x = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *hilo(void *arg) {\n    for\
+      \ (int i = 0; i < 4; i++) {\n        pthread_mutex_lock(&m);\n        x = x + 3;\n        pthread_mutex_unlock(&m);\n\
+      \    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1,\
+      \ NULL, hilo, NULL);\n    pthread_create(&h2, NULL, hilo, NULL);\n    pthread_join(h1, NULL);\n\
+      \    pthread_join(h2, NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "int x = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *hilo(void *arg) {\n    for\
+      \ (int i = 0; i < 4; i++) {\n        pthread_mutex_lock(&m);\n        x = x + 3;\n        pthread_mutex_unlock(&m);\n\
+      \    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1,\
+      \ NULL, hilo, NULL);\n    pthread_create(&h2, NULL, hilo, NULL);\n    pthread_join(h1, NULL);\n\
+      \    pthread_join(h2, NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: Ninguna suma se pierde.
+  en: No addition is lost.
+explicacion:
+  es: 2 · 4 · 3. Ver [[mutex]].
+  en: 2 · 4 · 3. See [[mutex]].

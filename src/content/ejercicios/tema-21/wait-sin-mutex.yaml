@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- soltar-y-dormir
+- aviso-que-se-pierde
+enunciado:
+  es: Alguien escribe `if (!lista) { unlock(m); dormir(); }`, con dos llamadas separadas. ¿Qué puede pasar?
+  en: Someone writes `if (!lista) { unlock(m); sleep(); }`, with two separate calls. What may happen?
+opciones:
+- texto:
+    es: El hilo que avisa no puede entrar
+    en: The signalling thread cannot get in
+  porque:
+    es: 'Sí puede: el mutex está libre.'
+    en: 'It can: the mutex is free.'
+- texto:
+    es: El mutex se queda cerrado para siempre
+    en: The mutex stays locked forever
+  porque:
+    es: Lo acaba de soltar.
+    en: It has just released it.
+- texto:
+    es: '`lista` vuelve a valer 0 al despertar'
+    en: '`lista` goes back to 0 on waking'
+  porque:
+    es: Nadie la cambia.
+    en: Nobody changes it.
+- texto:
+    es: El aviso llega entre las dos y se pierde
+    en: The signal comes between the two and is lost
+  correcta: true
+  porque:
+    es: Por eso `wait` hace las dos cosas de una vez.
+    en: That is why `wait` does both in one go.
+pistas:
+- es: ¿Qué pasa si el otro hilo entra justo ahí?
+  en: What if the other thread gets in right there?
+explicacion:
+  es: Ver [[soltar-y-dormir]].
+  en: See [[soltar-y-dormir]].

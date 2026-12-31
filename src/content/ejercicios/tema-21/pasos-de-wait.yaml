@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- soltar-y-dormir
+enunciado:
+  es: Ordena lo que pasa desde que un hilo llama a `pthread_cond_wait` hasta que sigue.
+  en: Put in order what happens from when a thread calls `pthread_cond_wait` until it goes on.
+pasos:
+- es: Suelta el mutex y se duerme
+  en: It releases the mutex and falls asleep
+- es: Otro hilo cierra el mutex y cambia el dato
+  en: Another thread locks the mutex and changes the data
+- es: El otro avisa y suelta el mutex
+  en: The other signals and releases the mutex
+- es: El primero vuelve a cerrar el mutex
+  en: The first locks the mutex again
+- es: '`wait` vuelve'
+  en: '`wait` returns'
+pistas:
+- es: Para volver necesita el mutex.
+  en: To return it needs the mutex.
+explicacion:
+  es: Ver [[soltar-y-dormir]].
+  en: See [[soltar-y-dormir]].

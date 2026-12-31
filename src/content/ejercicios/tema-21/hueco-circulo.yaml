@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bufer-circular
+enunciado:
+  es: ¿Qué va en el hueco para pasar al sitio siguiente de una tabla de `N`?
+  en: What goes in the gap to move to the next place in an array of `N`?
+figura:
+  codigo:
+    es: "enum { N = 8 };\nint v[N], fin;\n\nvoid *f(void *arg) {\n    v[fin] = 3;\n    ____\n    return\
+      \ NULL;\n}"
+    en: "enum { N = 8 };\nint v[N], fin;\n\nvoid *f(void *arg) {\n    v[fin] = 3;\n    ____\n    return\
+      \ NULL;\n}"
+opciones:
+- texto:
+    es: '`fin = (fin + 1) % N;`'
+    en: '`fin = (fin + 1) % N;`'
+  correcta: true
+  porque:
+    es: Del último pasa al 0.
+    en: From the last it goes to 0.
+- texto:
+    es: '`fin = fin + 1;`'
+    en: '`fin = fin + 1;`'
+  porque:
+    es: Se sale de la tabla.
+    en: It goes out of the array.
+- texto:
+    es: '`fin = (fin + 1) % (N + 1);`'
+    en: '`fin = (fin + 1) % (N + 1);`'
+  porque:
+    es: También llega a `N`.
+    en: It reaches `N` too.
+- texto:
+    es: '`fin = fin % N + 1;`'
+    en: '`fin = fin % N + 1;`'
+  porque:
+    es: Llega a `N`, que no existe.
+    en: It reaches `N`, which does not exist.
+pistas:
+- es: El último sitio es `N − 1`.
+  en: The last place is `N − 1`.
+explicacion:
+  es: Ver [[bufer-circular]].
+  en: See [[bufer-circular]].

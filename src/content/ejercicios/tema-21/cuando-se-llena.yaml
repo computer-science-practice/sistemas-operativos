@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- productor-y-consumidor
+enunciado:
+  es: Un productor mete 6 datos por segundo y un consumidor saca 4. El búfer tiene 20 sitios y empieza
+    vacío.
+  en: A producer puts in 6 items per second and a consumer takes out 4. The buffer has 20 places and starts
+    empty.
+casillas:
+- nombre:
+    es: Segundos hasta llenarse
+    en: Seconds until it fills up
+  respuesta: 10
+- nombre:
+    es: Datos por segundo del productor después
+    en: Items per second from the producer afterwards
+  respuesta: 4
+pistas:
+- es: Lleno, el productor va al ritmo del consumidor.
+  en: When full, the producer goes at the consumer's pace.
+explicacion:
+  es: 20 / (6 − 4). Ver [[productor-y-consumidor]].
+  en: 20 / (6 − 4). See [[productor-y-consumidor]].

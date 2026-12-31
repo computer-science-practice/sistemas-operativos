@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mutex
+enunciado:
+  es: ¿Puede quedarse algún hilo parado para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can any thread get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: Los dos sueltan siempre
+    en: Both always release
+  - ?0
+- - es: '`uno` sale con `return` sin soltar'
+    en: '`uno` leaves with `return` without releasing'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Dos hilos cierran `m`.
+  en: Two threads lock `m`.
+explicacion:
+  es: El mutex sigue cerrado aunque el hilo haya acabado. Ver [[mutex]].
+  en: The mutex stays locked even though the thread has ended. See [[mutex]].

@@ -1,0 +1,6 @@
+nombre: { es: "Lectores y escritores", en: "Readers and writers" }
+tipo: definicion
+definicion:
+  es: "Varios pueden leer a la vez; quien escribe entra solo."
+  en: "Several can read at once; a writer goes in alone."
+relacionados: [rwlock, hambre]

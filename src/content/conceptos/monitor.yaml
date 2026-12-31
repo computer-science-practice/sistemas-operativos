@@ -1,0 +1,6 @@
+nombre: { es: "Monitor", en: "Monitor" }
+tipo: definicion
+definicion:
+  es: "Datos, cerrojo y condiciones juntos, a los que solo se llega por sus funciones."
+  en: "Data, lock and conditions together, reached only through their functions."
+relacionados: [variable-de-condicion, mutex]

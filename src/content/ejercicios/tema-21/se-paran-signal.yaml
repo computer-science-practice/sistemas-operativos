@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- signal-o-broadcast
+enunciado:
+  es: ¿Puede quedarse algún hilo parado para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can any thread get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: '`tres` hace `signal`'
+    en: '`tres` calls `signal`'
+  - ?1
+- - es: '`tres` hace `broadcast`'
+    en: '`tres` calls `broadcast`'
+  - ?0
+- - es: '`tres` hace `signal`, y cada uno que pasa hace otro'
+    en: '`tres` calls `signal`, and each one that gets through calls another'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`uno` y `dos` esperan con `while (!ya)`. `tres` pone `ya` a 1.'
+  en: '`uno` and `dos` wait with `while (!ya)`. `tres` sets `ya` to 1.'
+explicacion:
+  es: Con un solo `signal` puede quedar uno dormido. Ver [[signal-o-broadcast]].
+  en: With a single `signal` one may be left asleep. See [[signal-o-broadcast]].

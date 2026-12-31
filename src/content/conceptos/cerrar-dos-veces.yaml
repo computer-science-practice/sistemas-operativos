@@ -1,0 +1,7 @@
+nombre: { es: "Cerrar dos veces el mismo mutex", en: "Locking the same mutex twice" }
+tipo: regla
+definicion:
+  es: "Con uno normal, el hilo se espera a sí mismo para siempre."
+  en: "With an ordinary one, the thread waits for itself forever."
+alias: { es: ["mutex recursivo"], en: ["recursive mutex"] }
+relacionados: [mutex]

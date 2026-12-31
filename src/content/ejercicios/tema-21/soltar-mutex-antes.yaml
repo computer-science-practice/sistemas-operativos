@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- soltar-y-dormir
+enunciado:
+  es: ¿Por qué `pthread_cond_wait` tiene que soltar el mutex?
+  en: Why does `pthread_cond_wait` have to release the mutex?
+opciones:
+- texto:
+    es: Porque un hilo dormido no puede tener nada
+    en: Because a sleeping thread can hold nothing
+  porque:
+    es: Sí puede, y ese es el peligro.
+    en: It can, and that is the danger.
+- texto:
+    es: Para que lo coja `main`
+    en: So that `main` can take it
+  porque:
+    es: Puede ser cualquiera.
+    en: It can be anyone.
+- texto:
+    es: Para que `wait` tarde menos
+    en: So that `wait` takes less time
+  porque:
+    es: No es por velocidad.
+    en: It is not for speed.
+- texto:
+    es: Para que otro pueda cambiar el dato
+    en: So that another can change the data
+  correcta: true
+  porque:
+    es: Si no, nadie podría avisarle.
+    en: Otherwise nobody could signal it.
+pistas:
+- es: ¿Quién va a poner `lista` a 1?
+  en: Who will set `lista` to 1?
+explicacion:
+  es: Ver [[soltar-y-dormir]].
+  en: See [[soltar-y-dormir]].

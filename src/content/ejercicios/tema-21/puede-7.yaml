@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- mutex
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "pthread_mutex_t k = PTHREAD_MUTEX_INITIALIZER;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"A\\n\");\n    pthread_mutex_unlock(&m);\n\
+      \    pthread_mutex_lock(&k);\n    printf(\"B\\n\");\n    pthread_mutex_unlock(&k);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&k);\n    printf(\"C\\n\");\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"D\\n\");\n    pthread_mutex_unlock(&m);\n    pthread_mutex_unlock(&k);\n    return\
+      \ NULL;\n}"
+    en: "pthread_mutex_t k = PTHREAD_MUTEX_INITIALIZER;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"A\\n\");\n    pthread_mutex_unlock(&m);\n\
+      \    pthread_mutex_lock(&k);\n    printf(\"B\\n\");\n    pthread_mutex_unlock(&k);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&k);\n    printf(\"C\\n\");\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"D\\n\");\n    pthread_mutex_unlock(&m);\n    pthread_mutex_unlock(&k);\n    return\
+      \ NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABCD
+  - ?1
+- - ABDC
+  - ?0
+- - ACDB
+  - ?1
+- - BCAD
+  - ?0
+- - CADB
+  - ?1
+- - CDBA
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'B no puede caer entre C y D: los dos necesitan `k`.'
+  en: 'B cannot fall between C and D: both need `k`.'
+explicacion:
+  es: A puede ir en cualquier sitio, pero antes que B. Ver [[mutex]].
+  en: A can go anywhere, but before B. See [[mutex]].

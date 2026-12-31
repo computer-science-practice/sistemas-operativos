@@ -1,0 +1,58 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cerrar-dos-veces
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  0
+
+  bien'
+figura:
+  codigo:
+    es: 'pthread_mutex_t m;
+
+      pthread_mutexattr_t a;
+
+      pthread_mutexattr_init(&a);
+
+      pthread_mutexattr_settype(&a, PTHREAD_MUTEX_RECURSIVE);
+
+      pthread_mutex_init(&m, &a);
+
+      printf("%d\n", pthread_mutex_lock(&m));
+
+      printf("%d\n", pthread_mutex_lock(&m));
+
+      pthread_mutex_unlock(&m);
+
+      pthread_mutex_unlock(&m);
+
+      printf("bien\n");'
+    en: 'pthread_mutex_t m;
+
+      pthread_mutexattr_t a;
+
+      pthread_mutexattr_init(&a);
+
+      pthread_mutexattr_settype(&a, PTHREAD_MUTEX_RECURSIVE);
+
+      pthread_mutex_init(&m, &a);
+
+      printf("%d\n", pthread_mutex_lock(&m));
+
+      printf("%d\n", pthread_mutex_lock(&m));
+
+      pthread_mutex_unlock(&m);
+
+      pthread_mutex_unlock(&m);
+
+      printf("bien\n");'
+pistas:
+- es: 'Es recursivo: el mismo hilo puede volver a cerrarlo. `lock` da 0 si va bien.'
+  en: 'It is recursive: the same thread can lock it again. `lock` gives 0 if it goes well.'
+explicacion:
+  es: Con uno normal, no pasaría de la segunda llamada. Ver [[cerrar-dos-veces]].
+  en: With an ordinary one, it would not get past the second call. See [[cerrar-dos-veces]].

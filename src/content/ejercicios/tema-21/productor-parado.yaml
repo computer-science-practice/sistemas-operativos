@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- productor-y-consumidor
+enunciado:
+  es: ¿Cuándo tiene que esperar un productor?
+  en: When does a producer have to wait?
+opciones:
+- texto:
+    es: Cuando el búfer está lleno
+    en: When the buffer is full
+  correcta: true
+  porque:
+    es: No hay dónde meter.
+    en: There is nowhere to put it.
+- texto:
+    es: Cuando hay un solo dato
+    en: When there is only one item
+  porque:
+    es: Puede meter más.
+    en: It can put in more.
+- texto:
+    es: Cuando el búfer está vacío
+    en: When the buffer is empty
+  porque:
+    es: Entonces espera el consumidor.
+    en: Then the consumer waits.
+- texto:
+    es: 'Nunca: solo mete'
+    en: 'Never: it only puts in'
+  porque:
+    es: El sitio se acaba.
+    en: Room runs out.
+pistas:
+- es: ¿Qué necesita para meter?
+  en: What does it need to put something in?
+explicacion:
+  es: Ver [[productor-y-consumidor]].
+  en: See [[productor-y-consumidor]].

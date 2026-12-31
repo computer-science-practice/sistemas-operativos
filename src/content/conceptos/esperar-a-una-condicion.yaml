@@ -1,0 +1,6 @@
+nombre: { es: "Esperar a que pase algo", en: "Waiting for something to happen" }
+tipo: metodo
+definicion:
+  es: "Cerrar el mutex, `while (no se cumple) wait`, trabajar y soltar."
+  en: "Lock the mutex, `while (it does not hold) wait`, work and release."
+relacionados: [variable-de-condicion, while-no-if]

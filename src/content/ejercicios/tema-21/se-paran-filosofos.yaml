@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- filosofos
+- soluciones-de-los-filosofos
+enunciado:
+  es: ¿Pueden quedarse todos los hilos parados para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can all the threads get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: Todos cogen primero el de la izquierda
+    en: All take the left one first
+  - ?1
+- - es: Uno coge primero el de la derecha
+    en: One takes the right one first
+  - ?0
+- - es: Todos por la izquierda, pero solo se sientan 3
+    en: All from the left, but only 3 sit down
+  - ?0
+- - es: Todos cogen primero el de la derecha
+    en: All take the right one first
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Son 4 filósofos y 4 tenedores. ¿Se cierra el círculo?
+  en: There are 4 philosophers and 4 forks. Does the circle close?
+explicacion:
+  es: Si todos van por el mismo lado, pueden tener uno cada uno y faltarles el otro. Ver [[filosofos]].
+  en: If they all go for the same side, each may have one and be missing the other. See [[filosofos]].

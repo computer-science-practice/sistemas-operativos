@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- signal-o-broadcast
+enunciado:
+  es: ¿Qué función despierta a todos los que esperan en una condición?
+  en: Which function wakes everyone waiting on a condition?
+respuestas:
+  es:
+  - pthread_cond_broadcast | pthread_cond_broadcast() | broadcast
+  en:
+  - pthread_cond_broadcast | pthread_cond_broadcast() | broadcast
+pistas:
+- es: Como una emisión de radio.
+  en: Like a radio broadcast.
+explicacion:
+  es: Ver [[signal-o-broadcast]].
+  en: See [[signal-o-broadcast]].

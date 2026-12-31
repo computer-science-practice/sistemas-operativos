@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- rwlock
+enunciado:
+  es: ¿Cuándo compensa un cerrojo de lectores y escritores?
+  en: When does a readers-writer lock pay off?
+opciones:
+- texto:
+    es: 'Siempre: es mejor que un mutex'
+    en: 'Always: it is better than a mutex'
+  porque:
+    es: Cuesta más por dentro.
+    en: It costs more inside.
+- texto:
+    es: Muchas lecturas largas y pocas escrituras
+    en: Many long reads and few writes
+  correcta: true
+  porque:
+    es: Los lectores van juntos.
+    en: Readers go together.
+- texto:
+    es: Muchas escrituras cortas y pocas lecturas
+    en: Many short writes and few reads
+  porque:
+    es: Los escritores van solos.
+    en: Writers go alone.
+- texto:
+    es: Cuando solo hay dos hilos
+    en: When there are only two threads
+  porque:
+    es: Apenas se notaría.
+    en: It would hardly show.
+pistas:
+- es: ¿Quién gana estando juntos?
+  en: Who benefits from being together?
+explicacion:
+  es: Ver [[rwlock]].
+  en: See [[rwlock]].

@@ -1,0 +1,6 @@
+nombre: { es: "Productor y consumidor con semáforos", en: "Producer and consumer with semaphores" }
+tipo: metodo
+definicion:
+  es: "`huecos` = N, `llenos` = 0 y `m` = 1. Cada uno espera primero en el que cuenta."
+  en: "`huecos` = N, `llenos` = 0 and `m` = 1. Each waits first on the one that counts."
+relacionados: [orden-de-los-semaforos, productor-y-consumidor]

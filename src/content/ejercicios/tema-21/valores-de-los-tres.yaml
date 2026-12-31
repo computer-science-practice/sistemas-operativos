@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- productor-consumidor-con-semaforos
+enunciado:
+  es: Un búfer de 5 sitios se protege con `huecos`, `llenos` y `m`. Nadie está a medias. Completa los
+    semáforos.
+  en: A 5-place buffer is protected with `huecos`, `llenos` and `m`. Nobody is halfway through. Fill in
+    the semaphores.
+columnas:
+- es: Canciones dentro
+  en: Songs inside
+- '`huecos`'
+- '`llenos`'
+- '`m`'
+filas:
+- - '0'
+  - ?5
+  - ?0
+  - ?1
+- - '2'
+  - ?3
+  - ?2
+  - ?1
+- - '5'
+  - ?0
+  - ?5
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`huecos` y `llenos` suman 5.'
+  en: '`huecos` and `llenos` add up to 5.'
+explicacion:
+  es: Ver [[productor-consumidor-con-semaforos]].
+  en: See [[productor-consumidor-con-semaforos]].

@@ -1,0 +1,6 @@
+nombre: { es: "Despertar a uno o a todos", en: "Waking one or all" }
+tipo: regla
+definicion:
+  es: "`signal` si solo puede seguir uno cualquiera; `broadcast` si pueden varios o esperan cosas distintas."
+  en: "`signal` if only any one can go on; `broadcast` if several can or they wait for different things."
+relacionados: [variable-de-condicion]

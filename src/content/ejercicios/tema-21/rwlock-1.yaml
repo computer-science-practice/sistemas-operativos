@@ -1,0 +1,49 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- rwlock
+- lectores-y-escritores
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  1
+
+  0
+
+  1'
+figura:
+  codigo:
+    es: 'pthread_rwlock_t r = PTHREAD_RWLOCK_INITIALIZER;
+
+      printf("%d\n", pthread_rwlock_tryrdlock(&r) == 0);
+
+      printf("%d\n", pthread_rwlock_tryrdlock(&r) == 0);
+
+      printf("%d\n", pthread_rwlock_trywrlock(&r) == 0);
+
+      pthread_rwlock_unlock(&r);
+
+      pthread_rwlock_unlock(&r);
+
+      printf("%d\n", pthread_rwlock_trywrlock(&r) == 0);'
+    en: 'pthread_rwlock_t r = PTHREAD_RWLOCK_INITIALIZER;
+
+      printf("%d\n", pthread_rwlock_tryrdlock(&r) == 0);
+
+      printf("%d\n", pthread_rwlock_tryrdlock(&r) == 0);
+
+      printf("%d\n", pthread_rwlock_trywrlock(&r) == 0);
+
+      pthread_rwlock_unlock(&r);
+
+      pthread_rwlock_unlock(&r);
+
+      printf("%d\n", pthread_rwlock_trywrlock(&r) == 0);'
+pistas:
+- es: '`tryrdlock` entra a leer y `trywrlock`, a escribir.'
+  en: '`tryrdlock` goes in to read and `trywrlock`, to write.'
+explicacion:
+  es: Dos lectores entran; el escritor, solo cuando salen los dos. Ver [[rwlock]].
+  en: Two readers get in; the writer, only when both have left. See [[rwlock]].

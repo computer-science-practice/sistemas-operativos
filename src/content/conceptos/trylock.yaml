@@ -1,0 +1,6 @@
+nombre: { es: "pthread_mutex_trylock", en: "pthread_mutex_trylock" }
+tipo: definicion
+definicion:
+  es: "Lo cierra si está libre; si no, vuelve enseguida con `EBUSY`."
+  en: "It locks it if it is free; otherwise, it returns at once with `EBUSY`."
+relacionados: [mutex, no-se-puede-mirar-antes]

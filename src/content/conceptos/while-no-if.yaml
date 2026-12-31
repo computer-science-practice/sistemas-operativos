@@ -1,0 +1,6 @@
+nombre: { es: "while, no if", en: "while, not if" }
+tipo: regla
+definicion:
+  es: "Al despertar hay que volver a mirar: puede que ya no se cumpla."
+  en: "On waking you have to look again: it may no longer hold."
+relacionados: [esperar-a-una-condicion]

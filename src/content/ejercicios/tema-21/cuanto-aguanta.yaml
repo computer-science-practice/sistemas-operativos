@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- productor-y-consumidor
+enunciado:
+  es: El búfer de la emisora tiene 4 canciones de 3 minutos y el disco deja de responder. ¿Cuántos minutos
+    puede seguir la emisión?
+  en: The station's buffer holds 4 songs of 3 minutes and the disk stops answering. For how many minutes
+    can the broadcast go on?
+casillas:
+- respuesta: 12
+pistas:
+- es: Se emite lo que queda dentro.
+  en: What is left inside is broadcast.
+explicacion:
+  es: 4 · 3. Ver [[productor-y-consumidor]].
+  en: 4 · 3. See [[productor-y-consumidor]].

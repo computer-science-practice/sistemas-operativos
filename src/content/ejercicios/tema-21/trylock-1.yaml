@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- trylock
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  1
+
+  1'
+figura:
+  codigo:
+    es: 'pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+
+      printf("%d\n", pthread_mutex_trylock(&m) == 0);
+
+      printf("%d\n", pthread_mutex_trylock(&m) == EBUSY);
+
+      pthread_mutex_unlock(&m);
+
+      printf("%d\n", pthread_mutex_trylock(&m) == 0);'
+    en: 'pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+
+      printf("%d\n", pthread_mutex_trylock(&m) == 0);
+
+      printf("%d\n", pthread_mutex_trylock(&m) == EBUSY);
+
+      pthread_mutex_unlock(&m);
+
+      printf("%d\n", pthread_mutex_trylock(&m) == 0);'
+pistas:
+- es: La primera vez está libre.
+  en: The first time it is free.
+explicacion:
+  es: Libre, ocupado y, tras soltarlo, libre otra vez. Ver [[trylock]].
+  en: Free, taken and, after releasing it, free again. See [[trylock]].

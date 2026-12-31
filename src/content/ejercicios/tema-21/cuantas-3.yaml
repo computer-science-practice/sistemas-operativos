@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- mutex
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 4
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"A\\n\");\n    printf(\"B\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"C\\n\");\n    pthread_mutex_unlock(&m);\n\
+      \    printf(\"D\\n\");\n    return NULL;\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"A\\n\");\n    printf(\"B\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"C\\n\");\n    pthread_mutex_unlock(&m);\n\
+      \    printf(\"D\\n\");\n    return NULL;\n}"
+pistas:
+- es: A y B van juntas respecto a C; D va detrás de C, y puede caer entre A y B.
+  en: A and B go together with respect to C; D goes after C, and may fall between A and B.
+explicacion:
+  es: ABCD, CABD, CADB y CDAB. Ver [[mutex]].
+  en: ABCD, CABD, CADB and CDAB. See [[mutex]].

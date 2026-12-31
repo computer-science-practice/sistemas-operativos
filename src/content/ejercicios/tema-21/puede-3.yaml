@@ -1,0 +1,53 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- signal-o-broadcast
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int ya = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (!ya)\n        pthread_cond_wait(&c,\
+      \ &m);\n    pthread_mutex_unlock(&m);\n    printf(\"A\\n\");\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    pthread_mutex_lock(&m);\n    while (!ya)\n        pthread_cond_wait(&c, &m);\n  \
+      \  pthread_mutex_unlock(&m);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg)\
+      \ {\n    printf(\"C\\n\");\n    pthread_mutex_lock(&m);\n    ya = 1;\n    pthread_cond_broadcast(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    printf(\"D\\n\");\n    return NULL;\n}"
+    en: "int ya = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (!ya)\n        pthread_cond_wait(&c,\
+      \ &m);\n    pthread_mutex_unlock(&m);\n    printf(\"A\\n\");\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    pthread_mutex_lock(&m);\n    while (!ya)\n        pthread_cond_wait(&c, &m);\n  \
+      \  pthread_mutex_unlock(&m);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg)\
+      \ {\n    printf(\"C\\n\");\n    pthread_mutex_lock(&m);\n    ya = 1;\n    pthread_cond_broadcast(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    printf(\"D\\n\");\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABCD
+  - ?0
+- - BACD
+  - ?0
+- - CABD
+  - ?1
+- - CBAD
+  - ?1
+- - CDAB
+  - ?1
+- - DABC
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`broadcast` despierta a los dos.'
+  en: '`broadcast` wakes both.'
+explicacion:
+  es: C va la primera; A, B y D, en cualquier orden. Ver [[signal-o-broadcast]].
+  en: C goes first; A, B and D, in any order. See [[signal-o-broadcast]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- filosofos
+enunciado:
+  es: ¿Cuántos tenedores necesita cada filósofo para comer?
+  en: How many forks does each philosopher need to eat?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Los de sus dos lados.
+  en: Those on both sides.
+explicacion:
+  es: Ver [[filosofos]].
+  en: See [[filosofos]].

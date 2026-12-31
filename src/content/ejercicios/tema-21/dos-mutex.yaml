@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- mutex
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '27'
+figura:
+  codigo:
+    es: "int x = 0;\nint y = 0;\npthread_mutex_t k = PTHREAD_MUTEX_INITIALIZER;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    x = x + 1;\n    pthread_mutex_unlock(&m);\n\
+      \    pthread_mutex_lock(&k);\n    y = y + 5;\n    pthread_mutex_unlock(&k);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&k);\n    y = y + 2;\n    pthread_mutex_unlock(&k);\n\
+      \    pthread_mutex_lock(&m);\n    x = x + 1;\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2,\
+      \ NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\\
+      n\", x * 10 + y);\n    return 0;\n}"
+    en: "int x = 0;\nint y = 0;\npthread_mutex_t k = PTHREAD_MUTEX_INITIALIZER;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    x = x + 1;\n    pthread_mutex_unlock(&m);\n\
+      \    pthread_mutex_lock(&k);\n    y = y + 5;\n    pthread_mutex_unlock(&k);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&k);\n    y = y + 2;\n    pthread_mutex_unlock(&k);\n\
+      \    pthread_mutex_lock(&m);\n    x = x + 1;\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2,\
+      \ NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\\
+      n\", x * 10 + y);\n    return 0;\n}"
+pistas:
+- es: Cada dato tiene su mutex.
+  en: Each piece of data has its own mutex.
+explicacion:
+  es: '`x` = 2 e `y` = 7, en cualquier orden. Ver [[mutex]].'
+  en: '`x` = 2 and `y` = 7, in any order. See [[mutex]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cerrar-dos-veces
+enunciado:
+  es: '`cuenta()` y `muestra()` cierran `m`. `muestra()` llama a `cuenta()` con `m` cerrado. ¿Cuál es
+    el mejor arreglo?'
+  en: '`cuenta()` and `muestra()` lock `m`. `muestra()` calls `cuenta()` with `m` locked. What is the
+    best fix?'
+opciones:
+- texto:
+    es: Cambiar `lock` por `trylock` y seguir en cualquier caso
+    en: Changing `lock` to `trylock` and going on regardless
+  porque:
+    es: Entraría sin tenerlo.
+    en: It would get in without holding it.
+- texto:
+    es: Usar un mutex distinto en cada una de las dos
+    en: Using a different mutex in each of the two
+  porque:
+    es: No se excluirían.
+    en: They would not exclude each other.
+- texto:
+    es: Soltar `m` en `muestra` antes de llamar y no volver a cerrarlo
+    en: Releasing `m` in `muestra` before calling and not locking it again
+  porque:
+    es: Lo que queda de `muestra` iría sin proteger.
+    en: The rest of `muestra` would run unprotected.
+- texto:
+    es: Una versión de `cuenta` sin cerrar, para usar dentro
+    en: A version of `cuenta` without locking, to use inside
+  correcta: true
+  porque:
+    es: Y la de fuera cierra y la llama.
+    en: And the outer one locks and calls it.
+pistas:
+- es: El dato es el mismo.
+  en: The data is the same.
+explicacion:
+  es: Ver [[cerrar-dos-veces]].
+  en: See [[cerrar-dos-veces]].

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- while-no-if
+- esperar-a-una-condicion
+enunciado:
+  es: El hilo espera a que haya algo en la cola. ¿Qué va en el hueco?
+  en: The thread waits for something in the queue. What goes in the gap?
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nvoid *saca(void *arg) {\n    pthread_mutex_lock(&m);\n    ____\n        pthread_cond_wait(&c,\
+      \ &m);\n    n--;\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nvoid *saca(void *arg) {\n    pthread_mutex_lock(&m);\n    ____\n        pthread_cond_wait(&c,\
+      \ &m);\n    n--;\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`if (n > 0)`'
+    en: '`if (n > 0)`'
+  porque:
+    es: Está al revés, y solo mira una vez.
+    en: It is the wrong way round, and only looks once.
+- texto:
+    es: '`while (n > 0)`'
+    en: '`while (n > 0)`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`while (n == 0)`'
+    en: '`while (n == 0)`'
+  correcta: true
+  porque:
+    es: Vuelve a mirar al despertar.
+    en: It looks again on waking.
+- texto:
+    es: '`if (n == 0)`'
+    en: '`if (n == 0)`'
+  porque:
+    es: Al despertar puede volver a estar vacía.
+    en: On waking it may be empty again.
+pistas:
+- es: Se duerme mientras no haya nada.
+  en: It sleeps while there is nothing.
+explicacion:
+  es: Ver [[while-no-if]].
+  en: See [[while-no-if]].

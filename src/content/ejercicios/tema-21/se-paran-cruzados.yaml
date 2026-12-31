@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- filosofos
+enunciado:
+  es: ¿Pueden quedarse todos los hilos parados para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can all the threads get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - '`uno`: `a`, `b` · `dos`: `b`, `a`'
+  - ?1
+- - '`uno`: `a`, `b` · `dos`: `a`, `b`'
+  - ?0
+- - '`uno`: `a`, `b` · `dos`: `b`, `c` · `tres`: `c`, `a`'
+  - ?1
+- - '`uno`: `a`, `b` · `dos`: `b`, `c` · `tres`: `a`, `c`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Se dice en qué orden cierra cada hilo sus dos mutex.
+  en: The order in which each thread locks its two mutexes is given.
+explicacion:
+  es: Se paran si las esperas forman un círculo. Ver [[filosofos]].
+  en: They get stuck if the waits form a circle. See [[filosofos]].

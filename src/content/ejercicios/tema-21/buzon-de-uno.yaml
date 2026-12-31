@@ -1,0 +1,42 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- productor-consumidor-con-condiciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  4
+
+  9'
+figura:
+  codigo:
+    es: "int x = 0;\nint lleno = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t dato\
+      \ = PTHREAD_COND_INITIALIZER;\npthread_cond_t hueco = PTHREAD_COND_INITIALIZER;\n\nvoid *uno(void\
+      \ *arg) {\n    int k = 1;\n    for (int i = 0; i < 3; i++) {\n        pthread_mutex_lock(&m);\n\
+      \        while (lleno)\n            pthread_cond_wait(&hueco, &m);\n        x = k * k;\n       \
+      \ lleno = 1;\n        pthread_cond_signal(&dato);\n        pthread_mutex_unlock(&m);\n        k\
+      \ = k + 1;\n    }\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 3; i++)\
+      \ {\n        pthread_mutex_lock(&m);\n        while (!lleno)\n            pthread_cond_wait(&dato,\
+      \ &m);\n        printf(\"%d\\n\", x);\n        lleno = 0;\n        pthread_cond_signal(&hueco);\n\
+      \        pthread_mutex_unlock(&m);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h1, h2;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n\
+      \    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+    en: "int x = 0;\nint lleno = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t dato\
+      \ = PTHREAD_COND_INITIALIZER;\npthread_cond_t hueco = PTHREAD_COND_INITIALIZER;\n\nvoid *uno(void\
+      \ *arg) {\n    int k = 1;\n    for (int i = 0; i < 3; i++) {\n        pthread_mutex_lock(&m);\n\
+      \        while (lleno)\n            pthread_cond_wait(&hueco, &m);\n        x = k * k;\n       \
+      \ lleno = 1;\n        pthread_cond_signal(&dato);\n        pthread_mutex_unlock(&m);\n        k\
+      \ = k + 1;\n    }\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 3; i++)\
+      \ {\n        pthread_mutex_lock(&m);\n        while (!lleno)\n            pthread_cond_wait(&dato,\
+      \ &m);\n        printf(\"%d\\n\", x);\n        lleno = 0;\n        pthread_cond_signal(&hueco);\n\
+      \        pthread_mutex_unlock(&m);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h1, h2;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n\
+      \    pthread_join(h1, NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+pistas:
+- es: Cabe un solo número. Uno mete y el otro saca.
+  en: Only one number fits. One puts in and the other takes out.
+explicacion:
+  es: '1, 4 y 9: no se pierde ni se repite ninguno. Ver [[productor-consumidor-con-condiciones]].'
+  en: '1, 4 and 9: none is lost or repeated. See [[productor-consumidor-con-condiciones]].'

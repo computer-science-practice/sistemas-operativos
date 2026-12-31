@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bufer-circular
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 2 4
+figura:
+  codigo:
+    es: "int v[4], ini = 0, fin = 0;\nfor (int i = 1; i <= 6; i++) {\n    v[fin] = i;\n    fin = (fin\
+      \ + 1) % 4;\n    if (i % 2 == 0)\n        ini = (ini + 1) % 4;\n}\nprintf(\"%d %d %d\\n\", ini,\
+      \ fin, v[ini]);"
+    en: "int v[4], ini = 0, fin = 0;\nfor (int i = 1; i <= 6; i++) {\n    v[fin] = i;\n    fin = (fin\
+      \ + 1) % 4;\n    if (i % 2 == 0)\n        ini = (ini + 1) % 4;\n}\nprintf(\"%d %d %d\\n\", ini,\
+      \ fin, v[ini]);"
+pistas:
+- es: Se mete 6 veces y se saca 3.
+  en: 6 are put in and 3 taken out.
+explicacion:
+  es: '`ini` = 3, `fin` = 6 % 4 = 2; en el sitio 3 está el 4. Ver [[bufer-circular]].'
+  en: '`ini` = 3, `fin` = 6% 4 = 2; place 3 holds the 4. See [[bufer-circular]].'

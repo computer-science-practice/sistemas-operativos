@@ -1,0 +1,6 @@
+nombre: { es: "Búfer circular", en: "Circular buffer" }
+tipo: metodo
+definicion:
+  es: "Tabla usada en círculo: `(i + 1) % N` lleva del último sitio al 0."
+  en: "Array used in a circle: `(i + 1) % N` goes from the last place to 0."
+relacionados: [productor-y-consumidor]

@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- filosofos
+- soluciones-de-los-filosofos
+enunciado:
+  es: Hay 5 filósofos, del 0 al 4. El `i` usa los tenedores `i` y `(i + 1) % 5`. Para no quedarse parados,
+    todos cogen primero el de **número más bajo**. Escribe el orden de cada uno.
+  en: There are 5 philosophers, from 0 to 4. Number `i` uses forks `i` and `(i + 1) % 5`. So as not to
+    get stuck, they all take the one with the **lowest number** first. Write each one's order.
+columnas:
+- es: Filósofo
+  en: Philosopher
+- es: Primero
+  en: First
+- es: Segundo
+  en: Second
+filas:
+- - '0'
+  - ?0
+  - ?1
+- - '2'
+  - ?2
+  - ?3
+- - '3'
+  - ?3
+  - ?4
+- - '4'
+  - ?0
+  - ?4
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: El último usa el 4 y el 0.
+  en: The last one uses 4 and 0.
+explicacion:
+  es: 'El 4 va al revés que los demás: eso rompe el círculo. Ver [[soluciones-de-los-filosofos]].'
+  en: 'Number 4 goes the other way round from the rest: that breaks the circle. See [[soluciones-de-los-filosofos]].'

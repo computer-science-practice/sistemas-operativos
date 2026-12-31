@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hambre
+- lectores-y-escritores
+enunciado:
+  es: Se da preferencia **siempre** a los escritores que esperan. ¿Qué problema puede aparecer?
+  en: Waiting writers are **always** given preference. What problem may appear?
+opciones:
+- texto:
+    es: Que entren dos escritores a la vez
+    en: Two writers may get in at once
+  porque:
+    es: Siguen yendo solos.
+    en: They still go alone.
+- texto:
+    es: Que los lectores pasen hambre
+    en: Readers may starve
+  correcta: true
+  porque:
+    es: Si no paran de llegar escritores.
+    en: If writers keep coming.
+- texto:
+    es: Que un lector vea datos a medias
+    en: A reader may see half-done data
+  porque:
+    es: No entra con un escritor.
+    en: It does not get in with a writer.
+- texto:
+    es: 'Ninguno: ya nadie espera de más'
+    en: 'None: nobody waits too long now'
+  porque:
+    es: Se ha cambiado quién espera.
+    en: Who waits has changed.
+pistas:
+- es: Mira el caso contrario.
+  en: Look at the opposite case.
+explicacion:
+  es: Ver [[hambre]].
+  en: See [[hambre]].

@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- esperar-a-una-condicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '20'
+figura:
+  codigo:
+    es: "int n = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    n = n + 1;\n    pthread_cond_signal(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    n = n + 1;\n    pthread_cond_signal(&c);\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nvoid *tres(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 2)\n        pthread_cond_wait(&c,\
+      \ &m);\n    n = n * 10;\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h1, h2, h3;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL,\
+      \ dos, NULL);\n    pthread_create(&h3, NULL, tres, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    pthread_join(h3, NULL);\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "int n = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    n = n + 1;\n    pthread_cond_signal(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    n = n + 1;\n    pthread_cond_signal(&c);\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nvoid *tres(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 2)\n        pthread_cond_wait(&c,\
+      \ &m);\n    n = n * 10;\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h1, h2, h3;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL,\
+      \ dos, NULL);\n    pthread_create(&h3, NULL, tres, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    pthread_join(h3, NULL);\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: El tercero espera a que `n` llegue a 2.
+  en: The third waits for `n` to reach 2.
+explicacion:
+  es: 2 · 10. Ver [[esperar-a-una-condicion]].
+  en: 2 · 10. See [[esperar-a-una-condicion]].

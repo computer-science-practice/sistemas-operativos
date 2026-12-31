@@ -1,0 +1,6 @@
+nombre: { es: "pthread_rwlock", en: "pthread_rwlock" }
+tipo: definicion
+definicion:
+  es: "Cerrojo con dos formas de entrar: para leer, compartida; para escribir, a solas."
+  en: "Lock with two ways of getting in: to read, shared; to write, alone."
+relacionados: [lectores-y-escritores]

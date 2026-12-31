@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- trylock
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3'
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nint n = 0;\nfor (int i = 0; i < 6; i++) {\n \
+      \   if (pthread_mutex_trylock(&m) == 0)\n        n++;\n    if (i % 2)\n        pthread_mutex_unlock(&m);\n\
+      }\nprintf(\"%d\\n\", n);"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nint n = 0;\nfor (int i = 0; i < 6; i++) {\n \
+      \   if (pthread_mutex_trylock(&m) == 0)\n        n++;\n    if (i % 2)\n        pthread_mutex_unlock(&m);\n\
+      }\nprintf(\"%d\\n\", n);"
+pistas:
+- es: Solo se suelta en las vueltas impares.
+  en: It is only released on odd rounds.
+explicacion:
+  es: Lo cierra en las vueltas 0, 2 y 4. Ver [[trylock]].
+  en: It locks it on rounds 0, 2 and 4. See [[trylock]].

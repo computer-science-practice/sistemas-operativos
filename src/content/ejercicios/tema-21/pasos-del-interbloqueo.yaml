@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- filosofos
+enunciado:
+  es: Hay dos filósofos, A y B, y dos tenedores. Ordena los pasos que los dejan parados.
+  en: There are two philosophers, A and B, and two forks. Put in order the steps that leave them stuck.
+pasos:
+- es: A coge el tenedor 0
+  en: A takes fork 0
+- es: B coge el tenedor 1
+  en: B takes fork 1
+- es: A pide el 1 y se duerme
+  en: A asks for 1 and falls asleep
+- es: B pide el 0 y se duerme
+  en: B asks for 0 and falls asleep
+pistas:
+- es: Empieza A.
+  en: A starts.
+explicacion:
+  es: Ver [[filosofos]].
+  en: See [[filosofos]].

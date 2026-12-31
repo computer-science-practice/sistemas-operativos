@@ -69,7 +69,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 19. [Race conditions and mutual exclusion](temario/tema-19/) · [summary](resumen/tema-19/) · [exercises](ejercicios/tema-19/) · [exam](ejercicios/tema-19/examen/)
 20. [Semaphores](temario/tema-20/) · [summary](resumen/tema-20/) · [exercises](ejercicios/tema-20/) · [exam](ejercicios/tema-20/examen/)
-21. Mutexes, condition variables and classic problems
+21. [Mutexes, condition variables and classic problems](temario/tema-21/) · [summary](resumen/tema-21/) · [exercises](ejercicios/tema-21/) · [exam](ejercicios/tema-21/examen/)
 22. Deadlocks
 23. Shared memory and messages
 

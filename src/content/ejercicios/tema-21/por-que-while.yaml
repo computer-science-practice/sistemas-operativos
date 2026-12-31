@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- while-no-if
+enunciado:
+  es: Dos consumidores duermen y entra **un** dato con un `broadcast`. Con `if` en lugar de `while`, ¿qué
+    pasa?
+  en: Two consumers are asleep and **one** item comes in with a `broadcast`. With `if` instead of `while`,
+    what happens?
+opciones:
+- texto:
+    es: No despierta ninguno
+    en: Neither wakes
+  porque:
+    es: '`broadcast` despierta a los dos.'
+    en: '`broadcast` wakes both.'
+- texto:
+    es: El segundo saca de un búfer vacío
+    en: The second takes from an empty buffer
+  correcta: true
+  porque:
+    es: No vuelve a mirar.
+    en: It does not look again.
+- texto:
+    es: Los dos sacan el mismo dato
+    en: Both take the same item
+  porque:
+    es: El mutex los hace ir de uno en uno.
+    en: The mutex makes them go one at a time.
+- texto:
+    es: El segundo se vuelve a dormir
+    en: The second goes back to sleep
+  porque:
+    es: Eso, con `while`.
+    en: That is with `while`.
+pistas:
+- es: ¿Qué encuentra el que entra después?
+  en: What does the one that gets in later find?
+explicacion:
+  es: Ver [[while-no-if]].
+  en: See [[while-no-if]].

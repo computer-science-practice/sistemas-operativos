@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- aviso-que-se-pierde
+enunciado:
+  es: Se avisa cuando aún no espera nadie. Después llega un hilo a esperar. ¿Se queda dormido? Escribe
+    1 si es así y 0 si no.
+  en: A signal is given when nobody is waiting yet. Then a thread comes to wait. Is it left asleep? Write
+    1 if so and 0 if not.
+columnas:
+- es: Cómo espera
+  en: How it waits
+- es: ¿Dormido?
+  en: Asleep?
+filas:
+- - es: Con un semáforo a 0
+    en: With a semaphore at 0
+  - ?0
+- - es: Con `pthread_cond_wait`, sin mirar nada
+    en: With `pthread_cond_wait`, without checking anything
+  - ?1
+- - es: Con `while (!ya) pthread_cond_wait`, y `ya` puesto al avisar
+    en: With `while (!ya) pthread_cond_wait`, and `ya` set when signalling
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Queda algo apuntado?
+  en: Is anything noted down?
+explicacion:
+  es: Ver [[aviso-que-se-pierde]].
+  en: See [[aviso-que-se-pierde]].

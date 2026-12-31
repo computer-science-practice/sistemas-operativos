@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- aviso-que-se-pierde
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  3'
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      sem_t s;\nint v;\nsem_init(&s, 0, 0);\nfor (int i = 0; i < 3; i++) {\n    pthread_cond_signal(&c);\n\
+      \    sem_post(&s);\n}\nstruct timespec t;\nclock_gettime(CLOCK_REALTIME, &t);\npthread_mutex_lock(&m);\n\
+      printf(\"%d\\n\", pthread_cond_timedwait(&c, &m, &t) == ETIMEDOUT);\npthread_mutex_unlock(&m);\n\
+      sem_getvalue(&s, &v);\nprintf(\"%d\\n\", v);"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      sem_t s;\nint v;\nsem_init(&s, 0, 0);\nfor (int i = 0; i < 3; i++) {\n    pthread_cond_signal(&c);\n\
+      \    sem_post(&s);\n}\nstruct timespec t;\nclock_gettime(CLOCK_REALTIME, &t);\npthread_mutex_lock(&m);\n\
+      printf(\"%d\\n\", pthread_cond_timedwait(&c, &m, &t) == ETIMEDOUT);\npthread_mutex_unlock(&m);\n\
+      sem_getvalue(&s, &v);\nprintf(\"%d\\n\", v);"
+pistas:
+- es: '`timedwait` se cansa de esperar. ¿Quién recuerda los tres avisos?'
+  en: '`timedwait` gets tired of waiting. Who remembers the three signals?'
+explicacion:
+  es: La condición no recuerda nada; el semáforo vale 3. Ver [[aviso-que-se-pierde]].
+  en: The condition remembers nothing; the semaphore is at 3. See [[aviso-que-se-pierde]].

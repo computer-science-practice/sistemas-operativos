@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mutex
+enunciado:
+  es: ¿Qué va en el hueco?
+  en: What goes in the gap?
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nvoid *f(void *arg) {\n    pthread_mutex_lock(&m);\n    n++;\n    ____\n    return NULL;\n\
+      }"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nvoid *f(void *arg) {\n    pthread_mutex_lock(&m);\n    n++;\n    ____\n    return NULL;\n\
+      }"
+opciones:
+- texto:
+    es: '`pthread_mutex_lock(&m);`'
+    en: '`pthread_mutex_lock(&m);`'
+  porque:
+    es: 'Se pararía: ya lo tiene.'
+    en: 'It would get stuck: it already holds it.'
+- texto:
+    es: '`pthread_cond_signal(&c);`'
+    en: '`pthread_cond_signal(&c);`'
+  porque:
+    es: Eso no abre el mutex.
+    en: That does not open the mutex.
+- texto:
+    es: '`pthread_mutex_unlock(&m);`'
+    en: '`pthread_mutex_unlock(&m);`'
+  correcta: true
+  porque:
+    es: Deja entrar al siguiente.
+    en: It lets the next one in.
+- texto:
+    es: '`pthread_mutex_destroy(&m);`'
+    en: '`pthread_mutex_destroy(&m);`'
+  porque:
+    es: Los demás lo siguen usando.
+    en: The others still use it.
+pistas:
+- es: Lo que se cierra se abre.
+  en: What is locked gets unlocked.
+explicacion:
+  es: Ver [[mutex]].
+  en: See [[mutex]].

@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- signal-o-broadcast
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Puede salir cada una de estas, leídas
+    seguidas? Escribe 1 si puede y 0 si no.
+  en: The threads run at once and each one writes letters. Can each of these come out, read in a row?
+    Write 1 if so and 0 if not.
+figura:
+  codigo:
+    es: "int n = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 1)\n        pthread_cond_wait(&c,\
+      \ &m);\n    n = n - 1;\n    pthread_mutex_unlock(&m);\n    printf(\"A\\n\");\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 1)\n        pthread_cond_wait(&c,\
+      \ &m);\n    n = n - 1;\n    pthread_mutex_unlock(&m);\n    printf(\"B\\n\");\n    return NULL;\n\
+      }\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n    pthread_mutex_lock(&m);\n    n = 2;\n \
+      \   pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+    en: "int n = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 1)\n        pthread_cond_wait(&c,\
+      \ &m);\n    n = n - 1;\n    pthread_mutex_unlock(&m);\n    printf(\"A\\n\");\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 1)\n        pthread_cond_wait(&c,\
+      \ &m);\n    n = n - 1;\n    pthread_mutex_unlock(&m);\n    printf(\"B\\n\");\n    return NULL;\n\
+      }\n\nvoid *tres(void *arg) {\n    printf(\"C\\n\");\n    pthread_mutex_lock(&m);\n    n = 2;\n \
+      \   pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+columnas:
+- es: Salida
+  en: Output
+- es: ¿Puede?
+  en: Possible?
+filas:
+- - ABC
+  - ?0
+- - ACB
+  - ?0
+- - BAC
+  - ?0
+- - CAB
+  - ?1
+- - CBA
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Hay dos datos para dos consumidores.
+  en: There are two items for two consumers.
+explicacion:
+  es: C va antes; después, A y B como sea. Ver [[signal-o-broadcast]].
+  en: C goes first; then A and B in any order. See [[signal-o-broadcast]].

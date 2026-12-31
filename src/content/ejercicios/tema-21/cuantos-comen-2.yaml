@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- filosofos
+enunciado:
+  es: Hay 9 filósofos y 9 tenedores. ¿Cuántos pueden comer a la vez como mucho?
+  en: There are 9 philosophers and 9 forks. At most how many can eat at once?
+casillas:
+- respuesta: 4
+pistas:
+- es: Cada uno gasta dos tenedores.
+  en: Each one uses two forks.
+explicacion:
+  es: 9 / 2, sin decimales. Ver [[filosofos]].
+  en: 9 / 2, with no decimals. See [[filosofos]].

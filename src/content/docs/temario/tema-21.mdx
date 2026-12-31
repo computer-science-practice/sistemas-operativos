@@ -1,0 +1,352 @@
+---
+title: 'Tema 21. Mutex, variables de condición y problemas clásicos'
+description: 'El cerrojo que se usa en los programas de verdad, cómo esperar a que se cumpla algo y los tres problemas con los que se aprende a coordinar hilos.'
+sidebar:
+  label: '21. Mutex, variables de condición y problemas clásicos'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En la emisora, un hilo lee canciones del disco y otro las emite. Entre los dos hay un hueco para cuatro canciones. Si está lleno, quien lee tiene que esperar; si está vacío, espera quien emite. Y los dos tocan la misma lista. Es el problema más común de todos.
+
+## Mutex
+
+<Explica concepto="mutex">
+
+
+Un **mutex** es un cerrojo: está abierto o cerrado. Quien lo cierra entra; los demás **duermen** hasta que lo abre.
+
+```c
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+int oyentes = 0;
+
+void *entran(void *arg) {
+    for (int i = 0; i < 100000; i++) {
+        pthread_mutex_lock(&m);
+        oyentes++;
+        pthread_mutex_unlock(&m);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    pthread_create(&a, NULL, entran, NULL);
+    pthread_create(&b, NULL, entran, NULL);
+    pthread_join(a, NULL);
+    pthread_join(b, NULL);
+    printf("%d\n", oyentes);
+    return 0;
+}
+```
+
+```text
+200000
+```
+
+Hay **un mutex por cada dato** o grupo de datos que cambian juntos. Todo el que use ese dato tiene que cerrarlo: el mutex no protege nada por sí solo.
+
+
+</Explica>
+
+<Explica concepto="mutex-o-semaforo">
+
+
+| | Mutex | Semáforo |
+|---|---|---|
+| Valores | Abierto o cerrado | 0, 1, 2… |
+| Quién lo abre | **El mismo** que lo cerró | Cualquiera |
+| Para | Proteger un dato | Contar copias y avisar |
+
+Abrir un mutex que ha cerrado otro es un error.
+
+
+</Explica>
+
+<Explica concepto="cerrar-dos-veces">
+
+
+Si un hilo cierra un mutex normal que ya tiene, se queda esperándose a sí mismo para siempre. Pasa cuando una función que lo tiene llama a otra que también lo cierra.
+
+Se arregla separando: una función que cierra, y otra por dentro que da por hecho que ya está cerrado. También hay mutex **recursivos**, que el mismo hilo puede cerrar varias veces.
+
+
+</Explica>
+
+<Explica concepto="trylock">
+
+
+`pthread_mutex_trylock` no espera: da 0 si lo ha cerrado y `EBUSY` si lo tiene alguien. Las funciones de `pthread` devuelven el error, no lo ponen en `errno`.
+
+
+</Explica>
+
+## Variables de condición
+
+<Explica concepto="variable-de-condicion">
+
+
+A veces no basta con entrar: hay que esperar a que **pase algo**, como que haya una canción. Mirar una y otra vez gasta procesador. Para dormir hasta entonces están las **variables de condición**:
+
+| Función | Qué hace |
+|---|---|
+| `pthread_cond_wait(&c, &m)` | Suelta el mutex y se duerme. Al despertar, vuelve a cerrarlo |
+| `pthread_cond_signal(&c)` | Despierta a uno de los que duermen |
+| `pthread_cond_broadcast(&c)` | Despierta a todos |
+
+
+</Explica>
+
+<Explica concepto="esperar-a-una-condicion">
+
+
+Siempre se usa igual: un dato que dice si ya se puede, un mutex que lo protege y una condición para dormir.
+
+```c
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t c = PTHREAD_COND_INITIALIZER;
+int lista = 0;
+
+void *carga(void *arg) {
+    printf("lista cargada\n");
+    pthread_mutex_lock(&m);
+    lista = 1;
+    pthread_cond_signal(&c);
+    pthread_mutex_unlock(&m);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    pthread_create(&h, NULL, carga, NULL);
+    pthread_mutex_lock(&m);
+    while (!lista)
+        pthread_cond_wait(&c, &m);
+    pthread_mutex_unlock(&m);
+    printf("empieza la emision\n");
+    pthread_join(h, NULL);
+    return 0;
+}
+```
+
+```text
+lista cargada
+empieza la emision
+```
+
+
+</Explica>
+
+<Explica concepto="soltar-y-dormir">
+
+
+`pthread_cond_wait` suelta el mutex y se duerme **de una vez**. Tiene que soltarlo: si no, nadie podría entrar a cambiar el dato. Y tiene que ser de una vez: si no, el aviso podría llegar justo en medio y perderse.
+
+Cuando vuelve, el mutex está otra vez cerrado por quien esperaba.
+
+
+</Explica>
+
+<Explica concepto="while-no-if">
+
+
+La condición se mira con **`while`**, no con `if`. Al despertar puede que ya no se cumpla:
+
+- otro hilo ha entrado antes y se ha llevado la canción;
+- el aviso era para otra cosa;
+- la norma permite que `wait` vuelva alguna vez sin que nadie avise.
+
+Con `while` se vuelve a mirar y, si hace falta, a dormir.
+
+
+</Explica>
+
+<Explica concepto="aviso-que-se-pierde">
+
+
+Una variable de condición **no recuerda** los avisos: si no duerme nadie, `signal` no hace nada. En eso es distinta de un semáforo.
+
+Por eso hace falta el dato, `lista`: quien llega tarde lo mira, ve que ya está y no se duerme.
+
+
+</Explica>
+
+<Explica concepto="signal-o-broadcast">
+
+
+- **`signal`** basta si sirve cualquiera de los que esperan y solo puede seguir uno.
+- **`broadcast`** hace falta si pueden seguir varios, o si en la misma condición esperan hilos por motivos distintos.
+
+En caso de duda, `broadcast`: con `while`, solo cuesta algo de tiempo.
+
+
+</Explica>
+
+## Productor y consumidor
+
+<Explica concepto="productor-y-consumidor">
+
+
+Unos hilos **producen** y otros **consumen**, con un búfer de tamaño fijo en medio. Tres reglas:
+
+1. no se mete nada si está **lleno**;
+2. no se saca nada si está **vacío**;
+3. solo uno toca el búfer cada vez.
+
+El búfer deja que cada uno vaya a su ritmo: si el disco se retrasa un momento, la emisión sigue con lo que queda.
+
+
+</Explica>
+
+<Explica concepto="bufer-circular">
+
+
+El búfer suele ser una tabla que se usa **en círculo**: se mete en `fin` y se saca de `ini`. Al llegar al último sitio se vuelve al 0.
+
+```c
+v[fin] = x;
+fin = (fin + 1) % N;
+n++;
+```
+
+**Ejemplo.** Con 4 sitios, si `ini` es 3 y hay 2 canciones, están en los sitios 3 y 0, y la próxima va al 1.
+
+
+
+</Explica>
+
+<Explica concepto="productor-consumidor-con-semaforos">
+
+
+Con semáforos hacen falta **tres**: `huecos` empieza en N; `llenos`, en 0, y `m`, en 1.
+
+| Productor | Consumidor |
+|---|---|
+| espera `huecos` | espera `llenos` |
+| espera `m` | espera `m` |
+| mete | saca |
+| avisa `m` | avisa `m` |
+| avisa `llenos` | avisa `huecos` |
+
+`huecos` más `llenos` suman N cuando nadie está a medias. Si se cambia el orden de las dos esperas, se pueden quedar todos parados, como en el tema 20.
+
+
+</Explica>
+
+<Explica concepto="productor-consumidor-con-condiciones">
+
+
+Con mutex y condiciones, cada cosa que se espera tiene la suya:
+
+```c
+void mete(int x) {
+    pthread_mutex_lock(&m);
+    while (n == N)
+        pthread_cond_wait(&hay_hueco, &m);
+    v[fin] = x;
+    fin = (fin + 1) % N;
+    n++;
+    pthread_cond_signal(&hay_dato);
+    pthread_mutex_unlock(&m);
+}
+
+int saca(void) {
+    pthread_mutex_lock(&m);
+    while (n == 0)
+        pthread_cond_wait(&hay_dato, &m);
+    int x = v[ini];
+    ini = (ini + 1) % N;
+    n--;
+    pthread_cond_signal(&hay_hueco);
+    pthread_mutex_unlock(&m);
+    return x;
+}
+```
+
+
+</Explica>
+
+<Explica concepto="acabar-la-cola">
+
+
+¿Cómo sabe quien consume que ya no vendrá nada más? Dos formas:
+
+- meter un valor especial, como −1, **uno por cada consumidor**;
+- una variable `terminado`, que se pone con el mutex cerrado, y un `broadcast` para despertar a todos. Entonces se espera mientras esté vacío **y** no haya terminado.
+
+
+</Explica>
+
+## Lectores y escritores
+
+<Explica concepto="lectores-y-escritores">
+
+
+La programación de la semana la leen muchos hilos y la cambia uno. Leer a la vez no molesta. La regla:
+
+- pueden entrar **varios lectores** a la vez;
+- un **escritor** entra **solo**, sin lectores ni otros escritores.
+
+
+</Explica>
+
+<Explica concepto="rwlock">
+
+
+`pthread` lo trae hecho: `pthread_rwlock_rdlock` para leer, `pthread_rwlock_wrlock` para escribir y `pthread_rwlock_unlock` para salir.
+
+Compensa si se lee mucho más de lo que se escribe y la lectura dura algo. Si no, un mutex normal es igual de rápido y más sencillo.
+
+
+</Explica>
+
+<Explica concepto="hambre">
+
+
+Si siempre hay algún lector dentro, el escritor no entra nunca. Un hilo pasa **hambre** (*starvation*) cuando otros se le adelantan sin fin, aunque el programa siga funcionando.
+
+Se evita dando preferencia al que espera: cuando llega un escritor, los lectores nuevos se quedan detrás.
+
+
+</Explica>
+
+## Los filósofos
+
+<Explica concepto="filosofos">
+
+
+Cinco filósofos están en una mesa redonda, con **un tenedor entre cada dos**. Para comer hacen falta los dos de al lado. Cada uno piensa, coge un tenedor, coge el otro, come y los deja.
+
+Si todos cogen a la vez el de su izquierda, a todos les falta el otro. Ninguno lo suelta: no come nadie nunca más. Es un **interbloqueo**, el tema 22.
+
+
+</Explica>
+
+<Explica concepto="soluciones-de-los-filosofos">
+
+
+- **Uno al revés**: uno de ellos coge primero el de la derecha. Se rompe el círculo.
+- **Dejar sentarse a cuatro**: con un semáforo que empieza en 4. Siempre habrá uno con dos tenedores.
+- **Coger los dos o ninguno**: con un mutex y una condición por filósofo.
+
+Los tenedores son cualquier cosa que haga falta de dos en dos: dos cuentas para una transferencia, dos archivos para una copia.
+
+
+</Explica>
+
+## Una idea más
+
+<Explica concepto="monitor">
+
+
+Un **monitor** junta los datos, el cerrojo y las condiciones en una sola pieza: solo se llega a los datos por sus funciones, y el cerrojo se cierra solo al entrar. Java lo tiene en el lenguaje, con `synchronized`.
+
+En C se hace a mano, como `mete` y `saca`: quien las usa no ve el mutex y no puede olvidarlo.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 21](../../ejercicios/tema-21/).

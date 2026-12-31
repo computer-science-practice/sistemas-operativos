@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- monitor
+enunciado:
+  es: ¿Con qué palabra protege Java una función como en un monitor?
+  en: Which word does Java use to protect a function as in a monitor?
+respuestas:
+  es:
+  - synchronized
+  en:
+  - synchronized
+pistas:
+- es: Se parece a "sincronizado".
+  en: It is an adjective.
+explicacion:
+  es: Ver [[monitor]].
+  en: See [[monitor]].

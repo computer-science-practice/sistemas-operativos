@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- soluciones-de-los-filosofos
+enunciado:
+  es: Para copiar entre dos cuentas hay que cerrar los dos mutex, `t[a]` y `t[b]`. Otros hilos copian
+    al revés. ¿Qué va en el hueco para no quedarse parados?
+  en: To copy between two accounts both mutexes, `t[a]` and `t[b]`, have to be locked. Other threads copy
+    the other way round. What goes in the gap so as not to get stuck?
+figura:
+  codigo:
+    es: "pthread_mutex_t t[10];\n\nvoid cierra(int a, int b) {\n    ____\n    pthread_mutex_lock(&t[x]);\n\
+      \    pthread_mutex_lock(&t[y]);\n}\n\nvoid *f(void *arg) {\n    cierra(3, 7);\n    return NULL;\n\
+      }"
+    en: "pthread_mutex_t t[10];\n\nvoid cierra(int a, int b) {\n    ____\n    pthread_mutex_lock(&t[x]);\n\
+      \    pthread_mutex_lock(&t[y]);\n}\n\nvoid *f(void *arg) {\n    cierra(3, 7);\n    return NULL;\n\
+      }"
+opciones:
+- texto:
+    es: '`int x = a, y = b;`'
+    en: '`int x = a, y = b;`'
+  porque:
+    es: Con (3, 7) y (7, 3) se cruzan.
+    en: With (3, 7) and (7, 3) they cross.
+- texto:
+    es: '`int x = a + b > 9 ? a : b, y = a;`'
+    en: '`int x = a + b > 9 ? a : b, y = a;`'
+  porque:
+    es: No es un orden fijo, y puede cerrar dos veces el mismo.
+    en: It is not a fixed order, and may lock the same one twice.
+- texto:
+    es: '`int x = a < b ? a : b, y = a < b ? b : a;`'
+    en: '`int x = a < b ? a : b, y = a < b ? b : a;`'
+  correcta: true
+  porque:
+    es: Todos cierran primero el de número más bajo.
+    en: They all lock the lowest-numbered one first.
+- texto:
+    es: '`int x = b, y = a;`'
+    en: '`int x = b, y = a;`'
+  porque:
+    es: Se cruzan igual.
+    en: They cross just the same.
+pistas:
+- es: El mismo orden para todos.
+  en: The same order for everyone.
+explicacion:
+  es: Ver [[soluciones-de-los-filosofos]].
+  en: See [[soluciones-de-los-filosofos]].

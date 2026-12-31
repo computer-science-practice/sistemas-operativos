@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- soluciones-de-los-filosofos
+enunciado:
+  es: Con 5 filósofos, ¿por qué basta con dejar sentarse a 4?
+  en: With 5 philosophers, why is it enough to let 4 sit down?
+opciones:
+- texto:
+    es: Alguno tendrá siempre dos tenedores
+    en: One will always have two forks
+  correcta: true
+  porque:
+    es: 5 tenedores para 4 personas.
+    en: 5 forks for 4 people.
+- texto:
+    es: Porque sobra un tenedor para cada uno
+    en: Because there is a spare fork for each
+  porque:
+    es: Sobra uno en total.
+    en: There is one spare in all.
+- texto:
+    es: Porque el quinto les avisa
+    en: Because the fifth signals them
+  porque:
+    es: No hace nada.
+    en: It does nothing.
+- texto:
+    es: Porque comen los 4 a la vez
+    en: Because all 4 eat at once
+  porque:
+    es: Como mucho, 2.
+    en: At most, 2.
+pistas:
+- es: Aunque cada uno coja uno, sobra otro.
+  en: Even if each takes one, another is left.
+explicacion:
+  es: Ver [[soluciones-de-los-filosofos]].
+  en: See [[soluciones-de-los-filosofos]].

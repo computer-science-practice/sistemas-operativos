@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- productor-y-consumidor
+enunciado:
+  es: El disco se para a veces hasta 25 s. Cada trozo de sonido dura 0,5 s y ocupa 80 KB. ¿Qué búfer hace
+    falta, como mínimo, para que la emisión no se corte?
+  en: The disk sometimes stops for up to 25 s. Each piece of sound lasts 0.5 s and takes up 80 KB. What
+    buffer is needed, at least, so that the broadcast is not cut?
+casillas:
+- nombre:
+    es: Trozos
+    en: Pieces
+  respuesta: 50
+- nombre:
+    es: KB
+    en: KB
+  respuesta: 4000
+pistas:
+- es: Tiene que haber 25 s guardados.
+  en: There have to be 25 s stored.
+explicacion:
+  es: 25 / 0,5 = 50; 50 · 80. Ver [[productor-y-consumidor]].
+  en: 25 / 0.5 = 50; 50 · 80. See [[productor-y-consumidor]].

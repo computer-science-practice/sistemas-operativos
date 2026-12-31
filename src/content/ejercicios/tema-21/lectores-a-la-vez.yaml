@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- rwlock
+- lectores-y-escritores
+enunciado:
+  es: 8 lecturas de 10 ms llegan a la vez, con un procesador para cada una. ¿Cuántos ms tardan todas?
+  en: 8 reads of 10 ms arrive at once, with a processor for each. How many ms do they all take?
+casillas:
+- nombre:
+    es: Con un mutex
+    en: With a mutex
+  respuesta: 80
+- nombre:
+    es: Con un cerrojo de lectores y escritores
+    en: With a readers-writer lock
+  respuesta: 10
+pistas:
+- es: Los lectores pueden estar juntos.
+  en: Readers can be in together.
+explicacion:
+  es: 8 · 10, o todas a la vez. Ver [[rwlock]].
+  en: 8 · 10, or all at once. See [[rwlock]].

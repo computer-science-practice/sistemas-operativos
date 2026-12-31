@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- esperar-a-una-condicion
+- signal-o-broadcast
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'C
+
+  B
+
+  A'
+figura:
+  codigo:
+    es: "int turno = 1;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (turno != 2)\n        pthread_cond_wait(&c,\
+      \ &m);\n    printf(\"A\\n\");\n    turno = 3;\n    pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    while (turno !=\
+      \ 0)\n        pthread_cond_wait(&c, &m);\n    printf(\"B\\n\");\n    turno = 2;\n    pthread_cond_broadcast(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    while (turno != 1)\n        pthread_cond_wait(&c, &m);\n    printf(\"C\\n\");\n    turno =\
+      \ 0;\n    pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h1, h2, h3;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2,\
+      \ NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres, NULL);\n    pthread_join(h1, NULL);\n \
+      \   pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n    return 0;\n}"
+    en: "int turno = 1;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (turno != 2)\n        pthread_cond_wait(&c,\
+      \ &m);\n    printf(\"A\\n\");\n    turno = 3;\n    pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    while (turno !=\
+      \ 0)\n        pthread_cond_wait(&c, &m);\n    printf(\"B\\n\");\n    turno = 2;\n    pthread_cond_broadcast(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    while (turno != 1)\n        pthread_cond_wait(&c, &m);\n    printf(\"C\\n\");\n    turno =\
+      \ 0;\n    pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h1, h2, h3;\n    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2,\
+      \ NULL, dos, NULL);\n    pthread_create(&h3, NULL, tres, NULL);\n    pthread_join(h1, NULL);\n \
+      \   pthread_join(h2, NULL);\n    pthread_join(h3, NULL);\n    return 0;\n}"
+pistas:
+- es: Mira con qué turno empieza y a quién se lo pasa cada uno.
+  en: See which turn it starts with and whom each passes it to.
+explicacion:
+  es: 'Turno 1: C, que pone 0; B, que pone 2; y A. Ver [[esperar-a-una-condicion]].'
+  en: 'Turn 1: C, which sets 0; B, which sets 2; and A. See [[esperar-a-una-condicion]].'

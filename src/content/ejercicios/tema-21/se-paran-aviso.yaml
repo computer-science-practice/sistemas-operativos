@@ -1,0 +1,28 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- aviso-que-se-pierde
+- while-no-if
+enunciado:
+  es: ¿Puede quedarse algún hilo parado para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can any thread get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - '`uno`: lock, `while (!ya)` wait, unlock'
+  - ?0
+- - '`uno`: lock, wait, unlock'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`dos` pone `ya` a 1 y hace `signal`, con el mutex. ¿Y si va antes?'
+  en: '`dos` sets `ya` to 1 and calls `signal`, with the mutex. What if it goes first?'
+explicacion:
+  es: Sin mirar el dato, un aviso que ya ha pasado se espera para siempre. Ver [[aviso-que-se-pierde]].
+  en: Without looking at the data, a signal that has already gone by is waited for forever. See [[aviso-que-se-pierde]].

@@ -1,0 +1,6 @@
+nombre: { es: "wait suelta el mutex", en: "wait releases the mutex" }
+tipo: regla
+definicion:
+  es: "Lo suelta y se duerme de una vez, y al despertar lo vuelve a cerrar."
+  en: "It releases it and sleeps in one go, and locks it again on waking."
+relacionados: [variable-de-condicion]

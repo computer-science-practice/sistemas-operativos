@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- productor-consumidor-con-condiciones
+enunciado:
+  es: ¿Qué va en el hueco para que el productor no se pase del tamaño?
+  en: What goes in the gap so that the producer does not go over the size?
+figura:
+  codigo:
+    es: "enum { N = 8 };\nint v[N], fin, n;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t\
+      \ hueco = PTHREAD_COND_INITIALIZER, dato = PTHREAD_COND_INITIALIZER;\n\nvoid mete(int x) {\n   \
+      \ pthread_mutex_lock(&m);\n    ____\n    v[fin] = x;\n    fin = (fin + 1) % N;\n    n++;\n    pthread_cond_signal(&dato);\n\
+      \    pthread_mutex_unlock(&m);\n}\n\nvoid *f(void *arg) {\n    mete(1);\n    return NULL;\n}"
+    en: "enum { N = 8 };\nint v[N], fin, n;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t\
+      \ hueco = PTHREAD_COND_INITIALIZER, dato = PTHREAD_COND_INITIALIZER;\n\nvoid mete(int x) {\n   \
+      \ pthread_mutex_lock(&m);\n    ____\n    v[fin] = x;\n    fin = (fin + 1) % N;\n    n++;\n    pthread_cond_signal(&dato);\n\
+      \    pthread_mutex_unlock(&m);\n}\n\nvoid *f(void *arg) {\n    mete(1);\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`while (n == N) pthread_cond_wait(&hueco, &m);`'
+    en: '`while (n == N) pthread_cond_wait(&hueco, &m);`'
+  correcta: true
+  porque:
+    es: Espera a que haya sitio.
+    en: It waits for room.
+- texto:
+    es: '`while (n == N) pthread_cond_wait(&dato, &m);`'
+    en: '`while (n == N) pthread_cond_wait(&dato, &m);`'
+  porque:
+    es: Espera en la condición del consumidor.
+    en: It waits on the consumer's condition.
+- texto:
+    es: '`while (n == N);`'
+    en: '`while (n == N);`'
+  porque:
+    es: 'Gira con el mutex cerrado: nadie puede sacar.'
+    en: 'It spins with the mutex locked: nobody can take out.'
+- texto:
+    es: '`while (n == 0) pthread_cond_wait(&hueco, &m);`'
+    en: '`while (n == 0) pthread_cond_wait(&hueco, &m);`'
+  porque:
+    es: Con el búfer vacío no metería nada.
+    en: With an empty buffer it would put nothing in.
+pistas:
+- es: ¿Qué espera el productor?
+  en: What does the producer wait for?
+explicacion:
+  es: Ver [[productor-consumidor-con-condiciones]].
+  en: See [[productor-consumidor-con-condiciones]].

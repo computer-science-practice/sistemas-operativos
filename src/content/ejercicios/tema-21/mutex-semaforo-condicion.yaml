@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- mutex-o-semaforo
+- variable-de-condicion
+enunciado:
+  es: ¿Qué conviene en cada caso? Escribe M (mutex), S (semáforo) o C (variable de condición, con su mutex).
+  en: What suits each case? Write M (mutex), S (semaphore) or C (condition variable, with its mutex).
+columnas:
+- es: Para qué
+  en: What for
+- es: ¿Qué?
+  en: Which?
+filas:
+- - es: Proteger un contador
+    en: Protecting a counter
+  - ?M
+- - es: Repartir 6 conexiones iguales
+    en: Sharing out 6 identical connections
+  - ?S
+- - es: Esperar a que `a + b > 100`
+    en: Waiting for `a + b > 100`
+  - ?C
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Un semáforo solo cuenta; una condición sirve para cualquier cosa.
+  en: A semaphore only counts; a condition works for anything.
+explicacion:
+  es: Ver [[mutex-o-semaforo]].
+  en: See [[mutex-o-semaforo]].

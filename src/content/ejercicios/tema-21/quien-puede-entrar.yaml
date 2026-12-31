@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- lectores-y-escritores
+enunciado:
+  es: ¿Puede entrar ahora mismo? Escribe 1 si puede y 0 si no.
+  en: Can it get in right now? Write 1 if so and 0 if not.
+columnas:
+- es: Dentro hay
+  en: Inside there is
+- es: Un lector
+  en: A reader
+- es: Un escritor
+  en: A writer
+filas:
+- - es: Nadie
+    en: Nobody
+  - ?1
+  - ?1
+- - es: 3 lectores
+    en: 3 readers
+  - ?1
+  - ?0
+- - es: 1 escritor
+    en: 1 writer
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Varios leen, o uno escribe.
+  en: Several read, or one writes.
+explicacion:
+  es: Ver [[lectores-y-escritores]].
+  en: See [[lectores-y-escritores]].

@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- bufer-circular
+enunciado:
+  es: Un búfer circular tiene 3 sitios, del 0 al 2. Ahora `ini` = 0, `fin` = 1 y `n` = 1. Completa los
+    tres tras cada operación.
+  en: A circular buffer has 3 places, from 0 to 2. Now `ini` = 0, `fin` = 1 and `n` = 1. Fill in all three
+    after each operation.
+columnas:
+- es: Operación
+  en: Operation
+- '`ini`'
+- '`fin`'
+- '`n`'
+filas:
+- - es: Mete
+    en: Puts in
+  - ?0
+  - ?2
+  - ?2
+- - es: Mete
+    en: Puts in
+  - ?0
+  - ?0
+  - ?3
+- - es: Saca
+    en: Takes out
+  - ?1
+  - ?0
+  - ?2
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Meter mueve `fin`; sacar mueve `ini`. Tras el último sitio viene el 0.
+  en: Putting in moves `fin`; taking out moves `ini`. After the last place comes 0.
+explicacion:
+  es: 'Se llena: `fin` vuelve al 0. Ver [[bufer-circular]].'
+  en: 'It fills up: `fin` goes back to 0. See [[bufer-circular]].'

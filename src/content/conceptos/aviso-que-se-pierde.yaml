@@ -1,0 +1,6 @@
+nombre: { es: "La condición no recuerda", en: "A condition does not remember" }
+tipo: regla
+definicion:
+  es: "Un `signal` sin nadie dormido no hace nada. Por eso hace falta un dato."
+  en: "A `signal` with nobody asleep does nothing. That is why some data is needed."
+relacionados: [semaforo-para-avisar, esperar-a-una-condicion]

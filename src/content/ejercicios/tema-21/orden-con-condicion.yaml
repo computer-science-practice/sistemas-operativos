@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- esperar-a-una-condicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  B'
+figura:
+  codigo:
+    es: "int lista = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (!lista)\n        pthread_cond_wait(&c,\
+      \ &m);\n    pthread_mutex_unlock(&m);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    printf(\"A\\n\");\n    pthread_mutex_lock(&m);\n    lista = 1;\n    pthread_cond_signal(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+    en: "int lista = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (!lista)\n        pthread_cond_wait(&c,\
+      \ &m);\n    pthread_mutex_unlock(&m);\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    printf(\"A\\n\");\n    pthread_mutex_lock(&m);\n    lista = 1;\n    pthread_cond_signal(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+pistas:
+- es: '`uno` no puede pasar hasta que `lista` valga 1.'
+  en: '`uno` cannot get through until `lista` is 1.'
+explicacion:
+  es: Llegue antes quien llegue, A va primero. Ver [[esperar-a-una-condicion]].
+  en: Whoever arrives first, A goes first. See [[esperar-a-una-condicion]].

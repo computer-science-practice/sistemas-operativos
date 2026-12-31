@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- productor-consumidor-con-semaforos
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 5
+figura:
+  codigo:
+    es: "sem_t huecos;  // empieza en 3\nsem_t llenos;  // empieza en 0\n\nvoid *uno(void *arg) {\n  \
+      \  for (int i = 0; i < 3; i++) {\n        sem_wait(&huecos);\n        printf(\"M\\n\");\n      \
+      \  sem_post(&llenos);\n    }\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0;\
+      \ i < 3; i++) {\n        sem_wait(&llenos);\n        printf(\"S\\n\");\n        sem_post(&huecos);\n\
+      \    }\n    return NULL;\n}"
+    en: "sem_t huecos;  // starts at 3\nsem_t llenos;  // starts at 0\n\nvoid *uno(void *arg) {\n    for\
+      \ (int i = 0; i < 3; i++) {\n        sem_wait(&huecos);\n        printf(\"M\\n\");\n        sem_post(&llenos);\n\
+      \    }\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 3; i++) {\n     \
+      \   sem_wait(&llenos);\n        printf(\"S\\n\");\n        sem_post(&huecos);\n    }\n    return\
+      \ NULL;\n}"
+pistas:
+- es: M es meter y S, sacar. Caben las tres, así que solo importa no sacar de vacío.
+  en: M is putting in and S, taking out. All three fit, so all that matters is not taking from an empty
+    one.
+explicacion:
+  es: MMMSSS, MMSMSS, MMSSMS, MSMMSS y MSMSMS. Ver [[productor-consumidor-con-semaforos]].
+  en: MMMSSS, MMSMSS, MMSSMS, MSMMSS and MSMSMS. See [[productor-consumidor-con-semaforos]].

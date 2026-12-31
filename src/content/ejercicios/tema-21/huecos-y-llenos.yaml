@@ -1,0 +1,40 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- productor-consumidor-con-semaforos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'M
+
+  S
+
+  M
+
+  S
+
+  M
+
+  S'
+figura:
+  codigo:
+    es: "sem_t huecos, llenos;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&huecos);\n\
+      \        printf(\"M\\n\");\n        sem_post(&llenos);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&llenos);\n        printf(\"S\\n\"\
+      );\n        sem_post(&huecos);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1,\
+      \ h2;\n    sem_init(&huecos, 0, 1);\n    sem_init(&llenos, 0, 0);\n    pthread_create(&h1, NULL,\
+      \ uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+    en: "sem_t huecos, llenos;\n\nvoid *uno(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&huecos);\n\
+      \        printf(\"M\\n\");\n        sem_post(&llenos);\n    }\n    return NULL;\n}\n\nvoid *dos(void\
+      \ *arg) {\n    for (int i = 0; i < 3; i++) {\n        sem_wait(&llenos);\n        printf(\"S\\n\"\
+      );\n        sem_post(&huecos);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1,\
+      \ h2;\n    sem_init(&huecos, 0, 1);\n    sem_init(&llenos, 0, 0);\n    pthread_create(&h1, NULL,\
+      \ uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+pistas:
+- es: Solo cabe una.
+  en: Only one fits.
+explicacion:
+  es: Meter y sacar, tres veces. Ver [[productor-consumidor-con-semaforos]].
+  en: Put in and take out, three times. See [[productor-consumidor-con-semaforos]].

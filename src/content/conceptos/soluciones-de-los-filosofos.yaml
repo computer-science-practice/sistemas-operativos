@@ -1,0 +1,6 @@
+nombre: { es: "Que coman los filósofos", en: "Letting the philosophers eat" }
+tipo: metodo
+definicion:
+  es: "Uno al revés, dejar sentarse a uno menos, o coger los dos o ninguno."
+  en: "One the other way round, seating one fewer, or taking both or neither."
+relacionados: [filosofos]

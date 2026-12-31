@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mutex
+enunciado:
+  es: Un programa tiene dos listas que no tienen nada que ver. ¿Qué conviene?
+  en: A program has two lists that have nothing to do with each other. What is best?
+opciones:
+- texto:
+    es: Un mutex para todo el programa
+    en: One mutex for the whole program
+  porque:
+    es: Es correcto, pero espera de más.
+    en: It is correct, but waits too much.
+- texto:
+    es: Un mutex para cada lista
+    en: One mutex for each list
+  correcta: true
+  porque:
+    es: Así no se frenan entre sí.
+    en: That way they do not hold each other up.
+- texto:
+    es: Ninguno, si son listas cortas
+    en: None, if they are short lists
+  porque:
+    es: El tamaño no importa.
+    en: Size does not matter.
+- texto:
+    es: Un mutex para cada hilo
+    en: One mutex for each thread
+  porque:
+    es: No excluiría a nadie.
+    en: It would exclude nobody.
+pistas:
+- es: El mutex es del dato, no del hilo.
+  en: The mutex belongs to the data, not to the thread.
+explicacion:
+  es: Ver [[mutex]].
+  en: See [[mutex]].

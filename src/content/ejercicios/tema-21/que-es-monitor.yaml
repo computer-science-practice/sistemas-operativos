@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- monitor
+enunciado:
+  es: ¿Qué junta un monitor?
+  en: What does a monitor join?
+opciones:
+- texto:
+    es: Los datos, el cerrojo y las condiciones
+    en: The data, the lock and the conditions
+  correcta: true
+  porque:
+    es: Y solo se llega por sus funciones.
+    en: And it is only reached through its functions.
+- texto:
+    es: La pantalla y el teclado
+    en: The screen and the keyboard
+  porque:
+    es: Es otro significado.
+    en: That is another meaning.
+- texto:
+    es: Varios semáforos del mismo tamaño
+    en: Several semaphores of the same size
+  porque:
+    es: No es eso.
+    en: It is not that.
+- texto:
+    es: Todos los hilos de un programa
+    en: All the threads in a program
+  porque:
+    es: Junta datos, no hilos.
+    en: It joins data, not threads.
+pistas:
+- es: Una sola pieza.
+  en: A single piece.
+explicacion:
+  es: Ver [[monitor]].
+  en: See [[monitor]].

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- variable-de-condicion
+- soltar-y-dormir
+enunciado:
+  es: ¿Qué va en el hueco para dormir hasta que `n` cambie?
+  en: What goes in the gap to sleep until `n` changes?
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nvoid *f(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n == 0)\n        ____\n\
+      \    n--;\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nvoid *f(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n == 0)\n        ____\n\
+      \    n--;\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`sleep(1);`'
+    en: '`sleep(1);`'
+  porque:
+    es: 'Duerme con el mutex cerrado: nadie puede cambiar `n`.'
+    en: 'It sleeps with the mutex locked: nobody can change `n`.'
+- texto:
+    es: '`pthread_cond_wait(&c, &m);`'
+    en: '`pthread_cond_wait(&c, &m);`'
+  correcta: true
+  porque:
+    es: Suelta `m` y duerme de una vez.
+    en: It releases `m` and sleeps in one go.
+- texto:
+    es: '`pthread_cond_signal(&c);`'
+    en: '`pthread_cond_signal(&c);`'
+  porque:
+    es: Despierta a otros, no duerme.
+    en: It wakes others, it does not sleep.
+- texto:
+    es: '`pthread_mutex_lock(&m);`'
+    en: '`pthread_mutex_lock(&m);`'
+  porque:
+    es: Se espera a sí mismo.
+    en: It waits for itself.
+pistas:
+- es: Necesita saber qué mutex soltar.
+  en: It needs to know which mutex to release.
+explicacion:
+  es: Ver [[variable-de-condicion]].
+  en: See [[variable-de-condicion]].

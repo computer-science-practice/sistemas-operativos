@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acabar-la-cola
+- signal-o-broadcast
+enunciado:
+  es: Ya no habrá más datos y varios consumidores duermen en `c`. ¿Qué va en el hueco?
+  en: There will be no more data and several consumers are asleep on `c`. What goes in the gap?
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nint terminado;\n\nvoid *consume(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n\
+      \ == 0 && !terminado)\n        pthread_cond_wait(&c, &m);\n    pthread_mutex_unlock(&m);\n    return\
+      \ NULL;\n}\n\nvoid acaba(void) {\n    pthread_mutex_lock(&m);\n    ____\n    pthread_mutex_unlock(&m);\n\
+      }"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int n;\n\nint terminado;\n\nvoid *consume(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n\
+      \ == 0 && !terminado)\n        pthread_cond_wait(&c, &m);\n    pthread_mutex_unlock(&m);\n    return\
+      \ NULL;\n}\n\nvoid acaba(void) {\n    pthread_mutex_lock(&m);\n    ____\n    pthread_mutex_unlock(&m);\n\
+      }"
+opciones:
+- texto:
+    es: '`pthread_cond_broadcast(&c); n = 0;`'
+    en: '`pthread_cond_broadcast(&c); n = 0;`'
+  porque:
+    es: Al mirar, vuelven a dormirse.
+    en: On looking, they fall asleep again.
+- texto:
+    es: '`terminado = 1; pthread_cond_wait(&c, &m);`'
+    en: '`terminado = 1; pthread_cond_wait(&c, &m);`'
+  porque:
+    es: Se duerme también quien avisa.
+    en: The one signalling falls asleep too.
+- texto:
+    es: '`terminado = 1; pthread_cond_signal(&c);`'
+    en: '`terminado = 1; pthread_cond_signal(&c);`'
+  porque:
+    es: Solo despierta a uno.
+    en: It only wakes one.
+- texto:
+    es: '`terminado = 1; pthread_cond_broadcast(&c);`'
+    en: '`terminado = 1; pthread_cond_broadcast(&c);`'
+  correcta: true
+  porque:
+    es: Cambia el dato y despierta a todos.
+    en: It changes the data and wakes them all.
+pistas:
+- es: Tienen que enterarse todos.
+  en: They all have to find out.
+explicacion:
+  es: Ver [[acabar-la-cola]].
+  en: See [[acabar-la-cola]].

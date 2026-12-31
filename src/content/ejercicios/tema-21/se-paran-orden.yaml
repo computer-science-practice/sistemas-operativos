@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- productor-consumidor-con-semaforos
+enunciado:
+  es: ¿Pueden quedarse todos los hilos parados para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can all the threads get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - es: 'Productor: `huecos`, `m` · Consumidor: `llenos`, `m`'
+    en: 'Producer: `huecos`, `m` · Consumer: `llenos`, `m`'
+  - ?0
+- - es: 'Productor: `m`, `huecos` · Consumidor: `llenos`, `m`'
+    en: 'Producer: `m`, `huecos` · Consumer: `llenos`, `m`'
+  - ?1
+- - es: 'Productor: `huecos`, `m` · Consumidor: `m`, `llenos`'
+    en: 'Producer: `huecos`, `m` · Consumer: `m`, `llenos`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Se dice en qué orden espera cada uno. Cabe 1 y se pasan 2 canciones.
+  en: The order in which each one waits is given. 1 fits and 2 songs go through.
+explicacion:
+  es: Quien se duerme en el que cuenta teniendo `m` no deja entrar al que le tiene que avisar. Ver [[productor-consumidor-con-semaforos]].
+  en: Whoever falls asleep on the counting one holding `m` keeps out the one that has to signal it. See
+    [[productor-consumidor-con-semaforos]].

@@ -1,0 +1,7 @@
+nombre: { es: "Variable de condición", en: "Condition variable" }
+tipo: definicion
+definicion:
+  es: "Sirve para dormir hasta que pase algo, con un mutex."
+  en: "Used to sleep until something happens, with a mutex."
+alias: { es: ["pthread_cond_wait, pthread_cond_signal"], en: ["pthread_cond_wait, pthread_cond_signal"] }
+relacionados: [esperar-a-una-condicion, soltar-y-dormir]

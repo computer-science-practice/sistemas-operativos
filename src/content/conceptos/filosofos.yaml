@@ -1,0 +1,6 @@
+nombre: { es: "Los filósofos", en: "The dining philosophers" }
+tipo: definicion
+definicion:
+  es: "Cada uno necesita dos tenedores compartidos. Si todos cogen uno, se paran."
+  en: "Each one needs two shared forks. If they all take one, they get stuck."
+relacionados: [soluciones-de-los-filosofos]

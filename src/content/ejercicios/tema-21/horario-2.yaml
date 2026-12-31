@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- hambre
+- lectores-y-escritores
+enunciado:
+  es: Un lector entra siempre que no haya un escritor dentro, aunque haya otro esperando. ¿En qué milisegundo
+    entra cada uno?
+  en: A reader gets in whenever no writer is inside, even if one is waiting. At which millisecond does
+    each one get in?
+columnas:
+- es: Hilo
+  en: Thread
+- es: Llega
+  en: Arrives
+- es: Está dentro
+  en: Stays inside
+- es: Entra
+  en: Gets in
+filas:
+- - es: Lector 1
+    en: Reader 1
+  - '0'
+  - '5'
+  - ?0
+- - es: Escritor 1
+    en: Writer 1
+  - '1'
+  - '2'
+  - ?12
+- - es: Lector 2
+    en: Reader 2
+  - '3'
+  - '6'
+  - ?3
+- - es: Lector 3
+    en: Reader 3
+  - '8'
+  - '4'
+  - ?8
+casillas:
+- texto
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: Siempre queda algún lector dentro.
+  en: There is always some reader left inside.
+explicacion:
+  es: Los lectores se van relevando y el escritor no entra hasta el 12. Ver [[hambre]].
+  en: The readers take over from each other and the writer does not get in until 12. See [[hambre]].

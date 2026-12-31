@@ -1,0 +1,7 @@
+nombre: { es: "Productor y consumidor", en: "Producer and consumer" }
+tipo: definicion
+definicion:
+  es: "Unos meten y otros sacan de un búfer de tamaño fijo, sin pasarse ni pisarse."
+  en: "Some put in and others take out of a fixed-size buffer, without overrunning or overwriting."
+alias: { es: ["búfer limitado"], en: ["bounded buffer"] }
+relacionados: [bufer-circular, productor-consumidor-con-semaforos, productor-consumidor-con-condiciones]

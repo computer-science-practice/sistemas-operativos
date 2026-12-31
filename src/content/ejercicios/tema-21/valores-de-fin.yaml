@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- acabar-la-cola
+enunciado:
+  es: Hay 2 productores y 5 consumidores. Los productores meten 30 datos en total y, al final, se mete
+    un −1 por cada consumidor. ¿Cuántas veces se mete algo en el búfer?
+  en: There are 2 producers and 5 consumers. The producers put in 30 items in total and, at the end, one
+    −1 is put in per consumer. How many times is something put in the buffer?
+casillas:
+- respuesta: 35
+pistas:
+- es: Cada consumidor acaba al sacar un −1.
+  en: Each consumer ends on taking out a −1.
+explicacion:
+  es: 30 + 5. Ver [[acabar-la-cola]].
+  en: 30 + 5. See [[acabar-la-cola]].

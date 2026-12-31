@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- productor-y-consumidor
+enunciado:
+  es: Llegan 90 peticiones por segundo a un búfer. Cada consumidor tarda 40 ms en atender una, en su propio
+    procesador. ¿Cuántos consumidores hacen falta, como mínimo, para que el búfer no se llene?
+  en: 90 requests per second arrive at a buffer. Each consumer takes 40 ms to handle one, on its own processor.
+    At least how many consumers are needed so that the buffer does not fill up?
+casillas:
+- respuesta: 4
+pistas:
+- es: ¿Cuántas atiende uno por segundo?
+  en: How many does one handle per second?
+explicacion:
+  es: 1000 / 40 = 25 cada uno; 90 / 25 = 3,6. Ver [[productor-y-consumidor]].
+  en: 1000 / 40 = 25 each; 90 / 25 = 3.6. See [[productor-y-consumidor]].

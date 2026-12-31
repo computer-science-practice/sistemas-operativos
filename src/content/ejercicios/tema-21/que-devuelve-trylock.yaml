@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- trylock
+enunciado:
+  es: ¿Qué devuelve `pthread_mutex_trylock` si lo tiene otro?
+  en: What does `pthread_mutex_trylock` return if someone else holds it?
+respuestas:
+  es:
+  - EBUSY
+  en:
+  - EBUSY
+pistas:
+- es: '*Busy*: ocupado.'
+  en: Busy.
+explicacion:
+  es: Ver [[trylock]].
+  en: See [[trylock]].

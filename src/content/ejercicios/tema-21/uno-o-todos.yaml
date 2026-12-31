@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- signal-o-broadcast
+enunciado:
+  es: ¿Qué hace falta? Escribe U (`signal`, a uno) o T (`broadcast`, a todos).
+  en: What is needed? Write U (`signal`, one) or T (`broadcast`, all).
+columnas:
+- es: Qué ha pasado
+  en: What has happened
+- es: ¿A quién?
+  en: Whom?
+filas:
+- - es: Ha entrado un dato y esperan 5 consumidores iguales
+    en: One item has come in and 5 identical consumers are waiting
+  - ?U
+- - es: La emisión empieza y la esperaban 5 hilos
+    en: The broadcast starts and 5 threads were waiting for it
+  - ?T
+- - es: Se va a cerrar el programa
+    en: The program is about to close
+  - ?T
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Cuántos pueden seguir?
+  en: How many can go on?
+explicacion:
+  es: Ver [[signal-o-broadcast]].
+  en: See [[signal-o-broadcast]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- esperar-a-una-condicion
+- soltar-y-dormir
+enunciado:
+  es: Quien avisa hace `lista = 1; pthread_cond_signal(&c);` **sin** cerrar el mutex. Quien espera lo
+    hace bien. ¿Hay algún problema?
+  en: The one signalling does `lista = 1; pthread_cond_signal(&c);` **without** locking the mutex. The
+    one waiting does it right. Is there a problem?
+opciones:
+- texto:
+    es: 'No: el que espera usa `while`'
+    en: 'No: the one waiting uses `while`'
+  porque:
+    es: Ya ha mirado, y se va a dormir.
+    en: It has already looked, and is about to sleep.
+- texto:
+    es: 'Sí: puede caer entre mirar y dormirse'
+    en: 'Yes: it may fall between looking and sleeping'
+  correcta: true
+  porque:
+    es: Y el que espera no despertaría.
+    en: And the one waiting would not wake.
+- texto:
+    es: 'No: escribir un 1 es atómico'
+    en: 'No: writing a 1 is atomic'
+  porque:
+    es: No es ese el problema.
+    en: That is not the problem.
+- texto:
+    es: 'Sí: `signal` da un error sin mutex'
+    en: 'Yes: `signal` gives an error without a mutex'
+  porque:
+    es: No lo da.
+    en: It does not.
+pistas:
+- es: ¿Cuándo tiene el mutex quien espera?
+  en: When does the one waiting hold the mutex?
+explicacion:
+  es: Ver [[esperar-a-una-condicion]].
+  en: See [[esperar-a-una-condicion]].

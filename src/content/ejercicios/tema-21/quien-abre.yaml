@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mutex-o-semaforo
+enunciado:
+  es: ¿Quién debe abrir un mutex?
+  en: Who must unlock a mutex?
+opciones:
+- texto:
+    es: Cualquier hilo del proceso
+    en: Any thread in the process
+  porque:
+    es: Eso vale con un semáforo.
+    en: That works with a semaphore.
+- texto:
+    es: El núcleo, al rato
+    en: The kernel, after a while
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: Solo el hilo de `main`
+    en: Only the `main` thread
+  porque:
+    es: '`main` no es especial.'
+    en: '`main` is not special.'
+- texto:
+    es: El hilo que lo ha cerrado
+    en: The thread that locked it
+  correcta: true
+  porque:
+    es: En eso no es como un semáforo.
+    en: In that it is unlike a semaphore.
+pistas:
+- es: Es suyo mientras lo tiene.
+  en: It is its own while it holds it.
+explicacion:
+  es: Ver [[mutex-o-semaforo]].
+  en: See [[mutex-o-semaforo]].

@@ -45,6 +45,6 @@ Versión condensada de cada tema, pensada para repasar.
 
 19. [Condiciones de carrera y exclusión mutua](tema-19/)
 20. [Semáforos](tema-20/)
-21. Mutex, variables de condición y problemas clásicos
+21. [Mutex, variables de condición y problemas clásicos](tema-21/)
 22. Interbloqueos
 23. Memoria compartida y mensajes

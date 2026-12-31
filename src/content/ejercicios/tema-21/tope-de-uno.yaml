@@ -1,0 +1,35 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- productor-consumidor-con-condiciones
+- bufer-circular
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '47'
+figura:
+  codigo:
+    es: "int v[2] = {4, 0};\nint n = 1;\nint x = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\
+      pthread_cond_t dato = PTHREAD_COND_INITIALIZER;\npthread_cond_t hueco = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n == 2)\n        pthread_cond_wait(&hueco,\
+      \ &m);\n    v[1] = 7;\n    n = n + 1;\n    pthread_cond_signal(&dato);\n    pthread_mutex_unlock(&m);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 2)\n\
+      \        pthread_cond_wait(&dato, &m);\n    x = v[0] * 10 + v[1];\n    n = 0;\n    pthread_cond_signal(&hueco);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "int v[2] = {4, 0};\nint n = 1;\nint x = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\
+      pthread_cond_t dato = PTHREAD_COND_INITIALIZER;\npthread_cond_t hueco = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n == 2)\n        pthread_cond_wait(&hueco,\
+      \ &m);\n    v[1] = 7;\n    n = n + 1;\n    pthread_cond_signal(&dato);\n    pthread_mutex_unlock(&m);\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    while (n < 2)\n\
+      \        pthread_cond_wait(&dato, &m);\n    x = v[0] * 10 + v[1];\n    n = 0;\n    pthread_cond_signal(&hueco);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: El segundo espera a que haya dos.
+  en: The second waits for there to be two.
+explicacion:
+  es: 'Ya había un 4; entra el 7: 4 · 10 + 7. Ver [[productor-consumidor-con-condiciones]].'
+  en: 'There was already a 4; the 7 comes in: 4 · 10 + 7. See [[productor-consumidor-con-condiciones]].'

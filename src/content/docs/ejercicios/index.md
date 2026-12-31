@@ -47,3 +47,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 
 19. [Condiciones de carrera y exclusión mutua](tema-19/) · [examen](tema-19/examen/)
 20. [Semáforos](tema-20/) · [examen](tema-20/examen/)
+21. [Mutex, variables de condición y problemas clásicos](tema-21/) · [examen](tema-21/examen/)

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- rwlock
+enunciado:
+  es: Esta función solo consulta la programación. ¿Qué va en el hueco?
+  en: This function only looks up the schedule. What goes in the gap?
+figura:
+  codigo:
+    es: "pthread_rwlock_t r = PTHREAD_RWLOCK_INITIALIZER;\nint horas[24];\n\nint consulta(int h) {\n \
+      \   ____\n    int x = horas[h];\n    pthread_rwlock_unlock(&r);\n    return x;\n}\n\nvoid *f(void\
+      \ *arg) {\n    consulta(8);\n    return NULL;\n}"
+    en: "pthread_rwlock_t r = PTHREAD_RWLOCK_INITIALIZER;\nint horas[24];\n\nint consulta(int h) {\n \
+      \   ____\n    int x = horas[h];\n    pthread_rwlock_unlock(&r);\n    return x;\n}\n\nvoid *f(void\
+      \ *arg) {\n    consulta(8);\n    return NULL;\n}"
+opciones:
+- texto:
+    es: '`pthread_rwlock_init(&r, NULL);`'
+    en: '`pthread_rwlock_init(&r, NULL);`'
+  porque:
+    es: Se crea una sola vez.
+    en: It is created just once.
+- texto:
+    es: '`pthread_rwlock_wrlock(&r);`'
+    en: '`pthread_rwlock_wrlock(&r);`'
+  porque:
+    es: Funciona, pero solo entra uno.
+    en: It works, but only one gets in.
+- texto:
+    es: '`pthread_rwlock_unlock(&r);`'
+    en: '`pthread_rwlock_unlock(&r);`'
+  porque:
+    es: Lo suelta sin tenerlo.
+    en: It releases it without holding it.
+- texto:
+    es: '`pthread_rwlock_rdlock(&r);`'
+    en: '`pthread_rwlock_rdlock(&r);`'
+  correcta: true
+  porque:
+    es: Deja pasar a otros lectores.
+    en: It lets other readers through.
+pistas:
+- es: '*Read*: leer.'
+  en: Read.
+explicacion:
+  es: Ver [[rwlock]].
+  en: See [[rwlock]].

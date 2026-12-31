@@ -1,0 +1,7 @@
+nombre: { es: "Hambre", en: "Starvation" }
+tipo: definicion
+definicion:
+  es: "Un hilo no avanza nunca porque otros se le adelantan siempre."
+  en: "A thread never moves on because others always go ahead of it."
+alias: { es: ["starvation, inanición"], en: ["starvation"] }
+relacionados: [condiciones-de-una-solucion, lectores-y-escritores]

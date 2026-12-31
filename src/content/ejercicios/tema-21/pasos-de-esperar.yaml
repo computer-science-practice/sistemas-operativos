@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- esperar-a-una-condicion
+enunciado:
+  es: Ordena lo que hace un hilo que espera a que haya un dato y lo saca.
+  en: Put in order what a thread that waits for an item and takes it out does.
+pasos:
+- es: Cerrar el mutex
+  en: Lock the mutex
+- es: Mirar con `while` y dormir si no hay
+  en: Check with `while` and sleep if there is none
+- es: Sacar el dato
+  en: Take the item out
+- es: Avisar de que hay hueco
+  en: Signal that there is room
+- es: Soltar el mutex
+  en: Release the mutex
+pistas:
+- es: Todo pasa con el mutex cerrado.
+  en: It all happens with the mutex locked.
+explicacion:
+  es: Ver [[esperar-a-una-condicion]].
+  en: See [[esperar-a-una-condicion]].

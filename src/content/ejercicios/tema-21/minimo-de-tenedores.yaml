@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- soluciones-de-los-filosofos
+enunciado:
+  es: Los tenedores están ahora en el centro y cualquiera vale. Hay 6 filósofos y cada uno los coge de
+    uno en uno. ¿Cuántos tenedores hacen falta, como mínimo, para que nunca se paren todos?
+  en: The forks are now in the middle and any will do. There are 6 philosophers and each takes them one
+    at a time. At least how many forks are needed so that they never all get stuck?
+casillas:
+- respuesta: 7
+pistas:
+- es: 'El peor caso: cada uno tiene uno.'
+  en: 'The worst case: each has one.'
+explicacion:
+  es: 6 · 1 + 1. Ver [[soluciones-de-los-filosofos]].
+  en: 6 · 1 + 1. See [[soluciones-de-los-filosofos]].

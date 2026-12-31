@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- aviso-que-se-pierde
+enunciado:
+  es: Se llama a `pthread_cond_signal` y no duerme nadie. ¿Qué pasa?
+  en: '`pthread_cond_signal` is called and nobody is asleep. What happens?'
+opciones:
+- texto:
+    es: Espera a que llegue alguien
+    en: It waits for someone to come
+  porque:
+    es: Avisar no espera.
+    en: Signalling does not wait.
+- texto:
+    es: Nada
+    en: Nothing
+  correcta: true
+  porque:
+    es: La condición no lo recuerda.
+    en: The condition does not remember it.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Devuelve 0.
+    en: It returns 0.
+- texto:
+    es: Se guarda para el próximo
+    en: It is kept for the next one
+  porque:
+    es: Eso lo hace un semáforo.
+    en: A semaphore does that.
+pistas:
+- es: No tiene contador.
+  en: It has no counter.
+explicacion:
+  es: Ver [[aviso-que-se-pierde]].
+  en: See [[aviso-que-se-pierde]].

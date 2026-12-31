@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- rwlock
+- lectores-y-escritores
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '100'
+figura:
+  codigo:
+    es: "pthread_rwlock_t r = PTHREAD_RWLOCK_INITIALIZER;\nint n = 0;\nfor (int i = 0; i < 6; i++) {\n\
+      \    if (i < 4 && pthread_rwlock_tryrdlock(&r) == 0)\n        n++;\n    else if (pthread_rwlock_trywrlock(&r)\
+      \ == 0)\n        n += 100;\n    if (i == 4)\n        while (n--)\n            pthread_rwlock_unlock(&r);\n\
+      \    if (i == 4)\n        n = 0;\n}\nprintf(\"%d\\n\", n);"
+    en: "pthread_rwlock_t r = PTHREAD_RWLOCK_INITIALIZER;\nint n = 0;\nfor (int i = 0; i < 6; i++) {\n\
+      \    if (i < 4 && pthread_rwlock_tryrdlock(&r) == 0)\n        n++;\n    else if (pthread_rwlock_trywrlock(&r)\
+      \ == 0)\n        n += 100;\n    if (i == 4)\n        while (n--)\n            pthread_rwlock_unlock(&r);\n\
+      \    if (i == 4)\n        n = 0;\n}\nprintf(\"%d\\n\", n);"
+pistas:
+- es: Entran 4 lectores; en la vuelta 4 salen todos.
+  en: 4 readers get in; on round 4 they all leave.
+explicacion:
+  es: En la vuelta 4 el escritor no puede; en la 5 ya no hay nadie. Ver [[rwlock]].
+  en: On round 4 the writer cannot; on round 5 nobody is left. See [[rwlock]].

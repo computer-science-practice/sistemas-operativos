@@ -1,0 +1,6 @@
+nombre: { es: "Productor y consumidor con condiciones", en: "Producer and consumer with conditions" }
+tipo: metodo
+definicion:
+  es: "Un mutex y dos condiciones: que haya hueco y que haya dato."
+  en: "A mutex and two conditions: there is room and there is data."
+relacionados: [esperar-a-una-condicion, productor-y-consumidor]

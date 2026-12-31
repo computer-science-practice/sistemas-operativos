@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hambre
+enunciado:
+  es: ¿Qué es que un hilo pase hambre?
+  en: What does it mean for a thread to starve?
+opciones:
+- texto:
+    es: Que todos están parados
+    en: They are all stuck
+  porque:
+    es: Eso es un interbloqueo.
+    en: That is a deadlock.
+- texto:
+    es: Que gasta demasiada memoria
+    en: It uses too much memory
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+- texto:
+    es: Que ha terminado con un error
+    en: It has ended with an error
+  porque:
+    es: Sigue vivo, esperando.
+    en: It is still alive, waiting.
+- texto:
+    es: Que otros se le adelantan sin fin
+    en: Others go ahead of it endlessly
+  correcta: true
+  porque:
+    es: El programa sigue, pero él no avanza.
+    en: The program goes on, but it makes no progress.
+pistas:
+- es: No le llega nunca el turno.
+  en: Its turn never comes.
+explicacion:
+  es: Ver [[hambre]].
+  en: See [[hambre]].

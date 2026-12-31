@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- esperar-a-una-condicion
+- signal-o-broadcast
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'A
+
+  B
+
+  A
+
+  B'
+figura:
+  codigo:
+    es: "int turno = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        pthread_mutex_lock(&m);\n \
+      \       while (turno != 0)\n            pthread_cond_wait(&c, &m);\n        printf(\"A\\n\");\n\
+      \        turno = 1;\n        pthread_cond_signal(&c);\n        pthread_mutex_unlock(&m);\n    }\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        pthread_mutex_lock(&m);\n\
+      \        while (turno != 1)\n            pthread_cond_wait(&c, &m);\n        printf(\"B\\n\");\n\
+      \        turno = 0;\n        pthread_cond_signal(&c);\n        pthread_mutex_unlock(&m);\n    }\n\
+      \    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1, NULL, uno,\
+      \ NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+    en: "int turno = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        pthread_mutex_lock(&m);\n \
+      \       while (turno != 0)\n            pthread_cond_wait(&c, &m);\n        printf(\"A\\n\");\n\
+      \        turno = 1;\n        pthread_cond_signal(&c);\n        pthread_mutex_unlock(&m);\n    }\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    for (int i = 0; i < 2; i++) {\n        pthread_mutex_lock(&m);\n\
+      \        while (turno != 1)\n            pthread_cond_wait(&c, &m);\n        printf(\"B\\n\");\n\
+      \        turno = 0;\n        pthread_cond_signal(&c);\n        pthread_mutex_unlock(&m);\n    }\n\
+      \    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    pthread_create(&h1, NULL, uno,\
+      \ NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+pistas:
+- es: Cada uno espera su turno y se lo da al otro.
+  en: Each waits for its turn and gives it to the other.
+explicacion:
+  es: Empieza el 0, y van uno y uno. Ver [[esperar-a-una-condicion]].
+  en: Thread 0 starts, and they go one and one. See [[esperar-a-una-condicion]].

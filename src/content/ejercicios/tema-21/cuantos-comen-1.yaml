@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- filosofos
+enunciado:
+  es: Hay 5 filósofos y 5 tenedores. ¿Cuántos pueden comer a la vez como mucho?
+  en: There are 5 philosophers and 5 forks. At most how many can eat at once?
+casillas:
+- respuesta: 2
+pistas:
+- es: Cada uno gasta dos tenedores.
+  en: Each one uses two forks.
+explicacion:
+  es: 5 / 2, sin decimales. Ver [[filosofos]].
+  en: 5 / 2, with no decimals. See [[filosofos]].

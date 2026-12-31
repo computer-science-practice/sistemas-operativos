@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- acabar-la-cola
+- productor-consumidor-con-condiciones
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '55'
+figura:
+  codigo:
+    es: "enum { N = 3 };\nint v[N], ini, fin, n;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t\
+      \ hueco = PTHREAD_COND_INITIALIZER, dato = PTHREAD_COND_INITIALIZER;\n\nvoid mete(int x) {\n   \
+      \ pthread_mutex_lock(&m);\n    while (n == N)\n        pthread_cond_wait(&hueco, &m);\n    v[fin]\
+      \ = x;\n    fin = (fin + 1) % N;\n    n++;\n    pthread_cond_signal(&dato);\n    pthread_mutex_unlock(&m);\n\
+      }\n\nint saca(void) {\n    pthread_mutex_lock(&m);\n    while (n == 0)\n        pthread_cond_wait(&dato,\
+      \ &m);\n    int x = v[ini];\n    ini = (ini + 1) % N;\n    n--;\n    pthread_cond_signal(&hueco);\n\
+      \    pthread_mutex_unlock(&m);\n    return x;\n}\n\nint total;\npthread_mutex_t mt = PTHREAD_MUTEX_INITIALIZER;\n\
+      \nvoid *consumidor(void *arg) {\n    int x;\n    while ((x = saca()) != -1) {\n        pthread_mutex_lock(&mt);\n\
+      \        total += x;\n        pthread_mutex_unlock(&mt);\n    }\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h[2];\n    for (int i = 0; i < 2; i++)\n        pthread_create(&h[i], NULL, consumidor,\
+      \ NULL);\n    for (int i = 1; i <= 10; i++)\n        mete(i);\n    mete(-1);\n    mete(-1);\n  \
+      \  for (int i = 0; i < 2; i++)\n        pthread_join(h[i], NULL);\n    printf(\"%d\\n\", total);\n\
+      \    return 0;\n}"
+    en: "enum { N = 3 };\nint v[N], ini, fin, n;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t\
+      \ hueco = PTHREAD_COND_INITIALIZER, dato = PTHREAD_COND_INITIALIZER;\n\nvoid mete(int x) {\n   \
+      \ pthread_mutex_lock(&m);\n    while (n == N)\n        pthread_cond_wait(&hueco, &m);\n    v[fin]\
+      \ = x;\n    fin = (fin + 1) % N;\n    n++;\n    pthread_cond_signal(&dato);\n    pthread_mutex_unlock(&m);\n\
+      }\n\nint saca(void) {\n    pthread_mutex_lock(&m);\n    while (n == 0)\n        pthread_cond_wait(&dato,\
+      \ &m);\n    int x = v[ini];\n    ini = (ini + 1) % N;\n    n--;\n    pthread_cond_signal(&hueco);\n\
+      \    pthread_mutex_unlock(&m);\n    return x;\n}\n\nint total;\npthread_mutex_t mt = PTHREAD_MUTEX_INITIALIZER;\n\
+      \nvoid *consumidor(void *arg) {\n    int x;\n    while ((x = saca()) != -1) {\n        pthread_mutex_lock(&mt);\n\
+      \        total += x;\n        pthread_mutex_unlock(&mt);\n    }\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h[2];\n    for (int i = 0; i < 2; i++)\n        pthread_create(&h[i], NULL, consumidor,\
+      \ NULL);\n    for (int i = 1; i <= 10; i++)\n        mete(i);\n    mete(-1);\n    mete(-1);\n  \
+      \  for (int i = 0; i < 2; i++)\n        pthread_join(h[i], NULL);\n    printf(\"%d\\n\", total);\n\
+      \    return 0;\n}"
+pistas:
+- es: No se sabe quién saca cada número, pero todos se suman una vez.
+  en: It is not known who takes each number out, but each is added once.
+explicacion:
+  es: 1 + 2 + … + 10 = 55, y cada consumidor recibe su −1. Ver [[acabar-la-cola]].
+  en: 1 + 2 + … + 10 = 55, and each consumer gets its −1. See [[acabar-la-cola]].

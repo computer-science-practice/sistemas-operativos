@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- lectores-y-escritores
+enunciado:
+  es: Un lector entra siempre que no haya un escritor dentro, aunque haya otro esperando. ¿En qué milisegundo
+    entra cada uno?
+  en: A reader gets in whenever no writer is inside, even if one is waiting. At which millisecond does
+    each one get in?
+columnas:
+- es: Hilo
+  en: Thread
+- es: Llega
+  en: Arrives
+- es: Está dentro
+  en: Stays inside
+- es: Entra
+  en: Gets in
+filas:
+- - es: Lector 1
+    en: Reader 1
+  - '0'
+  - '4'
+  - ?0
+- - es: Lector 2
+    en: Reader 2
+  - '1'
+  - '5'
+  - ?1
+- - es: Escritor 1
+    en: Writer 1
+  - '2'
+  - '3'
+  - ?6
+casillas:
+- texto
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: El escritor espera a que salgan los dos.
+  en: The writer waits for both to leave.
+explicacion:
+  es: Los lectores salen en 4 y 6. Ver [[lectores-y-escritores]].
+  en: The readers leave at 4 and 6. See [[lectores-y-escritores]].

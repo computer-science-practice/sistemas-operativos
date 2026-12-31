@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- variable-de-condicion
+enunciado:
+  es: ¿Qué función duerme en una variable de condición?
+  en: Which function sleeps on a condition variable?
+respuestas:
+  es:
+  - pthread_cond_wait | pthread_cond_wait()
+  en:
+  - pthread_cond_wait | pthread_cond_wait()
+pistas:
+- es: Empieza por `pthread_cond_`.
+  en: It starts with `pthread_cond_`.
+explicacion:
+  es: Ver [[variable-de-condicion]].
+  en: See [[variable-de-condicion]].

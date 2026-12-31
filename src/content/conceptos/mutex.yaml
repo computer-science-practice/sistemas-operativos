@@ -1,0 +1,7 @@
+nombre: { es: "Mutex", en: "Mutex" }
+tipo: definicion
+definicion:
+  es: "Cerrojo que solo tiene un hilo a la vez. Los demás duermen hasta que lo suelta."
+  en: "Lock held by only one thread at a time. The others sleep until it is released."
+alias: { es: ["pthread_mutex_lock"], en: ["pthread_mutex_lock"] }
+relacionados: [exclusion-mutua, mutex-o-semaforo]

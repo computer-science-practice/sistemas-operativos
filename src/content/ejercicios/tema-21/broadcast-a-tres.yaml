@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- signal-o-broadcast
+- esperar-a-una-condicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '12'
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int ya = 0, n = 0;\n\nvoid *f(void *arg) {\n    pthread_mutex_lock(&m);\n    while (!ya)\n     \
+      \   pthread_cond_wait(&c, &m);\n    n += ya;\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h[3];\n    for (int i = 0; i < 3; i++)\n        pthread_create(&h[i],\
+      \ NULL, f, NULL);\n    pthread_mutex_lock(&m);\n    ya = 4;\n    pthread_cond_broadcast(&c);\n \
+      \   pthread_mutex_unlock(&m);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i], NULL);\n\
+      \    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      int ya = 0, n = 0;\n\nvoid *f(void *arg) {\n    pthread_mutex_lock(&m);\n    while (!ya)\n     \
+      \   pthread_cond_wait(&c, &m);\n    n += ya;\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h[3];\n    for (int i = 0; i < 3; i++)\n        pthread_create(&h[i],\
+      \ NULL, f, NULL);\n    pthread_mutex_lock(&m);\n    ya = 4;\n    pthread_cond_broadcast(&c);\n \
+      \   pthread_mutex_unlock(&m);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i], NULL);\n\
+      \    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: Los tres acaban pasando, hayan llegado antes o después.
+  en: All three end up getting through, whether they arrived before or after.
+explicacion:
+  es: 3 · 4. Ver [[signal-o-broadcast]].
+  en: 3 · 4. See [[signal-o-broadcast]].

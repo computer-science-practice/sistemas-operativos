@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- mutex
+enunciado:
+  es: Los hilos se ejecutan a la vez y cada uno escribe letras. ¿Cuántas salidas distintas son posibles?
+  en: The threads run at once and each one writes letters. How many different outputs are possible?
+casillas:
+- respuesta: 6
+figura:
+  codigo:
+    es: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"A\\n\");\n    printf(\"B\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"C\\n\");\n    pthread_mutex_unlock(&m);\n\
+      \    return NULL;\n}\n\nvoid *tres(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"D\\n\"\
+      );\n    printf(\"E\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+    en: "pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"A\\n\");\n    printf(\"B\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n\
+      }\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"C\\n\");\n    pthread_mutex_unlock(&m);\n\
+      \    return NULL;\n}\n\nvoid *tres(void *arg) {\n    pthread_mutex_lock(&m);\n    printf(\"D\\n\"\
+      );\n    printf(\"E\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n}"
+pistas:
+- es: Tres bloques enteros.
+  en: Three whole blocks.
+explicacion:
+  es: 3 · 2 · 1. Ver [[mutex]].
+  en: 3 · 2 · 1. See [[mutex]].

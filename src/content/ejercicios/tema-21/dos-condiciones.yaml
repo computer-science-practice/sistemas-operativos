@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- esperar-a-una-condicion
+- signal-o-broadcast
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'B
+
+  A
+
+  C
+
+  D'
+figura:
+  codigo:
+    es: "int fase = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (fase != 1)\n        pthread_cond_wait(&c,\
+      \ &m);\n    printf(\"A\\n\");\n    fase = 2;\n    pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n\
+      \    pthread_mutex_lock(&m);\n    while (fase != 3)\n        pthread_cond_wait(&c, &m);\n    printf(\"\
+      D\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"B\\n\");\n    fase = 1;\n    pthread_cond_broadcast(&c);\n    while (fase != 2)\n\
+      \        pthread_cond_wait(&c, &m);\n    printf(\"C\\n\");\n    fase = 3;\n    pthread_cond_broadcast(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+    en: "int fase = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\npthread_cond_t c = PTHREAD_COND_INITIALIZER;\n\
+      \nvoid *uno(void *arg) {\n    pthread_mutex_lock(&m);\n    while (fase != 1)\n        pthread_cond_wait(&c,\
+      \ &m);\n    printf(\"A\\n\");\n    fase = 2;\n    pthread_cond_broadcast(&c);\n    pthread_mutex_unlock(&m);\n\
+      \    pthread_mutex_lock(&m);\n    while (fase != 3)\n        pthread_cond_wait(&c, &m);\n    printf(\"\
+      D\\n\");\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n    pthread_mutex_lock(&m);\n\
+      \    printf(\"B\\n\");\n    fase = 1;\n    pthread_cond_broadcast(&c);\n    while (fase != 2)\n\
+      \        pthread_cond_wait(&c, &m);\n    printf(\"C\\n\");\n    fase = 3;\n    pthread_cond_broadcast(&c);\n\
+      \    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n\
+      \    pthread_create(&h1, NULL, uno, NULL);\n    pthread_create(&h2, NULL, dos, NULL);\n    pthread_join(h1,\
+      \ NULL);\n    pthread_join(h2, NULL);\n    return 0;\n}"
+pistas:
+- es: Sigue el valor de `fase`.
+  en: Follow the value of `fase`.
+explicacion:
+  es: B pone la fase 1; A, la 2; C, la 3; y D acaba. Ver [[esperar-a-una-condicion]].
+  en: B sets phase 1; A, 2; C, 3; and D ends. See [[esperar-a-una-condicion]].

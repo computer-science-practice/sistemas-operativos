@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bufer-circular
+enunciado:
+  es: Un búfer circular tiene 10 sitios, del 0 al 9. `ini` es 9 y hay 9 datos. ¿En qué sitio se mete el
+    siguiente?
+  en: A circular buffer has 10 places, from 0 to 9. `ini` is 9 and there are 9 items. In which place does
+    the next one go?
+casillas:
+- respuesta: 8
+pistas:
+- es: Suma y, si te pasas, vuelve a empezar.
+  en: Add and, if you go past the end, start again.
+explicacion:
+  es: (9 + 9) % 10. Ver [[bufer-circular]].
+  en: (9 + 9) % 10. See [[bufer-circular]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- signal-o-broadcast
+enunciado:
+  es: Productores y consumidores esperan en **la misma** condición. Un productor mete un dato y hace `signal`.
+    ¿Qué puede pasar?
+  en: Producers and consumers wait on **the same** condition. A producer puts in an item and calls `signal`.
+    What may happen?
+opciones:
+- texto:
+    es: 'Nada: siempre funciona'
+    en: 'Nothing: it always works'
+  porque:
+    es: Por eso se usan dos condiciones.
+    en: That is why two conditions are used.
+- texto:
+    es: Que se pierda el dato
+    en: The item is lost
+  porque:
+    es: Está en el búfer.
+    en: It is in the buffer.
+- texto:
+    es: Despierta a otro productor
+    en: It wakes another producer
+  correcta: true
+  porque:
+    es: Vuelve a dormirse, y el consumidor no se entera.
+    en: It goes back to sleep, and the consumer does not find out.
+- texto:
+    es: Despierta a todos los que esperan
+    en: It wakes everyone waiting
+  porque:
+    es: '`signal` despierta a uno.'
+    en: '`signal` wakes one.'
+pistas:
+- es: ¿A quién llega el aviso?
+  en: Who gets the signal?
+explicacion:
+  es: Ver [[signal-o-broadcast]].
+  en: See [[signal-o-broadcast]].

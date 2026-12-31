@@ -1,0 +1,351 @@
+---
+title: 'Topic 21. Mutexes, condition variables and classic problems'
+description: 'The lock used in real programs, how to wait for something to happen and the three problems used to learn how to coordinate threads.'
+sidebar:
+  label: '21. Mutexes, condition variables and classic problems'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+At the station, one thread reads songs from disk and another broadcasts them. Between the two there is room for four songs. If it is full, the reader has to wait; if it is empty, the broadcaster waits. And both touch the same list. It is the most common problem of all.
+
+## Mutex
+
+<Explica concepto="mutex">
+
+
+A **mutex** is a lock: it is open or closed. Whoever closes it goes in; the others **sleep** until it is opened.
+
+```c
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+int oyentes = 0;
+
+void *entran(void *arg) {
+    for (int i = 0; i < 100000; i++) {
+        pthread_mutex_lock(&m);
+        oyentes++;
+        pthread_mutex_unlock(&m);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    pthread_create(&a, NULL, entran, NULL);
+    pthread_create(&b, NULL, entran, NULL);
+    pthread_join(a, NULL);
+    pthread_join(b, NULL);
+    printf("%d\n", oyentes);
+    return 0;
+}
+```
+
+```text
+200000
+```
+
+There is **one mutex for each piece of data** or group of data that changes together. Everyone who uses that data has to lock it: the mutex protects nothing by itself.
+
+
+</Explica>
+
+<Explica concepto="mutex-o-semaforo">
+
+
+| | Mutex | Semaphore |
+|---|---|---|
+| Values | Open or closed | 0, 1, 2… |
+| Who opens it | **The same one** that closed it | Anyone |
+| For | Protecting data | Counting copies and signalling |
+
+Unlocking a mutex that someone else locked is an error.
+
+
+</Explica>
+
+<Explica concepto="cerrar-dos-veces">
+
+
+If a thread locks an ordinary mutex it already holds, it is left waiting for itself forever. It happens when a function that holds it calls another that locks it too.
+
+It is solved by splitting: one function that locks, and another inside that takes for granted that it is already locked. There are also **recursive** mutexes, which the same thread can lock several times.
+
+
+</Explica>
+
+<Explica concepto="trylock">
+
+
+`pthread_mutex_trylock` does not wait: it gives 0 if it has locked it and `EBUSY` if someone holds it. `pthread` functions return the error, they do not put it in `errno`.
+
+
+</Explica>
+
+## Condition variables
+
+<Explica concepto="variable-de-condicion">
+
+
+Sometimes getting in is not enough: you have to wait for **something to happen**, such as there being a song. Looking again and again uses up processor. To sleep until then there are **condition variables**:
+
+| Function | What it does |
+|---|---|
+| `pthread_cond_wait(&c, &m)` | It releases the mutex and falls asleep. On waking, it locks it again |
+| `pthread_cond_signal(&c)` | It wakes one of those asleep |
+| `pthread_cond_broadcast(&c)` | It wakes them all |
+
+
+</Explica>
+
+<Explica concepto="esperar-a-una-condicion">
+
+
+It is always used in the same way: some data that says whether it is possible yet, a mutex protecting it and a condition to sleep on.
+
+```c
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t c = PTHREAD_COND_INITIALIZER;
+int lista = 0;
+
+void *carga(void *arg) {
+    printf("lista cargada\n");
+    pthread_mutex_lock(&m);
+    lista = 1;
+    pthread_cond_signal(&c);
+    pthread_mutex_unlock(&m);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    pthread_create(&h, NULL, carga, NULL);
+    pthread_mutex_lock(&m);
+    while (!lista)
+        pthread_cond_wait(&c, &m);
+    pthread_mutex_unlock(&m);
+    printf("empieza la emision\n");
+    pthread_join(h, NULL);
+    return 0;
+}
+```
+
+```text
+lista cargada
+empieza la emision
+```
+
+
+</Explica>
+
+<Explica concepto="soltar-y-dormir">
+
+
+`pthread_cond_wait` releases the mutex and falls asleep **in one go**. It has to release it: otherwise, nobody could get in to change the data. And it has to be in one go: otherwise, the signal could arrive right in the middle and be lost.
+
+When it returns, the mutex is locked again by the one that was waiting.
+
+
+</Explica>
+
+<Explica concepto="while-no-if">
+
+
+The condition is checked with **`while`**, not with `if`. On waking it may no longer hold:
+
+- another thread got in first and took the song;
+- the signal was for something else;
+- the standard allows `wait` to return now and then with nobody signalling.
+
+With `while` it is checked again and, if need be, it goes back to sleep.
+
+
+</Explica>
+
+<Explica concepto="aviso-que-se-pierde">
+
+
+A condition variable **does not remember** signals: if nobody is asleep, `signal` does nothing. In that it differs from a semaphore.
+
+That is why the data, `lista`, is needed: whoever arrives late looks at it, sees it is ready and does not go to sleep.
+
+
+</Explica>
+
+<Explica concepto="signal-o-broadcast">
+
+
+- **`signal`** is enough if any of those waiting will do and only one can go on.
+- **`broadcast`** is needed if several can go on, or if threads wait on the same condition for different reasons.
+
+When in doubt, `broadcast`: with `while`, it only costs some time.
+
+
+</Explica>
+
+## Producer and consumer
+
+<Explica concepto="productor-y-consumidor">
+
+
+Some threads **produce** and others **consume**, with a buffer of fixed size in between. Three rules:
+
+1. nothing is put in if it is **full**;
+2. nothing is taken out if it is **empty**;
+3. only one touches the buffer at a time.
+
+The buffer lets each one go at its own pace: if the disk is held up for a moment, the broadcast goes on with what is left.
+
+
+</Explica>
+
+<Explica concepto="bufer-circular">
+
+
+The buffer is usually an array used **in a circle**: you put in at `fin` and take out from `ini`. On reaching the last place you go back to 0.
+
+```c
+v[fin] = x;
+fin = (fin + 1) % N;
+n++;
+```
+
+**Example.** With 4 places, if `ini` is 3 and there are 2 songs, they are in places 3 and 0, and the next one goes to 1.
+
+
+</Explica>
+
+<Explica concepto="productor-consumidor-con-semaforos">
+
+
+With semaphores **three** are needed: `huecos` starts at N; `llenos`, at 0, and `m`, at 1.
+
+| Producer | Consumer |
+|---|---|
+| waits for `huecos` | waits for `llenos` |
+| waits for `m` | waits for `m` |
+| puts in | takes out |
+| signals `m` | signals `m` |
+| signals `llenos` | signals `huecos` |
+
+`huecos` plus `llenos` add up to N when nobody is halfway through. If the order of the two waits is changed, they may all get stuck, as in topic 20.
+
+
+</Explica>
+
+<Explica concepto="productor-consumidor-con-condiciones">
+
+
+With a mutex and conditions, each thing waited for has its own:
+
+```c
+void mete(int x) {
+    pthread_mutex_lock(&m);
+    while (n == N)
+        pthread_cond_wait(&hay_hueco, &m);
+    v[fin] = x;
+    fin = (fin + 1) % N;
+    n++;
+    pthread_cond_signal(&hay_dato);
+    pthread_mutex_unlock(&m);
+}
+
+int saca(void) {
+    pthread_mutex_lock(&m);
+    while (n == 0)
+        pthread_cond_wait(&hay_dato, &m);
+    int x = v[ini];
+    ini = (ini + 1) % N;
+    n--;
+    pthread_cond_signal(&hay_hueco);
+    pthread_mutex_unlock(&m);
+    return x;
+}
+```
+
+
+</Explica>
+
+<Explica concepto="acabar-la-cola">
+
+
+How does the consumer know that nothing else will come? Two ways:
+
+- putting in a special value, such as −1, **one for each consumer**;
+- a variable `terminado`, set with the mutex locked, and a `broadcast` to wake them all. Then you wait while it is empty **and** it has not finished.
+
+
+</Explica>
+
+## Readers and writers
+
+<Explica concepto="lectores-y-escritores">
+
+
+The week's schedule is read by many threads and changed by one. Reading at the same time does no harm. The rule:
+
+- **several readers** can be in at once;
+- a **writer** goes in **alone**, with no readers or other writers.
+
+
+</Explica>
+
+<Explica concepto="rwlock">
+
+
+`pthread` has it ready-made: `pthread_rwlock_rdlock` to read, `pthread_rwlock_wrlock` to write and `pthread_rwlock_unlock` to leave.
+
+It pays off if there is much more reading than writing and reading takes a while. If not, an ordinary mutex is just as fast and simpler.
+
+
+</Explica>
+
+<Explica concepto="hambre">
+
+
+If there is always some reader inside, the writer never gets in. A thread suffers **starvation** when others go ahead of it endlessly, even though the program goes on working.
+
+It is avoided by giving preference to the one waiting: when a writer arrives, new readers stay behind it.
+
+
+</Explica>
+
+## The philosophers
+
+<Explica concepto="filosofos">
+
+
+Five philosophers sit at a round table, with **one fork between every two**. To eat, the two next to you are needed. Each one thinks, takes one fork, takes the other, eats and puts them down.
+
+If they all take the one on their left at once, they are all missing the other. None lets go: nobody ever eats again. It is a **deadlock**, topic 22.
+
+
+</Explica>
+
+<Explica concepto="soluciones-de-los-filosofos">
+
+
+- **One the other way round**: one of them takes the right one first. The circle is broken.
+- **Letting four sit down**: with a semaphore that starts at 4. There will always be one with two forks.
+- **Taking both or neither**: with a mutex and one condition per philosopher.
+
+The forks are anything needed two at a time: two accounts for a transfer, two files for a copy.
+
+
+</Explica>
+
+## One more idea
+
+<Explica concepto="monitor">
+
+
+A **monitor** joins the data, the lock and the conditions in a single piece: the data is only reached through its functions, and the lock closes by itself on entering. Java has it in the language, with `synchronized`.
+
+In C it is done by hand, like `mete` and `saca`: whoever uses them does not see the mutex and cannot forget it.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 21](../../ejercicios/tema-21/).

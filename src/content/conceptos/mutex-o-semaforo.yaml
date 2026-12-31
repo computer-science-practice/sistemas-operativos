@@ -1,0 +1,6 @@
+nombre: { es: "Mutex o semáforo", en: "Mutex or semaphore" }
+tipo: regla
+definicion:
+  es: "El mutex lo abre quien lo cerró y protege un dato. El semáforo cuenta y avisa, y lo abre cualquiera."
+  en: "A mutex is opened by whoever closed it and protects data. A semaphore counts and signals, and anyone opens it."
+relacionados: [mutex, semaforo]
