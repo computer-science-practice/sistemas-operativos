@@ -1,0 +1,6 @@
+nombre: { es: "lseek", en: "lseek" }
+tipo: definicion
+definicion:
+  es: "Cambia la posición, contada desde el principio, desde donde está o desde el final."
+  en: "It changes the position, counted from the beginning, from where it is or from the end."
+relacionados: [posicion-del-archivo, hueco-en-un-archivo]

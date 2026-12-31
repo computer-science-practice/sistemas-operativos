@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- hueco-en-un-archivo
+- stat
+enunciado:
+  es: '`ls -l` dice que un archivo mide 1 GB, y `du`, que ocupa 8 KB. ¿Cómo puede ser?'
+  en: '`ls -l` says a file is 1 GB long, and `du`, that it takes up 8 KB. How can that be?'
+opciones:
+- texto:
+    es: Tiene un hueco
+    en: It has a hole
+  correcta: true
+  porque:
+    es: Lo que nunca se ha escrito no ocupa disco.
+    en: What was never written takes up no disk.
+- texto:
+    es: Está comprimido por `ls`
+    en: '`ls` compressed it'
+  porque:
+    es: '`ls` solo mira.'
+    en: '`ls` only looks.'
+- texto:
+    es: '`du` se equivoca'
+    en: '`du` is wrong'
+  porque:
+    es: Mide otra cosa.
+    en: It measures something else.
+- texto:
+    es: Está abierto por otro
+    en: Another has it open
+  porque:
+    es: No cambia el tamaño.
+    en: That does not change the size.
+pistas:
+- es: ¿Qué pasa si se escribe mucho más allá del final?
+  en: What happens on writing far past the end?
+explicacion:
+  es: Ver [[hueco-en-un-archivo]].
+  en: See [[hueco-en-un-archivo]].

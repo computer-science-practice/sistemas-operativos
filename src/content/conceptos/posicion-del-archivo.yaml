@@ -1,0 +1,6 @@
+nombre: { es: "Posición de un archivo", en: "Position in a file" }
+tipo: definicion
+definicion:
+  es: "Por dónde va un archivo abierto. Avanza al leer y al escribir."
+  en: "How far an open file has got. It moves on when reading and writing."
+relacionados: [lseek, tabla-de-archivos-abiertos]

@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tabla-de-archivos-abiertos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: BBAAA
+figura:
+  codigo:
+    es: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      int b = open("a.txt", O_WRONLY);
+
+      write(a, "AAAA", 4);
+
+      write(b, "BB", 2);
+
+      write(a, "A", 1);
+
+      execlp("cat", "cat", "a.txt", NULL);'
+    en: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      int b = open("a.txt", O_WRONLY);
+
+      write(a, "AAAA", 4);
+
+      write(b, "BB", 2);
+
+      write(a, "A", 1);
+
+      execlp("cat", "cat", "a.txt", NULL);'
+pistas:
+- es: Las dos posiciones empiezan en 0.
+  en: Both positions start at 0.
+explicacion:
+  es: '`b` pisa el principio; `a` sigue en la 4. Ver [[tabla-de-archivos-abiertos]].'
+  en: '`b` overwrites the beginning; `a` goes on at 4. See [[tabla-de-archivos-abiertos]].'

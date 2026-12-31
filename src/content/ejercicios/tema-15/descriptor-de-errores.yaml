@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- descriptor
+enunciado:
+  es: ¿Qué número de descriptor tiene la salida de errores?
+  en: Which descriptor number does the error output have?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: 0, entrada; 1, salida…
+  en: 0, input; 1, output…
+explicacion:
+  es: Ver [[descriptor]].
+  en: See [[descriptor]].

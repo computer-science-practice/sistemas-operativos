@@ -1,0 +1,6 @@
+nombre: { es: "write", en: "write" }
+tipo: definicion
+definicion:
+  es: "Escribe `n` bytes y devuelve cuántos ha escrito, que pueden ser menos."
+  en: "It writes `n` bytes and returns how many it has written, which may be fewer."
+relacionados: [read, bucle-de-lectura]

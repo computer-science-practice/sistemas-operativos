@@ -1,0 +1,64 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- posicion-del-archivo
+enunciado:
+  es: Lo que se lee sale entre corchetes. ¿Qué escribe este programa?
+  en: What is read comes out in brackets. What does this program write?
+salida: '[abc]
+
+  3
+
+  [d]
+
+  4'
+figura:
+  codigo:
+    es: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "abcdef", 6);
+
+      lseek(a, 0, SEEK_SET);
+
+      n = read(a, t, 3);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));
+
+      n = read(a, t, 1);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+    en: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "abcdef", 6);
+
+      lseek(a, 0, SEEK_SET);
+
+      n = read(a, t, 3);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));
+
+      n = read(a, t, 1);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+pistas:
+- es: La posición avanza con lo leído.
+  en: The position moves on with what is read.
+explicacion:
+  es: Tras 3 bytes, 3; tras otro, 4. Ver [[posicion-del-archivo]].
+  en: After 3 bytes, 3; after another, 4. See [[posicion-del-archivo]].

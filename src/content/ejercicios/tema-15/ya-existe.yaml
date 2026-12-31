@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- crear-sin-pisar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 -1 1
+figura:
+  codigo:
+    es: 'int a = open("a.txt", O_WRONLY | O_CREAT | O_EXCL, 0644);
+
+      int b = open("a.txt", O_WRONLY | O_CREAT | O_EXCL, 0644);
+
+      printf("%d %d %d\n", a, b, errno == EEXIST);'
+    en: 'int a = open("a.txt", O_WRONLY | O_CREAT | O_EXCL, 0644);
+
+      int b = open("a.txt", O_WRONLY | O_CREAT | O_EXCL, 0644);
+
+      printf("%d %d %d\n", a, b, errno == EEXIST);'
+pistas:
+- es: La segunda vez ya existe.
+  en: The second time it already exists.
+explicacion:
+  es: Con `O_EXCL`, la segunda falla con `EEXIST`. Ver [[crear-sin-pisar]].
+  en: With `O_EXCL`, the second fails with `EEXIST`. See [[crear-sin-pisar]].

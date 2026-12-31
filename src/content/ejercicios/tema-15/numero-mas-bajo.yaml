@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- descriptor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 5 4
+figura:
+  codigo:
+    es: 'int a = open("/dev/null", O_RDONLY);
+
+      int b = open("/dev/null", O_RDONLY);
+
+      int c = open("/dev/null", O_RDONLY);
+
+      close(b);
+
+      int d = open("/dev/null", O_RDONLY);
+
+      printf("%d %d %d\n", a, c, d);'
+    en: 'int a = open("/dev/null", O_RDONLY);
+
+      int b = open("/dev/null", O_RDONLY);
+
+      int c = open("/dev/null", O_RDONLY);
+
+      close(b);
+
+      int d = open("/dev/null", O_RDONLY);
+
+      printf("%d %d %d\n", a, c, d);'
+pistas:
+- es: 'Ya hay tres abiertos: 0, 1 y 2.'
+  en: 'Three are already open: 0, 1 and 2.'
+explicacion:
+  es: '`a` es 3 y `c`, 5. `d` recibe el 4, que quedó libre. Ver [[descriptor]].'
+  en: '`a` is 3 and `c`, 5. `d` gets 4, which was free. See [[descriptor]].'

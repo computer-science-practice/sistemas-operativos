@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tamano-del-bufer
+enunciado:
+  es: Cada `read` cuesta 0,5 µs solo por entrar en el núcleo. Se lee un archivo de 4 MiB, sin contar la
+    llamada final. ¿Cuántos ms se van en entrar?
+  en: Each `read` costs 0.5 µs just for entering the kernel. A 4 MiB file is read, not counting the final
+    call. How many ms go on entering?
+casillas:
+- nombre:
+    es: De byte en byte
+    en: Byte by byte
+  respuesta: 2097.152
+- nombre:
+    es: De 4096 en 4096
+    en: 4096 at a time
+  respuesta: 0.512
+pistas:
+- es: Cuenta primero las llamadas.
+  en: Count the calls first.
+explicacion:
+  es: 4 194 304 · 0,5 µs = 2097,152 ms y 1024 · 0,5 µs = 0,512 ms. Ver [[tamano-del-bufer]].
+  en: 4,194,304 · 0.5 µs = 2097.152 ms and 1024 · 0.5 µs = 0.512 ms. See [[tamano-del-bufer]].

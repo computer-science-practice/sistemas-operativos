@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- close
+enunciado:
+  es: Un servidor abre un archivo por visita y no lo cierra. ¿Qué pasa al cabo de unas horas?
+  en: A server opens a file per visit and does not close it. What happens after a few hours?
+opciones:
+- texto:
+    es: 'Nada: se cierran solos'
+    en: 'Nothing: they close by themselves'
+  porque:
+    es: Solo al acabar el proceso.
+    en: Only when the process ends.
+- texto:
+    es: El disco se llena
+    en: The disk fills up
+  porque:
+    es: Abrir no ocupa disco.
+    en: Opening takes up no disk.
+- texto:
+    es: '`open` empieza a fallar'
+    en: '`open` starts failing'
+  correcta: true
+  porque:
+    es: Llega al límite de archivos abiertos.
+    en: It reaches the limit on open files.
+- texto:
+    es: Los archivos se borran
+    en: The files are deleted
+  porque:
+    es: No se borra nada.
+    en: Nothing is deleted.
+pistas:
+- es: Los descriptores se acaban.
+  en: Descriptors run out.
+explicacion:
+  es: Ver [[close]].
+  en: See [[close]].

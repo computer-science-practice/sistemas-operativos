@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- crear-sin-pisar
+enunciado:
+  es: Un programa mira con `stat` que `turno.lock` no existe y después lo crea. A veces dos copias del
+    programa creen que lo han creado ellas. ¿Por qué?
+  en: A program checks with `stat` that `turno.lock` does not exist and then creates it. Sometimes two
+    copies of the program both think they created it. Why?
+opciones:
+- texto:
+    es: '`stat` va más lento que `open` en algunos discos'
+    en: '`stat` is slower than `open` on some disks'
+  porque:
+    es: No es cuestión de velocidad.
+    en: It is not a matter of speed.
+- texto:
+    es: Los dos procesos comparten el descriptor
+    en: Both processes share the descriptor
+  porque:
+    es: Son programas distintos.
+    en: They are different programs.
+- texto:
+    es: Las dos miran antes de que ninguna lo cree
+    en: Both look before either creates it
+  correcta: true
+  porque:
+    es: Con `O_CREAT | O_EXCL` se mira y se crea de una vez.
+    en: With `O_CREAT | O_EXCL` it is checked and created at once.
+- texto:
+    es: '`stat` crea el archivo si no existe'
+    en: '`stat` creates the file if it does not exist'
+  porque:
+    es: Solo mira.
+    en: It only looks.
+pistas:
+- es: Hay un rato entre los dos pasos.
+  en: There is a moment between the two steps.
+explicacion:
+  es: Ver [[crear-sin-pisar]].
+  en: See [[crear-sin-pisar]].

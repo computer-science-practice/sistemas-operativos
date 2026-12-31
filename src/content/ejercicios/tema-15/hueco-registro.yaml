@@ -1,0 +1,52 @@
+tipo: test
+dificultad: baja
+conceptos:
+- o-append
+- open
+enunciado:
+  es: Hay que añadir líneas a un registro, creándolo si no existe. ¿Qué va en el hueco?
+  en: Lines have to be added to a log, creating it if it does not exist. What goes in the gap?
+figura:
+  codigo:
+    es: 'int fd = open("sonadas.log", ____, 0644);
+
+      write(fd, "Marejada\n", 9);
+
+      close(fd);'
+    en: 'int fd = open("sonadas.log", ____, 0644);
+
+      write(fd, "Marejada\n", 9);
+
+      close(fd);'
+opciones:
+- texto:
+    es: '`O_WRONLY | O_CREAT | O_APPEND`'
+    en: '`O_WRONLY | O_CREAT | O_APPEND`'
+  correcta: true
+  porque:
+    es: Crea y escribe al final.
+    en: It creates and writes at the end.
+- texto:
+    es: '`O_WRONLY | O_CREAT | O_TRUNC`'
+    en: '`O_WRONLY | O_CREAT | O_TRUNC`'
+  porque:
+    es: Borraría lo anterior.
+    en: It would delete what was there.
+- texto:
+    es: '`O_WRONLY | O_CREAT | O_EXCL`'
+    en: '`O_WRONLY | O_CREAT | O_EXCL`'
+  porque:
+    es: Falla si ya existe.
+    en: It fails if it already exists.
+- texto:
+    es: '`O_RDONLY | O_APPEND`'
+    en: '`O_RDONLY | O_APPEND`'
+  porque:
+    es: No deja escribir.
+    en: It does not allow writing.
+pistas:
+- es: Añadir es *append*.
+  en: To add is to append.
+explicacion:
+  es: Ver [[o-append]].
+  en: See [[o-append]].

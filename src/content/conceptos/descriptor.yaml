@@ -1,0 +1,6 @@
+nombre: { es: "Descriptor de archivo", en: "File descriptor" }
+tipo: definicion
+definicion:
+  es: "Número que identifica un archivo abierto de un proceso. Se da el libre más bajo."
+  en: "Number that identifies one of a process's open files. The lowest free one is given."
+relacionados: [entradas-y-salidas-estandar, tabla-de-archivos-abiertos]

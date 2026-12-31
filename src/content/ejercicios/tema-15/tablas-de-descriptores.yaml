@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- dup2
+- redirigir-como-el-shell
+enunciado:
+  es: P es la pantalla y A, un archivo abierto en el 3. Al empezar, 1 y 2 son P. Escribe adónde va cada
+    uno al final.
+  en: P is the screen and A, a file open on 3. At the start, 1 and 2 are P. Write where each one goes
+    at the end.
+columnas:
+- es: Órdenes
+  en: Calls
+- '1'
+- '2'
+filas:
+- - '`dup2(3, 1); dup2(1, 2);`'
+  - ?A
+  - ?A
+- - '`dup2(1, 2); dup2(3, 1);`'
+  - ?A
+  - ?P
+- - '`dup2(3, 2); dup2(2, 1);`'
+  - ?A
+  - ?A
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Copia lo que hay en ese momento.
+  en: It copies what is there at that moment.
+explicacion:
+  es: La primera es `> archivo 2>&1`; la segunda, `2>&1 > archivo`. Ver [[redirigir-como-el-shell]].
+  en: The first is `> file 2>&1`; the second, `2>&1 > file`. See [[redirigir-como-el-shell]].

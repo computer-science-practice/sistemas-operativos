@@ -1,0 +1,6 @@
+nombre: { es: "O_CLOEXEC", en: "O_CLOEXEC" }
+tipo: regla
+definicion:
+  es: "El descriptor se cierra solo al hacer `exec`."
+  en: "The descriptor closes by itself on `exec`."
+relacionados: [exec]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redirigir-como-el-shell
+enunciado:
+  es: '`orden 2>&1 > archivo`. ¿Adónde van los errores?'
+  en: '`command 2>&1 > file`. Where do the errors go?'
+opciones:
+- texto:
+    es: A los dos
+    en: To both
+  porque:
+    es: Un descriptor lleva a un solo sitio.
+    en: A descriptor leads to a single place.
+- texto:
+    es: A ningún sitio
+    en: Nowhere
+  porque:
+    es: El 2 sigue abierto.
+    en: 2 is still open.
+- texto:
+    es: A la pantalla
+    en: To the screen
+  correcta: true
+  porque:
+    es: El 2 copia lo que era el 1 en ese momento.
+    en: 2 copies what 1 was at that moment.
+- texto:
+    es: Al archivo
+    en: To the file
+  porque:
+    es: El 1 cambia después.
+    en: 1 changes afterwards.
+pistas:
+- es: Escribe los dos `dup2` por orden.
+  en: Write both `dup2`s in order.
+explicacion:
+  es: Ver [[redirigir-como-el-shell]].
+  en: See [[redirigir-como-el-shell]].

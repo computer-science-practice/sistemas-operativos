@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- permisos-al-crear
+enunciado:
+  es: Un programa crea un archivo con `open("x", O_WRONLY | O_CREAT)`. ¿Qué falta?
+  en: A program creates a file with `open("x", O_WRONLY | O_CREAT)`. What is missing?
+opciones:
+- texto:
+    es: El tamaño
+    en: The size
+  porque:
+    es: Crece al escribir.
+    en: It grows on writing.
+- texto:
+    es: El descriptor
+    en: The descriptor
+  porque:
+    es: Lo da `open`.
+    en: '`open` gives it.'
+- texto:
+    es: '`O_TRUNC`'
+    en: '`O_TRUNC`'
+  porque:
+    es: No es obligatorio.
+    en: It is not required.
+- texto:
+    es: Los permisos
+    en: The permissions
+  correcta: true
+  porque:
+    es: Sin ellos salen al azar.
+    en: Without them they come out at random.
+pistas:
+- es: Es el tercer argumento.
+  en: It is the third argument.
+explicacion:
+  es: Ver [[permisos-al-crear]].
+  en: See [[permisos-al-crear]].

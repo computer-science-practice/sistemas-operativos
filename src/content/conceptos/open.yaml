@@ -1,0 +1,7 @@
+nombre: { es: "open", en: "open" }
+tipo: definicion
+definicion:
+  es: "Abre un archivo y devuelve su descriptor, o −1. Las opciones dicen cómo."
+  en: "It opens a file and returns its descriptor, or −1. The options say how."
+alias: { es: ["O_CREAT, O_TRUNC"], en: ["O_CREAT, O_TRUNC"] }
+relacionados: [descriptor, permisos-al-crear, close]

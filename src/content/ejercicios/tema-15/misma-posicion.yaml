@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-archivos-abiertos
+enunciado:
+  es: Escribe 1 si comparten la posición y 0 si no.
+  en: Write 1 if they share the position and 0 if not.
+columnas:
+- es: Descriptores
+  en: Descriptors
+- es: ¿Comparten?
+  en: Shared?
+filas:
+- - es: Los de dos `open` del mismo archivo
+    en: Those from two `open`s of the same file
+  - ?0
+- - es: '`a` y `b`, tras `b = dup(a)`'
+    en: '`a` and `b`, after `b = dup(a)`'
+  - ?1
+- - es: El de `a` en padre e hijo, abierto antes de `fork`
+    en: '`a`''s in parent and child, opened before `fork`'
+  - ?1
+- - es: El de `a` en padre e hijo, abierto después de `fork`
+    en: '`a`''s in parent and child, opened after `fork`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Cuántos `open` se han hecho?
+  en: How many `open`s were made?
+explicacion:
+  es: Ver [[tabla-de-archivos-abiertos]].
+  en: See [[tabla-de-archivos-abiertos]].

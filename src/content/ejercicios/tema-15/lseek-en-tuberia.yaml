@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- lseek
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '-1
+
+  1'
+figura:
+  codigo:
+    es: 'int p[2];
+
+      pipe(p);
+
+      printf("%ld\n", (long) lseek(p[0], 0, SEEK_SET));
+
+      printf("%d\n", errno == ESPIPE);'
+    en: 'int p[2];
+
+      pipe(p);
+
+      printf("%ld\n", (long) lseek(p[0], 0, SEEK_SET));
+
+      printf("%d\n", errno == ESPIPE);'
+pistas:
+- es: En una tubería no se puede ir a un punto.
+  en: In a pipe you cannot go to a given point.
+explicacion:
+  es: Devuelve −1 con `ESPIPE`. Ver [[lseek]].
+  en: It returns −1 with `ESPIPE`. See [[lseek]].

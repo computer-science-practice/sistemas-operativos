@@ -1,0 +1,6 @@
+nombre: { es: "Huecos en un archivo", en: "Holes in a file" }
+tipo: regla
+definicion:
+  es: "Al escribir más allá del final queda un hueco: se lee como ceros y no ocupa disco."
+  en: "Writing past the end leaves a hole: it reads as zeros and takes up no disk."
+relacionados: [lseek, stat]

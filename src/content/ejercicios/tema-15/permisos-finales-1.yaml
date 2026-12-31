@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- permisos-al-crear
+enunciado:
+  es: Se crea un archivo con `open(…, O_CREAT | O_WRONLY, 0666)` y la `umask` es 022. ¿Qué permisos quedan,
+    en octal?
+  en: A file is created with `open(…, O_CREAT | O_WRONLY, 0666)` and the `umask` is 022. What permissions
+    does it end up with, in octal?
+casillas:
+- respuesta: 644
+pistas:
+- es: Quita los bits de la `umask`.
+  en: Remove the `umask` bits.
+explicacion:
+  es: 666 sin 022 da 644. Ver [[permisos-al-crear]].
+  en: 666 without 022 gives 644. See [[permisos-al-crear]].

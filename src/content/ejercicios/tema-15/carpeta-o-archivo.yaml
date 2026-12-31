@@ -1,0 +1,36 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- stat
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  0'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      stat("/tmp", &s);
+
+      printf("%d\n", S_ISDIR(s.st_mode) != 0);
+
+      stat("/etc/passwd", &s);
+
+      printf("%d\n", S_ISDIR(s.st_mode) != 0);'
+    en: 'struct stat s;
+
+      stat("/tmp", &s);
+
+      printf("%d\n", S_ISDIR(s.st_mode) != 0);
+
+      stat("/etc/passwd", &s);
+
+      printf("%d\n", S_ISDIR(s.st_mode) != 0);'
+pistas:
+- es: '`/tmp` es una carpeta.'
+  en: '`/tmp` is a folder.'
+explicacion:
+  es: '`S_ISDIR` dice si es una carpeta. Ver [[stat]].'
+  en: '`S_ISDIR` says whether it is a folder. See [[stat]].'

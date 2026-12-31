@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- write
+- bucle-de-lectura
+enunciado:
+  es: '`write(fd, t, 8000)` devuelve 5000. ¿Qué hay que hacer?'
+  en: '`write(fd, t, 8000)` returns 5000. What has to be done?'
+opciones:
+- texto:
+    es: 'Nada: el núcleo escribirá luego los demás'
+    en: 'Nothing: the kernel will write the rest later'
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: Escribir los 3000 que faltan, desde `t + 5000`
+    en: Write the 3000 left, from `t + 5000`
+  correcta: true
+  porque:
+    es: 'No es un error: ha escrito una parte.'
+    en: 'It is not an error: it has written part of it.'
+- texto:
+    es: Acabar el programa, porque ha habido un error
+    en: End the program, because there was an error
+  porque:
+    es: Un error es −1.
+    en: An error is −1.
+- texto:
+    es: Escribir otra vez los 8000 desde el principio
+    en: Write all 8000 again from the start
+  porque:
+    es: Se repetirían 5000.
+    en: 5000 would be repeated.
+pistas:
+- es: Ha hecho una parte del trabajo.
+  en: It has done part of the job.
+explicacion:
+  es: Ver [[write]].
+  en: See [[write]].

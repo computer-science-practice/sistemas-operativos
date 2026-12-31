@@ -1,0 +1,49 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- stat
+- hueco-en-un-archivo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  0'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      lseek(fd, 10000000, SEEK_SET);
+
+      write(fd, "x", 1);
+
+      fsync(fd);
+
+      fstat(fd, &s);
+
+      printf("%d\n", s.st_size > 10000000);
+
+      printf("%d\n", s.st_blocks * 512 > 10000000);'
+    en: 'struct stat s;
+
+      int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      lseek(fd, 10000000, SEEK_SET);
+
+      write(fd, "x", 1);
+
+      fsync(fd);
+
+      fstat(fd, &s);
+
+      printf("%d\n", s.st_size > 10000000);
+
+      printf("%d\n", s.st_blocks * 512 > 10000000);'
+pistas:
+- es: '`st_blocks` cuenta lo que ocupa de verdad.'
+  en: '`st_blocks` counts what it really takes up.'
+explicacion:
+  es: 'El tamaño pasa de 10 millones; lo que ocupa, no: casi todo es hueco. Ver [[stat]].'
+  en: 'The size is over 10 million; what it takes up is not: almost all of it is a hole. See [[stat]].'

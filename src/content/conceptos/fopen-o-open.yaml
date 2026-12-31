@@ -1,0 +1,6 @@
+nombre: { es: "fopen u open", en: "fopen or open" }
+tipo: regla
+definicion:
+  es: "`fopen` es de la biblioteca y tiene búfer; `open` es una llamada al sistema. Mejor no mezclarlas."
+  en: "`fopen` belongs to the library and has a buffer; `open` is a system call. Better not to mix them."
+relacionados: [bufer-de-la-biblioteca]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fopen-o-open
+enunciado:
+  es: ¿Cuál tiene un búfer propio en el programa?
+  en: Which has a buffer of its own in the program?
+opciones:
+- texto:
+    es: '`lseek`'
+    en: '`lseek`'
+  porque:
+    es: Solo cambia la posición.
+    en: It only changes the position.
+- texto:
+    es: '`fprintf`'
+    en: '`fprintf`'
+  correcta: true
+  porque:
+    es: Es de la biblioteca.
+    en: It belongs to the library.
+- texto:
+    es: '`read`'
+    en: '`read`'
+  porque:
+    es: También es una llamada al sistema.
+    en: It is a system call too.
+- texto:
+    es: '`write`'
+    en: '`write`'
+  porque:
+    es: Entra en el núcleo directamente.
+    en: It enters the kernel directly.
+pistas:
+- es: Una no es una llamada al sistema.
+  en: One is not a system call.
+explicacion:
+  es: Ver [[fopen-o-open]].
+  en: See [[fopen-o-open]].

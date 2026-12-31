@@ -1,0 +1,6 @@
+nombre: { es: "dup2", en: "dup2" }
+tipo: definicion
+definicion:
+  es: "`dup2(a, b)` hace que `b` sea lo mismo que `a`. Sirve para redirigir."
+  en: "`dup2(a, b)` makes `b` the same as `a`. It is used to redirect."
+relacionados: [redirigir-como-el-shell]

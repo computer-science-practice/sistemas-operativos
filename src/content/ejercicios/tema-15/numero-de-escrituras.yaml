@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tamano-del-bufer
+- fopen-o-open
+enunciado:
+  es: Un programa escribe 2000 líneas de 40 bytes en un archivo. ¿Cuántas llamadas a `write` se hacen?
+  en: A program writes 2000 lines of 40 bytes to a file. How many calls to `write` are made?
+casillas:
+- nombre:
+    es: Con un `write` por línea
+    en: With one `write` per line
+  respuesta: 2000
+- nombre:
+    es: Con `fprintf` y un búfer de 4000 bytes
+    en: With `fprintf` and a 4000-byte buffer
+  respuesta: 20
+pistas:
+- es: ¿Cuántos bytes son en total?
+  en: How many bytes are there in total?
+explicacion:
+  es: 80 000 / 4000 = 20. Ver [[fopen-o-open]].
+  en: 80,000 / 4000 = 20. See [[fopen-o-open]].

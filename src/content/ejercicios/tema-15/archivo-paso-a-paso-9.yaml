@@ -1,0 +1,62 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- lseek
+enunciado:
+  es: Lo que se lee sale entre corchetes. ¿Qué escribe este programa?
+  en: What is read comes out in brackets. What does this program write?
+salida: '[ab]
+
+  [fg]
+
+  7'
+figura:
+  codigo:
+    es: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "abcdefgh", 8);
+
+      lseek(a, 0, SEEK_SET);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      lseek(a, 3, SEEK_CUR);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+    en: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "abcdefgh", 8);
+
+      lseek(a, 0, SEEK_SET);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      lseek(a, 3, SEEK_CUR);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+pistas:
+- es: '`SEEK_CUR` cuenta desde donde está.'
+  en: '`SEEK_CUR` counts from where it is.'
+explicacion:
+  es: De 2 salta a 5 y lee hasta la 7. Ver [[lseek]].
+  en: From 2 it jumps to 5 and reads up to 7. See [[lseek]].

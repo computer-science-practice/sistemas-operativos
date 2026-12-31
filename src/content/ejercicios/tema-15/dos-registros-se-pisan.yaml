@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- o-append
+enunciado:
+  es: Dos procesos abren el mismo registro, cada uno con su `open`, sin `O_APPEND`, y escriben. ¿Qué pasa?
+  en: Two processes open the same log, each with its own `open`, without `O_APPEND`, and write. What happens?
+opciones:
+- texto:
+    es: El segundo `open` falla
+    en: The second `open` fails
+  porque:
+    es: Se puede abrir varias veces.
+    en: It can be opened several times.
+- texto:
+    es: Se pisan lo que escriben
+    en: They overwrite each other
+  correcta: true
+  porque:
+    es: Cada uno tiene su posición, y las dos empiezan en 0.
+    en: Each has its own position, and both start at 0.
+- texto:
+    es: Se escribe uno detrás del otro
+    en: One is written after the other
+  porque:
+    es: Eso, con `O_APPEND`.
+    en: That is with `O_APPEND`.
+- texto:
+    es: El núcleo los pone en cola
+    en: The kernel queues them
+  porque:
+    es: No hay cola.
+    en: There is no queue.
+pistas:
+- es: ¿Cuántas posiciones hay?
+  en: How many positions are there?
+explicacion:
+  es: Ver [[o-append]].
+  en: See [[o-append]].

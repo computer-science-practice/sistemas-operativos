@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- crear-sin-pisar
+enunciado:
+  es: ¿Qué opción, junto a `O_CREAT`, hace que `open` falle si el archivo ya existe?
+  en: Which option, together with `O_CREAT`, makes `open` fail if the file already exists?
+respuestas:
+  es:
+  - O_EXCL
+  en:
+  - O_EXCL
+pistas:
+- es: De "exclusivo".
+  en: From "exclusive".
+explicacion:
+  es: Ver [[crear-sin-pisar]].
+  en: See [[crear-sin-pisar]].

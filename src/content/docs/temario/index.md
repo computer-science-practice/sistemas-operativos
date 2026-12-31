@@ -36,7 +36,7 @@ Explicación completa de cada tema de la asignatura.
 ## Archivos y dispositivos
 
 14. [Entrada y salida](tema-14/)
-15. Usar archivos desde C
+15. [Usar archivos desde C](tema-15/)
 16. Directorios, enlaces y protección
 17. Cómo se guarda un archivo en el disco
 18. Tuberías desde C

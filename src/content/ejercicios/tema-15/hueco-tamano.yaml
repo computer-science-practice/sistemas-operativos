@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- lseek
+enunciado:
+  es: ¿Qué va en el hueco para saber el tamaño del archivo?
+  en: What goes in the gap to find out the file's size?
+figura:
+  codigo:
+    es: 'int fd = open("/etc/passwd", O_RDONLY);
+
+      long t = ____;
+
+      printf("%ld\n", t);'
+    en: 'int fd = open("/etc/passwd", O_RDONLY);
+
+      long t = ____;
+
+      printf("%ld\n", t);'
+opciones:
+- texto:
+    es: '`sizeof fd`'
+    en: '`sizeof fd`'
+  porque:
+    es: Es lo que ocupa el número.
+    en: That is the size of the number.
+- texto:
+    es: '`lseek(fd, 0, SEEK_END)`'
+    en: '`lseek(fd, 0, SEEK_END)`'
+  correcta: true
+  porque:
+    es: Devuelve la posición del final.
+    en: It returns the position of the end.
+- texto:
+    es: '`lseek(fd, 0, SEEK_SET)`'
+    en: '`lseek(fd, 0, SEEK_SET)`'
+  porque:
+    es: Da 0.
+    en: It gives 0.
+- texto:
+    es: '`lseek(fd, 0, SEEK_CUR)`'
+    en: '`lseek(fd, 0, SEEK_CUR)`'
+  porque:
+    es: Da la posición actual, 0.
+    en: It gives the current position, 0.
+pistas:
+- es: '`lseek` devuelve la nueva posición.'
+  en: '`lseek` returns the new position.'
+explicacion:
+  es: Ver [[lseek]].
+  en: See [[lseek]].

@@ -1,0 +1,39 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- posicion-del-archivo
+- lseek
+enunciado:
+  es: Al acabar este código, ¿en qué posición está `a` y cuánto mide el archivo?
+  en: When this code finishes, what position is `a` at and how long is the file?
+casillas:
+- nombre:
+    es: Posición
+    en: Position
+  respuesta: 15
+- nombre:
+    es: Tamaño
+    en: Size
+  respuesta: 30
+figura:
+  codigo:
+    es: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", 30);
+
+      lseek(a, 10, SEEK_SET);
+
+      write(a, "yyyyy", 5);'
+    en: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", 30);
+
+      lseek(a, 10, SEEK_SET);
+
+      write(a, "yyyyy", 5);'
+pistas:
+- es: Se escribe dentro de lo que ya había.
+  en: It writes inside what was already there.
+explicacion:
+  es: 'El tamaño no cambia: 30. La posición, 15. Ver [[posicion-del-archivo]].'
+  en: 'The size does not change: 30. The position, 15. See [[posicion-del-archivo]].'

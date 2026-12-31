@@ -1,0 +1,365 @@
+---
+title: 'Tema 15. Usar archivos desde C'
+description: 'Abrir, leer, escribir y moverse por un archivo con llamadas al sistema, qué comparten dos descriptores y cómo se redirige la salida.'
+sidebar:
+  label: '15. Usar archivos desde C'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana quiere un programa que apunte cada canción que suena. En C se puede hacer con `fopen` y `fprintf`, que ya conoces. Debajo hay cuatro llamadas al sistema: `open`, `read`, `write` y `close`. Con ellas se entiende cómo redirige el *shell* y qué pasa cuando dos procesos usan el mismo archivo.
+
+Los programas de este tema necesitan `<fcntl.h>`, `<unistd.h>` y `<sys/stat.h>`.
+
+## Abrir y cerrar
+
+<Explica concepto="open">
+
+
+`open` abre un archivo y devuelve un número pequeño, el **descriptor**, que se usa en las demás llamadas. Si falla, devuelve −1.
+
+```c
+int fd = open("lista.txt", O_RDONLY);
+if (fd < 0) {
+    perror("lista.txt");
+    exit(1);
+}
+```
+
+El segundo argumento dice cómo se abre. Se elige uno de los tres primeros y se añaden otros con `|`:
+
+| Opción | Qué hace |
+|---|---|
+| `O_RDONLY` | Solo leer |
+| `O_WRONLY` | Solo escribir |
+| `O_RDWR` | Leer y escribir |
+| `O_CREAT` | Lo crea si no existe |
+| `O_TRUNC` | Lo vacía al abrirlo |
+| `O_APPEND` | Escribe siempre al final |
+| `O_EXCL` | Con `O_CREAT`, falla si ya existe |
+
+
+</Explica>
+
+<Explica concepto="descriptor">
+
+
+Un **descriptor** es la posición en una tabla que tiene cada proceso con sus archivos abiertos. Al empezar ya hay tres: 0 (entrada), 1 (salida) y 2 (errores).
+
+`open` da siempre **el número libre más bajo**:
+
+```c
+int a = open("/dev/null", O_RDONLY);
+int b = open("/dev/null", O_RDONLY);
+close(a);
+int c = open("/dev/null", O_RDONLY);
+printf("%d %d %d\n", a, b, c);
+```
+
+```text
+3 4 3
+```
+
+
+</Explica>
+
+<Explica concepto="permisos-al-crear">
+
+
+Con `O_CREAT` hace falta un tercer argumento: los permisos, en octal. El sistema les quita los de la `umask`.
+
+```c
+int fd = open("sonadas.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+```
+
+**Ejemplo.** Con 0666 y `umask` 022 queda 0644. Si se olvida el tercer argumento, los permisos salen al azar.
+
+
+
+</Explica>
+
+<Explica concepto="close">
+
+
+`close(fd)` suelta el descriptor, que se podrá volver a dar. Al acabar un proceso se cierran todos.
+
+En un programa largo hay que cerrarlos: cada proceso tiene un límite, muchas veces 1024, y al llegar a él `open` falla.
+
+
+</Explica>
+
+## Leer y escribir
+
+<Explica concepto="read">
+
+
+`read(fd, t, n)` lee **como mucho** `n` bytes y los pone en `t`. Devuelve cuántos ha leído:
+
+| Devuelve | Significa |
+|---|---|
+| Más de 0 | Los bytes leídos. Pueden ser menos de los pedidos |
+| 0 | No hay más: final del archivo |
+| −1 | Un error |
+
+`read` no añade el `\0` del final de un texto.
+
+
+</Explica>
+
+<Explica concepto="write">
+
+
+`write(fd, t, n)` escribe `n` bytes de `t` y devuelve cuántos ha escrito. También pueden ser menos, por ejemplo si se llena el disco o en una tubería.
+
+Se escriben bytes, no textos: `n` no cuenta el `\0`.
+
+
+</Explica>
+
+<Explica concepto="bucle-de-lectura">
+
+
+Como `read` puede dar menos de lo pedido, se lee siempre en un bucle hasta que devuelva 0:
+
+```c
+char t[4096];
+ssize_t n;
+while ((n = read(origen, t, sizeof t)) > 0)
+    if (write(destino, t, n) != n) {
+        perror("write");
+        exit(1);
+    }
+if (n < 0) {
+    perror("read");
+    exit(1);
+}
+```
+
+Se escriben `n` bytes, **no** `sizeof t`: el último trozo casi siempre es más corto.
+
+
+</Explica>
+
+<Explica concepto="tamano-del-bufer">
+
+
+Cada `read` entra en el núcleo. Leer de byte en byte un archivo de 1 MB son más de un millón de llamadas; con un búfer de 4096, 257: 256 con datos y una que da 0.
+
+
+
+</Explica>
+
+## La posición
+
+<Explica concepto="posicion-del-archivo">
+
+
+Cada archivo abierto tiene una **posición**: por dónde va. Empieza en 0 y avanza con lo que se lee o se escribe. Por eso dos `read` seguidos dan trozos distintos.
+
+
+</Explica>
+
+<Explica concepto="lseek">
+
+
+`lseek(fd, d, desde)` cambia la posición sin leer nada, y devuelve la nueva:
+
+| `desde` | Cuenta desde |
+|---|---|
+| `SEEK_SET` | El principio |
+| `SEEK_CUR` | Donde está |
+| `SEEK_END` | El final |
+
+```c
+int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+char t[3] = "";
+write(fd, "abcdefgh", 8);
+lseek(fd, 2, SEEK_SET);
+read(fd, t, 2);
+printf("%s\n", t);
+printf("%ld\n", (long) lseek(fd, 0, SEEK_CUR));
+printf("%ld\n", (long) lseek(fd, 0, SEEK_END));
+```
+
+```text
+cd
+4
+8
+```
+
+El último truco da el tamaño del archivo. En una tubería o en el teclado, `lseek` falla: no se puede ir a un punto.
+
+
+</Explica>
+
+<Explica concepto="hueco-en-un-archivo">
+
+
+Si se avanza más allá del final y se escribe, queda un **hueco**. Al leerlo salen ceros, pero no ocupa disco.
+
+Por eso el tamaño que da `ls -l` puede ser mucho mayor que lo que ocupa de verdad, que lo da `du`.
+
+
+</Explica>
+
+<Explica concepto="o-append">
+
+
+Con `O_APPEND`, cada `write` va **al final**, esté donde esté la posición, y en un solo paso.
+
+Es lo que hay que usar en un registro en el que escriben varios procesos. Ir al final con `lseek` y escribir después son dos pasos: entre medias puede escribir otro, y se pisan.
+
+
+</Explica>
+
+## Quién comparte qué
+
+<Explica concepto="tabla-de-archivos-abiertos">
+
+
+Hay tres sitios:
+
+1. La tabla de **descriptores**, una por proceso.
+2. La tabla de **archivos abiertos**, del sistema: aquí está la **posición** y cómo se abrió.
+3. El **archivo** en el disco, uno solo.
+
+| Qué se hace | ¿Misma posición? |
+|---|---|
+| Dos `open` del mismo archivo | No: cada uno la suya |
+| `dup` o `dup2` | Sí |
+| `fork` | Sí: padre e hijo la comparten |
+
+
+</Explica>
+
+<Explica concepto="fork-y-la-posicion">
+
+
+```c
+int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+char t[4] = "";
+write(fd, "abcdef", 6);
+lseek(fd, 0, SEEK_SET);
+if (fork() == 0) {
+    read(fd, t, 3);
+    exit(0);
+}
+wait(NULL);
+read(fd, t, 3);
+printf("%s\n", t);
+```
+
+```text
+def
+```
+
+El hijo lee "abc" y mueve la posición de los dos. Al padre le toca "def".
+
+Gracias a esto, en `(echo uno; echo dos) > salida.txt` la segunda orden no pisa a la primera.
+
+
+</Explica>
+
+<Explica concepto="dup2">
+
+
+`dup2(a, b)` hace que `b` sea lo mismo que `a`. Si `b` estaba abierto, lo cierra antes.
+
+Así se **redirige** una salida:
+
+```c
+int fd = open("sale.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+if (fork() == 0) {
+    dup2(fd, 1);
+    close(fd);
+    execlp("echo", "echo", "hola", NULL);
+    _exit(127);
+}
+wait(NULL);
+close(fd);
+execlp("cat", "cat", "sale.txt", NULL);
+```
+
+```text
+hola
+```
+
+`echo` escribe en el 1, como siempre, sin saber que ahora es un archivo. Los descriptores siguen abiertos tras `exec`.
+
+
+</Explica>
+
+<Explica concepto="redirigir-como-el-shell">
+
+
+Lo que hace el *shell* con `orden > archivo`:
+
+1. `fork`.
+2. En el hijo, `open` del archivo.
+3. `dup2(fd, 1)` y `close(fd)`.
+4. `exec` de la orden.
+
+Se hace en el **hijo**, para que la salida del *shell* no cambie. Con `<` es igual, con `O_RDONLY` y el 0.
+
+Con `2>&1` se hace `dup2(1, 2)`: el 2 pasa a ser lo que sea el 1 **en ese momento**. Por eso importa el orden.
+
+
+</Explica>
+
+<Explica concepto="cerrar-en-exec">
+
+
+Si no se quiere que el programa nuevo herede un descriptor, se abre con `O_CLOEXEC`: se cierra solo al hacer `exec`.
+
+
+</Explica>
+
+## Más herramientas
+
+<Explica concepto="fopen-o-open">
+
+
+| | `fopen`, `fprintf`… | `open`, `write`… |
+|---|---|---|
+| Qué son | Funciones de la biblioteca | Llamadas al sistema |
+| Con qué se trabaja | `FILE *` | Un número |
+| Búfer propio | Sí | No |
+| Para | Leer y escribir texto | Redirigir, tuberías, control fino |
+
+No conviene **mezclarlas** en el mismo archivo: lo de `printf` espera en su búfer y sale después de lo que se escribió con `write`.
+
+
+</Explica>
+
+<Explica concepto="stat">
+
+
+`stat(nombre, &s)` da los datos de un archivo sin abrirlo; `fstat(fd, &s)`, los de uno abierto:
+
+| Campo | Qué es |
+|---|---|
+| `st_size` | Tamaño en bytes |
+| `st_mode` | Tipo y permisos |
+| `st_nlink` | Cuántos nombres tiene |
+| `st_mtime` | Cuándo se cambió |
+| `st_blocks` | Lo que ocupa, en trozos de 512 bytes |
+
+`S_ISDIR(s.st_mode)` dice si es una carpeta, y `s.st_mode & 0777` da los permisos.
+
+
+</Explica>
+
+<Explica concepto="crear-sin-pisar">
+
+
+Para no pisar un archivo que ya existe, se abre con `O_CREAT | O_EXCL`: si existe, falla con `EEXIST`.
+
+Mirar antes con `stat` y crearlo después **no** vale: entre los dos pasos puede crearlo otro proceso. Aquí el núcleo hace las dos cosas de una vez.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 15](../../ejercicios/tema-15/).

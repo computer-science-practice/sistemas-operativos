@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- o-append
+enunciado:
+  es: Tres procesos abren el mismo registro vacío con `O_APPEND` y escriben a la vez 100 líneas de 30 bytes
+    cada uno, con un `write` por línea. ¿Cuántos bytes mide al final?
+  en: Three processes open the same empty log with `O_APPEND` and at once write 100 lines of 30 bytes
+    each, with one `write` per line. How many bytes long is it at the end?
+casillas:
+- respuesta: 9000
+pistas:
+- es: Nadie pisa a nadie.
+  en: Nobody overwrites anybody.
+explicacion:
+  es: 3 · 100 · 30. El orden de las líneas no se sabe, pero no se pierde ninguna. Ver [[o-append]].
+  en: 3 · 100 · 30. The order of the lines is not known, but none is lost. See [[o-append]].

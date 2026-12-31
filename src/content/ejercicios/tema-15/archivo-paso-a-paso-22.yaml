@@ -1,0 +1,29 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- fork-y-la-posicion
+- close
+enunciado:
+  es: Lo que se lee sale entre corchetes. ¿Qué escribe este programa?
+  en: What is read comes out in brackets. What does this program write?
+salida: '[ab]
+
+  [cd]
+
+  4'
+figura:
+  codigo:
+    es: "char t[20];\nssize_t n;\nint a = open(\"a.txt\", O_RDWR | O_CREAT | O_TRUNC, 0644);\nwrite(a,\
+      \ \"abcdef\", 6);\nlseek(a, 0, SEEK_SET);\nif (fork() == 0) {\n    n = read(a, t, 2);\n    printf(\"\
+      [%.*s]\\n\", (int) n, t);\n    close(a);\n    exit(0);\n}\nwait(NULL);\nn = read(a, t, 2);\nprintf(\"\
+      [%.*s]\\n\", (int) n, t);\nprintf(\"%ld\\n\", (long) lseek(a, 0, SEEK_CUR));"
+    en: "char t[20];\nssize_t n;\nint a = open(\"a.txt\", O_RDWR | O_CREAT | O_TRUNC, 0644);\nwrite(a,\
+      \ \"abcdef\", 6);\nlseek(a, 0, SEEK_SET);\nif (fork() == 0) {\n    n = read(a, t, 2);\n    printf(\"\
+      [%.*s]\\n\", (int) n, t);\n    close(a);\n    exit(0);\n}\nwait(NULL);\nn = read(a, t, 2);\nprintf(\"\
+      [%.*s]\\n\", (int) n, t);\nprintf(\"%ld\\n\", (long) lseek(a, 0, SEEK_CUR));"
+pistas:
+- es: Cerrar en el hijo no cierra en el padre.
+  en: Closing in the child does not close in the parent.
+explicacion:
+  es: El padre sigue con el suyo, en la posición 2. Ver [[fork-y-la-posicion]].
+  en: The parent goes on with its own, at position 2. See [[fork-y-la-posicion]].

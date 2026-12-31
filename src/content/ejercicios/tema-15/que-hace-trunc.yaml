@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- open
+enunciado:
+  es: ¿Qué hace `O_TRUNC`?
+  en: What does `O_TRUNC` do?
+opciones:
+- texto:
+    es: Lo crea si no existe
+    en: It creates it if it does not exist
+  porque:
+    es: Eso es `O_CREAT`.
+    en: That is `O_CREAT`.
+- texto:
+    es: Escribe al final
+    en: It writes at the end
+  porque:
+    es: Eso es `O_APPEND`.
+    en: That is `O_APPEND`.
+- texto:
+    es: Vacía el archivo al abrirlo
+    en: It empties the file on opening
+  correcta: true
+  porque:
+    es: Lo que tenía se pierde.
+    en: What it had is lost.
+- texto:
+    es: Lo abre solo para leer
+    en: It opens it for reading only
+  porque:
+    es: Eso es `O_RDONLY`.
+    en: That is `O_RDONLY`.
+pistas:
+- es: Truncar es cortar.
+  en: To truncate is to cut.
+explicacion:
+  es: Ver [[open]].
+  en: See [[open]].

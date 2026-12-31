@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- dup2
+enunciado:
+  es: ¿Qué llamada hace que el descriptor 1 pase a ser un archivo?
+  en: Which call makes descriptor 1 become a file?
+respuestas:
+  es:
+  - dup2 | dup2()
+  en:
+  - dup2 | dup2()
+pistas:
+- es: Duplica un descriptor sobre otro.
+  en: It duplicates one descriptor onto another.
+explicacion:
+  es: Ver [[dup2]].
+  en: See [[dup2]].

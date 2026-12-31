@@ -1,0 +1,56 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redirigir-como-el-shell
+- dup2
+enunciado:
+  es: Hay que hacer lo mismo que `wc -l < lista.txt`. ¿Qué va en el hueco?
+  en: It has to do the same as `wc -l < list.txt`. What goes in the gap?
+figura:
+  codigo:
+    es: 'int fd = open("/etc/passwd", O_RDONLY);
+
+      ____
+
+      close(fd);
+
+      execlp("wc", "wc", "-l", NULL);'
+    en: 'int fd = open("/etc/passwd", O_RDONLY);
+
+      ____
+
+      close(fd);
+
+      execlp("wc", "wc", "-l", NULL);'
+opciones:
+- texto:
+    es: '`dup2(fd, 0);`'
+    en: '`dup2(fd, 0);`'
+  correcta: true
+  porque:
+    es: La entrada, el 0, pasa a ser el archivo.
+    en: Input, 0, becomes the file.
+- texto:
+    es: '`dup2(fd, 1);`'
+    en: '`dup2(fd, 1);`'
+  porque:
+    es: Eso es la salida.
+    en: That is the output.
+- texto:
+    es: '`read(fd, 0, 1);`'
+    en: '`read(fd, 0, 1);`'
+  porque:
+    es: No cambia ningún descriptor.
+    en: It changes no descriptor.
+- texto:
+    es: '`dup2(0, fd);`'
+    en: '`dup2(0, fd);`'
+  porque:
+    es: Al revés.
+    en: The other way round.
+pistas:
+- es: '`<` cambia la entrada.'
+  en: '`<` changes the input.'
+explicacion:
+  es: Ver [[redirigir-como-el-shell]].
+  en: See [[redirigir-como-el-shell]].

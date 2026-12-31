@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- read
+- bucle-de-lectura
+enunciado:
+  es: ¿Qué va en el hueco para leer hasta el final y parar también si hay un error?
+  en: What goes in the gap to read to the end and also stop on an error?
+figura:
+  codigo:
+    es: "char t[512];\nssize_t n;\nlong total = 0;\nwhile ((n = read(0, t, 512)) ____)\n    total += n;\n\
+      printf(\"%ld\\n\", total);"
+    en: "char t[512];\nssize_t n;\nlong total = 0;\nwhile ((n = read(0, t, 512)) ____)\n    total += n;\n\
+      printf(\"%ld\\n\", total);"
+opciones:
+- texto:
+    es: '`>= 0`'
+    en: '`>= 0`'
+  porque:
+    es: Al final seguiría para siempre.
+    en: At the end it would go on for ever.
+- texto:
+    es: '`== 512`'
+    en: '`== 512`'
+  porque:
+    es: Un trozo más corto no es el final.
+    en: A shorter chunk is not the end.
+- texto:
+    es: '`> 0`'
+    en: '`> 0`'
+  correcta: true
+  porque:
+    es: Para en 0, el final, y en −1, el error.
+    en: It stops at 0, the end, and at −1, the error.
+- texto:
+    es: '`!= 0`'
+    en: '`!= 0`'
+  porque:
+    es: Con −1 seguiría para siempre.
+    en: With −1 it would go on for ever.
+pistas:
+- es: ¿Qué devuelve `read` en cada caso?
+  en: What does `read` return in each case?
+explicacion:
+  es: Ver [[read]].
+  en: See [[read]].

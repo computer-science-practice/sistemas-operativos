@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-de-lectura
+enunciado:
+  es: ¿Qué va en el hueco para copiar bien el archivo?
+  en: What goes in the gap to copy the file properly?
+figura:
+  codigo:
+    es: "char t[4096];\nssize_t n;\nwhile ((n = read(0, t, sizeof t)) > 0)\n    write(1, t, ____);"
+    en: "char t[4096];\nssize_t n;\nwhile ((n = read(0, t, sizeof t)) > 0)\n    write(1, t, ____);"
+opciones:
+- texto:
+    es: '`n`'
+    en: '`n`'
+  correcta: true
+  porque:
+    es: Los que ha dado `read`.
+    en: Those `read` gave.
+- texto:
+    es: '`sizeof t`'
+    en: '`sizeof t`'
+  porque:
+    es: En la última vuelta escribiría basura.
+    en: On the last round it would write garbage.
+- texto:
+    es: '`strlen(t)`'
+    en: '`strlen(t)`'
+  porque:
+    es: 'No es un texto: no acaba en `\0`.'
+    en: 'It is not a text: it does not end in `\0`.'
+- texto:
+    es: '`4096`'
+    en: '`4096`'
+  porque:
+    es: Igual que `sizeof t`.
+    en: The same as `sizeof t`.
+pistas:
+- es: ¿Cuántos bytes hay de verdad en `t`?
+  en: How many bytes are really in `t`?
+explicacion:
+  es: Ver [[bucle-de-lectura]].
+  en: See [[bucle-de-lectura]].

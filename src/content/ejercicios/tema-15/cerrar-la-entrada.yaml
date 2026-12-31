@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- descriptor
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 0 3
+figura:
+  codigo:
+    es: 'close(0);
+
+      int a = open("/dev/null", O_RDONLY);
+
+      int b = open("/dev/null", O_RDONLY);
+
+      printf("%d %d\n", a, b);'
+    en: 'close(0);
+
+      int a = open("/dev/null", O_RDONLY);
+
+      int b = open("/dev/null", O_RDONLY);
+
+      printf("%d %d\n", a, b);'
+pistas:
+- es: ¿Cuál es el número libre más bajo?
+  en: Which is the lowest free number?
+explicacion:
+  es: El 0 ha quedado libre; el siguiente es el 3. Ver [[descriptor]].
+  en: 0 has become free; the next is 3. See [[descriptor]].

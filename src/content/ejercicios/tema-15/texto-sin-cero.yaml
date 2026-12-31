@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- read
+enunciado:
+  es: Un programa hace `read(fd, t, 100)` y después `printf("%s", t)`, y a veces sale basura al final.
+    ¿Por qué?
+  en: A program calls `read(fd, t, 100)` and then `printf("%s", t)`, and sometimes garbage comes out at
+    the end. Why?
+opciones:
+- texto:
+    es: Falta `O_CREAT`
+    en: '`O_CREAT` is missing'
+  porque:
+    es: El archivo ya existe.
+    en: The file already exists.
+- texto:
+    es: '`printf` necesita un descriptor'
+    en: '`printf` needs a descriptor'
+  porque:
+    es: No lo necesita.
+    en: It does not.
+- texto:
+    es: El archivo está estropeado
+    en: The file is damaged
+  porque:
+    es: Está bien.
+    en: It is fine.
+- texto:
+    es: '`read` no pone el `\0`'
+    en: '`read` does not add the `\0`'
+  correcta: true
+  porque:
+    es: Hay que poner `t[n] = '\0'`, con sitio para él.
+    en: '`t[n] = ''\0''` has to be set, with room for it.'
+pistas:
+- es: ¿Cómo sabe `printf` dónde acaba el texto?
+  en: How does `printf` know where the text ends?
+explicacion:
+  es: Ver [[read]].
+  en: See [[read]].

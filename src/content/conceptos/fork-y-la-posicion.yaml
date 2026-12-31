@@ -1,0 +1,6 @@
+nombre: { es: "fork comparte la posición", en: "fork shares the position" }
+tipo: regla
+definicion:
+  es: "Si uno lee, el otro sigue donde lo dejó."
+  en: "If one reads, the other goes on where it left off."
+relacionados: [fork, tabla-de-archivos-abiertos]

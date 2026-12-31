@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lseek
+enunciado:
+  es: ¿Qué función cambia la posición de un archivo abierto?
+  en: Which function changes the position in an open file?
+respuestas:
+  es:
+  - lseek | lseek()
+  en:
+  - lseek | lseek()
+pistas:
+- es: Acaba en *seek*, buscar.
+  en: It ends in "seek".
+explicacion:
+  es: Ver [[lseek]].
+  en: See [[lseek]].

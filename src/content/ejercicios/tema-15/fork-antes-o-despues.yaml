@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- fork-y-la-posicion
+- tabla-de-archivos-abiertos
+enunciado:
+  es: Padre e hijo tienen que leer **todo** el archivo, cada uno por su cuenta. ¿Cómo se hace?
+  en: Parent and child both have to read the **whole** file, each on its own. How is it done?
+opciones:
+- texto:
+    es: Con un `open` antes de `fork`
+    en: With one `open` before `fork`
+  porque:
+    es: Se repartirían el archivo.
+    en: They would split the file between them.
+- texto:
+    es: Con `dup` en el hijo
+    en: With `dup` in the child
+  porque:
+    es: La posición es la misma.
+    en: The position is the same.
+- texto:
+    es: Cada uno con su `open`, tras `fork`
+    en: Each with its own `open`, after `fork`
+  correcta: true
+  porque:
+    es: Así cada uno tiene su posición.
+    en: That way each has its own position.
+- texto:
+    es: Con `O_APPEND`
+    en: With `O_APPEND`
+  porque:
+    es: Eso es para escribir.
+    en: That is for writing.
+pistas:
+- es: ¿Cuántas posiciones hacen falta?
+  en: How many positions are needed?
+explicacion:
+  es: Ver [[fork-y-la-posicion]].
+  en: See [[fork-y-la-posicion]].

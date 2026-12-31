@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redirigir-como-el-shell
+enunciado:
+  es: Un *shell* mal hecho llama a `dup2(fd, 1)` antes de `fork`. ¿Qué se nota después de `ls > lista.txt`?
+  en: A badly made shell calls `dup2(fd, 1)` before `fork`. What is noticed after `ls > list.txt`?
+opciones:
+- texto:
+    es: El propio *shell* escribe en el archivo
+    en: The shell itself writes to the file
+  correcta: true
+  porque:
+    es: Ha cambiado también su salida.
+    en: It has changed its own output too.
+- texto:
+    es: El archivo no se crea
+    en: The file is not created
+  porque:
+    es: Se crea igual.
+    en: It is created all the same.
+- texto:
+    es: '`fork` falla'
+    en: '`fork` fails'
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+- texto:
+    es: '`ls` sigue escribiendo en la pantalla'
+    en: '`ls` still writes to the screen'
+  porque:
+    es: El hijo hereda el cambio.
+    en: The child inherits the change.
+pistas:
+- es: ¿A quién afecta el cambio?
+  en: Who does the change affect?
+explicacion:
+  es: Ver [[redirigir-como-el-shell]].
+  en: See [[redirigir-como-el-shell]].

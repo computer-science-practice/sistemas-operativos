@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tabla-de-archivos-abiertos
+enunciado:
+  es: Un programa abre dos veces el mismo archivo. ¿Cuántas posiciones hay?
+  en: A program opens the same file twice. How many positions are there?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Una por `open`.
+  en: One per `open`.
+explicacion:
+  es: Ver [[tabla-de-archivos-abiertos]].
+  en: See [[tabla-de-archivos-abiertos]].

@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- descriptor
+- dup2
+enunciado:
+  es: Un programa tiene abiertos 0, 1 y 2. Hace `a = open(…)`, `b = dup(a)`, `close(a)`, `c = open(…)`.
+    ¿Qué números son?
+  en: A program has 0, 1 and 2 open. It calls `a = open(…)`, `b = dup(a)`, `close(a)`, `c = open(…)`.
+    Which numbers are they?
+casillas:
+- nombre:
+    es: b
+    en: b
+  respuesta: 4
+- nombre:
+    es: c
+    en: c
+  respuesta: 3
+pistas:
+- es: Siempre, el libre más bajo.
+  en: Always the lowest free one.
+explicacion:
+  es: '`a` es 3 y `b`, 4. Al cerrar `a`, el 3 queda libre. Ver [[descriptor]].'
+  en: '`a` is 3 and `b`, 4. On closing `a`, 3 becomes free. See [[descriptor]].'

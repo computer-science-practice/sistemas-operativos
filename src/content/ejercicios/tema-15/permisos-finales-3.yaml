@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- permisos-al-crear
+enunciado:
+  es: Se crea un archivo con `open(…, O_CREAT | O_WRONLY, 0664)` y la `umask` es 077. ¿Qué permisos quedan,
+    en octal?
+  en: A file is created with `open(…, O_CREAT | O_WRONLY, 0664)` and the `umask` is 077. What permissions
+    does it end up with, in octal?
+casillas:
+- respuesta: 600
+pistas:
+- es: Quita los bits de la `umask`.
+  en: Remove the `umask` bits.
+explicacion:
+  es: 664 sin 077 da 600. Ver [[permisos-al-crear]].
+  en: 664 without 077 gives 600. See [[permisos-al-crear]].

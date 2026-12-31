@@ -1,0 +1,41 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- stat
+- permisos-al-crear
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  0'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      umask(0);
+
+      close(open("a.txt", O_WRONLY | O_CREAT, 0750));
+
+      stat("a.txt", &s);
+
+      printf("%d\n", (s.st_mode & 0200) != 0);
+
+      printf("%d\n", (s.st_mode & 0020) != 0);'
+    en: 'struct stat s;
+
+      umask(0);
+
+      close(open("a.txt", O_WRONLY | O_CREAT, 0750));
+
+      stat("a.txt", &s);
+
+      printf("%d\n", (s.st_mode & 0200) != 0);
+
+      printf("%d\n", (s.st_mode & 0020) != 0);'
+pistas:
+- es: 0200 es escribir para el dueño; 0020, para el grupo.
+  en: 0200 is write for the owner; 0020, for the group.
+explicacion:
+  es: 7 es leer, escribir y ejecutar; 5, sin escribir. Ver [[stat]].
+  en: 7 is read, write and execute; 5, without write. See [[stat]].

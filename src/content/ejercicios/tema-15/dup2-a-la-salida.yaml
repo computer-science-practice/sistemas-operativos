@@ -1,0 +1,48 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- dup2
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'dos
+
+  4'
+figura:
+  codigo:
+    es: 'int copia = dup(1);
+
+      int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      dup2(fd, 1);
+
+      write(1, "uno\n", 4);
+
+      dup2(copia, 1);
+
+      write(1, "dos\n", 4);
+
+      lseek(fd, 0, SEEK_END);
+
+      printf("%ld\n", (long) lseek(fd, 0, SEEK_CUR));'
+    en: 'int copia = dup(1);
+
+      int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      dup2(fd, 1);
+
+      write(1, "uno\n", 4);
+
+      dup2(copia, 1);
+
+      write(1, "dos\n", 4);
+
+      lseek(fd, 0, SEEK_END);
+
+      printf("%ld\n", (long) lseek(fd, 0, SEEK_CUR));'
+pistas:
+- es: La primera va al archivo; la segunda, otra vez a la pantalla.
+  en: The first goes to the file; the second, to the screen again.
+explicacion:
+  es: '`copia` guarda la pantalla para poder volver. En el archivo hay 4 bytes. Ver [[dup2]].'
+  en: '`copia` keeps the screen so as to go back. There are 4 bytes in the file. See [[dup2]].'

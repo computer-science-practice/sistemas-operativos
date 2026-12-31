@@ -1,0 +1,6 @@
+nombre: { es: "read", en: "read" }
+tipo: definicion
+definicion:
+  es: "Lee como mucho `n` bytes. Devuelve cuántos, 0 al final o −1."
+  en: "It reads at most `n` bytes. It returns how many, 0 at the end or −1."
+relacionados: [bucle-de-lectura, write]

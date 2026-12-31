@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hueco-en-un-archivo
+enunciado:
+  es: Se leen 10 bytes de un hueco. ¿Qué devuelve `read` y qué hay en `t`?
+  en: 10 bytes of a hole are read. What does `read` return and what is in `t`?
+opciones:
+- texto:
+    es: 10, y hay ceros
+    en: 10, and there are zeros
+  correcta: true
+  porque:
+    es: El hueco se lee como si estuviera escrito con ceros.
+    en: The hole reads as if it had been written with zeros.
+- texto:
+    es: 0, y no hay nada
+    en: 0, and there is nothing
+  porque:
+    es: No es el final.
+    en: It is not the end.
+- texto:
+    es: −1, con un error
+    en: −1, with an error
+  porque:
+    es: Leer un hueco es normal.
+    en: Reading a hole is normal.
+- texto:
+    es: 10, y hay basura
+    en: 10, and there is garbage
+  porque:
+    es: 'El núcleo da ceros: lo demás sería de otros.'
+    en: 'The kernel gives zeros: anything else would be someone else''s.'
+pistas:
+- es: El hueco cuenta en el tamaño.
+  en: The hole counts in the size.
+explicacion:
+  es: Ver [[hueco-en-un-archivo]].
+  en: See [[hueco-en-un-archivo]].

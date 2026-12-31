@@ -1,0 +1,52 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- lseek
+enunciado:
+  es: Lo que se lee sale entre corchetes. ¿Qué escribe este programa?
+  en: What is read comes out in brackets. What does this program write?
+salida: '[em]
+
+  6'
+figura:
+  codigo:
+    es: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "sistema", 7);
+
+      lseek(a, 0, SEEK_SET);
+
+      lseek(a, -3, SEEK_END);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+    en: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "sistema", 7);
+
+      lseek(a, 0, SEEK_SET);
+
+      lseek(a, -3, SEEK_END);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+pistas:
+- es: Desde el final, hacia atrás.
+  en: From the end, backwards.
+explicacion:
+  es: 'El tamaño es 7: empieza en 4 y acaba en 6. Ver [[lseek]].'
+  en: 'The size is 7: it starts at 4 and ends at 6. See [[lseek]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cerrar-en-exec
+enunciado:
+  es: Un programa abre un archivo con datos privados y ejecuta otro con `exec`. ¿Cómo evita que el nuevo
+    lo reciba abierto?
+  en: A program opens a file with private data and runs another with `exec`. How does it prevent the new
+    one from receiving it open?
+opciones:
+- texto:
+    es: Con `lseek` al final
+    en: With `lseek` to the end
+  porque:
+    es: El otro podría volver atrás.
+    en: The other could go back.
+- texto:
+    es: 'No hace falta: `exec` los cierra'
+    en: 'No need: `exec` closes them'
+  porque:
+    es: Al revés, los conserva.
+    en: On the contrary, it keeps them.
+- texto:
+    es: Con `O_EXCL`
+    en: With `O_EXCL`
+  porque:
+    es: Eso es para crear sin pisar.
+    en: That is for creating without overwriting.
+- texto:
+    es: Abriéndolo con `O_CLOEXEC`
+    en: Opening it with `O_CLOEXEC`
+  correcta: true
+  porque:
+    es: Se cierra solo al hacer `exec`.
+    en: It closes by itself on `exec`.
+pistas:
+- es: '`CLOEXEC` son dos palabras juntas.'
+  en: '`CLOEXEC` is two words together.'
+explicacion:
+  es: Ver [[cerrar-en-exec]].
+  en: See [[cerrar-en-exec]].

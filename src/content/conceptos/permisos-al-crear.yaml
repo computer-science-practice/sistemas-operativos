@@ -1,0 +1,6 @@
+nombre: { es: "Permisos al crear", en: "Permissions on creating" }
+tipo: regla
+definicion:
+  es: "Tercer argumento de `open` con `O_CREAT`, al que se le quitan los de la `umask`."
+  en: "Third argument of `open` with `O_CREAT`, from which those in the `umask` are removed."
+relacionados: [umask, open]

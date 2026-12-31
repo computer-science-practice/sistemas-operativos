@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-del-bufer
+enunciado:
+  es: Un programa que copia archivos pasa de un búfer de 1 byte a uno de 64 KiB y va cientos de veces
+    más rápido. ¿Qué se ha ahorrado?
+  en: A file-copying program goes from a 1-byte buffer to a 64 KiB one and is hundreds of times faster.
+    What has been saved?
+opciones:
+- texto:
+    es: Descriptores
+    en: Descriptors
+  porque:
+    es: Se usan los mismos dos.
+    en: The same two are used.
+- texto:
+    es: Bytes que copiar
+    en: Bytes to copy
+  porque:
+    es: Son los mismos.
+    en: They are the same.
+- texto:
+    es: Entradas en el núcleo
+    en: Entries into the kernel
+  correcta: true
+  porque:
+    es: Se copian los mismos bytes con muchas menos llamadas.
+    en: The same bytes are copied with far fewer calls.
+- texto:
+    es: Memoria
+    en: Memory
+  porque:
+    es: Ahora usa más.
+    en: Now it uses more.
+pistas:
+- es: ¿Qué cuesta cada `read`?
+  en: What does each `read` cost?
+explicacion:
+  es: Ver [[tamano-del-bufer]].
+  en: See [[tamano-del-bufer]].

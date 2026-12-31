@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- fopen-o-open
+enunciado:
+  es: Un programa hace `printf("uno ")` y después `write(1, "dos ", 4)`, con la salida a un archivo. ¿Qué
+    queda?
+  en: A program calls `printf("uno ")` and then `write(1, "dos ", 4)`, with its output going to a file.
+    What is left in it?
+opciones:
+- texto:
+    es: Solo "dos"
+    en: Only "dos"
+  porque:
+    es: El búfer se vacía al acabar.
+    en: The buffer is emptied at the end.
+- texto:
+    es: Solo "uno"
+    en: Only "uno"
+  porque:
+    es: '`write` siempre escribe.'
+    en: '`write` always writes.'
+- texto:
+    es: '"uno dos"'
+    en: '"uno dos"'
+  porque:
+    es: '`printf` no escribe al momento.'
+    en: '`printf` does not write at once.'
+- texto:
+    es: '"dos uno"'
+    en: '"dos uno"'
+  correcta: true
+  porque:
+    es: '"uno" esperaba en el búfer hasta el final.'
+    en: '"uno" was waiting in the buffer until the end.'
+pistas:
+- es: Una de las dos tiene búfer.
+  en: One of the two has a buffer.
+explicacion:
+  es: Ver [[fopen-o-open]].
+  en: See [[fopen-o-open]].

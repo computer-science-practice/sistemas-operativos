@@ -1,0 +1,35 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- permisos-al-crear
+- stat
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '640'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      umask(027);
+
+      close(open("a.txt", O_WRONLY | O_CREAT, 0666));
+
+      stat("a.txt", &s);
+
+      printf("%o\n", (unsigned) s.st_mode & 0777);'
+    en: 'struct stat s;
+
+      umask(027);
+
+      close(open("a.txt", O_WRONLY | O_CREAT, 0666));
+
+      stat("a.txt", &s);
+
+      printf("%o\n", (unsigned) s.st_mode & 0777);'
+pistas:
+- es: Quita a 0666 los bits de 027.
+  en: Remove the bits of 027 from 0666.
+explicacion:
+  es: 666 sin 027 da 640. Ver [[permisos-al-crear]].
+  en: 666 without 027 gives 640. See [[permisos-al-crear]].

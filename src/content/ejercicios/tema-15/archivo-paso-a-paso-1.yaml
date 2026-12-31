@@ -1,0 +1,53 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- posicion-del-archivo
+- read
+enunciado:
+  es: Lo que se lee sale entre corchetes. ¿Qué escribe este programa?
+  en: What is read comes out in brackets. What does this program write?
+salida: '[ra]
+
+  [di]'
+figura:
+  codigo:
+    es: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "radio", 5);
+
+      lseek(a, 0, SEEK_SET);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);'
+    en: 'char t[20];
+
+      ssize_t n;
+
+      int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "radio", 5);
+
+      lseek(a, 0, SEEK_SET);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);
+
+      n = read(a, t, 2);
+
+      printf("[%.*s]\n", (int) n, t);'
+pistas:
+- es: La segunda lectura sigue donde acabó la primera.
+  en: The second read goes on where the first ended.
+explicacion:
+  es: La posición pasa de 0 a 2 y a 4. Ver [[posicion-del-archivo]].
+  en: The position goes from 0 to 2 and to 4. See [[posicion-del-archivo]].

@@ -38,3 +38,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 ## Archivos y dispositivos
 
 14. [Entrada y salida](tema-14/) · [examen](tema-14/examen/)
+15. [Usar archivos desde C](tema-15/) · [examen](tema-15/examen/)

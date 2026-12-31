@@ -1,0 +1,6 @@
+nombre: { es: "Las tres tablas", en: "The three tables" }
+tipo: regla
+definicion:
+  es: "Descriptores del proceso, archivos abiertos (con la posición) y archivo del disco."
+  en: "The process's descriptors, open files (with the position) and the file on disk."
+relacionados: [fork-y-la-posicion, dup2]

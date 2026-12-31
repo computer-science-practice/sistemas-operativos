@@ -1,0 +1,39 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- hueco-en-un-archivo
+- lseek
+enunciado:
+  es: Al acabar este código, ¿en qué posición está `a` y cuánto mide el archivo?
+  en: When this code finishes, what position is `a` at and how long is the file?
+casillas:
+- nombre:
+    es: Posición
+    en: Position
+  respuesta: 15
+- nombre:
+    es: Tamaño
+    en: Size
+  respuesta: 15
+figura:
+  codigo:
+    es: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "xxxxxxxx", 8);
+
+      lseek(a, 4, SEEK_END);
+
+      write(a, "yyy", 3);'
+    en: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "xxxxxxxx", 8);
+
+      lseek(a, 4, SEEK_END);
+
+      write(a, "yyy", 3);'
+pistas:
+- es: Se sale del final.
+  en: It goes past the end.
+explicacion:
+  es: 8 + 4 + 3 = 15, con un hueco de 4. Ver [[hueco-en-un-archivo]].
+  en: 8 + 4 + 3 = 15, with a hole of 4. See [[hueco-en-un-archivo]].

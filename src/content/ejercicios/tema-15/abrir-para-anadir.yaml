@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- o-append
+enunciado:
+  es: ¿Dónde escribe `write` si el archivo se abrió con `O_APPEND`?
+  en: Where does `write` write if the file was opened with `O_APPEND`?
+opciones:
+- texto:
+    es: En la primera línea vacía
+    en: On the first empty line
+  porque:
+    es: No sabe de líneas.
+    en: It knows nothing about lines.
+- texto:
+    es: Donde esté la posición
+    en: Wherever the position is
+  porque:
+    es: No la tiene en cuenta.
+    en: It does not take it into account.
+- texto:
+    es: Al principio
+    en: At the beginning
+  porque:
+    es: '*Append* es añadir.'
+    en: Append means add.
+- texto:
+    es: Siempre al final
+    en: Always at the end
+  correcta: true
+  porque:
+    es: Aunque se cambie la posición.
+    en: Even if the position is changed.
+pistas:
+- es: '*Append* es añadir.'
+  en: To append is to add.
+explicacion:
+  es: Ver [[o-append]].
+  en: See [[o-append]].

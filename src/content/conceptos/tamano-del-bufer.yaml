@@ -1,0 +1,6 @@
+nombre: { es: "Tamaño del búfer", en: "Buffer size" }
+tipo: regla
+definicion:
+  es: "Cuanto más grande, menos llamadas al sistema. 4096 o más va bien."
+  en: "The larger it is, the fewer system calls. 4096 or more is fine."
+relacionados: [coste-de-una-llamada, bucle-de-lectura]

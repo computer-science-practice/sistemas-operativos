@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- open
+- descriptor
+enunciado:
+  es: ¿Qué devuelve `open` si va bien?
+  en: What does `open` return if it goes well?
+opciones:
+- texto:
+    es: Un `FILE *`
+    en: A `FILE *`
+  porque:
+    es: Eso, `fopen`.
+    en: That is `fopen`.
+- texto:
+    es: Siempre 0
+    en: Always 0
+  porque:
+    es: El 0 es la entrada.
+    en: 0 is the input.
+- texto:
+    es: Un número, el descriptor
+    en: A number, the descriptor
+  correcta: true
+  porque:
+    es: Se usa en `read`, `write` y `close`.
+    en: It is used in `read`, `write` and `close`.
+- texto:
+    es: El contenido del archivo
+    en: The file's contents
+  porque:
+    es: Aún no se ha leído.
+    en: It has not been read yet.
+pistas:
+- es: Es un `int`.
+  en: It is an `int`.
+explicacion:
+  es: Ver [[descriptor]].
+  en: See [[descriptor]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- o-append
+- lseek
+enunciado:
+  es: ¿Por qué `lseek(fd, 0, SEEK_END)` seguido de `write` no sirve en un registro de varios procesos?
+  en: Why is `lseek(fd, 0, SEEK_END)` followed by `write` no good for a log shared by several processes?
+opciones:
+- texto:
+    es: Entre los dos pasos puede escribir otro
+    en: Another may write between the two steps
+  correcta: true
+  porque:
+    es: Y el final ya no estaría ahí.
+    en: And the end would no longer be there.
+- texto:
+    es: '`SEEK_END` solo vale para leer'
+    en: '`SEEK_END` only works for reading'
+  porque:
+    es: Vale siempre.
+    en: It always works.
+- texto:
+    es: '`write` vuelve siempre al principio'
+    en: '`write` always goes back to the beginning'
+  porque:
+    es: Escribe en la posición.
+    en: It writes at the position.
+- texto:
+    es: '`lseek` no sabe dónde está el final'
+    en: '`lseek` does not know where the end is'
+  porque:
+    es: Sí lo sabe.
+    en: It does.
+pistas:
+- es: ¿Es un solo paso o son dos?
+  en: Is it one step or two?
+explicacion:
+  es: Ver [[o-append]].
+  en: See [[o-append]].

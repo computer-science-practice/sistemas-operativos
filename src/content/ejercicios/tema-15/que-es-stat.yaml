@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- stat
+enunciado:
+  es: ¿Qué función da el tamaño y los permisos de un archivo sin abrirlo?
+  en: Which function gives a file's size and permissions without opening it?
+respuestas:
+  es:
+  - stat | stat()
+  en:
+  - stat | stat()
+pistas:
+- es: Viene de *status*.
+  en: It comes from "status".
+explicacion:
+  es: Ver [[stat]].
+  en: See [[stat]].

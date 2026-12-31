@@ -1,0 +1,35 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- hueco-en-un-archivo
+- lseek
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '6'
+figura:
+  codigo:
+    es: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "ab", 2);
+
+      lseek(a, 3, SEEK_CUR);
+
+      write(a, "c", 1);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+    en: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "ab", 2);
+
+      lseek(a, 3, SEEK_CUR);
+
+      write(a, "c", 1);
+
+      printf("%ld\n", (long) lseek(a, 0, SEEK_CUR));'
+pistas:
+- es: El avance cuenta desde la 2.
+  en: The jump counts from 2.
+explicacion:
+  es: 'Va a la 5, escribe uno y queda en la 6: en medio hay un hueco de 3. Ver [[hueco-en-un-archivo]].'
+  en: 'It goes to 5, writes one and ends at 6: in between there is a hole of 3. See [[hueco-en-un-archivo]].'

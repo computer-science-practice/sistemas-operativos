@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- close
+- descriptor
+enunciado:
+  es: Un proceso puede tener 1024 descriptores y no ha cerrado los tres primeros. Abre archivos en un
+    bucle, sin cerrarlos. ¿Cuántos `open` van bien?
+  en: A process may have 1024 descriptors and has not closed the first three. It opens files in a loop,
+    without closing them. How many `open`s go well?
+respuestas:
+  es:
+  - '1021'
+  en:
+  - '1021'
+pistas:
+- es: Los números van de 0 a 1023.
+  en: The numbers go from 0 to 1023.
+explicacion:
+  es: Ver [[close]]. 1024 − 3.
+  en: See [[close]]. 1024 − 3.

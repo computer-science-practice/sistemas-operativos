@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- write
+enunciado:
+  es: ¿Cuánto vale `n` para escribir el texto "hola" con `write(1, "hola", n)`?
+  en: What is `n` to write the text "hola" with `write(1, "hola", n)`?
+respuestas:
+  es:
+  - 4 | cuatro
+  en:
+  - 4 | four
+pistas:
+- es: El `\0` no se escribe.
+  en: The `\0` is not written.
+explicacion:
+  es: Ver [[write]].
+  en: See [[write]].

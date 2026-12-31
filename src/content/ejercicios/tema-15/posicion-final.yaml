@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- lseek
+- posicion-del-archivo
+enunciado:
+  es: Un archivo tiene 500 bytes. Se abre, se leen 120, se hace `lseek(fd, -20, SEEK_CUR)`, se escriben
+    50 y se hace `lseek(fd, 10, SEEK_END)`. ¿Cuál es la posición?
+  en: A file has 500 bytes. It is opened, 120 are read, `lseek(fd, -20, SEEK_CUR)` is called, 50 are written
+    and `lseek(fd, 10, SEEK_END)` is called. What is the position?
+casillas:
+- nombre:
+    es: Tras escribir
+    en: After writing
+  respuesta: 150
+- nombre:
+    es: Al final
+    en: At the end
+  respuesta: 510
+pistas:
+- es: Lo escrito cae dentro de los 500.
+  en: What is written falls inside the 500.
+explicacion:
+  es: '120 − 20 + 50 = 150. El tamaño sigue siendo 500: 500 + 10. Ver [[lseek]].'
+  en: '120 − 20 + 50 = 150. The size is still 500: 500 + 10. See [[lseek]].'

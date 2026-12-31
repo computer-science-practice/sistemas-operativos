@@ -1,0 +1,363 @@
+---
+title: 'Topic 15. Using files from C'
+description: 'Opening, reading, writing and moving around a file with system calls, what two descriptors share and how output is redirected.'
+sidebar:
+  label: '15. Using files from C'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana wants a program that notes down each song that plays. In C it can be done with `fopen` and `fprintf`, which you already know. Underneath there are four system calls: `open`, `read`, `write` and `close`. They make it possible to understand how the shell redirects and what happens when two processes use the same file.
+
+The programs in this topic need `<fcntl.h>`, `<unistd.h>` and `<sys/stat.h>`.
+
+## Opening and closing
+
+<Explica concepto="open">
+
+
+`open` opens a file and returns a small number, the **descriptor**, which is used in the other calls. If it fails, it returns −1.
+
+```c
+int fd = open("lista.txt", O_RDONLY);
+if (fd < 0) {
+    perror("lista.txt");
+    exit(1);
+}
+```
+
+The second argument says how it is opened. One of the first three is chosen and others are added with `|`:
+
+| Option | What it does |
+|---|---|
+| `O_RDONLY` | Read only |
+| `O_WRONLY` | Write only |
+| `O_RDWR` | Read and write |
+| `O_CREAT` | Creates it if it does not exist |
+| `O_TRUNC` | Empties it on opening |
+| `O_APPEND` | Always writes at the end |
+| `O_EXCL` | With `O_CREAT`, fails if it already exists |
+
+
+</Explica>
+
+<Explica concepto="descriptor">
+
+
+A **descriptor** is the position in a table each process has with its open files. There are already three at the start: 0 (input), 1 (output) and 2 (errors).
+
+`open` always gives **the lowest free number**:
+
+```c
+int a = open("/dev/null", O_RDONLY);
+int b = open("/dev/null", O_RDONLY);
+close(a);
+int c = open("/dev/null", O_RDONLY);
+printf("%d %d %d\n", a, b, c);
+```
+
+```text
+3 4 3
+```
+
+
+</Explica>
+
+<Explica concepto="permisos-al-crear">
+
+
+With `O_CREAT` a third argument is needed: the permissions, in octal. The system removes those in the `umask`.
+
+```c
+int fd = open("sonadas.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+```
+
+**Example.** With 0666 and `umask` 022 the result is 0644. If the third argument is forgotten, the permissions come out at random.
+
+
+</Explica>
+
+<Explica concepto="close">
+
+
+`close(fd)` lets go of the descriptor, which can be given out again. When a process ends they are all closed.
+
+In a long-running program they have to be closed: each process has a limit, often 1024, and once it is reached `open` fails.
+
+
+</Explica>
+
+## Reading and writing
+
+<Explica concepto="read">
+
+
+`read(fd, t, n)` reads **at most** `n` bytes and puts them in `t`. It returns how many it has read:
+
+| Returns | Means |
+|---|---|
+| More than 0 | The bytes read. They may be fewer than requested |
+| 0 | There is no more: end of file |
+| −1 | An error |
+
+`read` does not add the `\0` at the end of a text.
+
+
+</Explica>
+
+<Explica concepto="write">
+
+
+`write(fd, t, n)` writes `n` bytes from `t` and returns how many it has written. There may also be fewer, for example if the disk fills up or in a pipe.
+
+Bytes are written, not texts: `n` does not count the `\0`.
+
+
+</Explica>
+
+<Explica concepto="bucle-de-lectura">
+
+
+As `read` may give less than requested, reading is always done in a loop until it returns 0:
+
+```c
+char t[4096];
+ssize_t n;
+while ((n = read(origen, t, sizeof t)) > 0)
+    if (write(destino, t, n) != n) {
+        perror("write");
+        exit(1);
+    }
+if (n < 0) {
+    perror("read");
+    exit(1);
+}
+```
+
+`n` bytes are written, **not** `sizeof t`: the last chunk is almost always shorter.
+
+
+</Explica>
+
+<Explica concepto="tamano-del-bufer">
+
+
+Each `read` enters the kernel. Reading a 1 MB file byte by byte is over a million calls; with a 4096 buffer, 257: 256 with data and one that gives 0.
+
+
+</Explica>
+
+## The position
+
+<Explica concepto="posicion-del-archivo">
+
+
+Each open file has a **position**: how far it has got. It starts at 0 and moves on with what is read or written. That is why two `read`s in a row give different chunks.
+
+
+</Explica>
+
+<Explica concepto="lseek">
+
+
+`lseek(fd, d, from)` changes the position without reading anything, and returns the new one:
+
+| `from` | Counts from |
+|---|---|
+| `SEEK_SET` | The beginning |
+| `SEEK_CUR` | Where it is |
+| `SEEK_END` | The end |
+
+```c
+int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+char t[3] = "";
+write(fd, "abcdefgh", 8);
+lseek(fd, 2, SEEK_SET);
+read(fd, t, 2);
+printf("%s\n", t);
+printf("%ld\n", (long) lseek(fd, 0, SEEK_CUR));
+printf("%ld\n", (long) lseek(fd, 0, SEEK_END));
+```
+
+```text
+cd
+4
+8
+```
+
+The last trick gives the file's size. On a pipe or the keyboard, `lseek` fails: you cannot go to a given point.
+
+
+</Explica>
+
+<Explica concepto="hueco-en-un-archivo">
+
+
+If you move past the end and write, a **hole** is left. Reading it gives zeros, but it takes up no disk.
+
+That is why the size `ls -l` gives may be much larger than what it really takes up, which `du` gives.
+
+
+</Explica>
+
+<Explica concepto="o-append">
+
+
+With `O_APPEND`, each `write` goes **to the end**, wherever the position is, and in a single step.
+
+It is what has to be used in a log several processes write to. Going to the end with `lseek` and then writing are two steps: in between, another may write, and they overwrite each other.
+
+
+</Explica>
+
+## Who shares what
+
+<Explica concepto="tabla-de-archivos-abiertos">
+
+
+There are three places:
+
+1. The **descriptor** table, one per process.
+2. The **open file** table, belonging to the system: here is the **position** and how it was opened.
+3. The **file** on disk, just one.
+
+| What is done | Same position? |
+|---|---|
+| Two `open`s of the same file | No: each its own |
+| `dup` or `dup2` | Yes |
+| `fork` | Yes: parent and child share it |
+
+
+</Explica>
+
+<Explica concepto="fork-y-la-posicion">
+
+
+```c
+int fd = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+char t[4] = "";
+write(fd, "abcdef", 6);
+lseek(fd, 0, SEEK_SET);
+if (fork() == 0) {
+    read(fd, t, 3);
+    exit(0);
+}
+wait(NULL);
+read(fd, t, 3);
+printf("%s\n", t);
+```
+
+```text
+def
+```
+
+The child reads "abc" and moves the position for both. The parent gets "def".
+
+Thanks to this, in `(echo one; echo two) > output.txt` the second command does not overwrite the first.
+
+
+</Explica>
+
+<Explica concepto="dup2">
+
+
+`dup2(a, b)` makes `b` the same as `a`. If `b` was open, it closes it first.
+
+This is how an output is **redirected**:
+
+```c
+int fd = open("sale.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+if (fork() == 0) {
+    dup2(fd, 1);
+    close(fd);
+    execlp("echo", "echo", "hola", NULL);
+    _exit(127);
+}
+wait(NULL);
+close(fd);
+execlp("cat", "cat", "sale.txt", NULL);
+```
+
+```text
+hola
+```
+
+`echo` writes to 1, as always, without knowing that it is now a file. Descriptors stay open after `exec`.
+
+
+</Explica>
+
+<Explica concepto="redirigir-como-el-shell">
+
+
+What the shell does with `command > file`:
+
+1. `fork`.
+2. In the child, `open` the file.
+3. `dup2(fd, 1)` and `close(fd)`.
+4. `exec` the command.
+
+It is done in the **child**, so that the shell's own output does not change. With `<` it is the same, with `O_RDONLY` and 0.
+
+With `2>&1` it does `dup2(1, 2)`: 2 becomes whatever 1 is **at that moment**. That is why order matters.
+
+
+</Explica>
+
+<Explica concepto="cerrar-en-exec">
+
+
+If the new program should not inherit a descriptor, it is opened with `O_CLOEXEC`: it closes by itself on `exec`.
+
+
+</Explica>
+
+## More tools
+
+<Explica concepto="fopen-o-open">
+
+
+| | `fopen`, `fprintf`… | `open`, `write`… |
+|---|---|---|
+| What they are | Library functions | System calls |
+| What you work with | `FILE *` | A number |
+| Own buffer | Yes | No |
+| For | Reading and writing text | Redirecting, pipes, fine control |
+
+It is not a good idea to **mix them** on the same file: what `printf` writes waits in its buffer and comes out after what was written with `write`.
+
+
+</Explica>
+
+<Explica concepto="stat">
+
+
+`stat(name, &s)` gives a file's details without opening it; `fstat(fd, &s)`, those of an open one:
+
+| Field | What it is |
+|---|---|
+| `st_size` | Size in bytes |
+| `st_mode` | Type and permissions |
+| `st_nlink` | How many names it has |
+| `st_mtime` | When it was changed |
+| `st_blocks` | What it takes up, in 512-byte pieces |
+
+`S_ISDIR(s.st_mode)` says whether it is a folder, and `s.st_mode & 0777` gives the permissions.
+
+
+</Explica>
+
+<Explica concepto="crear-sin-pisar">
+
+
+So as not to overwrite a file that already exists, it is opened with `O_CREAT | O_EXCL`: if it exists, it fails with `EEXIST`.
+
+Checking first with `stat` and creating it afterwards does **not** work: between the two steps another process may create it. Here the kernel does both things at once.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 15](../../ejercicios/tema-15/).

@@ -1,0 +1,6 @@
+nombre: { es: "close", en: "close" }
+tipo: definicion
+definicion:
+  es: "Suelta un descriptor. Cada proceso tiene un límite de archivos abiertos."
+  en: "It lets go of a descriptor. Each process has a limit on open files."
+relacionados: [open]

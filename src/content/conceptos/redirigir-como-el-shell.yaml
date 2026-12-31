@@ -1,0 +1,6 @@
+nombre: { es: "Redirigir como el shell", en: "Redirecting like the shell" }
+tipo: metodo
+definicion:
+  es: "En el hijo: abrir, `dup2` al 0, 1 o 2, cerrar y `exec`."
+  en: "In the child: open, `dup2` to 0, 1 or 2, close and `exec`."
+relacionados: [el-shell-abre-los-archivos, asi-funciona-el-shell, dup2]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrar-en-exec
+enunciado:
+  es: ¿Qué pasa con los descriptores abiertos al hacer `exec`?
+  en: What happens to open descriptors on `exec`?
+opciones:
+- texto:
+    es: Vuelven a la posición 0
+    en: They go back to position 0
+  porque:
+    es: La posición no cambia.
+    en: The position does not change.
+- texto:
+    es: Se cierran 0, 1 y 2
+    en: 0, 1 and 2 are closed
+  porque:
+    es: El programa nuevo los necesita.
+    en: The new program needs them.
+- texto:
+    es: Siguen abiertos
+    en: They stay open
+  correcta: true
+  porque:
+    es: Por eso funciona redirigir.
+    en: That is why redirecting works.
+- texto:
+    es: Se cierran todos
+    en: They are all closed
+  porque:
+    es: Solo los que llevan `O_CLOEXEC`.
+    en: Only those with `O_CLOEXEC`.
+pistas:
+- es: Si no, `ls > archivo` no funcionaría.
+  en: Otherwise `ls > file` would not work.
+explicacion:
+  es: Ver [[cerrar-en-exec]].
+  en: See [[cerrar-en-exec]].

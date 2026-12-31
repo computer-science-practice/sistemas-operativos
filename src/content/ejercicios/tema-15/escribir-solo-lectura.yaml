@@ -1,0 +1,29 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- open
+- write
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '-1
+
+  1'
+figura:
+  codigo:
+    es: 'int fd = open("/dev/null", O_RDONLY);
+
+      printf("%zd\n", write(fd, "a", 1));
+
+      printf("%d\n", errno == EBADF);'
+    en: 'int fd = open("/dev/null", O_RDONLY);
+
+      printf("%zd\n", write(fd, "a", 1));
+
+      printf("%d\n", errno == EBADF);'
+pistas:
+- es: Se abrió solo para leer.
+  en: It was opened for reading only.
+explicacion:
+  es: '`write` devuelve −1 con `EBADF`. Ver [[open]].'
+  en: '`write` returns −1 with `EBADF`. See [[open]].'

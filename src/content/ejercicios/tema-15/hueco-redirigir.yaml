@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- dup2
+- redirigir-como-el-shell
+enunciado:
+  es: La salida de `ls` tiene que ir al archivo. ¿Qué va en el hueco?
+  en: '`ls`''s output has to go to the file. What goes in the gap?'
+figura:
+  codigo:
+    es: "if (fork() == 0) {\n    int fd = open(\"lista.txt\", O_WRONLY | O_CREAT | O_TRUNC, 0644);\n \
+      \   ____\n    close(fd);\n    execlp(\"ls\", \"ls\", NULL);\n    _exit(127);\n}\nwait(NULL);"
+    en: "if (fork() == 0) {\n    int fd = open(\"lista.txt\", O_WRONLY | O_CREAT | O_TRUNC, 0644);\n \
+      \   ____\n    close(fd);\n    execlp(\"ls\", \"ls\", NULL);\n    _exit(127);\n}\nwait(NULL);"
+opciones:
+- texto:
+    es: '`close(1);`'
+    en: '`close(1);`'
+  porque:
+    es: Se quedaría sin salida.
+    en: It would be left with no output.
+- texto:
+    es: '`dup2(fd, 1);`'
+    en: '`dup2(fd, 1);`'
+  correcta: true
+  porque:
+    es: El 1 pasa a ser el archivo.
+    en: 1 becomes the file.
+- texto:
+    es: '`dup2(fd, 0);`'
+    en: '`dup2(fd, 0);`'
+  porque:
+    es: Eso cambia la entrada.
+    en: That changes the input.
+- texto:
+    es: '`dup2(1, fd);`'
+    en: '`dup2(1, fd);`'
+  porque:
+    es: 'Al revés: `fd` pasa a ser la pantalla.'
+    en: 'The other way round: `fd` becomes the screen.'
+pistas:
+- es: El segundo es el que cambia.
+  en: The second is the one that changes.
+explicacion:
+  es: Ver [[dup2]].
+  en: See [[dup2]].

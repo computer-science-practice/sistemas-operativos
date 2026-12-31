@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- redirigir-como-el-shell
+enunciado:
+  es: Ordena lo que hace el *shell* con `sort > lista.txt`.
+  en: Put in order what the shell does with `sort > list.txt`.
+pasos:
+- es: '`fork`'
+  en: '`fork`'
+- es: El hijo abre el archivo
+  en: The child opens the file
+- es: '`dup2(fd, 1)`'
+  en: '`dup2(fd, 1)`'
+- es: '`close(fd)`'
+  en: '`close(fd)`'
+- es: '`exec` de `sort`'
+  en: '`exec` of `sort`'
+pistas:
+- es: Tras `exec` ya no se ejecuta nada del *shell*.
+  en: After `exec` nothing of the shell's runs any more.
+explicacion:
+  es: Ver [[redirigir-como-el-shell]].
+  en: See [[redirigir-como-el-shell]].

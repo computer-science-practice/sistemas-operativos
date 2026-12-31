@@ -1,0 +1,6 @@
+nombre: { es: "stat", en: "stat" }
+tipo: definicion
+definicion:
+  es: "Da el tamaño, el tipo, los permisos y las fechas de un archivo sin abrirlo."
+  en: "It gives a file's size, type, permissions and dates without opening it."
+relacionados: [leer-ls-l]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- open
+- close
+enunciado:
+  es: Un proceso tiene abierto `registro.log` y otro lo borra con `rm`. ¿Qué le pasa al primero?
+  en: A process has `registro.log` open and another deletes it with `rm`. What happens to the first?
+opciones:
+- texto:
+    es: Sus `read` fallan
+    en: Its `read`s fail
+  porque:
+    es: El descriptor no usa el nombre.
+    en: The descriptor does not use the name.
+- texto:
+    es: Recibe `SIGSEGV`
+    en: It receives `SIGSEGV`
+  porque:
+    es: No es un fallo de memoria.
+    en: It is not a memory fault.
+- texto:
+    es: Sigue leyendo y escribiendo
+    en: It goes on reading and writing
+  correcta: true
+  porque:
+    es: El contenido se quita cuando se cierra el último descriptor.
+    en: The contents are removed when the last descriptor is closed.
+- texto:
+    es: '`rm` no deja borrarlo'
+    en: '`rm` refuses to delete it'
+  porque:
+    es: En Linux, sí deja.
+    en: On Linux, it allows it.
+pistas:
+- es: Tras `open`, ¿se vuelve a usar el nombre?
+  en: After `open`, is the name used again?
+explicacion:
+  es: Ver [[close]].
+  en: See [[close]].

@@ -1,0 +1,6 @@
+nombre: { es: "O_APPEND", en: "O_APPEND" }
+tipo: regla
+definicion:
+  es: "Cada `write` va al final, en un solo paso, aunque escriban varios procesos."
+  en: "Each `write` goes to the end, in a single step, even if several processes write."
+relacionados: [lseek, crear-sin-pisar]

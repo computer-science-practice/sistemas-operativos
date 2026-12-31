@@ -1,0 +1,6 @@
+nombre: { es: "Crear sin pisar", en: "Creating without overwriting" }
+tipo: metodo
+definicion:
+  es: "Con `O_CREAT | O_EXCL`, `open` falla si el archivo ya existe."
+  en: "With `O_CREAT | O_EXCL`, `open` fails if the file already exists."
+relacionados: [open, o-append]

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- read
+enunciado:
+  es: ¿Qué devuelve `read` cuando ya no queda nada por leer en el archivo?
+  en: What does `read` return when there is nothing left to read in the file?
+respuestas:
+  es:
+  - 0 | cero
+  en:
+  - 0 | zero
+pistas:
+- es: No es un error.
+  en: It is not an error.
+explicacion:
+  es: Ver [[read]].
+  en: See [[read]].

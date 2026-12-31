@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- read
+- bucle-de-lectura
+enunciado:
+  es: Se piden 4096 bytes y `read` devuelve 1200. ¿Qué significa?
+  en: 4096 bytes are requested and `read` returns 1200. What does it mean?
+opciones:
+- texto:
+    es: Que puede haber más
+    en: That there may be more
+  correcta: true
+  porque:
+    es: En `t` hay 1200. El final solo se sabe con un 0.
+    en: There are 1200 in `t`. The end is only known with a 0.
+- texto:
+    es: Es el final del archivo
+    en: It is the end of the file
+  porque:
+    es: Puede que no.
+    en: Maybe not.
+- texto:
+    es: Faltan 1200 por leer
+    en: 1200 are left to read
+  porque:
+    es: Son los leídos.
+    en: Those are the ones read.
+- texto:
+    es: Ha habido un error
+    en: There has been an error
+  porque:
+    es: Sería −1.
+    en: It would be −1.
+pistas:
+- es: ¿Cómo dice `read` que ha acabado?
+  en: How does `read` say it is finished?
+explicacion:
+  es: Ver [[bucle-de-lectura]].
+  en: See [[bucle-de-lectura]].

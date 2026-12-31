@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dup2
+enunciado:
+  es: Tras `dup2(fd, 1)`, un programa hace `close(fd)`. ¿Sigue escribiendo `printf` en el archivo?
+  en: After `dup2(fd, 1)`, a program calls `close(fd)`. Does `printf` still write to the file?
+opciones:
+- texto:
+    es: 'No: vuelve a la pantalla'
+    en: 'No: it goes back to the screen'
+  porque:
+    es: El 1 ya no es la pantalla.
+    en: 1 is no longer the screen.
+- texto:
+    es: Solo hasta el siguiente `fork`
+    en: Only until the next `fork`
+  porque:
+    es: '`fork` no cambia nada.'
+    en: '`fork` changes nothing.'
+- texto:
+    es: 'Sí: el 1 sigue abierto'
+    en: 'Yes: 1 is still open'
+  correcta: true
+  porque:
+    es: Son dos descriptores del mismo archivo abierto.
+    en: They are two descriptors of the same open file.
+- texto:
+    es: 'No: se cierra el archivo'
+    en: 'No: the file is closed'
+  porque:
+    es: Solo se suelta uno de los dos.
+    en: Only one of the two is let go.
+pistas:
+- es: ¿Qué descriptor usa `printf`?
+  en: Which descriptor does `printf` use?
+explicacion:
+  es: Ver [[dup2]].
+  en: See [[dup2]].

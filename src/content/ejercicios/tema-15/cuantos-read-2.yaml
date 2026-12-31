@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tamano-del-bufer
+- bucle-de-lectura
+enunciado:
+  es: Un archivo de 65536 bytes se lee entero con `while ((n = read(fd, t, 8192)) > 0)`. Cada `read` da
+    todo lo que puede. ¿Cuántas llamadas a `read` se hacen?
+  en: A 65536-byte file is read in full with `while ((n = read(fd, t, 8192)) > 0)`. Each `read` gives
+    as much as it can. How many calls to `read` are made?
+casillas:
+- respuesta: 9
+pistas:
+- es: Cuenta también la que devuelve 0.
+  en: Count the one that returns 0 too.
+explicacion:
+  es: 8 con datos y 1 que da 0. Ver [[tamano-del-bufer]].
+  en: 8 with data and 1 that gives 0. See [[tamano-del-bufer]].

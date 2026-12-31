@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- o-append
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: abcdXY
+figura:
+  codigo:
+    es: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "abcd", 4);
+
+      int b = open("a.txt", O_WRONLY | O_APPEND);
+
+      lseek(b, 0, SEEK_SET);
+
+      write(b, "XY", 2);
+
+      execlp("cat", "cat", "a.txt", NULL);'
+    en: 'int a = open("a.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
+
+      write(a, "abcd", 4);
+
+      int b = open("a.txt", O_WRONLY | O_APPEND);
+
+      lseek(b, 0, SEEK_SET);
+
+      write(b, "XY", 2);
+
+      execlp("cat", "cat", "a.txt", NULL);'
+pistas:
+- es: '`O_APPEND` no hace caso de la posición.'
+  en: '`O_APPEND` pays no attention to the position.'
+explicacion:
+  es: Aunque se vaya al principio, escribe al final. Ver [[o-append]].
+  en: Even after going to the beginning, it writes at the end. See [[o-append]].

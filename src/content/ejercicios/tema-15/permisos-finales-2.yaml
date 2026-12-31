@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- permisos-al-crear
+enunciado:
+  es: Se crea un archivo con `open(…, O_CREAT | O_WRONLY, 0777)` y la `umask` es 027. ¿Qué permisos quedan,
+    en octal?
+  en: A file is created with `open(…, O_CREAT | O_WRONLY, 0777)` and the `umask` is 027. What permissions
+    does it end up with, in octal?
+casillas:
+- respuesta: 750
+pistas:
+- es: Quita los bits de la `umask`.
+  en: Remove the `umask` bits.
+explicacion:
+  es: 777 sin 027 da 750. Ver [[permisos-al-crear]].
+  en: 777 without 027 gives 750. See [[permisos-al-crear]].

@@ -1,0 +1,6 @@
+nombre: { es: "Leer hasta el final", en: "Reading to the end" }
+tipo: metodo
+definicion:
+  es: "Repetir `read` hasta que dé 0 y usar solo los bytes que ha dado cada vez."
+  en: "Repeating `read` until it gives 0 and using only the bytes it gave each time."
+relacionados: [read, tamano-del-bufer]
