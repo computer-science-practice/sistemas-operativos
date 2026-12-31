@@ -1,0 +1,40 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- sort
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra las líneas en orden alfabético.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show the lines
+    in alphabetical order.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: sort lista.txt
+pistas:
+- es: La orden significa eso en inglés.
+  en: The command means just that.
+explicacion:
+  es: Ver [[sort]].
+  en: See [[sort]].

@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- redirigir-la-salida
+- redirigir-los-errores
+- juntar-las-dos-salidas
+- redirigir-la-entrada
+enunciado:
+  es: Escribe el signo que hace cada cosa, sin el nombre del archivo.
+  en: Write the sign that does each thing, without the file name.
+columnas:
+- es: Qué hace
+  en: What it does
+- es: Signo
+  en: Sign
+filas:
+- - es: La salida a un archivo, vaciándolo
+    en: Output to a file, emptying it
+  - ?>
+- - es: La salida al final de un archivo
+    en: Output to the end of a file
+  - ?>>
+- - es: Solo los errores a un archivo
+    en: Only the errors to a file
+  - ?2>
+- - es: La entrada desde un archivo
+    en: Input from a file
+  - ?<
+- - es: Los errores, adonde va la salida
+    en: Errors, to where the output goes
+  - ?2>&1
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Los errores son el canal 2.
+  en: Errors are channel 2.
+explicacion:
+  es: Ver [[redirigir-la-salida]].
+  en: See [[redirigir-la-salida]].

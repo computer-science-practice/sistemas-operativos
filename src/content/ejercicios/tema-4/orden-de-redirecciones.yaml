@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- juntar-las-dos-salidas
+enunciado:
+  es: ¿Adónde van los errores en `orden 2>&1 > todo.txt`?
+  en: Where do the errors go in `command 2>&1 > todo.txt`?
+opciones:
+- texto:
+    es: A `todo.txt`
+    en: To `todo.txt`
+  porque:
+    es: Para eso hay que escribirlo al revés.
+    en: For that it must be written the other way round.
+- texto:
+    es: A ningún sitio
+    en: Nowhere
+  porque:
+    es: No se descartan.
+    en: They are not discarded.
+- texto:
+    es: A un archivo llamado `&1`
+    en: To a file called `&1`
+  porque:
+    es: '`&1` quiere decir "el canal 1".'
+    en: '`&1` means "channel 1".'
+- texto:
+    es: A la pantalla
+    en: To the screen
+  correcta: true
+  porque:
+    es: Al leer `2>&1`, la 1 todavía iba a la pantalla.
+    en: When `2>&1` is read, 1 still went to the screen.
+pistas:
+- es: Lee de izquierda a derecha.
+  en: Read from left to right.
+explicacion:
+  es: Ver [[juntar-las-dos-salidas]].
+  en: See [[juntar-las-dos-salidas]].

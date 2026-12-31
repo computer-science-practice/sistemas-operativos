@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sed
+enunciado:
+  es: Después de `sed 's/a/b/' nota.txt`, ¿cómo queda `nota.txt`?
+  en: After `sed 's/a/b/' nota.txt`, what is `nota.txt` like?
+opciones:
+- texto:
+    es: Igual que antes
+    en: The same as before
+  correcta: true
+  porque:
+    es: '`sed` escribe el resultado en la salida.'
+    en: '`sed` writes the result on its output.'
+- texto:
+    es: Borrado
+    en: Deleted
+  porque:
+    es: Solo se lee.
+    en: It is only read.
+- texto:
+    es: Vacío
+    en: Empty
+  porque:
+    es: No se redirige a él.
+    en: Nothing is redirected to it.
+- texto:
+    es: Con el cambio hecho
+    en: With the change made
+  porque:
+    es: Eso sería con `-i`.
+    en: That would be with `-i`.
+pistas:
+- es: Es un filtro.
+  en: It is a filter.
+explicacion:
+  es: Ver [[sed]].
+  en: See [[sed]].

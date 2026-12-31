@@ -1,0 +1,9 @@
+nombre: { es: "uniq", en: "uniq" }
+tipo: definicion
+definicion:
+  es: "Quita las líneas repetidas que van seguidas. `-c` las cuenta y `-d` deja solo las repetidas."
+  en: "It removes repeated lines that are next to each other. `-c` counts them and `-d` keeps only the repeated ones."
+relacionados: [sort, contar-repetidos]
+errores:
+  - es: "Usarlo sin ordenar antes."
+    en: "Using it without sorting first."

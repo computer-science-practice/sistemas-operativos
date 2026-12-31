@@ -18,3 +18,4 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 ## La terminal
 
 3. [Órdenes, archivos y permisos](tema-3/) · [examen](tema-3/examen/)
+4. [Redirecciones, tuberías y filtros](tema-4/) · [examen](tema-4/examen/)

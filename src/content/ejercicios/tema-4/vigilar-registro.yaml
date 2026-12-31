@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- head-y-tail
+enunciado:
+  es: Ana quiere ver los mensajes nuevos de un registro según llegan. ¿Qué usa?
+  en: Ana wants to see a log's new messages as they arrive. What does she use?
+opciones:
+- texto:
+    es: '`cat radio.log`'
+    en: '`cat radio.log`'
+  porque:
+    es: Lo muestra una vez y acaba.
+    en: It shows it once and ends.
+- texto:
+    es: '`head radio.log`'
+    en: '`head radio.log`'
+  porque:
+    es: Enseña el principio.
+    en: It shows the beginning.
+- texto:
+    es: '`wc radio.log`'
+    en: '`wc radio.log`'
+  porque:
+    es: Solo cuenta.
+    en: It only counts.
+- texto:
+    es: '`tail -f radio.log`'
+    en: '`tail -f radio.log`'
+  correcta: true
+  porque:
+    es: Se queda esperando lo que se añada.
+    en: It keeps waiting for what is added.
+pistas:
+- es: Lo nuevo se añade al final.
+  en: New messages go at the end.
+explicacion:
+  es: Ver [[head-y-tail]].
+  en: See [[head-y-tail]].

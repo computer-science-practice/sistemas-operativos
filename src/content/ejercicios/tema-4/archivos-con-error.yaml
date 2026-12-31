@@ -1,0 +1,40 @@
+tipo: orden
+dificultad: media
+conceptos:
+- grep
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Además hay
+    otros registros. Muestra solo los **nombres** de los archivos `.log` de esta carpeta que contienen
+    `disco`.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. There are
+    other logs too. Show only the **names** of the `.log` files in this folder that contain `disco`.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- b.log: 'disco
+
+    '
+  c.log: 'nada
+
+    '
+solucion: grep -l disco *.log
+pistas:
+- es: Una opción da solo los nombres.
+  en: One option gives only the names.
+explicacion:
+  es: Ver [[grep]].
+  en: See [[grep]].

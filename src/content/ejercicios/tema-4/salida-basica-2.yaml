@@ -1,0 +1,36 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- redirigir-la-salida
+enunciado:
+  es: ¿Qué muestra la última orden?
+  en: What does the last command show?
+salida: 'tres
+
+  cuatro'
+figura:
+  codigo:
+    es: 'echo uno > a.txt
+
+      echo dos >> a.txt
+
+      echo tres > a.txt
+
+      echo cuatro >> a.txt
+
+      cat a.txt'
+    en: 'echo uno > a.txt
+
+      echo dos >> a.txt
+
+      echo tres > a.txt
+
+      echo cuatro >> a.txt
+
+      cat a.txt'
+pistas:
+- es: Un solo `>` vacía el archivo.
+  en: A single `>` empties the file.
+explicacion:
+  es: La tercera orden borra lo que había. Ver [[redirigir-la-salida]].
+  en: The third command deletes what was there. See [[redirigir-la-salida]].

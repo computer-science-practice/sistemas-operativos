@@ -1,0 +1,41 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- sort
+- head-y-tail
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra solo el **título** de la segunda canción más corta.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show only
+    the **title** of the second shortest song.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: sort -t ';' -k 3 -n lista.txt | head -n 2 | tail -n 1 | cut -d ';' -f 2
+pistas:
+- es: Ordena, quédate con dos, con la última de esas y con una columna.
+  en: Sort, keep two, the last of those, and one column.
+explicacion:
+  es: Ver [[sort]].
+  en: See [[sort]].

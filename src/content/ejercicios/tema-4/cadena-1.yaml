@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- contar-repetidos
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 3b
+figura:
+  codigo:
+    es: printf "b\na\nb\nc\na\nb\n" | sort | uniq -c | sort -rn | head -n 1 | tr -d " "
+    en: printf "b\na\nb\nc\na\nb\n" | sort | uniq -c | sort -rn | head -n 1 | tr -d " "
+pistas:
+- es: '`tr -d` quita todos los espacios.'
+  en: '`tr -d` removes all the spaces.'
+explicacion:
+  es: 'La b sale tres veces: `uniq -c` escribe el 3, un espacio y la b. Ver [[contar-repetidos]].'
+  en: 'The b appears three times: `uniq -c` writes the 3, a space and the b. See [[contar-repetidos]].'

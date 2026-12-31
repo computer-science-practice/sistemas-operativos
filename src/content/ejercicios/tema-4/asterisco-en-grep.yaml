@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regular-no-es-comodin
+enunciado:
+  es: ¿Qué busca `grep '*.log' lista.txt`?
+  en: What does `grep '*.log' lista.txt` look for?
+opciones:
+- texto:
+    es: Un asterisco, un carácter y `log`
+    en: An asterisk, one character and `log`
+  correcta: true
+  porque:
+    es: Al principio del patrón, `*` no tiene nada que repetir y vale por sí mismo.
+    en: At the start of the pattern, `*` has nothing to repeat and stands for itself.
+- texto:
+    es: Los archivos `.log` de la carpeta
+    en: The `.log` files in the folder
+  porque:
+    es: '`grep` mira dentro de `lista.txt`.'
+    en: '`grep` looks inside `lista.txt`.'
+- texto:
+    es: Cualquier línea
+    en: Any line
+  porque:
+    es: Eso sería `.*`.
+    en: That would be `.*`.
+- texto:
+    es: Nombres que acaban en `.log`
+    en: Names ending in `.log`
+  porque:
+    es: Eso es un comodín; aquí sería `\.log$`.
+    en: That is a wildcard; here it would be `\.log$`.
+pistas:
+- es: No es el shell quien lee ese patrón.
+  en: It is not the shell that reads that pattern.
+explicacion:
+  es: Ver [[regular-no-es-comodin]].
+  en: See [[regular-no-es-comodin]].

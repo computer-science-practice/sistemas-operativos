@@ -1,0 +1,42 @@
+tipo: orden
+dificultad: media
+conceptos:
+- sed
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra el
+    registro con todas las `ERROR` cambiadas por `FALLO` y todas las `AVISO` por `OJO`.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show the log
+    with every `ERROR` changed to `FALLO` and every `AVISO` to `OJO`.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '07:00 ERROR red caida
+
+    07:10 ERROR disco lleno
+
+    07:20 error de ana
+
+    07:30 ERROR disco lleno
+
+    '
+solucion: sed 's/ERROR/FALLO/g; s/AVISO/OJO/g' radio.log
+pistas:
+- es: Puedes unir dos `sed` con una tubería.
+  en: You can join two `sed` with a pipe.
+explicacion:
+  es: Ver [[sed]].
+  en: See [[sed]].

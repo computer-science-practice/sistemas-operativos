@@ -1,0 +1,43 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- redirigir-la-salida
+- head-y-tail
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Parte la lista en dos archivos: las 2 primeras líneas en `arriba.txt` y el resto en `abajo.txt`. Usa
+    dos órdenes separadas por `;`.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Split the
+    list into two files: the first 2 lines in `arriba.txt` and the rest in `abajo.txt`. Use two commands
+    separated by `;`.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: head -n 2 lista.txt > arriba.txt; tail -n +3 lista.txt > abajo.txt
+pistas:
+- es: El resto empieza en la línea 3.
+  en: The rest starts at line 3.
+explicacion:
+  es: Ver [[redirigir-la-salida]].
+  en: See [[redirigir-la-salida]].

@@ -1,0 +1,21 @@
+tipo: orden
+dificultad: media
+conceptos:
+- redirigir-los-errores
+- redirigir-la-salida
+enunciado:
+  es: Ejecuta `cat notas.txt perdido.txt` (el segundo no existe) y guarda lo que muestra en `bien.txt`
+    y los errores en `mal.txt`.
+  en: Run `cat notas.txt perdido.txt` (the second does not exist) and save what it shows in `bien.txt`
+    and the errors in `mal.txt`.
+archivos:
+  notas.txt: 'Revisar la antena
+
+    '
+solucion: cat notas.txt perdido.txt > bien.txt 2> mal.txt
+pistas:
+- es: Una redirección para cada canal.
+  en: One redirection for each channel.
+explicacion:
+  es: Ver [[redirigir-los-errores]].
+  en: See [[redirigir-los-errores]].

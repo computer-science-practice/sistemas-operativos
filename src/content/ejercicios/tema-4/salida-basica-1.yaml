@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- head-y-tail
+- tuberia
+enunciado:
+  es: '`dias.txt` tiene cinco líneas: lunes, martes, miercoles, jueves y viernes. ¿Qué muestra esta orden?'
+  en: '`dias.txt` has five lines: lunes, martes, miercoles, jueves and viernes. What does this command
+    show?'
+salida: miercoles
+figura:
+  codigo:
+    es: head -n 3 dias.txt | tail -n 1
+    en: head -n 3 dias.txt | tail -n 1
+pistas:
+- es: Primero quédate con tres y después con la última de esas.
+  en: First keep three and then the last of those.
+explicacion:
+  es: Así se saca la línea 3. Ver [[head-y-tail]].
+  en: That is how to get line 3. See [[head-y-tail]].

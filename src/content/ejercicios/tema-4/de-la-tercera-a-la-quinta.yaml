@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: media
+conceptos:
+- sed
+- head-y-tail
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra solo
+    las líneas 3 a 5, contando desde 1.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show only
+    lines 3 to 5, counting from 1.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+solucion: sed -n '3,5p' radio.log
+pistas:
+- es: También sale con `head` y `tail`.
+  en: It also works with `head` and `tail`.
+explicacion:
+  es: Ver [[sed]].
+  en: See [[sed]].

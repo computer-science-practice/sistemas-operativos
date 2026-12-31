@@ -1,0 +1,9 @@
+nombre: { es: "Redirigir la salida", en: "Redirecting output" }
+tipo: definicion
+definicion:
+  es: "`>` lleva la salida a un archivo, que se vacía primero; `>>` la añade al final."
+  en: "`>` takes the output to a file, which is emptied first; `>>` appends it at the end."
+ejemplo:
+  es: "`ls > lista.txt`"
+  en: "`ls > lista.txt`"
+relacionados: [redirigir-los-errores, el-shell-abre-los-archivos]

@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- juntar-las-dos-salidas
+- tuberia
+enunciado:
+  es: 'Los archivos de partida son: `a.txt`, con las líneas `uno`. ¿Qué se ve en la pantalla?'
+  en: 'The starting files are: `a.txt`, with the lines `uno`. What do you see on the screen?'
+salida: '1'
+figura:
+  codigo:
+    es: cat a.txt b.txt 2>&1 > fuera.txt | wc -l
+    en: cat a.txt b.txt 2>&1 > fuera.txt | wc -l
+pistas:
+- es: ¿Qué canal acaba en la tubería y cuál en el archivo?
+  en: Which channel ends up in the pipe and which in the file?
+explicacion:
+  es: '`2>&1` manda los errores a la tubería, y después la salida se va al archivo. Solo llega la línea
+    del error. Ver [[juntar-las-dos-salidas]].'
+  en: '`2>&1` sends the errors to the pipe, and then the output goes to the file. Only the error line
+    arrives. See [[juntar-las-dos-salidas]].'

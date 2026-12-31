@@ -1,0 +1,30 @@
+tipo: orden
+dificultad: media
+conceptos:
+- head-y-tail
+enunciado:
+  es: '`oyentes.csv` tiene una cabecera en la primera línea. Muestra todo menos esa línea.'
+  en: '`oyentes.csv` has a header on the first line. Show everything except that line.'
+archivos:
+  oyentes.csv: 'hora,oyentes
+
+    08,120
+
+    09,340
+
+    10,290
+
+    '
+otros:
+- oyentes.csv: 'hora,oyentes
+
+    1,2
+
+    '
+solucion: tail -n +2 oyentes.csv
+pistas:
+- es: Empieza en la línea 2.
+  en: Start at line 2.
+explicacion:
+  es: Ver [[head-y-tail]].
+  en: See [[head-y-tail]].

@@ -1,0 +1,40 @@
+tipo: orden
+dificultad: media
+conceptos:
+- sort
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra las líneas de la canción más corta a la más larga.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show the lines
+    from the shortest song to the longest.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: sort -t ';' -k 3 -n lista.txt
+pistas:
+- es: Separador, campo y que sean números.
+  en: Separator, field and that they are numbers.
+explicacion:
+  es: Ver [[sort]].
+  en: See [[sort]].

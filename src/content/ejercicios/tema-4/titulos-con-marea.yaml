@@ -1,0 +1,40 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- cut
+- grep
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra los grupos, sin repetir y en orden alfabético, que tienen alguna canción con `Marea` o `marea`
+    en el **título**.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show the bands,
+    without repeats and in alphabetical order, that have some song with `Marea` or `marea` in the **title**.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Marea;Faro;10
+
+    Zeta;La marea;4
+
+    Alba;MAREA;5
+
+    '
+solucion: grep -i ';.*marea.*;' lista.txt | cut -d ';' -f 1 | sort -u
+pistas:
+- es: Hay que mirar solo lo que va entre los dos puntos y comas.
+  en: You must look only at what is between the two semicolons.
+explicacion:
+  es: Ver [[cut]].
+  en: See [[cut]].

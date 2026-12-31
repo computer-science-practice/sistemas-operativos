@@ -1,0 +1,60 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- tuberia
+- wc
+enunciado:
+  es: Muestra el nombre del archivo `.txt` de `letras` que tiene más líneas. Solo el nombre, con su carpeta,
+    como `letras/faro.txt`. No hay nombres con espacios.
+  en: Show the name of the `.txt` file in `letras` that has the most lines. Only the name, with its folder,
+    like `letras/faro.txt`. There are no names with spaces.
+archivos:
+  letras/faro.txt: 'a
+
+    b
+
+    c
+
+    '
+  letras/boya.txt: 'a
+
+    '
+  letras/ancla.txt: 'a
+
+    b
+
+    '
+otros:
+- letras/marea.txt: 'a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    a
+
+    '
+solucion: wc -l letras/*.txt | sort -rn | head -n 2 | tail -n 1 | tr -s ' ' | sed 's/^ //' | cut -d '
+  ' -f 2
+pistas:
+- es: 'Cuidado: `wc` añade una línea con el total, que siempre es la mayor.'
+  en: 'Careful: `wc` adds a line with the total, which is always the largest.'
+explicacion:
+  es: Ver [[tuberia]].
+  en: See [[tuberia]].

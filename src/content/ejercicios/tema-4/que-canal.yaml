@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- entradas-y-salidas-estandar
+enunciado:
+  es: ¿Qué número tiene el canal de errores?
+  en: What number does the error channel have?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: El 0 es la entrada y el 1, la salida.
+  en: 0 is the input and 1, the output.
+explicacion:
+  es: Ver [[entradas-y-salidas-estandar]].
+  en: See [[entradas-y-salidas-estandar]].

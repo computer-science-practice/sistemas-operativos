@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entradas-y-salidas-estandar
+enunciado:
+  es: Escribes `sort` sin argumentos y no aparece nada. ¿Qué está pasando?
+  en: You type `sort` with no arguments and nothing appears. What is happening?
+opciones:
+- texto:
+    es: Está ordenando todo el disco
+    en: It is sorting the whole disk
+  porque:
+    es: Nadie se lo ha pedido.
+    en: Nobody asked it to.
+- texto:
+    es: Espera a que escribas líneas
+    en: It is waiting for you to type lines
+  correcta: true
+  porque:
+    es: Su entrada es el teclado, y acaba con Ctrl+D.
+    en: Its input is the keyboard, and it ends with Ctrl+D.
+- texto:
+    es: Ordena la carpeta actual
+    en: It is sorting the current folder
+  porque:
+    es: Eso lo hace `ls`.
+    en: '`ls` does that.'
+- texto:
+    es: Ha fallado sin avisar
+    en: It failed without warning
+  porque:
+    es: Un fallo daría un mensaje.
+    en: A failure would give a message.
+pistas:
+- es: ¿De dónde lee si no hay archivo?
+  en: Where does it read from if there is no file?
+explicacion:
+  es: Ver [[entradas-y-salidas-estandar]].
+  en: See [[entradas-y-salidas-estandar]].

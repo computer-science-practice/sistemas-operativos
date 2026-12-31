@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tee
+- redirigir-la-salida
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '3'
+figura:
+  codigo:
+    es: 'echo hola | tee a.txt b.txt > c.txt
+
+      cat a.txt b.txt c.txt | wc -l'
+    en: 'echo hola | tee a.txt b.txt > c.txt
+
+      cat a.txt b.txt c.txt | wc -l'
+pistas:
+- es: '`tee` puede guardar en varios archivos y además sigue escribiendo su salida.'
+  en: '`tee` can save to several files and still writes its output.'
+explicacion:
+  es: Los tres archivos tienen una línea; la pantalla solo muestra la cuenta. Ver [[tee]].
+  en: The three files have one line each; the screen only shows the count. See [[tee]].

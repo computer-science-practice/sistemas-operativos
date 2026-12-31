@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sed
+enunciado:
+  es: ¿Qué muestra esta cadena?
+  en: What does this chain show?
+salida: a-+c+d
+figura:
+  codigo:
+    es: echo 'a-b-c-d' | sed 's/-/+/g' | sed 's/+/-/' | tr -d 'b'
+    en: echo 'a-b-c-d' | sed 's/-/+/g' | sed 's/+/-/' | tr -d 'b'
+pistas:
+- es: El primero cambia todos; el segundo, solo uno.
+  en: The first changes them all; the second, only one.
+explicacion:
+  es: 'Paso a paso: `a+b+c+d`, `a-b+c+d` y `a-+c+d`. Ver [[sed]].'
+  en: 'Step by step: `a+b+c+d`, `a-b+c+d` and `a-+c+d`. See [[sed]].'

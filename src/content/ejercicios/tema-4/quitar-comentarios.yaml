@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: media
+conceptos:
+- grep
+- expresion-regular
+enunciado:
+  es: En `radio.conf`, las líneas que empiezan por `#` son comentarios. Muestra las demás.
+  en: In `radio.conf`, lines starting with `#` are comments. Show the others.
+archivos:
+  radio.conf: '# emisora
+
+    volumen=7
+
+    canal=2 # el bueno
+
+    # red
+
+    puerto=8000
+
+    '
+otros:
+- radio.conf: 'color=#fff
+
+    #x
+
+    '
+solucion: grep -v '^#' radio.conf
+pistas:
+- es: El patrón marca el principio de la línea.
+  en: The pattern marks the start of the line.
+explicacion:
+  es: Ver [[grep]].
+  en: See [[grep]].

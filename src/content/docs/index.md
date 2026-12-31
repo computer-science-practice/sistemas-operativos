@@ -40,7 +40,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### La terminal
 
 3. [Órdenes, archivos y permisos](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
-4. Redirecciones, tuberías y filtros
+4. [Redirecciones, tuberías y filtros](temario/tema-4/) · [resumen](resumen/tema-4/) · [ejercicios](ejercicios/tema-4/) · [examen](ejercicios/tema-4/examen/)
 5. Guiones de shell
 
 ### Procesos

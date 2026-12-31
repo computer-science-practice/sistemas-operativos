@@ -1,0 +1,43 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- contar-repetidos
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra el
+    **mensaje** de error que más se repite, sin la hora, sin el tipo y sin el número de veces.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show the error
+    **message** that repeats most, without the time, the type or the number of times.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '07:00 ERROR red caida
+
+    07:10 ERROR disco lleno
+
+    07:20 error de ana
+
+    07:30 ERROR disco lleno
+
+    '
+solucion: grep ERROR radio.log | cut -d ' ' -f 3- | sort | uniq -c | sort -rn | head -n 1 | sed 's/^ *[0-9]*
+  //'
+pistas:
+- es: Al final hay que quitar los espacios y el número que pone `uniq -c`.
+  en: At the end you have to remove the spaces and the number `uniq -c` puts in.
+explicacion:
+  es: Ver [[contar-repetidos]].
+  en: See [[contar-repetidos]].

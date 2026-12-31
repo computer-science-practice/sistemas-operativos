@@ -1,0 +1,42 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- contar-repetidos
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra cuántas canciones tiene cada grupo, del que más al que menos. Usa `uniq -c` para contarlas.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show how many
+    songs each band has, from most to fewest. Use `uniq -c` to count them.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: cut -d ';' -f 1 lista.txt | sort | uniq -c | sort -rn
+con:
+- uniq
+pistas:
+- es: Columna, juntar, contar y ordenar por número.
+  en: Column, put together, count and sort by number.
+explicacion:
+  es: Ver [[contar-repetidos]].
+  en: See [[contar-repetidos]].

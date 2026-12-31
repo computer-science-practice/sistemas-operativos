@@ -1,0 +1,6 @@
+nombre: { es: "grep", en: "grep" }
+tipo: definicion
+definicion:
+  es: "Deja las líneas que contienen un patrón. `-v`, las que no; `-i`, sin distinguir mayúsculas; `-c`, cuántas; `-n`, con su número."
+  en: "It keeps the lines that contain a pattern. `-v`, those that do not; `-i`, ignoring case; `-c`, how many; `-n`, with their number."
+relacionados: [expresion-regular]

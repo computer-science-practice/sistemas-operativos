@@ -1,0 +1,9 @@
+nombre: { es: "Filtro", en: "Filter" }
+tipo: definicion
+definicion:
+  es: "Una orden que lee texto, lo cambia y lo escribe, y que lee de la entrada estándar si no se le da un archivo."
+  en: "A command that reads text, changes it and writes it, and reads from standard input if it is not given a file."
+ejemplo:
+  es: "`sort`, `grep`, `cut`."
+  en: "`sort`, `grep`, `cut`."
+relacionados: [tuberia]

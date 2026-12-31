@@ -1,0 +1,9 @@
+nombre: { es: "sed", en: "sed" }
+tipo: definicion
+definicion:
+  es: "Cambia el texto que pasa: `s/a/b/` sustituye, `/x/d` quita líneas y `-n '2,4p'` deja unas líneas."
+  en: "It changes the text going through: `s/a/b/` substitutes, `/x/d` removes lines and `-n '2,4p'` keeps some lines."
+relacionados: [expresion-regular]
+errores:
+  - es: "Olvidar la `g`: solo cambia la primera de cada línea."
+    en: "Forgetting the `g`: it only changes the first one on each line."

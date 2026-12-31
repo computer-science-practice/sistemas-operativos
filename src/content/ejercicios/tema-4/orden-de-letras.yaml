@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sort
+enunciado:
+  es: ¿En qué orden deja `sort`, sin opciones, las líneas 9, 10 y 2?
+  en: In what order does `sort`, with no options, leave the lines 9, 10 and 2?
+opciones:
+- texto:
+    es: 2, 9, 10
+    en: 2, 9, 10
+  porque:
+    es: Eso es con `-n`.
+    en: That is with `-n`.
+- texto:
+    es: 9, 10, 2
+    en: 9, 10, 2
+  porque:
+    es: Es como estaban.
+    en: That is how they were.
+- texto:
+    es: 10, 2, 9
+    en: 10, 2, 9
+  correcta: true
+  porque:
+    es: 'Compara letra a letra: 1, 2, 9.'
+    en: 'It compares character by character: 1, 2, 9.'
+- texto:
+    es: 10, 9, 2
+    en: 10, 9, 2
+  porque:
+    es: Eso es con `-nr`.
+    en: That is with `-nr`.
+pistas:
+- es: Mira solo la primera cifra.
+  en: Look only at the first digit.
+explicacion:
+  es: Ver [[sort]].
+  en: See [[sort]].

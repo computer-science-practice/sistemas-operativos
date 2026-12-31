@@ -1,0 +1,31 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- contar-repetidos
+- expresion-regular
+enunciado:
+  es: Muestra las extensiones de los archivos de la carpeta `musica`, sin repetir, sin el punto y en orden
+    alfabético. Todos los nombres tienen un solo punto.
+  en: Show the extensions of the files in the folder `musica`, without repeats, without the dot and in
+    alphabetical order. All names have a single dot.
+archivos:
+  musica/a.mp3: 'x
+
+    '
+  musica/b.ogg: 'x
+
+    '
+  musica/c.mp3: 'x
+
+    '
+otros:
+- musica/d.flac: 'x
+
+    '
+solucion: ls musica | cut -d '.' -f 2 | sort -u
+pistas:
+- es: El punto puede ser un separador.
+  en: The dot can be a separator.
+explicacion:
+  es: Ver [[contar-repetidos]].
+  en: See [[contar-repetidos]].

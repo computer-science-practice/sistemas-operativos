@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- redirigir-la-salida
+enunciado:
+  es: '`datos.txt` tiene 100 líneas. ¿Cuántas tiene después de `echo hola > datos.txt`?'
+  en: '`datos.txt` has 100 lines. How many does it have after `echo hola > datos.txt`?'
+respuestas:
+  es:
+  - 1 | una
+  en:
+  - 1 | one
+pistas:
+- es: ¿Qué hace un solo `>` con lo que había?
+  en: What does a single `>` do with what was there?
+explicacion:
+  es: Se vacía y queda solo la línea nueva. Ver [[redirigir-la-salida]].
+  en: It is emptied and only the new line remains. See [[redirigir-la-salida]].

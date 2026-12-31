@@ -1,0 +1,19 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- expresion-regular
+- grep
+enunciado:
+  es: ¿Cuántas de estas palabras cumplen el patrón?
+  en: How many of these words match the pattern?
+salida: '3'
+figura:
+  codigo:
+    es: printf 'mar\nmaar\nmr\nmaaar\nmarar\n' | grep -cE '^ma+r$'
+    en: printf 'mar\nmaar\nmr\nmaaar\nmarar\n' | grep -cE '^ma+r$'
+pistas:
+- es: '`+` es una o más veces.'
+  en: '`+` is one or more times.'
+explicacion:
+  es: Valen `mar`, `maar` y `maaar`. Ver [[expresion-regular]].
+  en: '`mar`, `maar` and `maaar` match. See [[expresion-regular]].'

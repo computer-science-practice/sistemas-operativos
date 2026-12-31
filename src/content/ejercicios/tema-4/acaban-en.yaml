@@ -1,0 +1,36 @@
+tipo: orden
+dificultad: media
+conceptos:
+- expresion-regular
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra las canciones cuya duración acaba en 0 o en 5.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show the songs
+    whose length ends in 0 or 5.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;A;501
+
+    Eco;B;45
+
+    '
+solucion: grep '[05]$' lista.txt
+pistas:
+- es: Un signo marca el final de la línea.
+  en: One sign marks the end of the line.
+explicacion:
+  es: Ver [[expresion-regular]].
+  en: See [[expresion-regular]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- xargs
+- filtro
+enunciado:
+  es: '`find . -name "*.tmp" | rm` no borra nada. ¿Por qué?'
+  en: '`find . -name "*.tmp" | rm` deletes nothing. Why?'
+opciones:
+- texto:
+    es: La tubería solo pasa el primer nombre
+    en: The pipe only passes the first name
+  porque:
+    es: Pasa todo el texto.
+    en: It passes all the text.
+- texto:
+    es: Falta la opción `-r`
+    en: The `-r` option is missing
+  porque:
+    es: Eso es para carpetas.
+    en: That is for folders.
+- texto:
+    es: '`rm` no lee de la entrada, quiere argumentos'
+    en: '`rm` does not read its input, it wants arguments'
+  correcta: true
+  porque:
+    es: Hace falta `xargs rm`.
+    en: You need `xargs rm`.
+- texto:
+    es: '`find` no encuentra archivos ocultos'
+    en: '`find` does not find hidden files'
+  porque:
+    es: Sí los encuentra.
+    en: It does find them.
+pistas:
+- es: ¿Es `rm` un filtro?
+  en: Is `rm` a filter?
+explicacion:
+  es: Ver [[xargs]].
+  en: See [[xargs]].

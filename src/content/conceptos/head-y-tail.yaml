@@ -1,0 +1,7 @@
+nombre: { es: "head y tail", en: "head and tail" }
+tipo: definicion
+definicion:
+  es: "`head -n 3`, las tres primeras líneas; `tail -n 3`, las tres últimas; `tail -n +2`, desde la segunda."
+  en: "`head -n 3`, the first three lines; `tail -n 3`, the last three; `tail -n +2`, from the second on."
+alias: { es: ["head", "tail"], en: ["head", "tail"] }
+relacionados: [filtro]

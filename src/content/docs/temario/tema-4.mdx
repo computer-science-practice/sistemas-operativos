@@ -1,0 +1,428 @@
+---
+title: 'Tema 4. Redirecciones, tuberías y filtros'
+description: 'Guardar lo que escribe una orden, unir órdenes con tuberías y sacar de un archivo justo lo que se busca.'
+sidebar:
+  label: '4. Redirecciones, tuberías y filtros'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Los registros de la emisora tienen miles de líneas. Ana quiere saber qué errores se repiten más. No hay un programa para eso, pero sí varios pequeños que hacen un trozo cada uno. Este tema enseña a unirlos.
+
+Los ejemplos usan estos dos archivos. En `musica/rock.txt`, cada línea es una canción: grupo, título y segundos.
+
+```text
+$ cat musica/rock.txt
+Faro;Marea alta;240
+Norte;Salitre;198
+Faro;Bruma;305
+Boya;Marea baja;187
+$ cat registros/lunes.log
+08:00 INFO arranca la emision
+08:12 ERROR red caida
+08:13 INFO red recuperada
+09:40 AVISO disco al 80
+11:05 ERROR red caida
+```
+
+## Entradas y salidas
+
+<Explica concepto="entradas-y-salidas-estandar">
+
+
+Todo programa empieza con tres canales abiertos, y cada uno tiene un número:
+
+| Número | Nombre | Al principio |
+|---|---|---|
+| 0 | **Entrada estándar** | El teclado |
+| 1 | **Salida estándar** | La pantalla |
+| 2 | **Salida de errores** | La pantalla |
+
+Un programa escribe sus resultados por la 1 y sus quejas por la 2. En la pantalla se ven mezclados, pero son dos canales, y se pueden separar.
+
+
+</Explica>
+
+<Explica concepto="redirigir-la-salida">
+
+
+`>` lleva la salida a un archivo en lugar de a la pantalla:
+
+- `orden > archivo` lo crea, y si ya existe, **lo vacía primero**.
+- `orden >> archivo` **añade** al final.
+
+```text
+$ ls musica > lista.txt
+$ echo "fin" >> lista.txt
+$ cat lista.txt
+directos
+jazz.txt
+rock.txt
+fin
+```
+
+
+</Explica>
+
+<Explica concepto="redirigir-los-errores">
+
+
+`2>` lleva los errores, y `2>>` los añade. `/dev/null` es un dispositivo que descarta todo lo que recibe: sirve para no ver algo.
+
+```text
+$ cat notas.txt noexiste 2> errores.txt
+Llamar al puerto.
+Revisar la antena.
+Comprar cable.
+$ cat errores.txt
+cat: noexiste: No such file or directory
+$ cat noexiste 2> /dev/null
+```
+
+
+</Explica>
+
+<Explica concepto="juntar-las-dos-salidas">
+
+
+`2>&1` quiere decir "manda la 2 adonde va ahora la 1". Las redirecciones se hacen **de izquierda a derecha**, así que el orden importa:
+
+- `orden > todo.txt 2>&1`: la 1 va al archivo y la 2, detrás. Todo queda en el archivo.
+- `orden 2>&1 > todo.txt`: la 2 va adonde iba la 1, la pantalla, y después la 1 cambia al archivo. Los errores se ven en la pantalla.
+
+En `bash`, `orden &> todo.txt` es una forma corta de la primera.
+
+
+</Explica>
+
+<Explica concepto="redirigir-la-entrada">
+
+
+`<` hace que un programa lea de un archivo en lugar del teclado. El programa no sabe el nombre, solo recibe el texto:
+
+```text
+$ wc -l notas.txt
+3 notas.txt
+$ wc -l < notas.txt
+3
+```
+
+
+</Explica>
+
+<Explica concepto="el-shell-abre-los-archivos">
+
+
+Las redirecciones las hace el ***shell***, antes de ejecutar la orden. Por eso `sort lista.txt > lista.txt` deja el archivo **vacío**: el *shell* lo vacía, y cuando `sort` va a leerlo, ya no hay nada.
+
+Se arregla con otro archivo: `sort lista.txt > nueva.txt` y después `mv nueva.txt lista.txt`.
+
+
+</Explica>
+
+## Tuberías
+
+<Explica concepto="tuberia">
+
+
+Una **tubería**, `|`, une la salida de una orden con la entrada de la siguiente. No hay archivos por medio:
+
+```text
+$ ls musica | wc -l
+3
+```
+
+`ls` escribe los nombres y `wc -l` cuenta las líneas que le llegan. Las dos órdenes están en marcha a la vez.
+
+Por la tubería solo pasa la salida 1. Los errores siguen yendo a la pantalla.
+
+
+</Explica>
+
+<Explica concepto="filtro">
+
+
+Un **filtro** es una orden que lee texto, lo cambia y lo escribe. Si no se le da un archivo, lee de la entrada estándar. Por eso se pueden poner en cadena.
+
+`ls`, `echo` o `rm` no son filtros: no leen lo que les llega por la tubería.
+
+
+</Explica>
+
+<Explica concepto="tee">
+
+
+`tee archivo` guarda en un archivo lo que le llega y además lo deja pasar. Sirve para mirar en medio de una cadena.
+
+```text
+$ sort notas.txt | tee ordenado.txt | head -n 1
+Comprar cable.
+$ cat ordenado.txt
+Comprar cable.
+Llamar al puerto.
+Revisar la antena.
+```
+
+
+</Explica>
+
+## Filtros básicos
+
+<Explica concepto="head-y-tail">
+
+
+- `head -n 3` deja las 3 primeras líneas. Sin `-n`, diez.
+- `tail -n 3` deja las 3 últimas.
+- `tail -n +2` deja desde la línea 2 hasta el final: quita una cabecera.
+- `tail -f archivo` se queda esperando y enseña lo que se va añadiendo. Es lo que se usa para vigilar un registro.
+
+
+</Explica>
+
+<Explica concepto="wc">
+
+
+`wc` cuenta líneas (`-l`), palabras (`-w`) y bytes (`-c`).
+
+```text
+$ wc notas.txt
+ 3  8 52 notas.txt
+$ grep ERROR registros/lunes.log | wc -l
+2
+```
+
+
+</Explica>
+
+<Explica concepto="sort">
+
+
+`sort` ordena las líneas:
+
+| Opción | Qué hace |
+|---|---|
+| `-n` | Como números: 9 va antes que 10 |
+| `-r` | Al revés |
+| `-u` | Sin repetidas |
+| `-t ';'` | Qué separa los campos |
+| `-k 3` | Ordena desde el campo 3 |
+
+Sin `-n` se compara letra a letra, y 10 va antes que 9 porque 1 va antes que 9.
+
+```text
+$ sort -t ';' -k 3 -n musica/rock.txt
+Boya;Marea baja;187
+Norte;Salitre;198
+Faro;Marea alta;240
+Faro;Bruma;305
+```
+
+
+</Explica>
+
+<Explica concepto="uniq">
+
+
+`uniq` quita las líneas repetidas **que van seguidas**. Si no van seguidas, no las ve. Por eso casi siempre va detrás de `sort`. Con `-c` pone delante cuántas había; con `-d` deja solo las repetidas.
+
+```text
+$ cut -d ';' -f 1 musica/rock.txt | uniq
+Faro
+Norte
+Faro
+Boya
+$ cut -d ';' -f 1 musica/rock.txt | sort | uniq -c
+      1 Boya
+      2 Faro
+      1 Norte
+```
+
+
+</Explica>
+
+<Explica concepto="cut">
+
+
+`cut` se queda con unas columnas:
+
+- `-d ';' -f 1,3`: los campos 1 y 3, separados por punto y coma.
+- `-c 1-5`: los caracteres 1 a 5.
+
+El separador es **un solo carácter**. Con dos espacios seguidos, `cut -d ' '` ve un campo vacío en medio.
+
+```text
+$ cut -d ';' -f 2 musica/rock.txt
+Marea alta
+Salitre
+Bruma
+Marea baja
+$ cut -c 1-5 registros/martes.log
+08:00
+10:30
+12:00
+```
+
+
+</Explica>
+
+<Explica concepto="tr">
+
+
+`tr` cambia o quita caracteres, uno a uno:
+
+- `tr a-z A-Z` pasa a mayúsculas (aquí, solo las letras sin tilde).
+- `tr -d '0-9'` quita las cifras.
+- `tr -s ' '` deja un solo espacio donde hay varios.
+
+Solo lee de la entrada estándar: `tr a b archivo` es un error.
+
+```text
+$ echo "Radio   Marejada" | tr -s ' ' | tr ' ' '-'
+Radio-Marejada
+```
+
+
+</Explica>
+
+## Buscar texto
+
+<Explica concepto="grep">
+
+
+`grep patrón archivo` deja las líneas que contienen el patrón:
+
+| Opción | Qué hace |
+|---|---|
+| `-i` | Sin distinguir mayúsculas |
+| `-v` | Las que **no** lo contienen |
+| `-c` | Cuántas líneas hay |
+| `-n` | Con el número de línea |
+| `-l` | Solo los nombres de los archivos |
+| `-r` | En todos los de una carpeta |
+| `-w` | Solo palabras enteras |
+
+```text
+$ grep -n ERROR registros/lunes.log
+2:08:12 ERROR red caida
+5:11:05 ERROR red caida
+$ grep -c ERROR registros/*.log
+registros/lunes.log:2
+registros/martes.log:1
+```
+
+
+</Explica>
+
+<Explica concepto="expresion-regular">
+
+
+El patrón de `grep` es una **expresión regular**:
+
+| Signo | Vale por |
+|---|---|
+| `^` | El principio de la línea |
+| `$` | El final de la línea |
+| `.` | Un carácter cualquiera |
+| `[abc]`, `[^abc]` | Uno de esos, o uno que no sea de esos |
+| `*` | Lo anterior, cero o más veces |
+
+Con `grep -E` hay más: `+` (una o más veces), `?` (cero o una), `{3}` (tres veces) y `a|b` (una cosa o la otra). Para buscar un punto de verdad se escribe `\.`.
+
+```text
+$ grep '^Faro' musica/rock.txt
+Faro;Marea alta;240
+Faro;Bruma;305
+$ grep -E '(198|187)$' musica/rock.txt
+Norte;Salitre;198
+Boya;Marea baja;187
+```
+
+
+</Explica>
+
+<Explica concepto="regular-no-es-comodin">
+
+
+No confundas las expresiones regulares con los comodines del *shell*:
+
+| Quiero | Comodín (`ls`, `find -name`) | Expresión regular (`grep`, `sed`) |
+|---|---|---|
+| Cualquier texto | `*` | `.*` |
+| Un carácter | `?` | `.` |
+| Que acabe en `.log` | `*.log` | `\.log$` |
+
+El patrón de `grep` va **entre comillas simples**. Así el *shell* no toca los asteriscos ni los signos `$`.
+
+
+</Explica>
+
+<Explica concepto="sed">
+
+
+`sed` cambia el texto que pasa. Lo más usado es sustituir:
+
+- `sed 's/red/conexion/'` cambia la primera de cada línea.
+- `sed 's/red/conexion/g'` las cambia todas.
+- `sed '1d'` quita la línea 1, y `sed '/INFO/d'`, las que contienen INFO.
+- `sed -n '2,4p'` deja solo las líneas 2 a 4.
+
+El archivo original no cambia, salvo con la opción `-i`.
+
+```text
+$ sed 's/ERROR/FALLO/' registros/martes.log
+08:00 INFO arranca la emision
+10:30 AVISO disco al 85
+12:00 FALLO disco lleno
+```
+
+
+</Explica>
+
+## Unirlo todo
+
+<Explica concepto="contar-repetidos">
+
+
+Con lo anterior ya se contesta la pregunta de Ana. Esta cadena cuenta repetidos y sirve para casi todo:
+
+1. `grep` elige las líneas.
+2. `cut` se queda con lo que interesa.
+3. `sort` junta las iguales.
+4. `uniq -c` las cuenta.
+5. `sort -rn` pone las más frecuentes arriba.
+6. `head` deja las primeras.
+
+```text
+$ grep ERROR registros/*.log | cut -d ' ' -f 3- | sort | uniq -c | sort -rn
+      2 red caida
+      1 disco lleno
+```
+
+Conviene montarla paso a paso, mirando qué sale en cada uno.
+
+
+</Explica>
+
+<Explica concepto="xargs">
+
+
+Algunas órdenes no leen de la entrada, sino que quieren **argumentos**. `xargs` convierte lo que le llega en argumentos de otra orden:
+
+```text
+$ find . -name "*.log" | xargs wc -l
+  5 ./registros/lunes.log
+  3 ./registros/martes.log
+  8 total
+```
+
+Aquí se ejecuta `wc -l ./registros/lunes.log ./registros/martes.log`. Sin `xargs`, `wc -l` contaría cuántos nombres hay.
+
+`xargs` separa por espacios. Para nombres con espacios se usa `find … -print0 | xargs -0 …`.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 4](../../ejercicios/tema-4/). Monta las tuberías de una en una y mira qué sale antes de añadir la siguiente.

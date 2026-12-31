@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- filtro
+enunciado:
+  es: Escribe el nombre del filtro que hace cada cosa.
+  en: Write the name of the filter that does each thing.
+columnas:
+- es: Qué hace
+  en: What it does
+- es: Filtro
+  en: Filter
+filas:
+- - es: Deja unas columnas
+    en: Keeps some columns
+  - ?cut
+- - es: Deja las líneas con un patrón
+    en: Keeps the lines with a pattern
+  - ?grep
+- - es: Quita las repetidas seguidas
+    en: Removes adjacent repeats
+  - ?uniq
+- - es: Cambia unos caracteres por otros
+    en: Changes some characters for others
+  - ?tr
+- - es: Guarda y deja pasar
+    en: Saves and lets through
+  - ?tee
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Los cinco nombres tienen entre dos y cuatro letras.
+  en: All five names have between two and four letters.
+explicacion:
+  es: Ver [[filtro]].
+  en: See [[filtro]].

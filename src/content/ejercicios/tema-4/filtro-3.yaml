@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cut
+enunciado:
+  es: '`tabla.txt` tiene estas líneas, en este orden: `a:1:x`, `b:2:y`, `c:3:z`. ¿Qué muestra la orden?'
+  en: '`tabla.txt` has these lines, in this order: `a:1:x`, `b:2:y`, `c:3:z`. What does the command show?'
+salida: 'a:x
+
+  b:y
+
+  c:z'
+figura:
+  codigo:
+    es: cut -d ':' -f 3,1 tabla.txt
+    en: cut -d ':' -f 3,1 tabla.txt
+pistas:
+- es: '`cut` no cambia el orden de los campos.'
+  en: '`cut` does not change the order of the fields.'
+explicacion:
+  es: 'Aunque se pida 3,1, salen en el orden del archivo: 1 y 3. Ver [[cut]].'
+  en: 'Although 3,1 is asked for, they come out in the file''s order: 1 and 3. See [[cut]].'

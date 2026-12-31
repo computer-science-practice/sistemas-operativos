@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- expresion-regular
+enunciado:
+  es: ¿Qué líneas deja `grep 'a.b'`? Marca todas.
+  en: Which lines does `grep 'a.b'` keep? Mark all.
+opciones:
+- texto:
+    es: '`axb`'
+    en: '`axb`'
+  correcta: true
+  porque:
+    es: Un carácter cualquiera en medio.
+    en: Any character in between.
+- texto:
+    es: '`ab`'
+    en: '`ab`'
+  porque:
+    es: Falta el carácter.
+    en: The character is missing.
+- texto:
+    es: '`a.b`'
+    en: '`a.b`'
+  correcta: true
+  porque:
+    es: El punto también vale por un punto.
+    en: The dot also stands for a dot.
+- texto:
+    es: '`axxb`'
+    en: '`axxb`'
+  porque:
+    es: Hay dos en medio.
+    en: There are two in between.
+pistas:
+- es: El punto es uno, ni más ni menos.
+  en: The dot is one, no more and no less.
+explicacion:
+  es: Ver [[expresion-regular]].
+  en: See [[expresion-regular]].

@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- expresion-regular
+enunciado:
+  es: '`palabras.txt` tiene estas líneas, en este orden: `mar`, `marea`, `Mar`, `amar`. ¿Qué muestra la
+    orden?'
+  en: '`palabras.txt` has these lines, in this order: `mar`, `marea`, `Mar`, `amar`. What does the command
+    show?'
+salida: 'mar
+
+  amar'
+figura:
+  codigo:
+    es: grep 'mar$' palabras.txt
+    en: grep 'mar$' palabras.txt
+pistas:
+- es: '`$` es el final de la línea.'
+  en: '`$` is the end of the line.'
+explicacion:
+  es: '`marea` acaba en otra cosa y `Mar` lleva mayúscula. Ver [[expresion-regular]].'
+  en: '`marea` ends in something else and `Mar` has a capital. See [[expresion-regular]].'

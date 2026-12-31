@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tuberia
+- grep
+enunciado:
+  es: 'Los archivos de partida son: `n.txt`, con las líneas `1 a`, `2 b`, `3 a`, `4 c`, `5 a`. ¿Qué se
+    ve en la pantalla?'
+  en: 'The starting files are: `n.txt`, with the lines `1 a`, `2 b`, `3 a`, `4 c`, `5 a`. What do you
+    see on the screen?'
+salida: '4'
+figura:
+  codigo:
+    es: grep -v a n.txt | cut -d ' ' -f 1 | tail -n 1
+    en: grep -v a n.txt | cut -d ' ' -f 1 | tail -n 1
+pistas:
+- es: Hazlo por partes.
+  en: Do it in parts.
+explicacion:
+  es: Quedan las líneas 2 y 4; la última empieza por 4. Ver [[tuberia]].
+  en: Lines 2 and 4 remain; the last one starts with 4. See [[tuberia]].

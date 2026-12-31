@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- expresion-regular
+enunciado:
+  es: ¿Qué signo de una expresión regular marca el principio de la línea?
+  en: Which sign in a regular expression marks the start of the line?
+respuestas:
+  es:
+  - ^
+  en:
+  - ^
+pistas:
+- es: El final es `$`.
+  en: The end is `$`.
+explicacion:
+  es: Ver [[expresion-regular]].
+  en: See [[expresion-regular]].

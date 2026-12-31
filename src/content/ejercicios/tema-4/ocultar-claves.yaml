@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- sed
+- expresion-regular
+enunciado:
+  es: Muestra `usuarios.conf` con el valor de cada línea `clave=…` cambiado por `***`. Las demás líneas,
+    igual.
+  en: Show `usuarios.conf` with the value of each `clave=…` line changed to `***`. The other lines, the
+    same.
+archivos:
+  usuarios.conf: 'nombre=ana
+
+    clave=marea77
+
+    nombre=leo
+
+    clave=sol y mar
+
+    '
+otros:
+- usuarios.conf: 'clave=
+
+    subclave=1
+
+    '
+solucion: sed 's/^clave=.*/clave=***/' usuarios.conf
+pistas:
+- es: Lo que sigue al igual, hasta el final, es `.*`.
+  en: What follows the equals sign, to the end, is `.*`.
+explicacion:
+  es: Ver [[sed]].
+  en: See [[sed]].

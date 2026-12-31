@@ -1,0 +1,9 @@
+nombre: { es: "El shell abre los archivos antes", en: "The shell opens files first" }
+tipo: regla
+definicion:
+  es: "Las redirecciones se hacen antes de ejecutar la orden. Leer y escribir el mismo archivo con `>` lo deja vacío."
+  en: "Redirections are done before running the command. Reading and writing the same file with `>` leaves it empty."
+relacionados: [redirigir-la-salida]
+errores:
+  - es: "`sort f > f`."
+    en: "`sort f > f`."

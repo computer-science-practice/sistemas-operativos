@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- contar-repetidos
+enunciado:
+  es: Ordena las piezas de una cadena que muestra los dos mensajes más repetidos de un registro.
+  en: Put in order the pieces of a chain that shows the two most repeated messages in a log.
+pasos:
+- es: '`cut -d '' '' -f 3- radio.log`'
+  en: '`cut -d '' '' -f 3- radio.log`'
+- es: '`sort`'
+  en: '`sort`'
+- es: '`uniq -c`'
+  en: '`uniq -c`'
+- es: '`sort -rn`'
+  en: '`sort -rn`'
+- es: '`head -n 2`'
+  en: '`head -n 2`'
+pistas:
+- es: '`uniq` necesita las iguales juntas, y para saber las más repetidas hay que contarlas antes.'
+  en: '`uniq` needs equal lines together, and to know the most repeated you have to count them first.'
+explicacion:
+  es: Ver [[contar-repetidos]].
+  en: See [[contar-repetidos]].

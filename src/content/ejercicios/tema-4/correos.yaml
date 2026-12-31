@@ -1,0 +1,35 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- expresion-regular
+- grep
+enunciado:
+  es: Muestra las líneas de `contactos.txt` que contienen una arroba y después, en algún sitio, un punto
+    seguido de `es` al final de la línea.
+  en: Show the lines in `contactos.txt` that contain an @ sign and then, somewhere, a dot followed by
+    `es` at the end of the line.
+archivos:
+  contactos.txt: 'ana@radio.es
+
+    leo@radio.com
+
+    eva en radio.es
+
+    mar@redes
+
+    sol@puerto.radio.es
+
+    '
+otros:
+- contactos.txt: 'a@b.es x
+
+    c@d.es
+
+    '
+solucion: grep '@.*\.es$' contactos.txt
+pistas:
+- es: El punto de verdad necesita una barra.
+  en: A real dot needs a backslash.
+explicacion:
+  es: Ver [[expresion-regular]].
+  en: See [[expresion-regular]].

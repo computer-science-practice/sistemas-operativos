@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- regular-no-es-comodin
+- buscar-con-find
+enunciado:
+  es: ¿Cuáles son correctas para encontrar los archivos cuyo nombre acaba en `.log`? Marca todas.
+  en: Which are correct for finding the files whose name ends in `.log`? Mark all.
+opciones:
+- texto:
+    es: '`find . -name ''\.log$''`'
+    en: '`find . -name ''\.log$''`'
+  porque:
+    es: Eso es una expresión regular, y `-name` quiere un comodín.
+    en: That is a regular expression, and `-name` wants a wildcard.
+- texto:
+    es: '`find . -name ''*.log''`'
+    en: '`find . -name ''*.log''`'
+  correcta: true
+  porque:
+    es: '`find` usa comodines.'
+    en: '`find` uses wildcards.'
+- texto:
+    es: '`find . | grep ''\.log$''`'
+    en: '`find . | grep ''\.log$''`'
+  correcta: true
+  porque:
+    es: '`grep` usa expresiones regulares.'
+    en: '`grep` uses regular expressions.'
+- texto:
+    es: '`find . | grep ''*.log''`'
+    en: '`find . | grep ''*.log''`'
+  porque:
+    es: Ahí el asterisco no vale por cualquier texto.
+    en: There the asterisk does not stand for any text.
+pistas:
+- es: ¿Quién entiende cada tipo de patrón?
+  en: Who understands each kind of pattern?
+explicacion:
+  es: Ver [[regular-no-es-comodin]].
+  en: See [[regular-no-es-comodin]].

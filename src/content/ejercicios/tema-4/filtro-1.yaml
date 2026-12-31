@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- uniq
+enunciado:
+  es: '`grupos.txt` tiene estas líneas, en este orden: `Faro`, `Faro`, `Norte`, `Faro`. ¿Qué muestra la
+    orden?'
+  en: '`grupos.txt` has these lines, in this order: `Faro`, `Faro`, `Norte`, `Faro`. What does the command
+    show?'
+salida: "      2 Faro\n      1 Norte\n      1 Faro"
+figura:
+  codigo:
+    es: uniq -c grupos.txt
+    en: uniq -c grupos.txt
+pistas:
+- es: '`uniq` no mira más allá de la línea anterior.'
+  en: '`uniq` only looks at the previous line.'
+explicacion:
+  es: La última `Faro` no va seguida de las otras, y se cuenta aparte. Ver [[uniq]].
+  en: The last `Faro` is not next to the others, and is counted separately. See [[uniq]].

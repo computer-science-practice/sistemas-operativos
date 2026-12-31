@@ -1,0 +1,44 @@
+tipo: orden
+dificultad: media
+conceptos:
+- tee
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Ordena la lista, guárdala en `ordenada.txt` y muestra a la vez cuántas líneas tiene. Todo en una sola
+    cadena, con `tee`.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Sort the list,
+    save it in `ordenada.txt` and at the same time show how many lines it has. All in a single chain,
+    with `tee`.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: sort lista.txt | tee ordenada.txt | wc -l
+con:
+- tee
+pistas:
+- es: '`tee` va en medio.'
+  en: '`tee` goes in the middle.'
+explicacion:
+  es: Ver [[tee]].
+  en: See [[tee]].

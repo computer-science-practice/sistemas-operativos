@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uniq
+enunciado:
+  es: ¿Por qué se pone `sort` antes de `uniq`?
+  en: Why is `sort` put before `uniq`?
+opciones:
+- texto:
+    es: Porque `uniq` borra el archivo
+    en: Because `uniq` deletes the file
+  porque:
+    es: No lo cambia.
+    en: It does not change it.
+- texto:
+    es: Para que vaya más rápido
+    en: To make it faster
+  porque:
+    es: Ordenar cuesta más.
+    en: Sorting costs more.
+- texto:
+    es: '`uniq` solo ve las repetidas seguidas'
+    en: '`uniq` only sees adjacent repeats'
+  correcta: true
+  porque:
+    es: Al ordenar, las iguales quedan juntas.
+    en: Sorting puts equal ones together.
+- texto:
+    es: Porque `uniq` no lee archivos
+    en: Because `uniq` does not read files
+  porque:
+    es: Sí puede leerlos.
+    en: It can read them.
+pistas:
+- es: ¿Qué compara `uniq`?
+  en: What does `uniq` compare?
+explicacion:
+  es: Ver [[uniq]].
+  en: See [[uniq]].

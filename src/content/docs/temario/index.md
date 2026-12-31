@@ -16,7 +16,7 @@ Explicación completa de cada tema de la asignatura.
 ## La terminal
 
 3. [Órdenes, archivos y permisos](tema-3/)
-4. Redirecciones, tuberías y filtros
+4. [Redirecciones, tuberías y filtros](tema-4/)
 5. Guiones de shell
 
 ## Procesos

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regular-no-es-comodin
+enunciado:
+  es: En `grep`, ¿cómo se escribe "cualquier texto, también vacío"?
+  en: In `grep`, how do you write "any text, including none"?
+opciones:
+- texto:
+    es: '`.*`'
+    en: '`.*`'
+  correcta: true
+  porque:
+    es: Un carácter cualquiera, repetido cero o más veces.
+    en: Any character, repeated zero or more times.
+- texto:
+    es: '`.`'
+    en: '`.`'
+  porque:
+    es: Es un solo carácter.
+    en: It is a single character.
+- texto:
+    es: '`?`'
+    en: '`?`'
+  porque:
+    es: En el shell, es un carácter.
+    en: In the shell, it is one character.
+- texto:
+    es: '`*`'
+    en: '`*`'
+  porque:
+    es: Eso es un comodín del shell.
+    en: That is a shell wildcard.
+pistas:
+- es: Dos signos.
+  en: Two signs.
+explicacion:
+  es: Ver [[regular-no-es-comodin]].
+  en: See [[regular-no-es-comodin]].

@@ -40,7 +40,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 ### The terminal
 
 3. [Commands, files and permissions](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
-4. Redirections, pipes and filters
+4. [Redirections, pipes and filters](temario/tema-4/) · [summary](resumen/tema-4/) · [exercises](ejercicios/tema-4/) · [exam](ejercicios/tema-4/examen/)
 5. Shell scripts
 
 ### Processes

@@ -1,0 +1,9 @@
+nombre: { es: "xargs", en: "xargs" }
+tipo: definicion
+definicion:
+  es: "Convierte el texto que le llega en argumentos de otra orden."
+  en: "It turns the text that reaches it into arguments for another command."
+ejemplo:
+  es: "`find . -name \"*.log\" | xargs wc -l`"
+  en: "`find . -name \"*.log\" | xargs wc -l`"
+relacionados: [tuberia, filtro]

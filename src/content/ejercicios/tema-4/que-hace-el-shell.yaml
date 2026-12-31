@@ -1,0 +1,25 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- el-shell-abre-los-archivos
+- quien-cambia-los-comodines
+enunciado:
+  es: Ordena lo que ocurre al ejecutar `sort *.txt > todo.md`.
+  en: Put in order what happens when `sort *.txt > todo.md` is run.
+pasos:
+- es: El shell cambia `*.txt` por los nombres
+  en: The shell replaces `*.txt` with the names
+- es: El shell abre `todo.md` y lo vacía
+  en: The shell opens `todo.md` and empties it
+- es: Se ejecuta `sort` con esos nombres
+  en: '`sort` runs with those names'
+- es: '`sort` lee los archivos'
+  en: '`sort` reads the files'
+- es: '`sort` escribe el resultado en `todo.md`'
+  en: '`sort` writes the result to `todo.md`'
+pistas:
+- es: El shell lo prepara todo antes.
+  en: The shell prepares everything beforehand.
+explicacion:
+  es: Ver [[el-shell-abre-los-archivos]].
+  en: See [[el-shell-abre-los-archivos]].

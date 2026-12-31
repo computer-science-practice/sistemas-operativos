@@ -1,0 +1,6 @@
+nombre: { es: "Expresión regular", en: "Regular expression" }
+tipo: definicion
+definicion:
+  es: "Un patrón de texto: `^` principio, `$` final, `.` un carácter, `[ ]` uno de esos, `*` lo anterior cero o más veces."
+  en: "A text pattern: `^` start, `$` end, `.` one character, `[ ]` one of those, `*` the previous thing zero or more times."
+relacionados: [grep, sed, regular-no-es-comodin]

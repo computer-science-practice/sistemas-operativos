@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- expresion-regular
+- regular-no-es-comodin
+enunciado:
+  es: 'Los archivos de partida son: `r.txt`, con las líneas `aaa`, `ab`, `b`, una vacía. ¿Qué se ve en
+    la pantalla?'
+  en: 'The starting files are: `r.txt`, with the lines `aaa`, `ab`, `b`, an empty one. What do you see
+    on the screen?'
+salida: '4'
+figura:
+  codigo:
+    es: grep -c 'a*' r.txt
+    en: grep -c 'a*' r.txt
+pistas:
+- es: '`a*` también vale por ninguna a.'
+  en: '`a*` also stands for no a at all.'
+explicacion:
+  es: 'Cero o más aes: todas las líneas lo cumplen, también la vacía. Ver [[expresion-regular]].'
+  en: 'Zero or more a''s: every line matches, even the empty one. See [[expresion-regular]].'

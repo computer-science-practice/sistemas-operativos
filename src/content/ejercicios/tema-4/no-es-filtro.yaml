@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- filtro
+enunciado:
+  es: ¿Cuál no es un filtro?
+  en: Which one is not a filter?
+opciones:
+- texto:
+    es: '`sort`'
+    en: '`sort`'
+  porque:
+    es: Lee, ordena y escribe.
+    en: It reads, sorts and writes.
+- texto:
+    es: '`grep`'
+    en: '`grep`'
+  porque:
+    es: Lee y deja unas líneas.
+    en: It reads and keeps some lines.
+- texto:
+    es: '`tr`'
+    en: '`tr`'
+  porque:
+    es: Lee y cambia caracteres.
+    en: It reads and changes characters.
+- texto:
+    es: '`ls`'
+    en: '`ls`'
+  correcta: true
+  porque:
+    es: No lee lo que le llega por la tubería.
+    en: It does not read what comes through the pipe.
+pistas:
+- es: ¿Cuál no lee texto?
+  en: Which one does not read text?
+explicacion:
+  es: Ver [[filtro]].
+  en: See [[filtro]].

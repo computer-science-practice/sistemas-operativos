@@ -1,0 +1,44 @@
+tipo: orden
+dificultad: media
+conceptos:
+- contar-repetidos
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra cuántas
+    líneas hay de cada tipo, con `uniq -c`, en orden alfabético del tipo.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show how many
+    lines there are of each type, with `uniq -c`, in alphabetical order of the type.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '07:00 ERROR red caida
+
+    07:10 ERROR disco lleno
+
+    07:20 error de ana
+
+    07:30 ERROR disco lleno
+
+    '
+solucion: cut -d ' ' -f 2 radio.log | sort | uniq -c
+con:
+- uniq
+pistas:
+- es: El tipo es el segundo campo.
+  en: The type is the second field.
+explicacion:
+  es: Ver [[contar-repetidos]].
+  en: See [[contar-repetidos]].

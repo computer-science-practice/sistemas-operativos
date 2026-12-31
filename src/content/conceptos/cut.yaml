@@ -1,0 +1,9 @@
+nombre: { es: "cut", en: "cut" }
+tipo: definicion
+definicion:
+  es: "Se queda con unas columnas: campos (`-d` y `-f`) o caracteres (`-c`)."
+  en: "It keeps some columns: fields (`-d` and `-f`) or characters (`-c`)."
+ejemplo:
+  es: "`cut -d ';' -f 2`"
+  en: "`cut -d ';' -f 2`"
+relacionados: [tr]

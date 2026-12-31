@@ -1,0 +1,6 @@
+nombre: { es: "Expresión regular y comodín", en: "Regular expression and wildcard" }
+tipo: regla
+definicion:
+  es: "En un comodín, `*` es cualquier texto; en una expresión regular, repite lo anterior, y cualquier texto es `.*`."
+  en: "In a wildcard, `*` is any text; in a regular expression, it repeats the previous thing, and any text is `.*`."
+relacionados: [expresion-regular, comodines]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tuberia
+enunciado:
+  es: '`cat enorme.log | head -n 1`, con un archivo de 50 GB, acaba al momento. ¿Por qué?'
+  en: '`cat enorme.log | head -n 1`, with a 50 GB file, finishes at once. Why?'
+opciones:
+- texto:
+    es: '`cat` lee primero todo el archivo en la memoria'
+    en: '`cat` first reads the whole file into memory'
+  porque:
+    es: Tardaría y quizá no cabría.
+    en: It would take long and might not fit.
+- texto:
+    es: '`head` lee el archivo directamente'
+    en: '`head` reads the file directly'
+  porque:
+    es: Lee lo que le da `cat`.
+    en: It reads what `cat` gives it.
+- texto:
+    es: Las dos van a la vez, y `cat` acaba al cerrarse `head`
+    en: Both run at once, and `cat` ends when `head` closes
+  correcta: true
+  porque:
+    es: No hace falta leer el archivo entero.
+    en: There is no need to read the whole file.
+- texto:
+    es: La tubería guarda el archivo en el disco
+    en: The pipe stores the file on disk
+  porque:
+    es: No hay archivo por medio.
+    en: There is no file in between.
+pistas:
+- es: ¿Espera la segunda a que acabe la primera?
+  en: Does the second wait for the first to finish?
+explicacion:
+  es: Ver [[tuberia]].
+  en: See [[tuberia]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- redirigir-la-entrada
+enunciado:
+  es: ¿Qué diferencia hay entre `wc -l radio.log` y `wc -l < radio.log`?
+  en: What is the difference between `wc -l radio.log` and `wc -l < radio.log`?
+opciones:
+- texto:
+    es: Con `<` cuenta palabras
+    en: With `<` it counts words
+  porque:
+    es: Eso es `-w`.
+    en: That is `-w`.
+- texto:
+    es: Con `<` se vacía el archivo
+    en: With `<` the file is emptied
+  porque:
+    es: Solo se lee.
+    en: It is only read.
+- texto:
+    es: Ninguna, muestran lo mismo
+    en: None, they show the same
+  porque:
+    es: La primera añade el nombre.
+    en: The first adds the name.
+- texto:
+    es: Con `<` no sale el nombre
+    en: With `<` the name does not appear
+  correcta: true
+  porque:
+    es: El archivo lo abre el shell, y `wc` no sabe cuál es.
+    en: The shell opens the file, and `wc` does not know which it is.
+pistas:
+- es: ¿Quién abre el archivo?
+  en: Who opens the file?
+explicacion:
+  es: Ver [[redirigir-la-entrada]].
+  en: See [[redirigir-la-entrada]].

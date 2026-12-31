@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- redirigir-la-salida
+enunciado:
+  es: Añade la línea `Comprar cable` al final de `notas.txt`, sin perder lo que ya tiene.
+  en: Add the line `Comprar cable` at the end of `notas.txt`, without losing what it already has.
+archivos:
+  notas.txt: 'Revisar la antena
+
+    '
+solucion: echo "Comprar cable" >> notas.txt
+pistas:
+- es: Con un solo signo se borraría lo anterior.
+  en: With a single sign, the earlier text would be lost.
+explicacion:
+  es: Ver [[redirigir-la-salida]].
+  en: See [[redirigir-la-salida]].

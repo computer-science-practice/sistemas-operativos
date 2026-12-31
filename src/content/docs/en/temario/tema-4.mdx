@@ -1,0 +1,428 @@
+---
+title: 'Topic 4. Redirections, pipes and filters'
+description: 'Saving what a command writes, joining commands with pipes and getting out of a file exactly what you want.'
+sidebar:
+  label: '4. Redirections, pipes and filters'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The station's logs have thousands of lines. Ana wants to know which errors repeat most. There is no program for that, but there are several small ones that each do a bit. This topic shows how to join them.
+
+The examples use these two files. In `musica/rock.txt`, each line is a song: band, title and seconds.
+
+```text
+$ cat musica/rock.txt
+Faro;Marea alta;240
+Norte;Salitre;198
+Faro;Bruma;305
+Boya;Marea baja;187
+$ cat registros/lunes.log
+08:00 INFO arranca la emision
+08:12 ERROR red caida
+08:13 INFO red recuperada
+09:40 AVISO disco al 80
+11:05 ERROR red caida
+```
+
+## Inputs and outputs
+
+<Explica concepto="entradas-y-salidas-estandar">
+
+
+Every program starts with three open channels, and each has a number:
+
+| Number | Name | At first |
+|---|---|---|
+| 0 | **Standard input** | The keyboard |
+| 1 | **Standard output** | The screen |
+| 2 | **Standard error** | The screen |
+
+A program writes its results on 1 and its complaints on 2. On the screen they look mixed, but they are two channels, and they can be separated.
+
+
+</Explica>
+
+<Explica concepto="redirigir-la-salida">
+
+
+`>` takes the output to a file instead of the screen:
+
+- `command > file` creates it and, if it already exists, **empties it first**.
+- `command >> file` **appends** at the end.
+
+```text
+$ ls musica > lista.txt
+$ echo "fin" >> lista.txt
+$ cat lista.txt
+directos
+jazz.txt
+rock.txt
+fin
+```
+
+
+</Explica>
+
+<Explica concepto="redirigir-los-errores">
+
+
+`2>` takes the errors, and `2>>` appends them. `/dev/null` is a device that discards everything it receives: it is used for not seeing something.
+
+```text
+$ cat notas.txt noexiste 2> errores.txt
+Llamar al puerto.
+Revisar la antena.
+Comprar cable.
+$ cat errores.txt
+cat: noexiste: No such file or directory
+$ cat noexiste 2> /dev/null
+```
+
+
+</Explica>
+
+<Explica concepto="juntar-las-dos-salidas">
+
+
+`2>&1` means "send 2 to where 1 goes now". Redirections are done **from left to right**, so the order matters:
+
+- `command > todo.txt 2>&1`: 1 goes to the file and 2 follows. Everything ends up in the file.
+- `command 2>&1 > todo.txt`: 2 goes where 1 went, the screen, and then 1 changes to the file. Errors show on the screen.
+
+In `bash`, `command &> todo.txt` is a short form of the first.
+
+
+</Explica>
+
+<Explica concepto="redirigir-la-entrada">
+
+
+`<` makes a program read from a file instead of the keyboard. The program does not know the name, it only receives the text:
+
+```text
+$ wc -l notas.txt
+3 notas.txt
+$ wc -l < notas.txt
+3
+```
+
+
+</Explica>
+
+<Explica concepto="el-shell-abre-los-archivos">
+
+
+Redirections are done by the **shell**, before running the command. That is why `sort lista.txt > lista.txt` leaves the file **empty**: the shell empties it, and when `sort` goes to read it, there is nothing left.
+
+It is fixed with another file: `sort lista.txt > nueva.txt` and then `mv nueva.txt lista.txt`.
+
+
+</Explica>
+
+## Pipes
+
+<Explica concepto="tuberia">
+
+
+A **pipe**, `|`, joins the output of one command to the input of the next. There are no files in between:
+
+```text
+$ ls musica | wc -l
+3
+```
+
+`ls` writes the names and `wc -l` counts the lines that reach it. Both commands are running at once.
+
+Only output 1 goes through the pipe. Errors still go to the screen.
+
+
+</Explica>
+
+<Explica concepto="filtro">
+
+
+A **filter** is a command that reads text, changes it and writes it. If it is not given a file, it reads from standard input. That is why they can be chained.
+
+`ls`, `echo` and `rm` are not filters: they do not read what comes through the pipe.
+
+
+</Explica>
+
+<Explica concepto="tee">
+
+
+`tee file` saves what reaches it in a file and also lets it through. It is useful for looking in the middle of a chain.
+
+```text
+$ sort notas.txt | tee ordenado.txt | head -n 1
+Comprar cable.
+$ cat ordenado.txt
+Comprar cable.
+Llamar al puerto.
+Revisar la antena.
+```
+
+
+</Explica>
+
+## Basic filters
+
+<Explica concepto="head-y-tail">
+
+
+- `head -n 3` keeps the first 3 lines. Without `-n`, ten.
+- `tail -n 3` keeps the last 3.
+- `tail -n +2` keeps from line 2 to the end: it removes a header.
+- `tail -f file` keeps waiting and shows what is being added. It is what you use to watch a log.
+
+
+</Explica>
+
+<Explica concepto="wc">
+
+
+`wc` counts lines (`-l`), words (`-w`) and bytes (`-c`).
+
+```text
+$ wc notas.txt
+ 3  8 52 notas.txt
+$ grep ERROR registros/lunes.log | wc -l
+2
+```
+
+
+</Explica>
+
+<Explica concepto="sort">
+
+
+`sort` sorts the lines:
+
+| Option | What it does |
+|---|---|
+| `-n` | As numbers: 9 goes before 10 |
+| `-r` | In reverse |
+| `-u` | Without repeats |
+| `-t ';'` | What separates the fields |
+| `-k 3` | Sorts from field 3 |
+
+Without `-n` it compares character by character, and 10 goes before 9 because 1 goes before 9.
+
+```text
+$ sort -t ';' -k 3 -n musica/rock.txt
+Boya;Marea baja;187
+Norte;Salitre;198
+Faro;Marea alta;240
+Faro;Bruma;305
+```
+
+
+</Explica>
+
+<Explica concepto="uniq">
+
+
+`uniq` removes repeated lines **that are next to each other**. If they are not, it does not see them. That is why it almost always goes after `sort`. With `-c` it puts how many there were in front; with `-d` it keeps only the repeated ones.
+
+```text
+$ cut -d ';' -f 1 musica/rock.txt | uniq
+Faro
+Norte
+Faro
+Boya
+$ cut -d ';' -f 1 musica/rock.txt | sort | uniq -c
+      1 Boya
+      2 Faro
+      1 Norte
+```
+
+
+</Explica>
+
+<Explica concepto="cut">
+
+
+`cut` keeps some columns:
+
+- `-d ';' -f 1,3`: fields 1 and 3, separated by semicolons.
+- `-c 1-5`: characters 1 to 5.
+
+The separator is **a single character**. With two spaces in a row, `cut -d ' '` sees an empty field in between.
+
+```text
+$ cut -d ';' -f 2 musica/rock.txt
+Marea alta
+Salitre
+Bruma
+Marea baja
+$ cut -c 1-5 registros/martes.log
+08:00
+10:30
+12:00
+```
+
+
+</Explica>
+
+<Explica concepto="tr">
+
+
+`tr` changes or removes characters, one by one:
+
+- `tr a-z A-Z` turns text into capitals (here, only unaccented letters).
+- `tr -d '0-9'` removes the digits.
+- `tr -s ' '` leaves a single space where there are several.
+
+It only reads from standard input: `tr a b file` is an error.
+
+```text
+$ echo "Radio   Marejada" | tr -s ' ' | tr ' ' '-'
+Radio-Marejada
+```
+
+
+</Explica>
+
+## Searching for text
+
+<Explica concepto="grep">
+
+
+`grep pattern file` keeps the lines that contain the pattern:
+
+| Option | What it does |
+|---|---|
+| `-i` | Ignoring upper and lower case |
+| `-v` | Those that do **not** contain it |
+| `-c` | How many lines there are |
+| `-n` | With the line number |
+| `-l` | Only the names of the files |
+| `-r` | In all those in a folder |
+| `-w` | Whole words only |
+
+```text
+$ grep -n ERROR registros/lunes.log
+2:08:12 ERROR red caida
+5:11:05 ERROR red caida
+$ grep -c ERROR registros/*.log
+registros/lunes.log:2
+registros/martes.log:1
+```
+
+
+</Explica>
+
+<Explica concepto="expresion-regular">
+
+
+`grep`'s pattern is a **regular expression**:
+
+| Sign | Stands for |
+|---|---|
+| `^` | The start of the line |
+| `$` | The end of the line |
+| `.` | Any character |
+| `[abc]`, `[^abc]` | One of those, or one that is not any of those |
+| `*` | The previous thing, zero or more times |
+
+With `grep -E` there are more: `+` (one or more times), `?` (zero or one), `{3}` (three times) and `a|b` (one thing or the other). To look for a real dot you write `\.`.
+
+```text
+$ grep '^Faro' musica/rock.txt
+Faro;Marea alta;240
+Faro;Bruma;305
+$ grep -E '(198|187)$' musica/rock.txt
+Norte;Salitre;198
+Boya;Marea baja;187
+```
+
+
+</Explica>
+
+<Explica concepto="regular-no-es-comodin">
+
+
+Do not confuse regular expressions with the shell's wildcards:
+
+| I want | Wildcard (`ls`, `find -name`) | Regular expression (`grep`, `sed`) |
+|---|---|---|
+| Any text | `*` | `.*` |
+| One character | `?` | `.` |
+| Ending in `.log` | `*.log` | `\.log$` |
+
+`grep`'s pattern goes **in single quotes**. That way the shell does not touch the asterisks or the `$` signs.
+
+
+</Explica>
+
+<Explica concepto="sed">
+
+
+`sed` changes the text going through. The most common use is substituting:
+
+- `sed 's/red/conexion/'` changes the first one on each line.
+- `sed 's/red/conexion/g'` changes them all.
+- `sed '1d'` removes line 1, and `sed '/INFO/d'`, those containing INFO.
+- `sed -n '2,4p'` keeps only lines 2 to 4.
+
+The original file does not change, except with the `-i` option.
+
+```text
+$ sed 's/ERROR/FALLO/' registros/martes.log
+08:00 INFO arranca la emision
+10:30 AVISO disco al 85
+12:00 FALLO disco lleno
+```
+
+
+</Explica>
+
+## Putting it all together
+
+<Explica concepto="contar-repetidos">
+
+
+That is enough to answer Ana's question. This chain counts repeats and works for almost anything:
+
+1. `grep` chooses the lines.
+2. `cut` keeps the interesting part.
+3. `sort` puts equal ones together.
+4. `uniq -c` counts them.
+5. `sort -rn` puts the most frequent at the top.
+6. `head` keeps the first ones.
+
+```text
+$ grep ERROR registros/*.log | cut -d ' ' -f 3- | sort | uniq -c | sort -rn
+      2 red caida
+      1 disco lleno
+```
+
+It is best to build it step by step, looking at what comes out of each.
+
+
+</Explica>
+
+<Explica concepto="xargs">
+
+
+Some commands do not read from their input, but want **arguments**. `xargs` turns what reaches it into arguments for another command:
+
+```text
+$ find . -name "*.log" | xargs wc -l
+  5 ./registros/lunes.log
+  3 ./registros/martes.log
+  8 total
+```
+
+Here `wc -l ./registros/lunes.log ./registros/martes.log` is run. Without `xargs`, `wc -l` would count how many names there are.
+
+`xargs` splits on spaces. For names with spaces you use `find … -print0 | xargs -0 …`.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 4](../../ejercicios/tema-4/). Build the pipes one at a time and look at what comes out before adding the next.

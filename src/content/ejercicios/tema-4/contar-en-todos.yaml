@@ -1,0 +1,39 @@
+tipo: orden
+dificultad: media
+conceptos:
+- xargs
+- tuberia
+enunciado:
+  es: Muestra cuántas líneas tienen en total todos los `.log` de la carpeta `registros` y de las de dentro.
+    Solo el número.
+  en: Show how many lines all the `.log` files in the folder `registros` and those inside it have in total.
+    Only the number.
+archivos:
+  registros/a.log: '1
+
+    2
+
+    '
+  registros/viejos/b.log: '3
+
+    '
+  registros/c.txt: 'x
+
+    y
+
+    '
+otros:
+- registros/viejos/d.log: '4
+
+    5
+
+    6
+
+    '
+solucion: find registros -name "*.log" | xargs cat | wc -l
+pistas:
+- es: Júntalos con `cat` y cuenta una vez.
+  en: Join them with `cat` and count once.
+explicacion:
+  es: Ver [[xargs]].
+  en: See [[xargs]].

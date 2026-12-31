@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cut
+enunciado:
+  es: Las columnas de un archivo están separadas por varios espacios. ¿Por qué `cut -d ' ' -f 2` da líneas
+    vacías?
+  en: A file's columns are separated by several spaces. Why does `cut -d ' ' -f 2` give empty lines?
+opciones:
+- texto:
+    es: Entre dos espacios seguidos hay un campo vacío
+    en: Between two spaces in a row there is an empty field
+  correcta: true
+  porque:
+    es: Se arregla con `tr -s ' '` delante.
+    en: It is fixed with `tr -s ' '` in front.
+- texto:
+    es: El campo 2 no existe
+    en: Field 2 does not exist
+  porque:
+    es: Existe, pero está vacío.
+    en: It exists, but it is empty.
+- texto:
+    es: '`cut` no admite el espacio como separador'
+    en: '`cut` does not accept a space as separator'
+  porque:
+    es: Sí lo admite.
+    en: It does.
+- texto:
+    es: Hay que ordenar antes
+    en: You have to sort first
+  porque:
+    es: '`cut` no lo necesita.'
+    en: '`cut` does not need that.'
+pistas:
+- es: El separador es un solo carácter.
+  en: The separator is a single character.
+explicacion:
+  es: Ver [[cut]].
+  en: See [[cut]].

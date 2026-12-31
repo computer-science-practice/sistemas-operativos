@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- xargs
+enunciado:
+  es: ¿Qué hace `xargs`?
+  en: What does `xargs` do?
+opciones:
+- texto:
+    es: Cuenta los argumentos de una orden
+    en: It counts a command's arguments
+  porque:
+    es: No cuenta nada.
+    en: It counts nothing.
+- texto:
+    es: Pasa lo que lee como argumentos
+    en: It passes what it reads as arguments
+  correcta: true
+  porque:
+    es: Útil con `rm` o `wc`, por ejemplo.
+    en: Useful with `rm` or `wc`, for example.
+- texto:
+    es: Une dos archivos línea a línea
+    en: It joins two files line by line
+  porque:
+    es: Eso es otra orden.
+    en: That is another command.
+- texto:
+    es: Repite la última orden
+    en: It repeats the last command
+  porque:
+    es: Eso lo hace el historial.
+    en: The history does that.
+pistas:
+- es: Hay órdenes que no leen de la entrada.
+  en: Some commands do not read their input.
+explicacion:
+  es: Ver [[xargs]].
+  en: See [[xargs]].

@@ -1,0 +1,6 @@
+nombre: { es: "tr", en: "tr" }
+tipo: definicion
+definicion:
+  es: "Cambia unos caracteres por otros, los quita (`-d`) o junta los seguidos (`-s`). Solo lee de la entrada estándar."
+  en: "It changes some characters for others, removes them (`-d`) or squeezes runs of them (`-s`). It only reads from standard input."
+relacionados: [cut]

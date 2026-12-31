@@ -1,0 +1,7 @@
+nombre: { es: "Redirigir los errores", en: "Redirecting errors" }
+tipo: definicion
+definicion:
+  es: "`2>` lleva la salida de errores a un archivo. Con `/dev/null` se descarta."
+  en: "`2>` takes standard error to a file. With `/dev/null` it is discarded."
+alias: { es: ["/dev/null"], en: ["/dev/null"] }
+relacionados: [juntar-las-dos-salidas, entradas-y-salidas-estandar]

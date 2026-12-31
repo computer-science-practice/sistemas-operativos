@@ -1,0 +1,32 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- expresion-regular
+enunciado:
+  es: 'Muestra las líneas de `horas.txt` que son exactamente una hora: dos cifras, dos puntos y dos cifras,
+    y nada más.'
+  en: 'Show the lines in `horas.txt` that are exactly a time: two digits, a colon and two digits, and
+    nothing else.'
+archivos:
+  horas.txt: '08:30
+
+    8:30
+
+    a las 09:15
+
+    12:45
+
+    12:450
+
+    1a:20
+
+    '
+otros:
+- horas.txt: "00:00\n00:00 \n"
+solucion: grep '^[0-9][0-9]:[0-9][0-9]$' horas.txt
+pistas:
+- es: Marca el principio y el final.
+  en: Mark the start and the end.
+explicacion:
+  es: Ver [[expresion-regular]].
+  en: See [[expresion-regular]].

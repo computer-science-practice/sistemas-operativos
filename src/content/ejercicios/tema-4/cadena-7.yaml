@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sort
+enunciado:
+  es: 'Los archivos de partida son: `v.txt`, con las líneas `b 2`, `a 10`, `a 9`. ¿Qué se ve en la pantalla?'
+  en: 'The starting files are: `v.txt`, with the lines `b 2`, `a 10`, `a 9`. What do you see on the screen?'
+salida: a 10
+figura:
+  codigo:
+    es: sort -k 2 v.txt | head -n 1
+    en: sort -k 2 v.txt | head -n 1
+pistas:
+- es: Sin `-n`, ¿va antes "10" o "2"?
+  en: Without `-n`, does "10" or "2" go first?
+explicacion:
+  es: Letra a letra, 10 va antes que 2 y que 9. Ver [[sort]].
+  en: Character by character, 10 goes before 2 and 9. See [[sort]].

@@ -18,3 +18,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 ## The terminal
 
 3. [Commands, files and permissions](tema-3/) · [exam](tema-3/examen/)
+4. [Redirections, pipes and filters](tema-4/) · [exam](tema-4/examen/)

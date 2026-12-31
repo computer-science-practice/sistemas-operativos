@@ -1,0 +1,22 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- tr
+enunciado:
+  es: Muestra el contenido de `aviso.txt` con todas las letras en mayúsculas. No tiene tildes.
+  en: Show the content of `aviso.txt` with all letters in capitals. It has no accents.
+archivos:
+  aviso.txt: 'Corte de luz a las 9
+
+    '
+otros:
+- aviso.txt: 'marejada fuerte
+
+    '
+solucion: tr a-z A-Z < aviso.txt
+pistas:
+- es: '`tr` no acepta el nombre del archivo: hay que dárselo por la entrada.'
+  en: '`tr` does not accept the file name: you have to feed it through the input.'
+explicacion:
+  es: Ver [[tr]].
+  en: See [[tr]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- grep
+enunciado:
+  es: ¿Qué opción de `grep` deja las líneas que **no** contienen el patrón?
+  en: Which `grep` option keeps the lines that do **not** contain the pattern?
+respuestas:
+  es:
+  - -v | v | --invert-match
+  en:
+  - -v | v | --invert-match
+pistas:
+- es: La inicial de *invert*, casi.
+  en: It is the third letter of "invert".
+explicacion:
+  es: Ver [[grep]].
+  en: See [[grep]].

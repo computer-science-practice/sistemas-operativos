@@ -1,0 +1,19 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- wc
+- tuberia
+enunciado:
+  es: ¿Qué muestra esta cadena?
+  en: What does this chain show?
+salida: '5'
+figura:
+  codigo:
+    es: echo "Marea alta en el puerto" | tr " " "\n" | wc -l
+    en: echo "Marea alta en el puerto" | tr " " "\n" | wc -l
+pistas:
+- es: Cada espacio pasa a ser un final de línea.
+  en: Each space becomes an end of line.
+explicacion:
+  es: 'Queda una palabra por línea: hay cinco. Ver [[tr]].'
+  en: 'One word per line remains: there are five. See [[tr]].'

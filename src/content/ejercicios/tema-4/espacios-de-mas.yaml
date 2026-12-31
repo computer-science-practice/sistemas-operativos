@@ -1,0 +1,24 @@
+tipo: orden
+dificultad: media
+conceptos:
+- tr
+enunciado:
+  es: '`mesa.txt` tiene varios espacios seguidos entre las palabras. Muéstralo con uno solo.'
+  en: '`mesa.txt` has several spaces in a row between words. Show it with just one.'
+archivos:
+  mesa.txt: 'canal  1    voz
+
+    canal 2   musica
+
+    '
+otros:
+- mesa.txt: 'a      b
+
+    '
+solucion: tr -s ' ' < mesa.txt
+pistas:
+- es: '*Squeeze*: apretar.'
+  en: Squeeze.
+explicacion:
+  es: Ver [[tr]].
+  en: See [[tr]].

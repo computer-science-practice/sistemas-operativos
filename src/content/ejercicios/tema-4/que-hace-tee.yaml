@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tee
+enunciado:
+  es: ¿Qué ventaja tiene `ls | tee lista.txt` sobre `ls > lista.txt`?
+  en: What advantage does `ls | tee lista.txt` have over `ls > lista.txt`?
+opciones:
+- texto:
+    es: Además se ve en la pantalla
+    en: You also see it on the screen
+  correcta: true
+  porque:
+    es: '`tee` guarda y deja pasar.'
+    en: '`tee` saves and lets through.'
+- texto:
+    es: Ordena la lista
+    en: It sorts the list
+  porque:
+    es: No cambia nada.
+    en: It changes nothing.
+- texto:
+    es: Guarda también los errores
+    en: It also saves the errors
+  porque:
+    es: Por la tubería no pasan.
+    en: They do not go through the pipe.
+- texto:
+    es: Añade en lugar de vaciar
+    en: It appends instead of emptying
+  porque:
+    es: Para añadir, `tee -a`.
+    en: To append, `tee -a`.
+pistas:
+- es: Piensa en una T de fontanería.
+  en: Think of a plumbing T-joint.
+explicacion:
+  es: Ver [[tee]].
+  en: See [[tee]].

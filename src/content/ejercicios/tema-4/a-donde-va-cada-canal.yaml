@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- juntar-las-dos-salidas
+enunciado:
+  es: 'Di adónde van la salida (1) y los errores (2) de una orden: `f` si van al archivo `f`, `p` si van
+    a la pantalla.'
+  en: 'Say where the output (1) and the errors (2) of a command go: `f` if they go to the file `f`, `p`
+    if they go to the screen.'
+columnas:
+- es: Redirección
+  en: Redirection
+- '1'
+- '2'
+filas:
+- - '`> f`'
+  - ?f
+  - ?p
+- - '`2> f`'
+  - ?p
+  - ?f
+- - '`> f 2>&1`'
+  - ?f
+  - ?f
+- - '`2>&1 > f`'
+  - ?f
+  - ?p
+- - '`2> f 1>&2`'
+  - ?f
+  - ?f
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Lee cada línea de izquierda a derecha.
+  en: Read each line from left to right.
+explicacion:
+  es: '`1>&2` manda la salida adonde van los errores en ese momento. Ver [[juntar-las-dos-salidas]].'
+  en: '`1>&2` sends the output to where the errors go at that moment. See [[juntar-las-dos-salidas]].'

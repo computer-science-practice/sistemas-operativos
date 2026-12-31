@@ -1,0 +1,9 @@
+nombre: { es: "Juntar las dos salidas", en: "Joining both outputs" }
+tipo: regla
+definicion:
+  es: "`2>&1` manda los errores adonde va la salida en ese momento. Se lee de izquierda a derecha: tiene que ir detrás de `> archivo`."
+  en: "`2>&1` sends errors to where the output goes at that moment. It is read from left to right: it has to go after `> file`."
+relacionados: [redirigir-los-errores]
+errores:
+  - es: "Escribir `2>&1 > archivo`: los errores siguen en la pantalla."
+    en: "Writing `2>&1 > file`: errors stay on the screen."

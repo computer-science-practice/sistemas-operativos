@@ -1,0 +1,7 @@
+nombre: { es: "Entrada, salida y errores estándar", en: "Standard input, output and error" }
+tipo: definicion
+definicion:
+  es: "Los tres canales con que empieza un programa: 0, entrada (el teclado); 1, salida (la pantalla); 2, errores (también la pantalla)."
+  en: "The three channels a program starts with: 0, input (the keyboard); 1, output (the screen); 2, errors (also the screen)."
+alias: { es: ["entrada estándar", "salida estándar"], en: ["standard input", "standard output"] }
+relacionados: [redirigir-la-salida, redirigir-los-errores, redirigir-la-entrada]

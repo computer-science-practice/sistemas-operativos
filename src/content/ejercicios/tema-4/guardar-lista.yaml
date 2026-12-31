@@ -1,0 +1,21 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- redirigir-la-salida
+enunciado:
+  es: Guarda en `nombres.txt` la lista de lo que hay en la carpeta `musica`.
+  en: Save in `nombres.txt` the list of what is in the folder `musica`.
+archivos:
+  musica/rock.txt: 'x
+
+    '
+  musica/jazz.txt: 'x
+
+    '
+solucion: ls musica > nombres.txt
+pistas:
+- es: El signo parece una flecha hacia el archivo.
+  en: The sign looks like an arrow towards the file.
+explicacion:
+  es: Ver [[redirigir-la-salida]].
+  en: See [[redirigir-la-salida]].

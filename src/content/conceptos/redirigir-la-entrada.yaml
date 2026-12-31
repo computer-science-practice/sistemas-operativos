@@ -1,0 +1,6 @@
+nombre: { es: "Redirigir la entrada", en: "Redirecting input" }
+tipo: definicion
+definicion:
+  es: "`<` hace que un programa lea de un archivo en lugar del teclado."
+  en: "`<` makes a program read from a file instead of the keyboard."
+relacionados: [entradas-y-salidas-estandar]

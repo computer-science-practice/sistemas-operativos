@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- el-shell-abre-los-archivos
+enunciado:
+  es: 'Los archivos de partida son: `l.txt`, con las líneas `uno`, `dos`, `tres`. ¿Qué se ve en la pantalla?'
+  en: 'The starting files are: `l.txt`, with the lines `uno`, `dos`, `tres`. What do you see on the screen?'
+salida: '0'
+figura:
+  codigo:
+    es: 'sort l.txt > l.txt
+
+      wc -l < l.txt'
+    en: 'sort l.txt > l.txt
+
+      wc -l < l.txt'
+pistas:
+- es: ¿Cuándo se vacía el archivo?
+  en: When is the file emptied?
+explicacion:
+  es: El shell vacía `l.txt` antes de que `sort` lo lea. Ver [[el-shell-abre-los-archivos]].
+  en: The shell empties `l.txt` before `sort` reads it. See [[el-shell-abre-los-archivos]].

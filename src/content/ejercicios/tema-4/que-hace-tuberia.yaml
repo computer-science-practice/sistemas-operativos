@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tuberia
+enunciado:
+  es: En `ls | wc -l`, ¿qué recibe `wc`?
+  en: In `ls | wc -l`, what does `wc` receive?
+opciones:
+- texto:
+    es: Un archivo temporal con la lista
+    en: A temporary file with the list
+  porque:
+    es: No hay archivo por medio.
+    en: There is no file in between.
+- texto:
+    es: La lista como argumento
+    en: The list as an argument
+  porque:
+    es: Eso lo haría `xargs`.
+    en: '`xargs` would do that.'
+- texto:
+    es: Los archivos de la carpeta, abiertos
+    en: The folder's files, opened
+  porque:
+    es: Recibe sus nombres, no su contenido.
+    en: It receives their names, not their content.
+- texto:
+    es: El texto que escribe `ls`
+    en: The text `ls` writes
+  correcta: true
+  porque:
+    es: Por su entrada estándar.
+    en: On its standard input.
+pistas:
+- es: Salida de una, entrada de la otra.
+  en: Output of one, input of the other.
+explicacion:
+  es: Ver [[tuberia]].
+  en: See [[tuberia]].

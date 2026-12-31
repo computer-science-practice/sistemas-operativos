@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-shell-abre-los-archivos
+- redirigir-la-salida
+enunciado:
+  es: '`cat *.txt > todo.txt` se ejecuta en una carpeta con `a.txt` y `b.txt`. La segunda vez que se ejecuta,
+    `cat` se queja: "input file is output file". ¿Por qué?'
+  en: '`cat *.txt > todo.txt` is run in a folder with `a.txt` and `b.txt`. The second time it is run,
+    `cat` complains: "input file is output file". Why?'
+opciones:
+- texto:
+    es: '`*.txt` ya incluye `todo.txt`'
+    en: '`*.txt` now includes `todo.txt`'
+  correcta: true
+  porque:
+    es: '`cat` leería el archivo en el que escribe.'
+    en: '`cat` would read the file it is writing to.'
+- texto:
+    es: '`>` no puede usarse dos veces'
+    en: '`>` cannot be used twice'
+  porque:
+    es: 'Puede: vacía el archivo.'
+    en: 'It can: it empties the file.'
+- texto:
+    es: '`a.txt` está vacío'
+    en: '`a.txt` is empty'
+  porque:
+    es: No ha cambiado.
+    en: It has not changed.
+- texto:
+    es: El shell no cambia los comodines la segunda vez
+    en: The shell does not replace wildcards the second time
+  porque:
+    es: Los cambia siempre.
+    en: It always replaces them.
+pistas:
+- es: ¿Qué archivos hay la segunda vez?
+  en: Which files are there the second time?
+explicacion:
+  es: Ver [[el-shell-abre-los-archivos]].
+  en: See [[el-shell-abre-los-archivos]].

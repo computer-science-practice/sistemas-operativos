@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-shell-abre-los-archivos
+- tee
+enunciado:
+  es: '`sudo echo "x" > /etc/radio.conf` da "Permission denied". ¿Por qué, si se usa `sudo`?'
+  en: '`sudo echo "x" > /etc/radio.conf` gives "Permission denied". Why, if `sudo` is used?'
+opciones:
+- texto:
+    es: '`/etc` no admite archivos nuevos'
+    en: '`/etc` does not accept new files'
+  porque:
+    es: root puede crearlos.
+    en: root can create them.
+- texto:
+    es: El archivo lo abre el shell, que no es root
+    en: The file is opened by the shell, which is not root
+  correcta: true
+  porque:
+    es: Se arregla con `echo "x" | sudo tee /etc/radio.conf`.
+    en: It is fixed with `echo "x" | sudo tee /etc/radio.conf`.
+- texto:
+    es: Falta escribir `>>`
+    en: It should be `>>`
+  porque:
+    es: Pasaría lo mismo.
+    en: The same would happen.
+- texto:
+    es: '`echo` no puede ejecutarse como root'
+    en: '`echo` cannot run as root'
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿Quién hace la redirección?
+  en: Who does the redirection?
+explicacion:
+  es: Ver [[el-shell-abre-los-archivos]].
+  en: See [[el-shell-abre-los-archivos]].

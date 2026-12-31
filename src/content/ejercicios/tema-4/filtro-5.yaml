@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- sed
+enunciado:
+  es: '`frase.txt` tiene estas líneas, en este orden: `red, red y red`, `sin nada`. ¿Qué muestra la orden?'
+  en: '`frase.txt` has these lines, in this order: `red, red y red`, `sin nada`. What does the command
+    show?'
+salida: 'cable, red y red
+
+  sin nada'
+figura:
+  codigo:
+    es: sed 's/red/cable/' frase.txt
+    en: sed 's/red/cable/' frase.txt
+pistas:
+- es: Falta una letra al final.
+  en: A letter is missing at the end.
+explicacion:
+  es: Sin `g`, solo cambia la primera de cada línea. Ver [[sed]].
+  en: Without `g`, it only changes the first one on each line. See [[sed]].

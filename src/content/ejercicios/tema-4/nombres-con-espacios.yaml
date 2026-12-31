@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- xargs
+enunciado:
+  es: '`find . -name "*.bak" | xargs rm` da errores con el archivo `lista vieja.bak`. ¿Por qué?'
+  en: '`find . -name "*.bak" | xargs rm` gives errors with the file `lista vieja.bak`. Why?'
+opciones:
+- texto:
+    es: '`xargs` lo parte en dos argumentos'
+    en: '`xargs` splits it into two arguments'
+  correcta: true
+  porque:
+    es: Separa por espacios.
+    en: It splits on spaces.
+- texto:
+    es: Falta poner `sort`
+    en: '`sort` is missing'
+  porque:
+    es: El orden da igual.
+    en: The order does not matter.
+- texto:
+    es: '`find` no encuentra nombres con espacios'
+    en: '`find` does not find names with spaces'
+  porque:
+    es: Los encuentra.
+    en: It does.
+- texto:
+    es: '`rm` no puede borrar nombres con espacios'
+    en: '`rm` cannot delete names with spaces'
+  porque:
+    es: Puede, si llegan enteros.
+    en: It can, if they arrive whole.
+pistas:
+- es: ¿Qué separa los argumentos?
+  en: What separates arguments?
+explicacion:
+  es: Con `-print0` y `-0` van separados por un carácter que no puede estar en un nombre. Ver [[xargs]].
+  en: With `-print0` and `-0` they are separated by a character that cannot be in a name. See [[xargs]].

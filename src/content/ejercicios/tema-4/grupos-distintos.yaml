@@ -1,0 +1,41 @@
+tipo: orden
+dificultad: media
+conceptos:
+- uniq
+- cut
+enunciado:
+  es: '`lista.txt` tiene una canción por línea: grupo, título y segundos, separados por punto y coma.
+    Muestra los nombres de los grupos, sin repetir y en orden alfabético.'
+  en: '`lista.txt` has one song per line: band, title and seconds, separated by semicolons. Show the names
+    of the bands, without repeats and in alphabetical order.'
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    Boya;Marea baja;187
+
+    Norte;Ancla;91
+
+    Faro;Rompiente;1020
+
+    '
+otros:
+- lista.txt: 'Eco;Primera;300
+
+    Eco;Segunda;45
+
+    Alba;Tercera;1200
+
+    Eco;Cuarta;99
+
+    '
+solucion: cut -d ';' -f 1 lista.txt | sort | uniq
+pistas:
+- es: Primero la columna, después ordenar y por último quitar repetidos.
+  en: First the column, then sort and finally remove repeats.
+explicacion:
+  es: Ver [[uniq]].
+  en: See [[uniq]].

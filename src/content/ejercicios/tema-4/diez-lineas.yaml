@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- head-y-tail
+enunciado:
+  es: ¿Cuántas líneas muestra `head archivo` si el archivo tiene 50?
+  en: How many lines does `head file` show if the file has 50?
+respuestas:
+  es:
+  - 10 | diez
+  en:
+  - 10 | ten
+pistas:
+- es: Es lo que hace sin decirle nada.
+  en: It is what it does if you say nothing.
+explicacion:
+  es: Ver [[head-y-tail]].
+  en: See [[head-y-tail]].

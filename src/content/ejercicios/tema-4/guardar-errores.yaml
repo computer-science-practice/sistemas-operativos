@@ -1,0 +1,20 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- redirigir-los-errores
+enunciado:
+  es: 'Muestra `notas.txt` y `perdido.txt` con `cat`. El segundo no existe: que el mensaje de error se
+    guarde en `fallos.txt`.'
+  en: 'Show `notas.txt` and `perdido.txt` with `cat`. The second does not exist: make the error message
+    be saved in `fallos.txt`.'
+archivos:
+  notas.txt: 'Revisar la antena
+
+    '
+solucion: cat notas.txt perdido.txt 2> fallos.txt
+pistas:
+- es: El canal de los errores es el 2.
+  en: The error channel is 2.
+explicacion:
+  es: Ver [[redirigir-los-errores]].
+  en: See [[redirigir-los-errores]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- redirigir-los-errores
+enunciado:
+  es: ¿Qué hace `/dev/null` con lo que se le escribe?
+  en: What does `/dev/null` do with what is written to it?
+opciones:
+- texto:
+    es: Lo pone a cero
+    en: It sets it to zero
+  porque:
+    es: No queda nada que poner a cero.
+    en: There is nothing left to set.
+- texto:
+    es: Lo enseña en la pantalla
+    en: It shows it on the screen
+  porque:
+    es: Es justo lo que evita.
+    en: That is exactly what it avoids.
+- texto:
+    es: Lo descarta
+    en: It discards it
+  correcta: true
+  porque:
+    es: Siempre está vacío.
+    en: It is always empty.
+- texto:
+    es: Lo guarda hasta apagar
+    en: It keeps it until switch-off
+  porque:
+    es: No guarda nada.
+    en: It keeps nothing.
+pistas:
+- es: Se usa para no ver algo.
+  en: It is used for not seeing something.
+explicacion:
+  es: Ver [[redirigir-los-errores]].
+  en: See [[redirigir-los-errores]].

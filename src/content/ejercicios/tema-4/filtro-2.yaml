@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- sort
+enunciado:
+  es: '`numeros.txt` tiene estas líneas, en este orden: `10`, `9`, `100`, `1`. ¿Qué muestra la orden?'
+  en: '`numeros.txt` has these lines, in this order: `10`, `9`, `100`, `1`. What does the command show?'
+salida: '1
+
+  10'
+figura:
+  codigo:
+    es: sort numeros.txt | head -n 2
+    en: sort numeros.txt | head -n 2
+pistas:
+- es: Sin `-n` se compara letra a letra.
+  en: Without `-n` it compares character by character.
+explicacion:
+  es: El orden es 1, 10, 100, 9. Ver [[sort]].
+  en: The order is 1, 10, 100, 9. See [[sort]].

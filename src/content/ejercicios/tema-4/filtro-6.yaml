@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- wc
+enunciado:
+  es: '`texto.txt` tiene estas líneas, en este orden: `uno dos`, `tres`. ¿Qué muestra la orden?'
+  en: '`texto.txt` has these lines, in this order: `uno dos`, `tres`. What does the command show?'
+salida: '3'
+figura:
+  codigo:
+    es: wc -w < texto.txt
+    en: wc -w < texto.txt
+pistas:
+- es: La w es de *word*.
+  en: The w is for word.
+explicacion:
+  es: Hay tres palabras. Ver [[wc]].
+  en: There are three words. See [[wc]].

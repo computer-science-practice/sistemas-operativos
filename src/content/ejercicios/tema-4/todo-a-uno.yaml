@@ -1,0 +1,20 @@
+tipo: orden
+dificultad: media
+conceptos:
+- juntar-las-dos-salidas
+enunciado:
+  es: Ejecuta `ls musica nada` (`nada` no existe) y guarda en `todo.txt` tanto la lista como el error.
+    No tiene que verse nada en la pantalla.
+  en: Run `ls musica nada` (`nada` does not exist) and save both the list and the error in `todo.txt`.
+    Nothing should show on the screen.
+archivos:
+  musica/rock.txt: 'x
+
+    '
+solucion: ls musica nada > todo.txt 2>&1
+pistas:
+- es: Primero la salida y después los errores "adonde va la 1".
+  en: First the output and then the errors "to where 1 goes".
+explicacion:
+  es: Ver [[juntar-las-dos-salidas]].
+  en: See [[juntar-las-dos-salidas]].

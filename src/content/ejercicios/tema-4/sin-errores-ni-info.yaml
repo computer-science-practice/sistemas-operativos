@@ -1,0 +1,43 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- grep
+- expresion-regular
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra las
+    líneas que no son ni `INFO` ni `ERROR`, con un solo `grep`.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show the lines
+    that are neither `INFO` nor `ERROR`, with a single `grep`.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '07:00 ERROR red caida
+
+    07:10 ERROR disco lleno
+
+    07:20 error de ana
+
+    07:30 ERROR disco lleno
+
+    '
+solucion: grep -vE 'INFO|ERROR' radio.log
+pistas:
+- es: Con `-E` se puede decir "una cosa o la otra".
+  en: With `-E` you can say "one thing or the other".
+explicacion:
+  es: Ver [[grep]].
+  en: See [[grep]].

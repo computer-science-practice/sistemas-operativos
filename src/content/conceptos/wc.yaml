@@ -1,0 +1,6 @@
+nombre: { es: "wc", en: "wc" }
+tipo: definicion
+definicion:
+  es: "Cuenta líneas (`-l`), palabras (`-w`) y bytes (`-c`)."
+  en: "It counts lines (`-l`), words (`-w`) and bytes (`-c`)."
+relacionados: [filtro]

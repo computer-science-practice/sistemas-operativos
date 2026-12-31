@@ -1,0 +1,20 @@
+tipo: orden
+dificultad: media
+conceptos:
+- tr
+enunciado:
+  es: Quita de `telefonos.txt` todos los guiones y muestra el resultado.
+  en: Remove all hyphens from `telefonos.txt` and show the result.
+archivos:
+  telefonos.txt: 'Ana 600-11-22
+
+    Leo 600-33-44
+
+    '
+solucion: tr -d '-' < telefonos.txt
+pistas:
+- es: Una opción de `tr` borra.
+  en: One option of `tr` deletes.
+explicacion:
+  es: Ver [[tr]].
+  en: See [[tr]].

@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- el-shell-abre-los-archivos
+enunciado:
+  es: Deja `nombres.txt` ordenado y sin repetidos, en el mismo archivo. No tiene que quedar ningún otro
+    archivo nuevo.
+  en: Leave `nombres.txt` sorted and without repeats, in the same file. No other new file should remain.
+archivos:
+  nombres.txt: 'Leo
+
+    Ana
+
+    Eva
+
+    Ana
+
+    '
+otros:
+- nombres.txt: 'b
+
+    a
+
+    b
+
+    '
+solucion: sort -u nombres.txt > nuevo.txt; mv nuevo.txt nombres.txt
+pistas:
+- es: No se puede leer y escribir el mismo archivo con `>`.
+  en: You cannot read and write the same file with `>`.
+explicacion:
+  es: Ver [[el-shell-abre-los-archivos]].
+  en: See [[el-shell-abre-los-archivos]].

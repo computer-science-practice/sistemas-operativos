@@ -1,0 +1,6 @@
+nombre: { es: "tee", en: "tee" }
+tipo: definicion
+definicion:
+  es: "Guarda en un archivo lo que le llega y además lo deja pasar."
+  en: "It saves what reaches it in a file and also lets it through."
+relacionados: [tuberia]

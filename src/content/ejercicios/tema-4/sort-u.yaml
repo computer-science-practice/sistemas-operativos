@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- sort
+- uniq
+enunciado:
+  es: ¿Qué orden sola hace lo mismo que `sort nombres.txt | uniq`?
+  en: Which single command does the same as `sort nombres.txt | uniq`?
+opciones:
+- texto:
+    es: '`sort -r nombres.txt`'
+    en: '`sort -r nombres.txt`'
+  porque:
+    es: Ordena al revés.
+    en: It sorts in reverse.
+- texto:
+    es: '`sort -u nombres.txt`'
+    en: '`sort -u nombres.txt`'
+  correcta: true
+  porque:
+    es: La u es de *unique*.
+    en: The u is for unique.
+- texto:
+    es: '`uniq nombres.txt`'
+    en: '`uniq nombres.txt`'
+  porque:
+    es: Deja las repetidas que no van seguidas.
+    en: It leaves repeats that are not adjacent.
+- texto:
+    es: '`uniq -c nombres.txt`'
+    en: '`uniq -c nombres.txt`'
+  porque:
+    es: Cuenta, y no ordena.
+    en: It counts, and does not sort.
+pistas:
+- es: Es una opción de `sort`.
+  en: It is an option of `sort`.
+explicacion:
+  es: Ver [[sort]].
+  en: See [[sort]].

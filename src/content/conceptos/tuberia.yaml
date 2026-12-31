@@ -1,0 +1,6 @@
+nombre: { es: "Tubería", en: "Pipe" }
+tipo: definicion
+definicion:
+  es: "`a | b` une la salida de `a` con la entrada de `b`. Los errores no pasan."
+  en: "`a | b` joins the output of `a` to the input of `b`. Errors do not go through."
+relacionados: [filtro, tee]

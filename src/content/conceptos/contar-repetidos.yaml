@@ -1,0 +1,6 @@
+nombre: { es: "Contar repetidos", en: "Counting repeats" }
+tipo: metodo
+definicion:
+  es: "`sort | uniq -c | sort -rn`: junta las líneas iguales, las cuenta y pone arriba las más frecuentes."
+  en: "`sort | uniq -c | sort -rn`: it puts equal lines together, counts them and puts the most frequent at the top."
+relacionados: [sort, uniq]

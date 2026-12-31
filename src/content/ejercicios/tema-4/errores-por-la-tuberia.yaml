@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- tuberia
+- redirigir-los-errores
+enunciado:
+  es: '`ls noexiste | wc -l` muestra un error y un 0. ¿Por qué cuenta 0?'
+  en: '`ls noexiste | wc -l` shows an error and a 0. Why does it count 0?'
+opciones:
+- texto:
+    es: La orden se corta al haber un error
+    en: The command is cut short by an error
+  porque:
+    es: '`wc` se ejecuta igual.'
+    en: '`wc` runs anyway.'
+- texto:
+    es: '`wc` no sabe contar errores'
+    en: '`wc` cannot count errors'
+  porque:
+    es: Contaría esa línea si le llegara.
+    en: It would count that line if it arrived.
+- texto:
+    es: El 0 es el código de error
+    en: The 0 is the error code
+  porque:
+    es: Es el número de líneas.
+    en: It is the number of lines.
+- texto:
+    es: El error no entra en la tubería
+    en: The error does not enter the pipe
+  correcta: true
+  porque:
+    es: Va por el canal 2, y la barra une el 1.
+    en: It goes on channel 2, and the bar joins channel 1.
+pistas:
+- es: ¿Qué canal une la barra?
+  en: Which channel does the bar join?
+explicacion:
+  es: Ver [[tuberia]].
+  en: See [[tuberia]].

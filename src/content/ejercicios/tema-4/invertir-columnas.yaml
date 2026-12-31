@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- sed
+- expresion-regular
+enunciado:
+  es: '`nombres.txt` tiene líneas como `Vidal,Ana`. Muéstralas como `Ana Vidal`. Con `sed -E`, lo que
+    se guarda entre paréntesis se usa después como `\1` y `\2`.'
+  en: '`nombres.txt` has lines like `Vidal,Ana`. Show them as `Ana Vidal`. With `sed -E`, what is kept
+    in brackets is used later as `\1` and `\2`.'
+archivos:
+  nombres.txt: 'Vidal,Ana
+
+    Rey,Leo
+
+    '
+otros:
+- nombres.txt: 'Mar Sol,Eva
+
+    '
+solucion: sed -E 's/(.*),(.*)/\2 \1/' nombres.txt
+pistas:
+- es: Dos grupos, uno a cada lado de la coma.
+  en: Two groups, one on each side of the comma.
+explicacion:
+  es: Ver [[sed]].
+  en: See [[sed]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- el-shell-abre-los-archivos
+enunciado:
+  es: Tras `grep -v INFO radio.log > radio.log`, ¿cómo queda `radio.log`?
+  en: After `grep -v INFO radio.log > radio.log`, what is `radio.log` like?
+opciones:
+- texto:
+    es: Vacío
+    en: Empty
+  correcta: true
+  porque:
+    es: El shell lo vacía antes de que `grep` lo lea.
+    en: The shell empties it before `grep` reads it.
+- texto:
+    es: Igual que antes
+    en: The same as before
+  porque:
+    es: '`>` siempre lo vacía.'
+    en: '`>` always empties it.'
+- texto:
+    es: Con las líneas repetidas
+    en: With repeated lines
+  porque:
+    es: No queda nada que repetir.
+    en: There is nothing left to repeat.
+- texto:
+    es: Sin las líneas de INFO
+    en: Without the INFO lines
+  porque:
+    es: Es lo que se quería, pero no lo que pasa.
+    en: That is what was wanted, not what happens.
+pistas:
+- es: ¿Quién abre el archivo, y cuándo?
+  en: Who opens the file, and when?
+explicacion:
+  es: Ver [[el-shell-abre-los-archivos]].
+  en: See [[el-shell-abre-los-archivos]].

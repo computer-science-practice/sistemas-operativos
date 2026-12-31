@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- sed
+enunciado:
+  es: 'Los archivos de partida son: `t.txt`, con las líneas `aXbXc`, `X`, `sin`. ¿Qué se ve en la pantalla?'
+  en: 'The starting files are: `t.txt`, with the lines `aXbXc`, `X`, `sin`. What do you see on the screen?'
+salida: 'aXb-c
+
+  X
+
+  sin'
+figura:
+  codigo:
+    es: sed 's/X/-/2' t.txt
+    en: sed 's/X/-/2' t.txt
+pistas:
+- es: El número final dice cuál se cambia de cada línea.
+  en: The final number says which one is changed on each line.
+explicacion:
+  es: Solo cambia la segunda X de cada línea, y solo una línea tiene dos. Ver [[sed]].
+  en: It only changes the second X on each line, and only one line has two. See [[sed]].

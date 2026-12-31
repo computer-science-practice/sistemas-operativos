@@ -1,0 +1,42 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- head-y-tail
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra las
+    2 últimas líneas.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show the last
+    2 lines.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '07:00 ERROR red caida
+
+    07:10 ERROR disco lleno
+
+    07:20 error de ana
+
+    07:30 ERROR disco lleno
+
+    '
+solucion: tail -n 2 radio.log
+pistas:
+- es: La cola del archivo.
+  en: The tail of the file.
+explicacion:
+  es: Ver [[head-y-tail]].
+  en: See [[head-y-tail]].

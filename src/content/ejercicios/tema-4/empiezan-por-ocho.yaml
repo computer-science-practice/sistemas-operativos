@@ -1,0 +1,40 @@
+tipo: orden
+dificultad: media
+conceptos:
+- expresion-regular
+enunciado:
+  es: 'Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra los
+    mensajes de las 8 de la mañana: las líneas que **empiezan** por `08:`.'
+  en: 'Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show the
+    messages from 8 in the morning: the lines that **start** with `08:`.'
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '08:01 INFO a
+
+    10:08: raro
+
+    09:00 INFO copia de las 08:00
+
+    '
+solucion: grep '^08:' radio.log
+pistas:
+- es: Si no se dice, el patrón puede estar en cualquier sitio.
+  en: Unless you say so, the pattern can be anywhere.
+explicacion:
+  es: Ver [[expresion-regular]].
+  en: See [[expresion-regular]].

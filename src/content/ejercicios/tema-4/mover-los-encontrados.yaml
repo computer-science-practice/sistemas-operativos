@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- xargs
+- grep
+enunciado:
+  es: Borra los archivos `.log` de esta carpeta que contienen la palabra `prueba`. No hay nombres con
+    espacios.
+  en: Delete the `.log` files in this folder that contain the word `prueba`. There are no names with spaces.
+archivos:
+  a.log: 'prueba 1
+
+    '
+  b.log: 'bien
+
+    '
+  c.log: 'otra prueba
+
+    '
+  d.txt: 'prueba
+
+    '
+otros:
+- e.log: 'prueba
+
+    '
+solucion: grep -l prueba *.log | xargs rm
+pistas:
+- es: '`grep` da los nombres y otra orden los convierte en argumentos.'
+  en: '`grep` gives the names and another command turns them into arguments.'
+explicacion:
+  es: Ver [[xargs]].
+  en: See [[xargs]].

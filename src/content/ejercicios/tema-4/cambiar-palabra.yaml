@@ -1,0 +1,42 @@
+tipo: orden
+dificultad: media
+conceptos:
+- sed
+enunciado:
+  es: Cada línea de `radio.log` tiene la hora, el tipo (INFO, AVISO o ERROR) y un mensaje. Muestra el
+    registro con la palabra `red` cambiada por `linea` la primera vez que sale en cada línea.
+  en: Each line of `radio.log` has the time, the type (INFO, AVISO or ERROR) and a message. Show the log
+    with the word `red` changed to `linea` the first time it appears on each line.
+archivos:
+  radio.log: '08:00 INFO arranca la emision
+
+    08:12 ERROR red caida
+
+    08:13 INFO red recuperada
+
+    09:40 AVISO disco al 80
+
+    11:05 ERROR red caida
+
+    12:30 ERROR disco lleno
+
+    13:00 INFO copia hecha
+
+    '
+otros:
+- radio.log: '07:00 ERROR red caida
+
+    07:10 ERROR disco lleno
+
+    07:20 error de ana
+
+    07:30 ERROR disco lleno
+
+    '
+solucion: sed 's/red/linea/' radio.log
+pistas:
+- es: Una s, lo que hay y lo que se quiere, entre barras.
+  en: An s, what there is and what you want, between slashes.
+explicacion:
+  es: Ver [[sed]].
+  en: See [[sed]].
