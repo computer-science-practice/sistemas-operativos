@@ -41,3 +41,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 15. [Using files from C](tema-15/) · [exam](tema-15/examen/)
 16. [Directories, links and protection](tema-16/) · [exam](tema-16/examen/)
 17. [How a file is stored on disk](tema-17/) · [exam](tema-17/examen/)
+18. [Pipes from C](tema-18/) · [exam](tema-18/examen/)

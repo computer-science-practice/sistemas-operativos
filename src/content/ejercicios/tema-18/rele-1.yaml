@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- tuberia-con-fork
+- un-solo-sentido
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '15'
+figura:
+  codigo:
+    es: "int t[2][2], x = 10;\nfor (int i = 0; i < 2; i++)\n    pipe(t[i]);\nif (fork() == 0) {\n    read(t[0][0],\
+      \ &x, sizeof x);\n    x = x + 5;\n    write(t[1][1], &x, sizeof x);\n    exit(0);\n}\nwrite(t[0][1],\
+      \ &x, sizeof x);\nread(t[1][0], &x, sizeof x);\nprintf(\"%d\\n\", x);"
+    en: "int t[2][2], x = 10;\nfor (int i = 0; i < 2; i++)\n    pipe(t[i]);\nif (fork() == 0) {\n    read(t[0][0],\
+      \ &x, sizeof x);\n    x = x + 5;\n    write(t[1][1], &x, sizeof x);\n    exit(0);\n}\nwrite(t[0][1],\
+      \ &x, sizeof x);\nread(t[1][0], &x, sizeof x);\nprintf(\"%d\\n\", x);"
+pistas:
+- es: Sigue el número de proceso en proceso.
+  en: Follow the number from process to process.
+explicacion:
+  es: 'Cada `read` espera a que llegue el número: el orden queda fijado. Ver [[tuberia-con-fork]].'
+  en: 'Each `read` waits for the number to arrive: the order is fixed. See [[tuberia-con-fork]].'

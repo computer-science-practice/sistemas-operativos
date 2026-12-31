@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '5'
+figura:
+  codigo:
+    es: "int t[2], n = 0;\nchar x;\npipe(t);\nif (fork() == 0) {\n    write(t[1], \"la marea alta\", 13);\n\
+      \    exit(0);\n}\nclose(t[1]);\nwhile (read(t[0], &x, 1) == 1)\n    if (x == 'a')\n        n++;\n\
+      printf(\"%d\\n\", n);"
+    en: "int t[2], n = 0;\nchar x;\npipe(t);\nif (fork() == 0) {\n    write(t[1], \"la marea alta\", 13);\n\
+      \    exit(0);\n}\nclose(t[1]);\nwhile (read(t[0], &x, 1) == 1)\n    if (x == 'a')\n        n++;\n\
+      printf(\"%d\\n\", n);"
+pistas:
+- es: Lee letra a letra hasta el final.
+  en: It reads letter by letter to the end.
+explicacion:
+  es: 'l**a** m**a**re**a** **a**lt**a**: 5. Ver [[el-final-de-una-tuberia]].'
+  en: 'l**a** m**a**re**a** **a**lt**a**: 5. See [[el-final-de-una-tuberia]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- popen
+enunciado:
+  es: Un programa hace `popen` con "buscar " y lo que escribe quien visita la web. ¿Qué riesgo hay?
+  en: A program calls `popen` with "buscar " plus whatever a website visitor types. What is the risk?
+opciones:
+- texto:
+    es: Puede ejecutar otras órdenes
+    en: It can run other commands
+  correcta: true
+  porque:
+    es: Por ejemplo, con un `;`.
+    en: For example, with a `;`.
+- texto:
+    es: '`popen` no admite espacios'
+    en: '`popen` allows no spaces'
+  porque:
+    es: Sí los admite.
+    en: It does.
+- texto:
+    es: El texto puede ser corto
+    en: The text may be short
+  porque:
+    es: No es un problema.
+    en: That is no problem.
+- texto:
+    es: La tubería se puede llenar
+    en: The pipe may fill up
+  porque:
+    es: Eso solo hace esperar.
+    en: That only makes it wait.
+pistas:
+- es: ¿Quién lee ese texto?
+  en: Who reads that text?
+explicacion:
+  es: Ver [[popen]].
+  en: See [[popen]].

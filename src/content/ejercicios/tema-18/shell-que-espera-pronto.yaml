@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: Un *shell* crea el proceso de `a`, espera a que termine y después crea el de `b`. Con `ls | wc`
+    funciona. ¿Cuándo falla?
+  en: A shell creates `a`'s process, waits for it to end and then creates `b`'s. With `ls | wc` it works.
+    When does it fail?
+opciones:
+- texto:
+    es: Si `a` no escribe nada
+    en: If `a` writes nothing
+  porque:
+    es: 'Funciona: `b` ve el final.'
+    en: 'It works: `b` sees the end.'
+- texto:
+    es: Si `a` termina con error
+    en: If `a` ends with an error
+  porque:
+    es: También funciona.
+    en: It works too.
+- texto:
+    es: Si `a` escribe más de 64 KB
+    en: If `a` writes over 64 KB
+  correcta: true
+  porque:
+    es: Se llena la tubería y nadie lee.
+    en: The pipe fills up and nobody reads.
+- texto:
+    es: Si `b` lee muy deprisa
+    en: If `b` reads very fast
+  porque:
+    es: Ni siquiera ha empezado.
+    en: It has not even started.
+pistas:
+- es: ¿Quién vacía la tubería?
+  en: Who empties the pipe?
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

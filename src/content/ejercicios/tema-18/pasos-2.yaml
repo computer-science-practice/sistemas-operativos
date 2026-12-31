@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- tuberia-con-exec
+enunciado:
+  es: Ordena lo que hace el hijo que ejecuta la primera orden de `a | b`.
+  en: Put in order what the child that runs the first command of `a | b` does.
+pasos:
+- es: '`dup2(t[1], 1)`'
+  en: '`dup2(t[1], 1)`'
+- es: Cerrar `t[0]` y `t[1]`
+  en: Close `t[0]` and `t[1]`
+- es: '`exec`'
+  en: '`exec`'
+- es: La orden escribe en el 1
+  en: The command writes to 1
+pistas:
+- es: Si se cierra antes, no queda nada que copiar.
+  en: If it is closed first, there is nothing left to copy.
+explicacion:
+  es: Ver [[tuberia-con-exec]].
+  en: See [[tuberia-con-exec]].

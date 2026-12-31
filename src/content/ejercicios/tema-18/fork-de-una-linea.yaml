@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: El *shell* ejecuta `cat radio.log | grep ERROR | tail -n 1`.
+  en: The shell runs `cat radio.log | grep ERROR | tail -n 1`.
+casillas:
+- nombre:
+    es: '`fork`'
+    en: '`fork`'
+  respuesta: 3
+- nombre:
+    es: '`pipe`'
+    en: '`pipe`'
+  respuesta: 2
+- nombre:
+    es: '`exec`'
+    en: '`exec`'
+  respuesta: 3
+pistas:
+- es: ¿Cuántas órdenes hay?
+  en: How many commands are there?
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

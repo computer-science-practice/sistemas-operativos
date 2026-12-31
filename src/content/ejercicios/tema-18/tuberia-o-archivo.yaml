@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pipe
+- tuberia-llena
+enunciado:
+  es: ¿Qué ventaja tiene `a | b` frente a `a > tmp; b < tmp`?
+  en: What advantage does `a | b` have over `a > tmp; b < tmp`?
+opciones:
+- texto:
+    es: Los datos quedan guardados
+    en: The data is kept
+  porque:
+    es: Desaparecen al leerlos.
+    en: It disappears on being read.
+- texto:
+    es: '`b` sabe cuánto falta'
+    en: '`b` knows how much is left'
+  porque:
+    es: No lo sabe.
+    en: It does not.
+- texto:
+    es: Las dos trabajan a la vez
+    en: Both work at the same time
+  correcta: true
+  porque:
+    es: Y no gasta disco.
+    en: And it uses no disk.
+- texto:
+    es: '`b` puede volver atrás'
+    en: '`b` can go back'
+  porque:
+    es: En una tubería no se puede.
+    en: In a pipe you cannot.
+pistas:
+- es: ¿Cuándo empieza `b` en cada caso?
+  en: When does `b` start in each case?
+explicacion:
+  es: Ver [[pipe]].
+  en: See [[pipe]].

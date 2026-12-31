@@ -1,0 +1,6 @@
+nombre: { es: "Bytes, no mensajes", en: "Bytes, not messages" }
+tipo: regla
+definicion:
+  es: "Lo escrito en varias veces puede leerse de una. Hay que separarlo si importa."
+  en: "What is written in several goes may be read in one. It has to be separated if that matters."
+relacionados: [leer-de-una-tuberia]

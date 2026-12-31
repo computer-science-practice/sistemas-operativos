@@ -1,0 +1,6 @@
+nombre: { es: "Qué cierra cada proceso", en: "What each process closes" }
+tipo: metodo
+definicion:
+  es: "Los dos hijos y el padre cierran `t[0]` y `t[1]`: 6 veces `close`."
+  en: "Both children and the parent close `t[0]` and `t[1]`: `close` 6 times."
+relacionados: [cerrar-lo-que-sobra, tuberia-con-exec]

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- estado-de-la-linea
+enunciado:
+  es: Escribe `$?` tras cada línea, sin `pipefail` y con él. `grep` da 1 si no encuentra nada.
+  en: Write `$?` after each line, without `pipefail` and with it. `grep` gives 1 if it finds nothing.
+columnas:
+- es: Línea
+  en: Line
+- es: Sin
+  en: Without
+- es: Con
+  en: With
+filas:
+- - '`true \| false`'
+  - ?1
+  - ?1
+- - '`false \| true`'
+  - ?0
+  - ?1
+- - '`echo hola \| grep hola \| wc -l`'
+  - ?0
+  - ?0
+- - '`echo hola \| grep adios \| wc -l`'
+  - ?0
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Sin él, solo cuenta la última.
+  en: Without it, only the last one counts.
+explicacion:
+  es: Ver [[estado-de-la-linea]].
+  en: See [[estado-de-la-linea]].

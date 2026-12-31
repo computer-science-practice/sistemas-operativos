@@ -1,0 +1,284 @@
+---
+title: 'Topic 18. Pipes from C'
+description: 'How two processes are connected with a pipe from C, what happens when it fills up or closes, and how the shell sets up a line with several commands.'
+sidebar:
+  label: '18. Pipes from C'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In the terminal, `|` joins two commands. Now it is time to do it from a program: it is what is missing to be able to write your own terminal.
+
+## A pipe
+
+<Explica concepto="pipe">
+
+
+`pipe(t)` creates a pipe and gives **two descriptors**: `t[0]`, for reading, and `t[1]`, for writing. What is written to one comes out of the other, in the same order.
+
+```c
+int t[2];
+char s[10] = "";
+pipe(t);
+write(t[1], "marea", 5);
+read(t[0], s, 9);
+printf("%s\n", s);
+```
+
+```text
+marea
+```
+
+A trick to remember it: 0 is standard input and 1, standard output.
+
+It is not a file: it lives in the kernel's memory, has no name and disappears when nobody uses it.
+
+
+</Explica>
+
+<Explica concepto="tuberia-con-fork">
+
+
+Within a single process it is of little use. The useful thing is to create it **before** `fork`: that way, parent and child have the same two descriptors.
+
+```c
+int t[2];
+char s[20] = "";
+pipe(t);
+if (fork() == 0) {
+    close(t[0]);
+    write(t[1], "todo listo", 10);
+    exit(0);
+}
+close(t[1]);
+read(t[0], s, 19);
+wait(NULL);
+printf("El hijo dice: %s\n", s);
+```
+
+```text
+El hijo dice: todo listo
+```
+
+If it is created after `fork`, each one has its own and they do not communicate.
+
+
+</Explica>
+
+<Explica concepto="cerrar-lo-que-sobra">
+
+
+Each process **closes the end it does not use**: the writer closes the reading one and the reader closes the writing one. It is not for tidiness: if it is not done, the program may be stuck forever.
+
+
+</Explica>
+
+<Explica concepto="un-solo-sentido">
+
+
+A pipe goes **one way**. To talk both ways **two** pipes are needed: one there and one back. With just one, a process could read what it has just written itself.
+
+
+</Explica>
+
+## Reading and writing
+
+<Explica concepto="leer-de-una-tuberia">
+
+
+| How the pipe is | What `read` does |
+|---|---|
+| There is data | It gives what there is, up to what was asked for |
+| Empty, and someone can write | It **waits** |
+| Empty, and nobody can write | It returns **0**: it is the end |
+
+"Someone can write" means that some writing descriptor is still open, in **any** process.
+
+
+</Explica>
+
+<Explica concepto="el-final-de-una-tuberia">
+
+
+That is why the reader has to close its `t[1]`. If not, it counts itself as someone who can write, and its `read` waits endlessly.
+
+```c
+int t[2], n, total = 0;
+char s[4];
+pipe(t);
+if (fork() == 0) {
+    close(t[0]);
+    write(t[1], "Radio Marejada", 14);
+    exit(0);
+}
+close(t[1]);
+while ((n = read(t[0], s, 4)) > 0)
+    total += n;
+printf("%d\n", total);
+```
+
+```text
+14
+```
+
+Without the parent's `close(t[1])`, this program never ends.
+
+
+</Explica>
+
+<Explica concepto="sin-mensajes">
+
+
+A pipe carries **bytes in a row**, not messages. Two `write`s of 3 bytes may come out in a single `read` of 6.
+
+If messages are needed, they are separated in some way: all of the same size, or ending in a newline.
+
+
+</Explica>
+
+<Explica concepto="tuberia-llena">
+
+
+The pipe has a size: on Linux, 64 KB. If it fills up, `write` **waits** for someone to read.
+
+This slows down whoever goes faster, by itself. In `cat canciones.txt | gzip`, `cat` reads at `gzip`'s pace.
+
+
+</Explica>
+
+<Explica concepto="escribir-sin-lector">
+
+
+If nobody can read, writing makes no sense. The kernel sends the **`SIGPIPE`** signal, which ends the process. If it is ignored, `write` returns −1 with the error `EPIPE`.
+
+That is why `yes | head -n 1` ends: `head` finishes, and `yes` gets the signal on its next `write`.
+
+
+</Explica>
+
+<Explica concepto="escrituras-juntas">
+
+
+If several processes write to the same pipe, a `write` of up to **4096 bytes** (`PIPE_BUF`) goes in whole, without mixing with others'. Longer ones may come out mixed.
+
+The order between them is not fixed.
+
+
+</Explica>
+
+## Joining commands
+
+<Explica concepto="tuberia-con-exec">
+
+
+To do `ls | wc -l`, the process creates the pipe and two children, and each child puts its end in the usual place with `dup2`:
+
+```c
+int t[2];
+pipe(t);
+if (fork() == 0) {
+    dup2(t[1], 1);
+    close(t[0]);
+    close(t[1]);
+    execlp("echo", "echo", "uno dos tres", NULL);
+    _exit(127);
+}
+if (fork() == 0) {
+    dup2(t[0], 0);
+    close(t[0]);
+    close(t[1]);
+    execlp("wc", "wc", "-w", NULL);
+    _exit(127);
+}
+close(t[0]);
+close(t[1]);
+while (wait(NULL) > 0)
+    ;
+```
+
+```text
+3
+```
+
+`echo` writes to 1 and `wc` reads from 0, knowing nothing about pipes.
+
+
+</Explica>
+
+<Explica concepto="quien-cierra-que">
+
+
+After `dup2`, the two original descriptors are not needed in the children. And the parent uses neither.
+
+That is **6** `close`s: two per process. If the one for `t[1]` is missing in the parent or in the second child, `wc` never sees the end.
+
+
+</Explica>
+
+<Explica concepto="varias-ordenes-seguidas">
+
+
+To join $n$ commands, $n$ processes and $n - 1$ pipes are needed. The command in the middle reads from one and writes to the next.
+
+**Example.** `cat registros/*.log | grep ERROR | sort | uniq -c` is 4 processes and 3 pipes.
+
+The shell creates **all** the processes before waiting for any. If it waited for the first before creating the second, and the first filled the pipe, they would not end.
+
+
+</Explica>
+
+<Explica concepto="estado-de-la-linea">
+
+
+`$?` gives the status of the **last** command in the line. In `grep hola noexiste | wc -l`, `grep` fails and `$?` is 0.
+
+In bash, `set -o pipefail` makes the others' failure count too.
+
+
+</Explica>
+
+<Explica concepto="popen">
+
+
+`popen` does it all in one go: it creates the pipe and the process, and gives a `FILE *` to read what the command writes.
+
+```c
+FILE *f = popen("echo uno; echo dos", "r");
+char s[20];
+int n = 0;
+while (fgets(s, 20, f) != NULL)
+    n++;
+pclose(f);
+printf("%d\n", n);
+```
+
+```text
+2
+```
+
+The command is run by a shell. That is why text coming from someone else must not be put in it: it could hold `; rm -r .`.
+
+
+</Explica>
+
+<Explica concepto="tuberia-con-nombre">
+
+
+`pipe`'s pipes only work between related processes. A **named pipe**, or FIFO, is in a folder and can be opened by anyone with permission:
+
+```bash
+mkfifo avisos            # la crea; creates it; in ls -l it starts with p
+echo "red caida" > avisos  # waits until someone reads
+```
+
+In another terminal, `cat avisos` shows "red caida". The data goes through memory: the file always takes up 0 bytes.
+
+Opening it for writing waits until someone opens it for reading, and the other way round.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 18](../../ejercicios/tema-18/).

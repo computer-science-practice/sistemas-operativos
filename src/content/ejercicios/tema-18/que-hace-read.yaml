@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- leer-de-una-tuberia
+enunciado:
+  es: ¿Qué devuelve `read(t[0], s, 10)`? Escribe el número, o E si se queda esperando.
+  en: What does `read(t[0], s, 10)` return? Write the number, or E if it is left waiting.
+columnas:
+- es: Bytes dentro
+  en: Bytes inside
+- es: ¿Alguien puede escribir?
+  en: Can anyone write?
+- '`read`'
+filas:
+- - '4'
+  - es: Sí
+    en: 'Yes'
+  - ?4
+- - '25'
+  - es: Sí
+    en: 'Yes'
+  - ?10
+- - '0'
+  - es: Sí
+    en: 'Yes'
+  - ?E
+- - '0'
+  - 'No'
+  - ?0
+- - '7'
+  - 'No'
+  - ?7
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Con datos, no importa si alguien puede escribir.
+  en: With data, it does not matter whether anyone can write.
+explicacion:
+  es: Ver [[leer-de-una-tuberia]].
+  en: See [[leer-de-una-tuberia]].

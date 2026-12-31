@@ -1,0 +1,67 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- sin-mensajes
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '[sols]
+
+  [al]
+
+  fin'
+figura:
+  codigo:
+    es: 'int t[2], n;
+
+      char s[20];
+
+      pipe(t);
+
+      write(t[1], "sol", 3);
+
+      write(t[1], "sal", 3);
+
+      close(t[1]);
+
+      n = read(t[0], s, 4);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 4);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 4);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);'
+    en: 'int t[2], n;
+
+      char s[20];
+
+      pipe(t);
+
+      write(t[1], "sol", 3);
+
+      write(t[1], "sal", 3);
+
+      close(t[1]);
+
+      n = read(t[0], s, 4);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 4);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 4);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);'
+pistas:
+- es: Lleva la cuenta de lo que queda dentro.
+  en: Keep track of what is left inside.
+explicacion:
+  es: Lo leído sale de la tubería; lo demás espera su turno. Ver [[sin-mensajes]].
+  en: What is read leaves the pipe; the rest waits its turn. See [[sin-mensajes]].

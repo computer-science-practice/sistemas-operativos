@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- escrituras-juntas
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '*
+
+  *
+
+  30'
+figura:
+  codigo:
+    es: "int v[] = {4, 19, 7, 12, 30, 2}, t[2], m, x;\npipe(t);\nfor (int h = 0; h < 2; h++)\n    if (fork()\
+      \ == 0) {\n        m = v[h * 3];\n        for (int i = h * 3; i < h * 3 + 3; i++)\n            if\
+      \ (v[i] > m)\n                m = v[i];\n        write(t[1], &m, sizeof m);\n        exit(0);\n\
+      \    }\nclose(t[1]);\nm = 0;\nwhile (read(t[0], &x, sizeof x) > 0) {\n    printf(\"*\\n\");\n  \
+      \  if (x > m)\n        m = x;\n}\nprintf(\"%d\\n\", m);"
+    en: "int v[] = {4, 19, 7, 12, 30, 2}, t[2], m, x;\npipe(t);\nfor (int h = 0; h < 2; h++)\n    if (fork()\
+      \ == 0) {\n        m = v[h * 3];\n        for (int i = h * 3; i < h * 3 + 3; i++)\n            if\
+      \ (v[i] > m)\n                m = v[i];\n        write(t[1], &m, sizeof m);\n        exit(0);\n\
+      \    }\nclose(t[1]);\nm = 0;\nwhile (read(t[0], &x, sizeof x) > 0) {\n    printf(\"*\\n\");\n  \
+      \  if (x > m)\n        m = x;\n}\nprintf(\"%d\\n\", m);"
+pistas:
+- es: Cada hijo busca el mayor de su mitad.
+  en: Each child looks for the largest in its half.
+explicacion:
+  es: 'Llegan 19 y 30, en cualquier orden: dos `*` y el 30. Ver [[escrituras-juntas]].'
+  en: '19 and 30 arrive, in any order: two `*` and 30. See [[escrituras-juntas]].'

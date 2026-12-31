@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- quien-cierra-que
+- tuberia-con-fork
+enunciado:
+  es: Un proceso con los descriptores 0, 1 y 2 crea 2 tuberías y después un hijo. Nadie ha cerrado nada.
+  en: A process with descriptors 0, 1 and 2 creates 2 pipes and then a child. Nobody has closed anything.
+casillas:
+- nombre:
+    es: Descriptores del hijo
+    en: The child's descriptors
+  respuesta: 7
+- nombre:
+    es: Descriptores para escribir en la primera tubería, entre los dos
+    en: Descriptors for writing to the first pipe, between the two
+  respuesta: 2
+pistas:
+- es: '`fork` copia la tabla entera.'
+  en: '`fork` copies the whole table.'
+explicacion:
+  es: 3 + 2 · 2. Y el `t[1]` de cada uno. Ver [[tuberia-con-fork]].
+  en: 3 + 2 · 2. And each one's `t[1]`. See [[tuberia-con-fork]].

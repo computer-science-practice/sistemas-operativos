@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cerrar-lo-que-sobra
+enunciado:
+  es: Escribe qué extremo cierra cada proceso, `t[0]` o `t[1]`.
+  en: Write which end each process closes, `t[0]` or `t[1]`.
+columnas:
+- es: Proceso
+  en: Process
+- es: Cierra
+  en: Closes
+filas:
+- - es: El que escribe
+    en: The writer
+  - ?t[0]
+- - es: El que lee
+    en: The reader
+  - ?t[1]
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Se queda abierto el que usa.
+  en: The one it uses stays open.
+explicacion:
+  es: Ver [[cerrar-lo-que-sobra]].
+  en: See [[cerrar-lo-que-sobra]].

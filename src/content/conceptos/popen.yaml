@@ -1,0 +1,6 @@
+nombre: { es: "popen", en: "popen" }
+tipo: definicion
+definicion:
+  es: "Lanza una orden con un *shell* y da un `FILE *` para leer su salida o escribir en su entrada."
+  en: "Launches a command with a shell and gives a `FILE *` to read its output or write to its input."
+relacionados: [tuberia-con-exec]

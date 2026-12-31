@@ -1,0 +1,6 @@
+nombre: { es: "El estado de una línea con tuberías", en: "The status of a line with pipes" }
+tipo: regla
+definicion:
+  es: "Es el de la última orden, salvo con `set -o pipefail`."
+  en: "It is the last command's, except with `set -o pipefail`."
+relacionados: [estado-de-salida, tuberia]

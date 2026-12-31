@@ -1,0 +1,6 @@
+nombre: { es: "Unir n órdenes", en: "Joining n commands" }
+tipo: metodo
+definicion:
+  es: "Hacen falta n procesos y n − 1 tuberías, y crearlos todos antes de esperar."
+  en: "n processes and n − 1 pipes are needed, and creating them all before waiting."
+relacionados: [tuberia-con-exec, tuberia-llena]

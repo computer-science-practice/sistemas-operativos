@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- escrituras-juntas
+enunciado:
+  es: Cinco procesos escriben líneas de unos 100 bytes en la misma tubería, cada una con un `write`. ¿Qué
+    puede pasar?
+  en: Five processes write lines of about 100 bytes to the same pipe, each with one `write`. What may
+    happen?
+opciones:
+- texto:
+    es: Las líneas salen siempre por orden de PID
+    en: Lines always come out in PID order
+  porque:
+    es: El orden no está fijado.
+    en: The order is not fixed.
+- texto:
+    es: Las líneas salen mezcladas entre ellas
+    en: Lines come out mixed with each other
+  porque:
+    es: Eso, con más de 4096.
+    en: That is with over 4096.
+- texto:
+    es: Solo salen las líneas del primer proceso
+    en: Only the first process's lines come out
+  porque:
+    es: Todos pueden escribir.
+    en: All of them can write.
+- texto:
+    es: Las líneas salen enteras, en cualquier orden
+    en: Lines come out whole, in any order
+  correcta: true
+  porque:
+    es: Son de menos de 4096 bytes.
+    en: They are under 4096 bytes.
+pistas:
+- es: Mira cuánto ocupa cada `write`.
+  en: See how much each `write` takes up.
+explicacion:
+  es: Ver [[escrituras-juntas]].
+  en: See [[escrituras-juntas]].

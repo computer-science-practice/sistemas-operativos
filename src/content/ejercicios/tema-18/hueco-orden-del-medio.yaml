@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- varias-ordenes-seguidas
+- tuberia-con-exec
+enunciado:
+  es: En `cat | sort | uniq`, `a` une las dos primeras órdenes y `d`, las dos últimas. ¿Qué va en el hueco
+    para `sort`?
+  en: In `cat | sort | uniq`, `a` joins the first two commands and `d`, the last two. What goes in the
+    gap for `sort`?
+figura:
+  codigo:
+    es: "int a[2], d[2];\npipe(a);\npipe(d);\nif (fork() == 0) {\n    ____\n    close(a[0]); close(a[1]);\n\
+      \    close(d[0]); close(d[1]);\n    execlp(\"sort\", \"sort\", NULL);\n    _exit(127);\n}"
+    en: "int a[2], d[2];\npipe(a);\npipe(d);\nif (fork() == 0) {\n    ____\n    close(a[0]); close(a[1]);\n\
+      \    close(d[0]); close(d[1]);\n    execlp(\"sort\", \"sort\", NULL);\n    _exit(127);\n}"
+opciones:
+- texto:
+    es: '`dup2(a[0], 0); dup2(a[1], 1);`'
+    en: '`dup2(a[0], 0); dup2(a[1], 1);`'
+  porque:
+    es: Se leería a sí misma.
+    en: It would read itself.
+- texto:
+    es: '`dup2(d[0], 0); dup2(a[1], 1);`'
+    en: '`dup2(d[0], 0); dup2(a[1], 1);`'
+  porque:
+    es: Va al revés, de la segunda a la primera.
+    en: It goes backwards, from the second to the first.
+- texto:
+    es: '`dup2(a[0], 0); dup2(d[1], 1);`'
+    en: '`dup2(a[0], 0); dup2(d[1], 1);`'
+  correcta: true
+  porque:
+    es: Lee de la primera y escribe en la segunda.
+    en: It reads from the first and writes to the second.
+- texto:
+    es: '`dup2(a[1], 0); dup2(d[0], 1);`'
+    en: '`dup2(a[1], 0); dup2(d[0], 1);`'
+  porque:
+    es: Los extremos están cambiados.
+    en: The ends are swapped.
+pistas:
+- es: Se lee de la de antes y se escribe en la de después.
+  en: You read from the one before and write to the one after.
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

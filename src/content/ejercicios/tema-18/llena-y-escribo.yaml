@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tuberia-llena
+enunciado:
+  es: La tubería está llena y alguien puede leer. ¿Qué hace `write`?
+  en: The pipe is full and someone can read. What does `write` do?
+opciones:
+- texto:
+    es: Espera a que haya sitio
+    en: It waits for room
+  correcta: true
+  porque:
+    es: Así se adapta al más lento.
+    en: That way it adapts to the slower one.
+- texto:
+    es: Lo guarda en el disco
+    en: It saves it to disk
+  porque:
+    es: No usa el disco.
+    en: It does not use the disk.
+- texto:
+    es: Hace la tubería más grande
+    en: It makes the pipe larger
+  porque:
+    es: El tamaño no cambia solo.
+    en: The size does not change by itself.
+- texto:
+    es: Borra lo más antiguo
+    en: It deletes the oldest
+  porque:
+    es: No se pierde nada.
+    en: Nothing is lost.
+pistas:
+- es: No se pierde ningún byte.
+  en: No byte is lost.
+explicacion:
+  es: Ver [[tuberia-llena]].
+  en: See [[tuberia-llena]].

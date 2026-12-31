@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tuberia-llena
+enunciado:
+  es: El hijo envía 1 MB. ¿Qué orden deja que el programa acabe?
+  en: The child sends 1 MB. Which order lets the program end?
+figura:
+  codigo:
+    es: "int t[2];\nchar s[4096] = {0};\npipe(t);\nif (fork() == 0) {\n    for (int i = 0; i < 256; i++)\n\
+      \        write(t[1], s, 4096);\n    exit(0);\n}\nclose(t[1]);\n____"
+    en: "int t[2];\nchar s[4096] = {0};\npipe(t);\nif (fork() == 0) {\n    for (int i = 0; i < 256; i++)\n\
+      \        write(t[1], s, 4096);\n    exit(0);\n}\nclose(t[1]);\n____"
+opciones:
+- texto:
+    es: '`wait(NULL); while (read(t[0], s, 4096) > 0);`'
+    en: '`wait(NULL); while (read(t[0], s, 4096) > 0);`'
+  porque:
+    es: 'El hijo no puede acabar: está llena.'
+    en: 'The child cannot end: it is full.'
+- texto:
+    es: '`while (read(t[0], s, 4096) > 0); wait(NULL);`'
+    en: '`while (read(t[0], s, 4096) > 0); wait(NULL);`'
+  correcta: true
+  porque:
+    es: Vacía la tubería y después recoge al hijo.
+    en: It empties the pipe and then collects the child.
+- texto:
+    es: '`while (read(t[0], s, 4096) >= 0); wait(NULL);`'
+    en: '`while (read(t[0], s, 4096) >= 0); wait(NULL);`'
+  porque:
+    es: Con el 0 del final sigue sin parar.
+    en: With the 0 at the end it goes on for ever.
+- texto:
+    es: '`wait(NULL); close(t[0]);`'
+    en: '`wait(NULL); close(t[0]);`'
+  porque:
+    es: 'El hijo no puede acabar: está llena.'
+    en: 'The child cannot end: it is full.'
+pistas:
+- es: Caben 64 KB.
+  en: 64 KB fit.
+explicacion:
+  es: Ver [[tuberia-llena]].
+  en: See [[tuberia-llena]].

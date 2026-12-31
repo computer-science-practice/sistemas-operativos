@@ -39,7 +39,7 @@ A full explanation of each topic in the subject.
 15. [Using files from C](tema-15/)
 16. [Directories, links and protection](tema-16/)
 17. [How a file is stored on disk](tema-17/)
-18. Pipes from C
+18. [Pipes from C](tema-18/)
 
 ## Coordinating processes
 

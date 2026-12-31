@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- quien-cierra-que
+enunciado:
+  es: Un programa une 4 órdenes. Crea primero todas las tuberías y después los 4 hijos. Cada proceso cierra
+    los dos descriptores de **todas** las tuberías. ¿Cuántas veces se llama a `close` en total?
+  en: A program joins 4 commands. It first creates all the pipes and then the 4 children. Each process
+    closes both descriptors of **all** the pipes. How many times is `close` called in total?
+casillas:
+- respuesta: 30
+pistas:
+- es: No olvides al padre.
+  en: Do not forget the parent.
+explicacion:
+  es: 5 procesos · 3 tuberías · 2. Ver [[quien-cierra-que]].
+  en: 5 processes · 3 pipes · 2. See [[quien-cierra-que]].

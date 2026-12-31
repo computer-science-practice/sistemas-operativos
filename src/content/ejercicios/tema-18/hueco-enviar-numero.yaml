@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-mensajes
+enunciado:
+  es: El hijo envía números. ¿Qué va en el hueco para leer uno?
+  en: The child sends numbers. What goes in the gap to read one?
+figura:
+  codigo:
+    es: 'int t[2], x = 5, y;
+
+      pipe(t);
+
+      write(t[1], &x, sizeof x);
+
+      ____
+
+      printf("%d\n", y);'
+    en: 'int t[2], x = 5, y;
+
+      pipe(t);
+
+      write(t[1], &x, sizeof x);
+
+      ____
+
+      printf("%d\n", y);'
+opciones:
+- texto:
+    es: '`read(t[0], y, sizeof y);`'
+    en: '`read(t[0], y, sizeof y);`'
+  porque:
+    es: Falta el `&`.
+    en: The `&` is missing.
+- texto:
+    es: '`read(t[0], &y, 1);`'
+    en: '`read(t[0], &y, 1);`'
+  porque:
+    es: Un `int` son 4 bytes.
+    en: An `int` is 4 bytes.
+- texto:
+    es: '`read(t[1], &y, sizeof y);`'
+    en: '`read(t[1], &y, sizeof y);`'
+  porque:
+    es: Ese es el de escribir.
+    en: That is the writing one.
+- texto:
+    es: '`read(t[0], &y, sizeof y);`'
+    en: '`read(t[0], &y, sizeof y);`'
+  correcta: true
+  porque:
+    es: Los mismos bytes, en la variable.
+    en: The same bytes, into the variable.
+pistas:
+- es: ¿Dónde y cuántos?
+  en: Where and how many?
+explicacion:
+  es: Ver [[sin-mensajes]].
+  en: See [[sin-mensajes]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- un-solo-sentido
+enunciado:
+  es: Un programa usa **una** tubería para preguntar a su hijo y leer la respuesta. Escribe la pregunta
+    y hace `read`. ¿Qué puede pasar?
+  en: A program uses **one** pipe to ask its child and read the answer. It writes the question and calls
+    `read`. What may happen?
+opciones:
+- texto:
+    es: Que la respuesta se pierda
+    en: The answer gets lost
+  porque:
+    es: Primero falla otra cosa.
+    en: Something else fails first.
+- texto:
+    es: Que el hijo reciba `SIGPIPE`
+    en: The child receives `SIGPIPE`
+  porque:
+    es: Hay quien puede leer.
+    en: There is someone who can read.
+- texto:
+    es: Que `write` dé un error
+    en: '`write` gives an error'
+  porque:
+    es: Escribe bien.
+    en: It writes fine.
+- texto:
+    es: Que lea su propia pregunta
+    en: It reads its own question
+  correcta: true
+  porque:
+    es: Y el hijo se quede sin ella.
+    en: And the child is left without it.
+pistas:
+- es: ¿Quién llega antes a leer?
+  en: Who gets to read first?
+explicacion:
+  es: Ver [[un-solo-sentido]].
+  en: See [[un-solo-sentido]].

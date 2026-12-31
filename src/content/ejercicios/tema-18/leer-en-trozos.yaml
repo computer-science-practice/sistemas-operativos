@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- leer-de-una-tuberia
+- el-final-de-una-tuberia
+enunciado:
+  es: En una tubería hay 1000 bytes y ya nadie puede escribir. Se lee con `read(t[0], s, 300)` hasta que
+    da 0.
+  en: A pipe holds 1000 bytes and nobody can write any more. It is read with `read(t[0], s, 300)` until
+    it gives 0.
+casillas:
+- nombre:
+    es: Veces que se llama a `read`
+    en: Times `read` is called
+  respuesta: 5
+- nombre:
+    es: Bytes de la penúltima
+    en: Bytes in the last but one
+  respuesta: 100
+pistas:
+- es: La última da 0.
+  en: The last one gives 0.
+explicacion:
+  es: 300 + 300 + 300 + 100, y el 0. Ver [[leer-de-una-tuberia]].
+  en: 300 + 300 + 300 + 100, and the 0. See [[leer-de-una-tuberia]].

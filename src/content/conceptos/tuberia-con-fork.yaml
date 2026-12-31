@@ -1,0 +1,6 @@
+nombre: { es: "Tubería entre padre e hijo", en: "Pipe between parent and child" }
+tipo: metodo
+definicion:
+  es: "Se crea antes de `fork`, para que los dos tengan los mismos descriptores."
+  en: "It is created before `fork`, so that both have the same descriptors."
+relacionados: [pipe, cerrar-lo-que-sobra]

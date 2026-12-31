@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- escrituras-juntas
+enunciado:
+  es: Varios procesos escriben en la misma tubería registros de 60 bytes. ¿Cuántos registros se pueden
+    juntar como mucho en un solo `write` para que nunca se mezclen?
+  en: Several processes write 60-byte records to the same pipe. At most how many records can be joined
+    in a single `write` so that they never mix?
+casillas:
+- respuesta: 68
+pistas:
+- es: El límite son 4096 bytes.
+  en: The limit is 4096 bytes.
+explicacion:
+  es: 4096 / 60 = 68,3. Ver [[escrituras-juntas]].
+  en: 4096 / 60 = 68.3. See [[escrituras-juntas]].

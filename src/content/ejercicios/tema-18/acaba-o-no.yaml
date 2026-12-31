@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- el-final-de-una-tuberia
+- quien-cierra-que
+enunciado:
+  es: En `echo hola | wc -c`, el programa olvida un `close`. ¿Acaba `wc`? Escribe 1 si acaba y 0 si se
+    queda esperando. El padre espera a los dos hijos.
+  en: In `echo hola | wc -c`, the program forgets one `close`. Does `wc` end? Write 1 if it does and 0
+    if it is left waiting. The parent waits for both children.
+columnas:
+- es: '`close` que falta'
+  en: Missing `close`
+- es: ¿Acaba?
+  en: Ends?
+filas:
+- - es: '`t[1]` en el padre'
+    en: '`t[1]` in the parent'
+  - ?0
+- - es: '`t[0]` en el padre'
+    en: '`t[0]` in the parent'
+  - ?1
+- - es: '`t[1]` en `wc`'
+    en: '`t[1]` in `wc`'
+  - ?0
+- - es: '`t[1]` en `echo`'
+    en: '`t[1]` in `echo`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`echo` termina, y al terminar se cierra todo lo suyo.'
+  en: '`echo` ends, and on ending everything of its own is closed.'
+explicacion:
+  es: Solo importan los de escribir de los procesos que siguen en marcha. Ver [[el-final-de-una-tuberia]].
+  en: Only the writing ones of the processes still running matter. See [[el-final-de-una-tuberia]].

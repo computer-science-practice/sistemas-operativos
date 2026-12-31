@@ -1,0 +1,26 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tuberia-llena
+- varias-ordenes-seguidas
+enunciado:
+  es: '`a` tarda 6 s en producirlo todo y `b`, 10 s en tratarlo. Hay dos procesadores y los datos pasan
+    poco a poco. Sin contar el pequeño retraso del principio, ¿cuántos segundos tarda cada línea?'
+  en: '`a` takes 6 s to produce everything and `b`, 10 s to process it. There are two processors and the
+    data goes through little by little. Not counting the small delay at the start, how many seconds does
+    each line take?'
+casillas:
+- nombre:
+    es: '`a > tmp; b < tmp`'
+    en: '`a > tmp; b < tmp`'
+  respuesta: 16
+- nombre:
+    es: '`a | b`'
+    en: '`a | b`'
+  respuesta: 10
+pistas:
+- es: Con la tubería trabajan a la vez.
+  en: With the pipe they work at the same time.
+explicacion:
+  es: 6 + 10, y el mayor de los dos. Ver [[varias-ordenes-seguidas]].
+  en: 6 + 10, and the larger of the two. See [[varias-ordenes-seguidas]].

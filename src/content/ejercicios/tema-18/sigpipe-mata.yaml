@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- escribir-sin-lector
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 1 1
+figura:
+  codigo:
+    es: "int t[2], e;\npipe(t);\nif (fork() == 0) {\n    close(t[0]);\n    sleep(1);\n    write(t[1],\
+      \ \"x\", 1);\n    exit(0);\n}\nclose(t[0]);\nwait(&e);\nprintf(\"%d %d\\n\", WIFSIGNALED(e), WTERMSIG(e)\
+      \ == SIGPIPE);"
+    en: "int t[2], e;\npipe(t);\nif (fork() == 0) {\n    close(t[0]);\n    sleep(1);\n    write(t[1],\
+      \ \"x\", 1);\n    exit(0);\n}\nclose(t[0]);\nwait(&e);\nprintf(\"%d %d\\n\", WIFSIGNALED(e), WTERMSIG(e)\
+      \ == SIGPIPE);"
+pistas:
+- es: Cuando el hijo escribe, nadie puede leer.
+  en: When the child writes, nobody can read.
+explicacion:
+  es: La señal termina al hijo antes de `exit(0)`. Ver [[escribir-sin-lector]].
+  en: The signal ends the child before `exit(0)`. See [[escribir-sin-lector]].

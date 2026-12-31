@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- tuberia-con-fork
+enunciado:
+  es: Ordena los pasos para que un hijo envíe algo a su padre.
+  en: Put in order the steps for a child to send something to its parent.
+pasos:
+- es: '`pipe`'
+  en: '`pipe`'
+- es: '`fork`'
+  en: '`fork`'
+- es: Cada uno cierra el extremo que no usa
+  en: Each closes the end it does not use
+- es: El hijo escribe
+  en: The child writes
+- es: El padre lee
+  en: The parent reads
+pistas:
+- es: La tubería tiene que existir antes que el hijo.
+  en: The pipe has to exist before the child.
+explicacion:
+  es: Ver [[tuberia-con-fork]].
+  en: See [[tuberia-con-fork]].

@@ -1,0 +1,43 @@
+tipo: orden
+dificultad: media
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: Con una sola línea, muestra la **última** línea de `radio.log` que no sea de `INFO`.
+  en: In a single line, show the **last** line in `radio.log` that is not `INFO`.
+archivos:
+  radio.log: 'INFO arranca
+
+    ERROR red
+
+    INFO vuelve
+
+    AVISO disco
+
+    ERROR red
+
+    ERROR disco
+
+    '
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    '
+otros:
+- radio.log: 'ERROR a
+
+    AVISO b
+
+    INFO c
+
+    '
+solucion: grep -v INFO radio.log | tail -n 1
+pistas:
+- es: '`grep -v` se queda con las que no casan.'
+  en: '`grep -v` keeps those that do not match.'
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

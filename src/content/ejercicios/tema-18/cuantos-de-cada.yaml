@@ -1,0 +1,49 @@
+tipo: orden
+dificultad: media
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: Muestra cuántas líneas hay de cada tipo en `radio.log`, como las escribe `uniq -c`, de más a menos.
+    El tipo es la primera palabra.
+  en: Show how many lines of each type there are in `radio.log`, as `uniq -c` writes them, from most to
+    least. The type is the first word.
+archivos:
+  radio.log: 'INFO arranca
+
+    ERROR red
+
+    INFO vuelve
+
+    AVISO disco
+
+    ERROR red
+
+    ERROR disco
+
+    '
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    '
+otros:
+- radio.log: 'B x
+
+    A y
+
+    B z
+
+    A t
+
+    B u
+
+    '
+solucion: cut -d ' ' -f 1 radio.log | sort | uniq -c | sort -rn
+pistas:
+- es: '`uniq` solo junta las que están seguidas.'
+  en: '`uniq` only joins those next to each other.'
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

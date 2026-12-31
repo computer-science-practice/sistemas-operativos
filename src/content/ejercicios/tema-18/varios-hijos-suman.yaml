@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- escrituras-juntas
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 60
+figura:
+  codigo:
+    es: "int t[2], x, s = 0, n = 0;\npipe(t);\nfor (int i = 1; i <= 3; i++)\n    if (fork() == 0) {\n\
+      \        x = i * 10;\n        write(t[1], &x, sizeof x);\n        exit(0);\n    }\nclose(t[1]);\n\
+      while (read(t[0], &x, sizeof x) > 0) {\n    s += x;\n    n++;\n}\nprintf(\"%d %d\\n\", n, s);"
+    en: "int t[2], x, s = 0, n = 0;\npipe(t);\nfor (int i = 1; i <= 3; i++)\n    if (fork() == 0) {\n\
+      \        x = i * 10;\n        write(t[1], &x, sizeof x);\n        exit(0);\n    }\nclose(t[1]);\n\
+      while (read(t[0], &x, sizeof x) > 0) {\n    s += x;\n    n++;\n}\nprintf(\"%d %d\\n\", n, s);"
+pistas:
+- es: El orden de llegada cambia, pero la suma no.
+  en: The order of arrival changes, but the sum does not.
+explicacion:
+  es: 3 números; 10 + 20 + 30. Ver [[escrituras-juntas]].
+  en: 3 numbers; 10 + 20 + 30. See [[escrituras-juntas]].

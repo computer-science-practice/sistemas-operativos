@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- quien-cierra-que
+- varias-ordenes-seguidas
+enunciado:
+  es: En `cat | sort | uniq`, `a` une `cat` y `sort`, y `d` une `sort` y `uniq`. Escribe qué extremo pone
+    cada una en su entrada y en su salida, o `0` si no cambia.
+  en: In `cat | sort | uniq`, `a` joins `cat` and `sort`, and `d` joins `sort` and `uniq`. Write which
+    end each puts on its input and on its output, or `0` if it does not change.
+columnas:
+- es: Orden
+  en: Command
+- es: Entrada
+  en: Input
+- es: Salida
+  en: Output
+filas:
+- - '`cat`'
+  - ?0
+  - ?a[1]
+- - '`sort`'
+  - ?a[0]
+  - ?d[1]
+- - '`uniq`'
+  - ?d[0]
+  - ?0
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: '`[0]` es de leer y `[1]`, de escribir.'
+  en: '`[0]` is for reading and `[1]`, for writing.'
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

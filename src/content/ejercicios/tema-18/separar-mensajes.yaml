@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- sin-mensajes
+enunciado:
+  es: Se envían títulos de canciones, de distinta longitud, por una tubería. ¿Cómo sabe quien lee dónde
+    acaba cada uno?
+  en: Song titles of different lengths are sent through a pipe. How does the reader know where each one
+    ends?
+opciones:
+- texto:
+    es: El núcleo pone un 0 entre ellos
+    en: The kernel puts a 0 between them
+  porque:
+    es: No añade nada.
+    en: It adds nothing.
+- texto:
+    es: Cada `read` da justo un título
+    en: Each `read` gives exactly one title
+  porque:
+    es: Puede dar medio o varios.
+    en: It may give half or several.
+- texto:
+    es: Con un `write` por título basta
+    en: One `write` per title is enough
+  porque:
+    es: Los `write` se juntan.
+    en: '`write`s are joined.'
+- texto:
+    es: Con un salto de línea tras cada uno
+    en: With a newline after each one
+  correcta: true
+  porque:
+    es: Quien lee busca los saltos.
+    en: The reader looks for the newlines.
+pistas:
+- es: El núcleo no separa nada.
+  en: The kernel separates nothing.
+explicacion:
+  es: Ver [[sin-mensajes]].
+  en: See [[sin-mensajes]].

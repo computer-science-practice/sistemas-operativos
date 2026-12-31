@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- popen
+enunciado:
+  es: ¿Qué función lanza una orden y da un `FILE *` para leer su salida?
+  en: Which function launches a command and gives a `FILE *` to read its output?
+respuestas:
+  es:
+  - popen | popen()
+  en:
+  - popen | popen()
+pistas:
+- es: '*pipe* y *open*.'
+  en: '"pipe" and "open".'
+explicacion:
+  es: Ver [[popen]].
+  en: See [[popen]].

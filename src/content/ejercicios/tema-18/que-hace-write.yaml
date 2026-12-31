@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tuberia-llena
+- escribir-sin-lector
+enunciado:
+  es: Un proceso quiere escribir 100 bytes en una tubería de 65 536. Escribe E si espera, S si recibe
+    `SIGPIPE` y V si vuelve enseguida.
+  en: A process wants to write 100 bytes to a 65 536-byte pipe. Write E if it waits, S if it receives
+    `SIGPIPE` and V if it returns at once.
+columnas:
+- es: Bytes dentro
+  en: Bytes inside
+- es: ¿Alguien puede leer?
+  en: Can anyone read?
+- '`write`'
+filas:
+- - '0'
+  - es: Sí
+    en: 'Yes'
+  - ?V
+- - 65 536
+  - es: Sí
+    en: 'Yes'
+  - ?E
+- - '0'
+  - 'No'
+  - ?S
+- - 65 000
+  - es: Sí
+    en: 'Yes'
+  - ?V
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Mira primero si alguien puede leer.
+  en: First see whether anyone can read.
+explicacion:
+  es: Ver [[escribir-sin-lector]].
+  en: See [[escribir-sin-lector]].

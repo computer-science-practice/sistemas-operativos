@@ -1,0 +1,7 @@
+nombre: { es: "Tubería con nombre", en: "Named pipe" }
+tipo: definicion
+definicion:
+  es: "Está en una carpeta y sirve entre procesos sin parentesco. Se crea con `mkfifo`."
+  en: "It is in a folder and works between unrelated processes. It is created with `mkfifo`."
+alias: { es: ["FIFO, mkfifo"], en: ["FIFO, mkfifo"] }
+relacionados: [pipe, tuberia]

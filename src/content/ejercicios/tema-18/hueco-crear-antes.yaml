@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- tuberia-con-fork
+enunciado:
+  es: Padre e hijo tienen que compartir la tubería. ¿Qué va en el hueco?
+  en: Parent and child have to share the pipe. What goes in the gap?
+figura:
+  codigo:
+    es: "int t[2];\n____\nif (p == 0) {\n    write(t[1], \"ola\", 3);\n    _exit(0);\n}\nwait(NULL);"
+    en: "int t[2];\n____\nif (p == 0) {\n    write(t[1], \"ola\", 3);\n    _exit(0);\n}\nwait(NULL);"
+opciones:
+- texto:
+    es: '`pid_t p = fork(); pipe(t);`'
+    en: '`pid_t p = fork(); pipe(t);`'
+  porque:
+    es: Cada uno crea la suya.
+    en: Each creates its own.
+- texto:
+    es: '`pipe(t); pid_t p = fork();`'
+    en: '`pipe(t); pid_t p = fork();`'
+  correcta: true
+  porque:
+    es: El hijo hereda los descriptores.
+    en: The child inherits the descriptors.
+- texto:
+    es: '`pid_t p = fork(); if (!p) pipe(t);`'
+    en: '`pid_t p = fork(); if (!p) pipe(t);`'
+  porque:
+    es: El padre no tendría ninguna.
+    en: The parent would have none.
+- texto:
+    es: '`pid_t p = fork(); if (p) pipe(t);`'
+    en: '`pid_t p = fork(); if (p) pipe(t);`'
+  porque:
+    es: El hijo no tendría ninguna.
+    en: The child would have none.
+pistas:
+- es: '`fork` copia lo que ya está abierto.'
+  en: '`fork` copies what is already open.'
+explicacion:
+  es: Ver [[tuberia-con-fork]].
+  en: See [[tuberia-con-fork]].

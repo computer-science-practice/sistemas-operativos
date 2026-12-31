@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-final-de-una-tuberia
+- cerrar-lo-que-sobra
+enunciado:
+  es: ¿Qué va en el hueco para que el bucle del padre acabe?
+  en: What goes in the gap for the parent's loop to end?
+figura:
+  codigo:
+    es: "int t[2];\nchar s[64];\npipe(t);\nif (fork() == 0) {\n    write(t[1], \"ola\", 3);\n    exit(0);\n\
+      }\n____\nwhile (read(t[0], s, 64) > 0)\n    ;"
+    en: "int t[2];\nchar s[64];\npipe(t);\nif (fork() == 0) {\n    write(t[1], \"ola\", 3);\n    exit(0);\n\
+      }\n____\nwhile (read(t[0], s, 64) > 0)\n    ;"
+opciones:
+- texto:
+    es: '`write(t[1], "", 1);`'
+    en: '`write(t[1], "", 1);`'
+  porque:
+    es: Eso escribe otro byte.
+    en: That writes another byte.
+- texto:
+    es: '`wait(NULL);`'
+    en: '`wait(NULL);`'
+  porque:
+    es: Su `t[1]` seguiría abierto.
+    en: Its `t[1]` would still be open.
+- texto:
+    es: '`close(t[1]);`'
+    en: '`close(t[1]);`'
+  correcta: true
+  porque:
+    es: Si no, él mismo podría escribir.
+    en: Otherwise, it could write itself.
+- texto:
+    es: '`close(t[0]);`'
+    en: '`close(t[0]);`'
+  porque:
+    es: Entonces no podría leer.
+    en: Then it could not read.
+pistas:
+- es: ¿Cuándo devuelve `read` un 0?
+  en: When does `read` return 0?
+explicacion:
+  es: Ver [[el-final-de-una-tuberia]].
+  en: See [[el-final-de-una-tuberia]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tuberia-llena
+enunciado:
+  es: En `a | b | c`, `a` puede producir 50 MB por segundo; `b`, tratar 20, y `c`, 35. ¿A cuántos MB por
+    segundo va la línea cuando las tuberías están llenas donde toca?
+  en: In `a | b | c`, `a` can produce 50 MB per second; `b`, process 20, and `c`, 35. At how many MB per
+    second does the line go once the pipes are full where they should be?
+casillas:
+- respuesta: 20
+pistas:
+- es: Manda la más lenta.
+  en: The slowest is in charge.
+explicacion:
+  es: '`a` espera al llenarse la suya, y `c`, a que lleguen datos. Ver [[tuberia-llena]].'
+  en: '`a` waits when its pipe fills up, and `c`, for data to arrive. See [[tuberia-llena]].'

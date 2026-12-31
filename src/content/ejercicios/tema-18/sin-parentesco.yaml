@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tuberia-con-nombre
+enunciado:
+  es: Dos programas que se lanzan por separado, desde terminales distintas, ¿qué pueden usar?
+  en: 'Two programs launched separately, from different terminals: what can they use?'
+opciones:
+- texto:
+    es: Una tubería con nombre
+    en: A named pipe
+  correcta: true
+  porque:
+    es: La abren por su ruta.
+    en: They open it by its path.
+- texto:
+    es: Una creada con `pipe`
+    en: One created with `pipe`
+  porque:
+    es: Hay que heredar los descriptores.
+    en: The descriptors have to be inherited.
+- texto:
+    es: '`dup2`'
+    en: '`dup2`'
+  porque:
+    es: Solo cambia descriptores propios.
+    en: It only changes one's own descriptors.
+- texto:
+    es: Una variable global
+    en: A global variable
+  porque:
+    es: Cada proceso tiene la suya.
+    en: Each process has its own.
+pistas:
+- es: Tienen que poder encontrarla.
+  en: They have to be able to find it.
+explicacion:
+  es: Ver [[tuberia-con-nombre]].
+  en: See [[tuberia-con-nombre]].

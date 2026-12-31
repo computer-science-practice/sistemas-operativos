@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- escribir-sin-lector
+enunciado:
+  es: ¿Qué señal llega al escribir en una tubería que nadie puede leer?
+  en: Which signal arrives on writing to a pipe nobody can read?
+respuestas:
+  es:
+  - SIGPIPE
+  en:
+  - SIGPIPE
+pistas:
+- es: Lleva la palabra *pipe*.
+  en: It has the word "pipe" in it.
+explicacion:
+  es: Ver [[escribir-sin-lector]].
+  en: See [[escribir-sin-lector]].

@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- pipe
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '5'
+figura:
+  codigo:
+    es: "int t[2];\npipe(t);\nwrite(t[1], \"abc\", 3);\nwrite(t[1], \"de\", 2);\nclose(t[1]);\nchar x;\n\
+      int n = 0;\nwhile (read(t[0], &x, 1) == 1)\n    n++;\nprintf(\"%d\\n\", n);"
+    en: "int t[2];\npipe(t);\nwrite(t[1], \"abc\", 3);\nwrite(t[1], \"de\", 2);\nclose(t[1]);\nchar x;\n\
+      int n = 0;\nwhile (read(t[0], &x, 1) == 1)\n    n++;\nprintf(\"%d\\n\", n);"
+pistas:
+- es: Cuenta los bytes.
+  en: It counts the bytes.
+explicacion:
+  es: 3 + 2 = 5. Ver [[pipe]].
+  en: 3 + 2 = 5. See [[pipe]].

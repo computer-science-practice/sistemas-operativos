@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-de-una-tuberia
+enunciado:
+  es: La tubería está vacía, pero un proceso aún puede escribir. ¿Qué hace `read`?
+  en: The pipe is empty, but a process can still write. What does `read` do?
+opciones:
+- texto:
+    es: Espera
+    en: It waits
+  correcta: true
+  porque:
+    es: Hasta que haya datos o nadie pueda escribir.
+    en: Until there is data or nobody can write.
+- texto:
+    es: Devuelve −1
+    en: It returns −1
+  porque:
+    es: No es un error.
+    en: It is not an error.
+- texto:
+    es: Devuelve 0
+    en: It returns 0
+  porque:
+    es: Eso es cuando nadie puede escribir.
+    en: That is when nobody can write.
+- texto:
+    es: Termina el proceso
+    en: It ends the process
+  porque:
+    es: Eso pasa al escribir sin lector.
+    en: That happens on writing with no reader.
+pistas:
+- es: Puede llegar algo más.
+  en: Something else may arrive.
+explicacion:
+  es: Ver [[leer-de-una-tuberia]].
+  en: See [[leer-de-una-tuberia]].

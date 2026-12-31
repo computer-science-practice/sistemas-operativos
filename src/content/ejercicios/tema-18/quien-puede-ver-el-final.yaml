@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Cuándo devuelve 0 `read` en una tubería vacía?
+  en: When does `read` return 0 on an empty pipe?
+opciones:
+- texto:
+    es: Si están cerrados todos los `t[1]`
+    en: If every `t[1]` is closed
+  correcta: true
+  porque:
+    es: En todos los procesos.
+    en: In every process.
+- texto:
+    es: Si el que escribe hace una pausa
+    en: If the writer pauses
+  porque:
+    es: Entonces espera.
+    en: Then it waits.
+- texto:
+    es: Si el padre ha cerrado su `t[1]`
+    en: If the parent closed its `t[1]`
+  porque:
+    es: Pueden quedar otros.
+    en: There may be others.
+- texto:
+    es: Si se ha leído todo lo escrito
+    en: If all that was written is read
+  porque:
+    es: Puede llegar más.
+    en: More may come.
+pistas:
+- es: No basta con uno.
+  en: One is not enough.
+explicacion:
+  es: Ver [[el-final-de-una-tuberia]].
+  en: See [[el-final-de-una-tuberia]].

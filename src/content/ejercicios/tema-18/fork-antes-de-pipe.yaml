@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tuberia-con-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: -1 0
+figura:
+  codigo:
+    es: "int t[2], x = 0;\npid_t p = fork();\npipe(t);\nfcntl(t[0], F_SETFL, O_NONBLOCK);\nif (p == 0)\
+      \ {\n    x = 5;\n    write(t[1], &x, sizeof x);\n    exit(0);\n}\nwait(NULL);\nint n = read(t[0],\
+      \ &x, sizeof x);\nprintf(\"%d %d\\n\", n, x);"
+    en: "int t[2], x = 0;\npid_t p = fork();\npipe(t);\nfcntl(t[0], F_SETFL, O_NONBLOCK);\nif (p == 0)\
+      \ {\n    x = 5;\n    write(t[1], &x, sizeof x);\n    exit(0);\n}\nwait(NULL);\nint n = read(t[0],\
+      \ &x, sizeof x);\nprintf(\"%d %d\\n\", n, x);"
+pistas:
+- es: ¿Es la misma tubería? `O_NONBLOCK` hace que `read` no espere.
+  en: Is it the same pipe? `O_NONBLOCK` makes `read` not wait.
+explicacion:
+  es: 'Se crea después de `fork`: son dos tuberías, y la del padre está vacía. `read` da −1. Ver [[tuberia-con-fork]].'
+  en: 'It is created after `fork`: they are two pipes, and the parent''s is empty. `read` gives −1. See
+    [[tuberia-con-fork]].'

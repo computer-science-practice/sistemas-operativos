@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: Ordena lo que hace el *shell* con `a | b`.
+  en: Put in order what the shell does with `a | b`.
+pasos:
+- es: Crear la tubería
+  en: Create the pipe
+- es: Crear los dos hijos
+  en: Create both children
+- es: Cerrar los dos extremos en el padre
+  en: Close both ends in the parent
+- es: Esperar a los dos
+  en: Wait for both
+- es: Quedarse con el estado de `b`
+  en: Keep `b`'s status
+pistas:
+- es: Si el padre no cierra, la espera no acaba.
+  en: If the parent does not close, the wait never ends.
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

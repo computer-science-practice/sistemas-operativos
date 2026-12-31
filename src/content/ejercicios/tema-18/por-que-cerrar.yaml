@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrar-lo-que-sobra
+enunciado:
+  es: ¿Por qué hay que cerrar el extremo que no se usa?
+  en: Why does the unused end have to be closed?
+opciones:
+- texto:
+    es: Para vaciar la tubería
+    en: To empty the pipe
+  porque:
+    es: No la vacía.
+    en: It does not empty it.
+- texto:
+    es: Porque lo exige `fork`
+    en: Because `fork` requires it
+  porque:
+    es: No lo exige.
+    en: It does not.
+- texto:
+    es: Para que vaya más deprisa
+    en: So that it goes faster
+  porque:
+    es: No cambia la velocidad.
+    en: It does not change the speed.
+- texto:
+    es: Para que se pueda ver el final
+    en: So that the end can be seen
+  correcta: true
+  porque:
+    es: '`read` da 0 cuando nadie puede escribir.'
+    en: '`read` gives 0 when nobody can write.'
+pistas:
+- es: ¿Cuándo devuelve 0 `read`?
+  en: When does `read` return 0?
+explicacion:
+  es: Ver [[cerrar-lo-que-sobra]].
+  en: See [[cerrar-lo-que-sobra]].

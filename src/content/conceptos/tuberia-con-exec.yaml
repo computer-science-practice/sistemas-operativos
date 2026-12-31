@@ -1,0 +1,6 @@
+nombre: { es: "Unir dos órdenes", en: "Joining two commands" }
+tipo: metodo
+definicion:
+  es: "Una tubería, dos hijos, `dup2` a la salida del primero y a la entrada del segundo, y `exec`."
+  en: "A pipe, two children, `dup2` to the first's output and to the second's input, and `exec`."
+relacionados: [dup2, fork-y-exec, quien-cierra-que]

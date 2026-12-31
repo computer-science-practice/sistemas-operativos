@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tuberia-llena
+enunciado:
+  es: Un proceso envía mensajes de 256 bytes por una tubería de 65 536 y nadie lee. ¿Cuántos caben antes
+    de quedarse esperando?
+  en: A process sends 256-byte messages through a 65 536-byte pipe and nobody reads. How many fit before
+    it is left waiting?
+casillas:
+- respuesta: 256
+pistas:
+- es: Divide.
+  en: Divide.
+explicacion:
+  es: 65 536 / 256. El siguiente espera. Ver [[tuberia-llena]].
+  en: 65 536 / 256. The next one waits. See [[tuberia-llena]].

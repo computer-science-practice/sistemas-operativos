@@ -1,0 +1,284 @@
+---
+title: 'Tema 18. Tuberías desde C'
+description: 'Cómo se conectan dos procesos con una tubería desde C, qué pasa cuando se llena o se cierra, y cómo monta el *shell* una línea con varias órdenes.'
+sidebar:
+  label: '18. Tuberías desde C'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En la terminal, `|` une dos órdenes. Ahora toca hacerlo desde un programa: es lo que falta para poder escribir tu propia terminal.
+
+## Una tubería
+
+<Explica concepto="pipe">
+
+
+`pipe(t)` crea una tubería y da **dos descriptores**: `t[0]`, para leer, y `t[1]`, para escribir. Lo que se escribe en uno sale por el otro, en el mismo orden.
+
+```c
+int t[2];
+char s[10] = "";
+pipe(t);
+write(t[1], "marea", 5);
+read(t[0], s, 9);
+printf("%s\n", s);
+```
+
+```text
+marea
+```
+
+Un truco para recordarlo: 0 es la entrada estándar y 1, la salida.
+
+No es un archivo: vive en la memoria del núcleo, no tiene nombre y desaparece cuando nadie la usa.
+
+
+</Explica>
+
+<Explica concepto="tuberia-con-fork">
+
+
+Dentro de un solo proceso sirve de poco. Lo útil es crearla **antes** de `fork`: así, padre e hijo tienen los mismos dos descriptores.
+
+```c
+int t[2];
+char s[20] = "";
+pipe(t);
+if (fork() == 0) {
+    close(t[0]);
+    write(t[1], "todo listo", 10);
+    exit(0);
+}
+close(t[1]);
+read(t[0], s, 19);
+wait(NULL);
+printf("El hijo dice: %s\n", s);
+```
+
+```text
+El hijo dice: todo listo
+```
+
+Si se crea después de `fork`, cada uno tiene la suya y no se comunican.
+
+
+</Explica>
+
+<Explica concepto="cerrar-lo-que-sobra">
+
+
+Cada proceso **cierra el extremo que no usa**: quien escribe cierra el de leer y quien lee cierra el de escribir. No es por orden: si no se hace, el programa puede quedarse parado para siempre.
+
+
+</Explica>
+
+<Explica concepto="un-solo-sentido">
+
+
+Una tubería va en **un sentido**. Para hablar en los dos hacen falta **dos** tuberías: una de ida y otra de vuelta. Con una sola, un proceso podría leer lo que acaba de escribir él mismo.
+
+
+</Explica>
+
+## Leer y escribir
+
+<Explica concepto="leer-de-una-tuberia">
+
+
+| Cómo está la tubería | Qué hace `read` |
+|---|---|
+| Hay datos | Da los que haya, hasta los pedidos |
+| Vacía, y alguien puede escribir | **Espera** |
+| Vacía, y nadie puede escribir | Devuelve **0**: es el final |
+
+"Alguien puede escribir" quiere decir que queda algún descriptor de escritura abierto, en **cualquier** proceso.
+
+
+</Explica>
+
+<Explica concepto="el-final-de-una-tuberia">
+
+
+Por eso quien lee tiene que cerrar su `t[1]`. Si no, él mismo cuenta como alguien que puede escribir, y su `read` espera sin fin.
+
+```c
+int t[2], n, total = 0;
+char s[4];
+pipe(t);
+if (fork() == 0) {
+    close(t[0]);
+    write(t[1], "Radio Marejada", 14);
+    exit(0);
+}
+close(t[1]);
+while ((n = read(t[0], s, 4)) > 0)
+    total += n;
+printf("%d\n", total);
+```
+
+```text
+14
+```
+
+Sin el `close(t[1])` del padre, este programa no acaba nunca.
+
+
+</Explica>
+
+<Explica concepto="sin-mensajes">
+
+
+Una tubería lleva **bytes seguidos**, no mensajes. Dos `write` de 3 bytes pueden salir en un solo `read` de 6.
+
+Si hacen falta mensajes, se separan de alguna forma: todos del mismo tamaño, o acabados en un salto de línea.
+
+
+</Explica>
+
+<Explica concepto="tuberia-llena">
+
+
+La tubería tiene un tamaño: en Linux, 64 KB. Si se llena, `write` **espera** a que alguien lea.
+
+Así se frena solo a quien va más deprisa. En `cat canciones.txt | gzip`, `cat` lee al ritmo de `gzip`.
+
+
+</Explica>
+
+<Explica concepto="escribir-sin-lector">
+
+
+Si nadie puede leer, escribir no tiene sentido. El núcleo envía la señal **`SIGPIPE`**, que termina el proceso. Si se ignora, `write` devuelve −1 con el error `EPIPE`.
+
+Por eso acaba `yes | head -n 1`: `head` termina, y a `yes` le llega la señal en su siguiente `write`.
+
+
+</Explica>
+
+<Explica concepto="escrituras-juntas">
+
+
+Si varios procesos escriben en la misma tubería, un `write` de hasta **4096 bytes** (`PIPE_BUF`) entra entero, sin mezclarse con los de otros. Los más largos pueden salir mezclados.
+
+El orden entre unos y otros no está fijado.
+
+
+</Explica>
+
+## Unir órdenes
+
+<Explica concepto="tuberia-con-exec">
+
+
+Para hacer `ls | wc -l`, el proceso crea la tubería y dos hijos, y cada hijo pone su extremo en el sitio de siempre con `dup2`:
+
+```c
+int t[2];
+pipe(t);
+if (fork() == 0) {
+    dup2(t[1], 1);
+    close(t[0]);
+    close(t[1]);
+    execlp("echo", "echo", "uno dos tres", NULL);
+    _exit(127);
+}
+if (fork() == 0) {
+    dup2(t[0], 0);
+    close(t[0]);
+    close(t[1]);
+    execlp("wc", "wc", "-w", NULL);
+    _exit(127);
+}
+close(t[0]);
+close(t[1]);
+while (wait(NULL) > 0)
+    ;
+```
+
+```text
+3
+```
+
+`echo` escribe en el 1 y `wc` lee del 0, sin saber nada de tuberías.
+
+
+</Explica>
+
+<Explica concepto="quien-cierra-que">
+
+
+Después de `dup2`, los dos descriptores originales sobran en los hijos. Y el padre no usa ninguno.
+
+Son **6** `close`: dos por proceso. Si falta el de `t[1]` en el padre o en el segundo hijo, `wc` no ve nunca el final.
+
+
+</Explica>
+
+<Explica concepto="varias-ordenes-seguidas">
+
+
+Para unir $n$ órdenes hacen falta $n$ procesos y $n - 1$ tuberías. La orden del medio lee de una y escribe en la siguiente.
+
+**Ejemplo.** `cat registros/*.log | grep ERROR | sort | uniq -c` son 4 procesos y 3 tuberías.
+
+El *shell* crea **todos** los procesos antes de esperar a ninguno. Si esperara al primero antes de crear el segundo, y el primero llenara la tubería, no acabarían.
+
+
+</Explica>
+
+<Explica concepto="estado-de-la-linea">
+
+
+`$?` da el estado de la **última** orden de la línea. En `grep hola noexiste | wc -l`, `grep` falla y `$?` es 0.
+
+En bash, `set -o pipefail` hace que cuente también el fallo de las demás.
+
+
+</Explica>
+
+<Explica concepto="popen">
+
+
+`popen` hace todo de una vez: crea la tubería y el proceso, y da un `FILE *` para leer lo que escribe la orden.
+
+```c
+FILE *f = popen("echo uno; echo dos", "r");
+char s[20];
+int n = 0;
+while (fgets(s, 20, f) != NULL)
+    n++;
+pclose(f);
+printf("%d\n", n);
+```
+
+```text
+2
+```
+
+La orden la ejecuta un *shell*. Por eso no se debe meter en ella texto que venga de otra persona: podría llevar `; rm -r .`.
+
+
+</Explica>
+
+<Explica concepto="tuberia-con-nombre">
+
+
+Las tuberías de `pipe` solo sirven entre procesos emparentados. Una **tubería con nombre**, o FIFO, está en una carpeta y la puede abrir cualquiera con permiso:
+
+```bash
+mkfifo avisos            # la crea; en ls -l empieza por p
+echo "red caida" > avisos  # espera hasta que alguien lea
+```
+
+En otra terminal, `cat avisos` muestra "red caida". Los datos pasan por la memoria: el archivo ocupa siempre 0 bytes.
+
+Abrirla para escribir espera hasta que alguien la abra para leer, y al revés.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 18](../../ejercicios/tema-18/).

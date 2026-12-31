@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: El *shell* ya ha creado los procesos de la línea. ¿Qué va en el hueco para esperar a todos?
+  en: The shell has already created the line's processes. What goes in the gap to wait for them all?
+figura:
+  codigo:
+    es: "for (int i = 0; i < 3; i++)\n    if (fork() == 0)\n        _exit(0);\n____\n    ;"
+    en: "for (int i = 0; i < 3; i++)\n    if (fork() == 0)\n        _exit(0);\n____\n    ;"
+opciones:
+- texto:
+    es: '`if (wait(NULL) > 0)`'
+    en: '`if (wait(NULL) > 0)`'
+  porque:
+    es: Solo espera a uno.
+    en: It only waits for one.
+- texto:
+    es: '`while (1)`'
+    en: '`while (1)`'
+  porque:
+    es: No acabaría.
+    en: It would not end.
+- texto:
+    es: '`while (wait(NULL) == 0)`'
+    en: '`while (wait(NULL) == 0)`'
+  porque:
+    es: '`wait` no devuelve 0 aquí.'
+    en: '`wait` does not return 0 here.'
+- texto:
+    es: '`while (wait(NULL) > 0)`'
+    en: '`while (wait(NULL) > 0)`'
+  correcta: true
+  porque:
+    es: Hasta que no quede ninguno.
+    en: Until none are left.
+pistas:
+- es: '`wait` da −1 cuando no quedan hijos.'
+  en: '`wait` gives −1 when no children are left.'
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

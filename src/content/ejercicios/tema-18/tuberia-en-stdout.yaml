@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tuberia-con-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: olaola 3
+figura:
+  codigo:
+    es: "int t[2];\nchar s[20] = \"\";\npipe(t);\nif (fork() == 0) {\n    dup2(t[1], 1);\n    execlp(\"\
+      echo\", \"echo\", \"-n\", \"ola\", NULL);\n    _exit(127);\n}\nwait(NULL);\nint n = read(t[0], s,\
+      \ 19);\nprintf(\"%s%s %d\\n\", s, s, n);"
+    en: "int t[2];\nchar s[20] = \"\";\npipe(t);\nif (fork() == 0) {\n    dup2(t[1], 1);\n    execlp(\"\
+      echo\", \"echo\", \"-n\", \"ola\", NULL);\n    _exit(127);\n}\nwait(NULL);\nint n = read(t[0], s,\
+      \ 19);\nprintf(\"%s%s %d\\n\", s, s, n);"
+pistas:
+- es: Lo que escribe `echo` va a la tubería, no a la pantalla.
+  en: What `echo` writes goes to the pipe, not to the screen.
+explicacion:
+  es: '`echo -n` escribe "ola", sin salto de línea: 3 bytes. Ver [[tuberia-con-exec]].'
+  en: '`echo -n` writes "ola", with no newline: 3 bytes. See [[tuberia-con-exec]].'

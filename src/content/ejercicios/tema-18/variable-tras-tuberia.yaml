@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '1
+
+  5'
+figura:
+  codigo:
+    es: 'n=1
+
+      echo 5 | read n
+
+      echo $n
+
+      echo 5 | (read n; echo $n)'
+    en: 'n=1
+
+      echo 5 | read n
+
+      echo $n
+
+      echo 5 | (read n; echo $n)'
+pistas:
+- es: Cada orden de la línea va en su propio proceso.
+  en: Each command in the line runs in its own process.
+explicacion:
+  es: El `read` cambia la `n` de su proceso, que desaparece. Ver [[varias-ordenes-seguidas]].
+  en: '`read` changes the `n` of its own process, which disappears. See [[varias-ordenes-seguidas]].'

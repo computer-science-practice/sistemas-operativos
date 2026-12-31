@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- un-solo-sentido
+enunciado:
+  es: Dos procesos tienen que hacerse preguntas y contestarse. ¿Cuántas tuberías necesitan?
+  en: Two processes have to ask each other questions and answer. How many pipes do they need?
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: Una por sentido.
+  en: One per direction.
+explicacion:
+  es: Ver [[un-solo-sentido]].
+  en: See [[un-solo-sentido]].

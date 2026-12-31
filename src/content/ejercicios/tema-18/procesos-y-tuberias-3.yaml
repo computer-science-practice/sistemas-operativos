@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: El *shell* ejecuta `cat a b | grep ola | cut -d , -f 1 | sort | uniq -c`.
+  en: The shell runs `cat a b | grep ola | cut -d , -f 1 | sort | uniq -c`.
+casillas:
+- nombre:
+    es: Procesos que crea
+    en: Processes created
+  respuesta: 5
+- nombre:
+    es: Tuberías
+    en: Pipes
+  respuesta: 4
+pistas:
+- es: Una tubería entre cada dos órdenes.
+  en: One pipe between every two commands.
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

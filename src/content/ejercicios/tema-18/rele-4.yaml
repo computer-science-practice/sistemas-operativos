@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tuberia-con-fork
+- un-solo-sentido
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '17'
+figura:
+  codigo:
+    es: "int t[3][2], x = 7;\nfor (int i = 0; i < 3; i++)\n    pipe(t[i]);\nif (fork() == 0) {\n    read(t[0][0],\
+      \ &x, sizeof x);\n    x = x * 2;\n    write(t[1][1], &x, sizeof x);\n    exit(0);\n}\nif (fork()\
+      \ == 0) {\n    read(t[1][0], &x, sizeof x);\n    x = x + 3;\n    write(t[2][1], &x, sizeof x);\n\
+      \    exit(0);\n}\nwrite(t[0][1], &x, sizeof x);\nread(t[2][0], &x, sizeof x);\nprintf(\"%d\\n\"\
+      , x);"
+    en: "int t[3][2], x = 7;\nfor (int i = 0; i < 3; i++)\n    pipe(t[i]);\nif (fork() == 0) {\n    read(t[0][0],\
+      \ &x, sizeof x);\n    x = x * 2;\n    write(t[1][1], &x, sizeof x);\n    exit(0);\n}\nif (fork()\
+      \ == 0) {\n    read(t[1][0], &x, sizeof x);\n    x = x + 3;\n    write(t[2][1], &x, sizeof x);\n\
+      \    exit(0);\n}\nwrite(t[0][1], &x, sizeof x);\nread(t[2][0], &x, sizeof x);\nprintf(\"%d\\n\"\
+      , x);"
+pistas:
+- es: Sigue el número de proceso en proceso.
+  en: Follow the number from process to process.
+explicacion:
+  es: Cada `read` espera al proceso anterior. Ver [[tuberia-con-fork]].
+  en: Each `read` waits for the previous process. See [[tuberia-con-fork]].

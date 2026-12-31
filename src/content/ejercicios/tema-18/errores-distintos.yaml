@@ -1,0 +1,45 @@
+tipo: orden
+dificultad: media
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: Con una sola línea, muestra cuántos mensajes **distintos** de `ERROR` hay en `radio.log`.
+  en: In a single line, show how many **different** `ERROR` messages there are in `radio.log`.
+archivos:
+  radio.log: 'INFO arranca
+
+    ERROR red
+
+    INFO vuelve
+
+    AVISO disco
+
+    ERROR red
+
+    ERROR disco
+
+    '
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    '
+otros:
+- radio.log: 'ERROR a
+
+    ERROR b
+
+    ERROR a
+
+    ERROR c
+
+    '
+solucion: grep ERROR radio.log | sort | uniq | wc -l
+pistas:
+- es: Cuatro procesos y tres tuberías.
+  en: Four processes and three pipes.
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

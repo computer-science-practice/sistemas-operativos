@@ -1,0 +1,42 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- sin-mensajes
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '[unodos]'
+figura:
+  codigo:
+    es: 'int t[2], n;
+
+      char s[20];
+
+      pipe(t);
+
+      write(t[1], "uno", 3);
+
+      write(t[1], "dos", 3);
+
+      n = read(t[0], s, 10);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);'
+    en: 'int t[2], n;
+
+      char s[20];
+
+      pipe(t);
+
+      write(t[1], "uno", 3);
+
+      write(t[1], "dos", 3);
+
+      n = read(t[0], s, 10);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);'
+pistas:
+- es: '`read` da lo que haya, hasta lo pedido.'
+  en: '`read` gives what there is, up to what was asked for.'
+explicacion:
+  es: Los bytes salen en orden, sin importar en cuántas veces se escribieron. Ver [[sin-mensajes]].
+  en: The bytes come out in order, no matter how many goes they were written in. See [[sin-mensajes]].

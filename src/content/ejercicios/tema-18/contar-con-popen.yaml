@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- popen
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3'
+figura:
+  codigo:
+    es: "FILE *f = popen(\"echo norte; echo sur; echo este\", \"r\");\nchar s[20];\nint n = 0;\nwhile\
+      \ (fgets(s, 20, f) != NULL)\n    n++;\npclose(f);\nprintf(\"%d\\n\", n);"
+    en: "FILE *f = popen(\"echo norte; echo sur; echo este\", \"r\");\nchar s[20];\nint n = 0;\nwhile\
+      \ (fgets(s, 20, f) != NULL)\n    n++;\npclose(f);\nprintf(\"%d\\n\", n);"
+pistas:
+- es: Cuenta las líneas que escribe la orden.
+  en: It counts the lines the command writes.
+explicacion:
+  es: Tres `echo`, tres líneas. Ver [[popen]].
+  en: Three `echo`s, three lines. See [[popen]].

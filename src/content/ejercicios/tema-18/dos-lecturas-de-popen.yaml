@@ -1,0 +1,37 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- popen
+- estado-de-la-linea
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  1'
+figura:
+  codigo:
+    es: 'FILE *f = popen("echo hola | grep adios", "r");
+
+      char s[20];
+
+      printf("%d\n", fgets(s, 20, f) == NULL);
+
+      int e = pclose(f);
+
+      printf("%d\n", WEXITSTATUS(e));'
+    en: 'FILE *f = popen("echo hola | grep adios", "r");
+
+      char s[20];
+
+      printf("%d\n", fgets(s, 20, f) == NULL);
+
+      int e = pclose(f);
+
+      printf("%d\n", WEXITSTATUS(e));'
+pistas:
+- es: '`pclose` da el estado, como `wait`.'
+  en: '`pclose` gives the status, like `wait`.'
+explicacion:
+  es: '`grep` no encuentra nada: ninguna línea y estado 1. Ver [[popen]].'
+  en: '`grep` finds nothing: no line and status 1. See [[popen]].'

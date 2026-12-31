@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- estado-de-la-linea
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '0
+
+  1'
+figura:
+  codigo:
+    es: 'false | true
+
+      echo $?
+
+      true | false
+
+      echo $?'
+    en: 'false | true
+
+      echo $?
+
+      true | false
+
+      echo $?'
+pistas:
+- es: Cuenta la última.
+  en: The last one counts.
+explicacion:
+  es: '`true` da 0 y `false`, 1. Ver [[estado-de-la-linea]].'
+  en: '`true` gives 0 and `false`, 1. See [[estado-de-la-linea]].'

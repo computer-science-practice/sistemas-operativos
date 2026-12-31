@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-final-de-una-tuberia
+- cerrar-en-exec
+enunciado:
+  es: Un programa crea una tubería y un hijo que escribe en ella. Antes de cerrar `t[1]`, lanza además
+    un reproductor que dura una hora. El hijo ya ha terminado y el padre ha cerrado su `t[1]`, pero `read`
+    sigue esperando. ¿Por qué?
+  en: A program creates a pipe and a child that writes to it. Before closing `t[1]`, it also launches
+    a player that lasts an hour. The child has ended and the parent has closed its `t[1]`, but `read`
+    is still waiting. Why?
+opciones:
+- texto:
+    es: Falta un `wait`
+    en: A `wait` is missing
+  porque:
+    es: No afecta a `read`.
+    en: It does not affect `read`.
+- texto:
+    es: La tubería está llena
+    en: The pipe is full
+  porque:
+    es: Entonces `read` daría datos.
+    en: Then `read` would give data.
+- texto:
+    es: El hijo se ha vuelto un zombi
+    en: The child has become a zombie
+  porque:
+    es: Un zombi ya no tiene descriptores.
+    en: A zombie has no descriptors left.
+- texto:
+    es: El reproductor tiene `t[1]`
+    en: The player has `t[1]`
+  correcta: true
+  porque:
+    es: Aunque no lo use, cuenta.
+    en: Even if it does not use it, it counts.
+pistas:
+- es: ¿Quién más tiene el extremo de escribir?
+  en: Who else has the writing end?
+explicacion:
+  es: Ver [[el-final-de-una-tuberia]]. Se evita con `O_CLOEXEC`.
+  en: See [[el-final-de-una-tuberia]]. `O_CLOEXEC` avoids it.

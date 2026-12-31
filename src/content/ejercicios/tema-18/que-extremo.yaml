@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pipe
+enunciado:
+  es: Tras `pipe(t)`, ¿por dónde se escribe?
+  en: After `pipe(t)`, which one is written to?
+respuestas:
+  es:
+  - t[1] | t [1]
+  en:
+  - t[1] | t [1]
+pistas:
+- es: 1 es la salida estándar.
+  en: 1 is standard output.
+explicacion:
+  es: Ver [[pipe]].
+  en: See [[pipe]].

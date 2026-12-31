@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrar-lo-que-sobra
+enunciado:
+  es: El hijo va a escribir en la tubería. ¿Qué va en el hueco?
+  en: The child is going to write to the pipe. What goes in the gap?
+figura:
+  codigo:
+    es: "int t[2];\npipe(t);\nif (fork() == 0) {\n    ____\n    write(t[1], \"ola\", 3);\n    exit(0);\n\
+      }"
+    en: "int t[2];\npipe(t);\nif (fork() == 0) {\n    ____\n    write(t[1], \"ola\", 3);\n    exit(0);\n\
+      }"
+opciones:
+- texto:
+    es: '`close(t[0]);`'
+    en: '`close(t[0]);`'
+  correcta: true
+  porque:
+    es: El de leer, que no usa.
+    en: The reading one, which it does not use.
+- texto:
+    es: '`close(t[1]);`'
+    en: '`close(t[1]);`'
+  porque:
+    es: Es el que necesita.
+    en: It is the one it needs.
+- texto:
+    es: '`close(t);`'
+    en: '`close(t);`'
+  porque:
+    es: '`t` es una tabla, no un descriptor.'
+    en: '`t` is an array, not a descriptor.'
+- texto:
+    es: '`close(0);`'
+    en: '`close(0);`'
+  porque:
+    es: Esa es la entrada estándar.
+    en: That is the standard input.
+pistas:
+- es: 0 es leer y 1, escribir.
+  en: 0 is read and 1, write.
+explicacion:
+  es: Ver [[cerrar-lo-que-sobra]].
+  en: See [[cerrar-lo-que-sobra]].

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- tuberia-con-exec
+enunciado:
+  es: El hijo ejecuta la **segunda** orden de `ls | wc`. ¿Qué va en el hueco?
+  en: The child runs the **second** command of `ls | wc`. What goes in the gap?
+figura:
+  codigo:
+    es: "int t[2];\npipe(t);\nif (fork() == 0) {\n    ____\n    close(t[0]);\n    close(t[1]);\n    execlp(\"\
+      wc\", \"wc\", NULL);\n    _exit(127);\n}"
+    en: "int t[2];\npipe(t);\nif (fork() == 0) {\n    ____\n    close(t[0]);\n    close(t[1]);\n    execlp(\"\
+      wc\", \"wc\", NULL);\n    _exit(127);\n}"
+opciones:
+- texto:
+    es: '`dup2(t[1], 0);`'
+    en: '`dup2(t[1], 0);`'
+  porque:
+    es: Ese extremo es de escribir.
+    en: That end is for writing.
+- texto:
+    es: '`dup2(0, t[0]);`'
+    en: '`dup2(0, t[0]);`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`dup2(t[0], 0);`'
+    en: '`dup2(t[0], 0);`'
+  correcta: true
+  porque:
+    es: Su entrada es la tubería.
+    en: Its input is the pipe.
+- texto:
+    es: '`dup2(t[1], 1);`'
+    en: '`dup2(t[1], 1);`'
+  porque:
+    es: Eso es para la primera.
+    en: That is for the first one.
+pistas:
+- es: ¿De dónde lee `wc`?
+  en: Where does `wc` read from?
+explicacion:
+  es: Ver [[tuberia-con-exec]].
+  en: See [[tuberia-con-exec]].

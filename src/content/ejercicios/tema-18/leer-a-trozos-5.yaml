@@ -1,0 +1,65 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- leer-de-una-tuberia
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '[rad]
+
+  [io]
+
+  fin'
+figura:
+  codigo:
+    es: 'int t[2], n;
+
+      char s[20];
+
+      pipe(t);
+
+      write(t[1], "radio", 5);
+
+      close(t[1]);
+
+      n = read(t[0], s, 3);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 3);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 3);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);'
+    en: 'int t[2], n;
+
+      char s[20];
+
+      pipe(t);
+
+      write(t[1], "radio", 5);
+
+      close(t[1]);
+
+      n = read(t[0], s, 3);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 3);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);
+
+      n = read(t[0], s, 3);
+
+      printf(n ? "[%.*s]\n" : "fin\n", n, s);'
+pistas:
+- es: '`read` da lo que haya, hasta lo pedido.'
+  en: '`read` gives what there is, up to what was asked for.'
+explicacion:
+  es: Los bytes salen en orden, sin importar en cuántas veces se escribieron. El 0 llega cuando está vacía
+    y cerrada. Ver [[leer-de-una-tuberia]].
+  en: The bytes come out in order, no matter how many goes they were written in. The 0 comes when it is
+    empty and closed. See [[leer-de-una-tuberia]].

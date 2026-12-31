@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sin-mensajes
+enunciado:
+  es: Un programa lee números de 4 bytes de una tubería, y otro los envía en trozos de cualquier tamaño.
+    A veces `read` da 2. ¿Qué hay que hacer?
+  en: A program reads 4-byte numbers from a pipe, and another one sends them in arbitrary chunks. Sometimes
+    `read` gives 2. What should be done?
+opciones:
+- texto:
+    es: Tratarlo como un error y salir
+    en: Treat it as an error and leave
+  porque:
+    es: No es un error.
+    en: It is not an error.
+- texto:
+    es: Seguir leyendo hasta tener los 4
+    en: Keep reading until all 4 are there
+  correcta: true
+  porque:
+    es: Los otros 2 llegarán después.
+    en: The other 2 will come later.
+- texto:
+    es: Tirar esos 2 y leer otros 4
+    en: Discard those 2 and read another 4
+  porque:
+    es: Todos los demás saldrían mal.
+    en: All the rest would come out wrong.
+- texto:
+    es: Volver atrás con `lseek` y repetir
+    en: Go back with `lseek` and repeat
+  porque:
+    es: No se puede en una tubería.
+    en: Not possible in a pipe.
+pistas:
+- es: Son bytes seguidos.
+  en: They are bytes in a row.
+explicacion:
+  es: Ver [[sin-mensajes]].
+  en: See [[sin-mensajes]].

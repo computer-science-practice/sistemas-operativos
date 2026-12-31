@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- estado-de-la-linea
+enunciado:
+  es: En `sort lista | head -n 1`, ¿el estado de qué orden queda en `$?`?
+  en: In `sort lista | head -n 1`, which command's status is left in `$?`?
+respuestas:
+  es:
+  - head
+  en:
+  - head
+pistas:
+- es: Cuenta la última.
+  en: The last one counts.
+explicacion:
+  es: Ver [[estado-de-la-linea]].
+  en: See [[estado-de-la-linea]].

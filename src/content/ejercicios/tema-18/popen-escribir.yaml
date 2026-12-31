@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- popen
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'boya
+
+  listo'
+figura:
+  codigo:
+    es: 'FILE *f = popen("sort | head -n 1", "w");
+
+      fprintf(f, "norte\nboya\nfaro\n");
+
+      pclose(f);
+
+      printf("listo\n");'
+    en: 'FILE *f = popen("sort | head -n 1", "w");
+
+      fprintf(f, "norte\nboya\nfaro\n");
+
+      pclose(f);
+
+      printf("listo\n");'
+pistas:
+- es: Con "w" se escribe en la entrada de la orden. `pclose` espera a que acabe.
+  en: With "w" you write to the command's input. `pclose` waits for it to end.
+explicacion:
+  es: La primera por orden alfabético es "boya". Ver [[popen]].
+  en: The first in alphabetical order is "boya". See [[popen]].

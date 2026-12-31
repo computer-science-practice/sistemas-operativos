@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- tuberia-con-nombre
+enunciado:
+  es: Se lanza `echo hola > avisos`, donde `avisos` es una tubería con nombre, y la terminal se queda
+    parada. ¿Por qué?
+  en: '`echo hola > avisos` is run, where `avisos` is a named pipe, and the terminal is stuck. Why?'
+opciones:
+- texto:
+    es: La tubería está llena
+    en: The pipe is full
+  porque:
+    es: Está vacía.
+    en: It is empty.
+- texto:
+    es: Nadie la ha abierto para leer
+    en: Nobody has opened it for reading
+  correcta: true
+  porque:
+    es: Seguirá en cuanto alguien lo haga.
+    en: It will go on as soon as someone does.
+- texto:
+    es: '`echo` no puede escribir ahí'
+    en: '`echo` cannot write there'
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Falta el permiso `x`
+    en: The `x` permission is missing
+  porque:
+    es: Daría un error.
+    en: It would give an error.
+pistas:
+- es: Hace falta alguien al otro lado.
+  en: Someone is needed on the other side.
+explicacion:
+  es: Ver [[tuberia-con-nombre]].
+  en: See [[tuberia-con-nombre]].

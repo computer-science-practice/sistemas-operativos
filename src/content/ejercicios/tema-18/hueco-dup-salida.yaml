@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- tuberia-con-exec
+- dup2
+enunciado:
+  es: El hijo ejecuta la **primera** orden de `ls | wc`. ¿Qué va en el hueco?
+  en: The child runs the **first** command of `ls | wc`. What goes in the gap?
+figura:
+  codigo:
+    es: "int t[2];\npipe(t);\nif (fork() == 0) {\n    ____\n    close(t[0]);\n    close(t[1]);\n    execlp(\"\
+      ls\", \"ls\", NULL);\n    _exit(127);\n}"
+    en: "int t[2];\npipe(t);\nif (fork() == 0) {\n    ____\n    close(t[0]);\n    close(t[1]);\n    execlp(\"\
+      ls\", \"ls\", NULL);\n    _exit(127);\n}"
+opciones:
+- texto:
+    es: '`dup2(t[0], 1);`'
+    en: '`dup2(t[0], 1);`'
+  porque:
+    es: Ese extremo es de leer.
+    en: That end is for reading.
+- texto:
+    es: '`dup2(1, t[1]);`'
+    en: '`dup2(1, t[1]);`'
+  porque:
+    es: Está al revés.
+    en: It is the wrong way round.
+- texto:
+    es: '`dup2(t[1], 1);`'
+    en: '`dup2(t[1], 1);`'
+  correcta: true
+  porque:
+    es: Su salida va a la tubería.
+    en: Its output goes to the pipe.
+- texto:
+    es: '`dup2(t[0], 0);`'
+    en: '`dup2(t[0], 0);`'
+  porque:
+    es: Eso es para la segunda.
+    en: That is for the second one.
+pistas:
+- es: '`dup2(viejo, nuevo)`.'
+  en: '`dup2(old, new)`.'
+explicacion:
+  es: Ver [[tuberia-con-exec]].
+  en: See [[tuberia-con-exec]].

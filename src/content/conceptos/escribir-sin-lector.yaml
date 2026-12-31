@@ -1,0 +1,7 @@
+nombre: { es: "Escribir sin que nadie lea", en: "Writing with nobody reading" }
+tipo: regla
+definicion:
+  es: "Llega `SIGPIPE`, que termina el proceso. Si se ignora, `write` da `EPIPE`."
+  en: "`SIGPIPE` arrives, which ends the process. If it is ignored, `write` gives `EPIPE`."
+alias: { es: ["SIGPIPE, EPIPE"], en: ["SIGPIPE, EPIPE"] }
+relacionados: [senales-habituales, cerrar-lo-que-sobra]

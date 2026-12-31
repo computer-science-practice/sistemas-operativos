@@ -1,0 +1,6 @@
+nombre: { es: "pipe", en: "pipe" }
+tipo: definicion
+definicion:
+  es: "Crea una tubería y da dos descriptores: `t[0]` para leer y `t[1]` para escribir."
+  en: "Creates a pipe and gives two descriptors: `t[0]` for reading and `t[1]` for writing."
+relacionados: [tuberia, tuberia-con-fork]

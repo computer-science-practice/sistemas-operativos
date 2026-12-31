@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tuberia-con-nombre
+enunciado:
+  es: ¿Qué orden crea una tubería con nombre?
+  en: Which command creates a named pipe?
+respuestas:
+  es:
+  - mkfifo
+  en:
+  - mkfifo
+pistas:
+- es: '*Make* y *first in, first out*.'
+  en: Make and first in, first out.
+explicacion:
+  es: Ver [[tuberia-con-nombre]].
+  en: See [[tuberia-con-nombre]].

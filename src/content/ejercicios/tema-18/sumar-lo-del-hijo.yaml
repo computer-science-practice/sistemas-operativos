@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- el-final-de-una-tuberia
+- tuberia-con-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '10'
+figura:
+  codigo:
+    es: "int t[2], x, s = 0;\npipe(t);\nif (fork() == 0) {\n    close(t[0]);\n    for (int i = 1; i <=\
+      \ 4; i++)\n        write(t[1], &i, sizeof i);\n    exit(0);\n}\nclose(t[1]);\nwhile (read(t[0],\
+      \ &x, sizeof x) > 0)\n    s += x;\nprintf(\"%d\\n\", s);"
+    en: "int t[2], x, s = 0;\npipe(t);\nif (fork() == 0) {\n    close(t[0]);\n    for (int i = 1; i <=\
+      \ 4; i++)\n        write(t[1], &i, sizeof i);\n    exit(0);\n}\nclose(t[1]);\nwhile (read(t[0],\
+      \ &x, sizeof x) > 0)\n    s += x;\nprintf(\"%d\\n\", s);"
+pistas:
+- es: El hijo envía 1, 2, 3 y 4.
+  en: The child sends 1, 2, 3 and 4.
+explicacion:
+  es: El bucle acaba cuando el hijo termina y no queda nadie que pueda escribir. Ver [[el-final-de-una-tuberia]].
+  en: The loop ends when the child finishes and nobody is left to write. See [[el-final-de-una-tuberia]].

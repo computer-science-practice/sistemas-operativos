@@ -1,0 +1,6 @@
+nombre: { es: "Tubería llena", en: "Full pipe" }
+tipo: regla
+definicion:
+  es: "En Linux caben 64 KB. Si está llena, `write` espera."
+  en: "On Linux 64 KB fit. If it is full, `write` waits."
+relacionados: [leer-de-una-tuberia]

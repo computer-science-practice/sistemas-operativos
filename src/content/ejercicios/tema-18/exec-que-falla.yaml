@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tuberia-con-exec
+- el-final-de-una-tuberia
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  127'
+figura:
+  codigo:
+    es: "int t[2], e;\nchar s[20];\npipe(t);\nif (fork() == 0) {\n    dup2(t[1], 1);\n    close(t[0]);\n\
+      \    close(t[1]);\n    execlp(\"noexiste\", \"noexiste\", NULL);\n    _exit(127);\n}\nclose(t[1]);\n\
+      printf(\"%zd\\n\", read(t[0], s, 19));\nwait(&e);\nprintf(\"%d\\n\", WEXITSTATUS(e));"
+    en: "int t[2], e;\nchar s[20];\npipe(t);\nif (fork() == 0) {\n    dup2(t[1], 1);\n    close(t[0]);\n\
+      \    close(t[1]);\n    execlp(\"noexiste\", \"noexiste\", NULL);\n    _exit(127);\n}\nclose(t[1]);\n\
+      printf(\"%zd\\n\", read(t[0], s, 19));\nwait(&e);\nprintf(\"%d\\n\", WEXITSTATUS(e));"
+pistas:
+- es: El hijo termina sin escribir nada.
+  en: The child ends without writing anything.
+explicacion:
+  es: '`read` da 0: se han cerrado todos los de escribir. Ver [[tuberia-con-exec]].'
+  en: '`read` gives 0: all the writing ones have been closed. See [[tuberia-con-exec]].'

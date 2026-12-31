@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- estado-de-la-linea
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué se ve al ejecutar estas órdenes?
+  en: The current folder is empty. What is seen on running these commands?
+salida: '0
+
+  0'
+figura:
+  codigo:
+    es: 'echo hola > a.txt
+
+      grep adios a.txt | wc -l
+
+      echo $?'
+    en: 'echo hola > a.txt
+
+      grep adios a.txt | wc -l
+
+      echo $?'
+pistas:
+- es: '`grep` da 1, pero no es la última.'
+  en: '`grep` gives 1, but it is not the last.'
+explicacion:
+  es: '`wc` cuenta 0 líneas y acaba bien. Ver [[estado-de-la-linea]].'
+  en: '`wc` counts 0 lines and ends well. See [[estado-de-la-linea]].'

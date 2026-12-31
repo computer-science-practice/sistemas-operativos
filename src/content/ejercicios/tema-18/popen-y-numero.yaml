@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- popen
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '6'
+figura:
+  codigo:
+    es: 'FILE *f = popen("echo boya faro ancla | wc -w", "r");
+
+      int n;
+
+      fscanf(f, "%d", &n);
+
+      pclose(f);
+
+      printf("%d\n", n * 2);'
+    en: 'FILE *f = popen("echo boya faro ancla | wc -w", "r");
+
+      int n;
+
+      fscanf(f, "%d", &n);
+
+      pclose(f);
+
+      printf("%d\n", n * 2);'
+pistas:
+- es: 'La orden puede llevar tuberías: la ejecuta un *shell*.'
+  en: 'The command may have pipes: a shell runs it.'
+explicacion:
+  es: 3 palabras, por 2. Ver [[popen]].
+  en: 3 words, times 2. See [[popen]].

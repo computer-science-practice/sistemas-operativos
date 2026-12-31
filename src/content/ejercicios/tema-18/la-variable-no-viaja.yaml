@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- tuberia-con-fork
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1
+
+  7'
+figura:
+  codigo:
+    es: "int t[2], x = 1;\npipe(t);\nif (fork() == 0) {\n    x = 7;\n    write(t[1], &x, sizeof x);\n\
+      \    x = 9;\n    exit(0);\n}\nwait(NULL);\nprintf(\"%d\\n\", x);\nread(t[0], &x, sizeof x);\nprintf(\"\
+      %d\\n\", x);"
+    en: "int t[2], x = 1;\npipe(t);\nif (fork() == 0) {\n    x = 7;\n    write(t[1], &x, sizeof x);\n\
+      \    x = 9;\n    exit(0);\n}\nwait(NULL);\nprintf(\"%d\\n\", x);\nread(t[0], &x, sizeof x);\nprintf(\"\
+      %d\\n\", x);"
+pistas:
+- es: Cada proceso tiene su `x`.
+  en: Each process has its own `x`.
+explicacion:
+  es: La `x` del padre es 1 hasta que lee el 7 de la tubería. Ver [[tuberia-con-fork]].
+  en: The parent's `x` is 1 until it reads the 7 from the pipe. See [[tuberia-con-fork]].

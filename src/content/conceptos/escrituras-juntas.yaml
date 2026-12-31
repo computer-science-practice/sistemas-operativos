@@ -1,0 +1,7 @@
+nombre: { es: "Escrituras que no se mezclan", en: "Writes that do not mix" }
+tipo: regla
+definicion:
+  es: "Un `write` de hasta 4096 bytes entra entero en la tubería."
+  en: "A `write` of up to 4096 bytes goes into the pipe whole."
+alias: { es: ["PIPE_BUF"], en: ["PIPE_BUF"] }
+relacionados: [sin-mensajes]

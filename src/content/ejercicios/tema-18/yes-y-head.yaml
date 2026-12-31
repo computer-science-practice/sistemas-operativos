@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- escribir-sin-lector
+enunciado:
+  es: '`yes` escribe "y" sin parar. ¿Por qué acaba `yes | head -n 3`?'
+  en: '`yes` writes "y" endlessly. Why does `yes | head -n 3` end?'
+opciones:
+- texto:
+    es: '`head` le envía `SIGKILL`'
+    en: '`head` sends it `SIGKILL`'
+  porque:
+    es: No sabe quién escribe.
+    en: It does not know who writes.
+- texto:
+    es: El *shell* lo para a las 3
+    en: The shell stops it at 3
+  porque:
+    es: El *shell* no cuenta líneas.
+    en: The shell counts no lines.
+- texto:
+    es: '`yes` recibe `SIGPIPE`'
+    en: '`yes` receives `SIGPIPE`'
+  correcta: true
+  porque:
+    es: '`head` ha terminado y nadie lee.'
+    en: '`head` has ended and nobody reads.'
+- texto:
+    es: '`yes` lee el número 3'
+    en: '`yes` reads the number 3'
+  porque:
+    es: Ese dato es de `head`.
+    en: That is `head`'s.
+pistas:
+- es: ¿Qué pasa cuando `head` termina?
+  en: What happens when `head` ends?
+explicacion:
+  es: Ver [[escribir-sin-lector]].
+  en: See [[escribir-sin-lector]].

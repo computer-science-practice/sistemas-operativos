@@ -1,0 +1,6 @@
+nombre: { es: "Leer de una tubería", en: "Reading from a pipe" }
+tipo: regla
+definicion:
+  es: "Con datos, los da; vacía, espera; vacía y sin nadie que escriba, devuelve 0."
+  en: "With data, it gives it; empty, it waits; empty with nobody to write, it returns 0."
+relacionados: [el-final-de-una-tuberia, bloqueante-o-no]

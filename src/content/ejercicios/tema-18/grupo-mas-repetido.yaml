@@ -1,0 +1,45 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: Muestra solo el nombre del grupo que más canciones tiene en `musica/rock.txt`. El grupo es la primera
+    columna.
+  en: Show only the name of the group with the most songs in `musica/rock.txt`. The group is the first
+    column.
+archivos:
+  radio.log: 'INFO arranca
+
+    ERROR red
+
+    INFO vuelve
+
+    AVISO disco
+
+    ERROR red
+
+    ERROR disco
+
+    '
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    '
+otros:
+- musica/rock.txt: 'Ancla;a;1
+
+    Vela;b;2
+
+    Vela;c;3
+
+    '
+solucion: cut -d ';' -f 1 musica/rock.txt | sort | uniq -c | sort -rn | head -n 1 | sed 's/^ *[0-9]* //'
+pistas:
+- es: Al final, quita el número que pone `uniq -c`.
+  en: At the end, remove the number `uniq -c` adds.
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

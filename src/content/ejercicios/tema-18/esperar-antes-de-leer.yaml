@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tuberia-llena
+- tuberia-con-fork
+enunciado:
+  es: El hijo escribe 200 KB en la tubería. El padre hace `wait` y **después** lee. ¿Qué pasa?
+  en: The child writes 200 KB to the pipe. The parent does `wait` and **then** reads. What happens?
+opciones:
+- texto:
+    es: Se pierden 136 KB
+    en: 136 KB are lost
+  porque:
+    es: No se pierde nada.
+    en: Nothing is lost.
+- texto:
+    es: Funciona, aunque tarda más
+    en: It works, though it takes longer
+  porque:
+    es: No acaba.
+    en: It does not end.
+- texto:
+    es: El hijo recibe `SIGPIPE`
+    en: The child receives `SIGPIPE`
+  porque:
+    es: El padre aún puede leer.
+    en: The parent can still read.
+- texto:
+    es: Los dos se quedan esperando
+    en: Both are left waiting
+  correcta: true
+  porque:
+    es: El hijo, a que lean; el padre, a que acabe.
+    en: The child, to be read; the parent, for it to end.
+pistas:
+- es: ¿Cuánto cabe en la tubería?
+  en: How much fits in the pipe?
+explicacion:
+  es: Ver [[tuberia-llena]].
+  en: See [[tuberia-llena]].

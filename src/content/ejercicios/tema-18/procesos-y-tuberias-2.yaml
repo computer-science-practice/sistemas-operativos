@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- varias-ordenes-seguidas
+enunciado:
+  es: El *shell* ejecuta `sort lista | uniq | head -n 3`.
+  en: The shell runs `sort lista | uniq | head -n 3`.
+casillas:
+- nombre:
+    es: Procesos que crea
+    en: Processes created
+  respuesta: 3
+- nombre:
+    es: Tuberías
+    en: Pipes
+  respuesta: 2
+pistas:
+- es: Una tubería entre cada dos órdenes.
+  en: One pipe between every two commands.
+explicacion:
+  es: Ver [[varias-ordenes-seguidas]].
+  en: See [[varias-ordenes-seguidas]].

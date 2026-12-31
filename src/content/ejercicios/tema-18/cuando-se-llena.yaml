@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tuberia-llena
+enunciado:
+  es: Un proceso escribe 5 KB por segundo en una tubería de 64 KB y el otro lee 1 KB por segundo. ¿A los
+    cuántos segundos se llena?
+  en: One process writes 5 KB per second to a 64 KB pipe and the other reads 1 KB per second. After how
+    many seconds does it fill up?
+casillas:
+- respuesta: 16
+pistas:
+- es: Cada segundo se quedan 4 KB.
+  en: Each second 4 KB stay.
+explicacion:
+  es: 64 / (5 − 1). Ver [[tuberia-llena]].
+  en: 64 / (5 − 1). See [[tuberia-llena]].

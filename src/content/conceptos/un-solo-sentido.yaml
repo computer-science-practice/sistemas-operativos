@@ -1,0 +1,6 @@
+nombre: { es: "Un solo sentido", en: "Just one way" }
+tipo: regla
+definicion:
+  es: "Para hablar en los dos sentidos hacen falta dos tuberías."
+  en: "To talk both ways two pipes are needed."
+relacionados: [pipe]

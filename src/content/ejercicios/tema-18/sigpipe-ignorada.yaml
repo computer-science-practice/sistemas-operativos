@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- escribir-sin-lector
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: -1 1
+figura:
+  codigo:
+    es: 'int t[2];
+
+      signal(SIGPIPE, SIG_IGN);
+
+      pipe(t);
+
+      close(t[0]);
+
+      int n = write(t[1], "x", 1);
+
+      printf("%d %d\n", n, errno == EPIPE);'
+    en: 'int t[2];
+
+      signal(SIGPIPE, SIG_IGN);
+
+      pipe(t);
+
+      close(t[0]);
+
+      int n = write(t[1], "x", 1);
+
+      printf("%d %d\n", n, errno == EPIPE);'
+pistas:
+- es: Sin la señal, el fallo se ve en lo que devuelve `write`.
+  en: Without the signal, the failure shows in what `write` returns.
+explicacion:
+  es: −1, con `EPIPE`. Ver [[escribir-sin-lector]].
+  en: −1, with `EPIPE`. See [[escribir-sin-lector]].

@@ -1,0 +1,6 @@
+nombre: { es: "Cerrar el extremo que no se usa", en: "Closing the end that is not used" }
+tipo: regla
+definicion:
+  es: "Quien escribe cierra `t[0]` y quien lee, `t[1]`. Si no, puede quedarse esperando."
+  en: "The writer closes `t[0]` and the reader, `t[1]`. If not, it may be left waiting."
+relacionados: [el-final-de-una-tuberia, close]

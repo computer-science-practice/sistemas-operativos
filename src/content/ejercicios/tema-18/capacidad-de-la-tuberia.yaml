@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tuberia-llena
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 64 1
+figura:
+  codigo:
+    es: "int t[2], n = 0;\nchar s[1024] = {0};\npipe(t);\nfcntl(t[1], F_SETFL, O_NONBLOCK);\nwhile (write(t[1],\
+      \ s, 1024) == 1024)\n    n++;\nprintf(\"%d %d\\n\", n, errno == EAGAIN);"
+    en: "int t[2], n = 0;\nchar s[1024] = {0};\npipe(t);\nfcntl(t[1], F_SETFL, O_NONBLOCK);\nwhile (write(t[1],\
+      \ s, 1024) == 1024)\n    n++;\nprintf(\"%d %d\\n\", n, errno == EAGAIN);"
+pistas:
+- es: Con `O_NONBLOCK`, `write` falla en lugar de esperar. Caben 64 KB.
+  en: With `O_NONBLOCK`, `write` fails instead of waiting. 64 KB fit.
+explicacion:
+  es: 64 veces 1 KB; la siguiente da `EAGAIN`. Ver [[tuberia-llena]].
+  en: 64 times 1 KB; the next one gives `EAGAIN`. See [[tuberia-llena]].

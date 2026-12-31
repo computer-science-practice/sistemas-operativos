@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tuberia-con-nombre
+enunciado:
+  es: ¿Cuántos bytes ocupa una tubería con nombre en `ls -l`, aunque hayan pasado muchos datos?
+  en: How many bytes does a named pipe show in `ls -l`, even after a lot of data has gone through?
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Los datos pasan por la memoria.
+  en: The data goes through memory.
+explicacion:
+  es: Ver [[tuberia-con-nombre]].
+  en: See [[tuberia-con-nombre]].

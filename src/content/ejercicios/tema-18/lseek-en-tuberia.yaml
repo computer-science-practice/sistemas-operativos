@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pipe
+- sin-mensajes
+enunciado:
+  es: ¿Se puede usar `lseek` para volver a leer lo que ya salió de una tubería?
+  en: Can `lseek` be used to read again what already came out of a pipe?
+opciones:
+- texto:
+    es: Sí, con `SEEK_SET`
+    en: Yes, with `SEEK_SET`
+  porque:
+    es: No hay posición.
+    en: There is no position.
+- texto:
+    es: Sí, pero solo el padre
+    en: Yes, but only the parent
+  porque:
+    es: Nadie puede.
+    en: Nobody can.
+- texto:
+    es: 'No: leer lo quita'
+    en: 'No: reading removes it'
+  correcta: true
+  porque:
+    es: '`lseek` falla con `ESPIPE`.'
+    en: '`lseek` fails with `ESPIPE`.'
+- texto:
+    es: Sí, si no está llena
+    en: Yes, if it is not full
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+pistas:
+- es: No es un archivo.
+  en: It is not a file.
+explicacion:
+  es: Ver [[pipe]].
+  en: See [[pipe]].

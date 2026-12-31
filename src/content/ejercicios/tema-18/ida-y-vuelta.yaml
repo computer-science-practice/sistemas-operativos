@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- un-solo-sentido
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '36'
+figura:
+  codigo:
+    es: "int ida[2], vuelta[2], x = 6;\npipe(ida);\npipe(vuelta);\nif (fork() == 0) {\n    read(ida[0],\
+      \ &x, sizeof x);\n    x = x * x;\n    write(vuelta[1], &x, sizeof x);\n    exit(0);\n}\nwrite(ida[1],\
+      \ &x, sizeof x);\nread(vuelta[0], &x, sizeof x);\nprintf(\"%d\\n\", x);"
+    en: "int ida[2], vuelta[2], x = 6;\npipe(ida);\npipe(vuelta);\nif (fork() == 0) {\n    read(ida[0],\
+      \ &x, sizeof x);\n    x = x * x;\n    write(vuelta[1], &x, sizeof x);\n    exit(0);\n}\nwrite(ida[1],\
+      \ &x, sizeof x);\nread(vuelta[0], &x, sizeof x);\nprintf(\"%d\\n\", x);"
+pistas:
+- es: Una tubería para cada sentido.
+  en: One pipe for each direction.
+explicacion:
+  es: El hijo devuelve el cuadrado. Ver [[un-solo-sentido]].
+  en: The child sends back the square. See [[un-solo-sentido]].

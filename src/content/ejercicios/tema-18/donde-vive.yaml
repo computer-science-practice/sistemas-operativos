@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pipe
+enunciado:
+  es: ¿Dónde están los datos de una tubería mientras nadie los lee?
+  en: Where is a pipe's data while nobody reads it?
+opciones:
+- texto:
+    es: En la pila del hijo
+    en: On the child's stack
+  porque:
+    es: No se comparte.
+    en: It is not shared.
+- texto:
+    es: En un archivo de `/tmp`
+    en: In a file in `/tmp`
+  porque:
+    es: No hay archivo.
+    en: There is no file.
+- texto:
+    es: En la memoria del núcleo
+    en: In the kernel's memory
+  correcta: true
+  porque:
+    es: No llegan al disco.
+    en: It does not reach the disk.
+- texto:
+    es: En el área de intercambio
+    en: In the swap area
+  porque:
+    es: No es su sitio.
+    en: That is not its place.
+pistas:
+- es: No tiene nombre.
+  en: It has no name.
+explicacion:
+  es: Ver [[pipe]].
+  en: See [[pipe]].

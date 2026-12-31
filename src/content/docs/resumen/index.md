@@ -39,7 +39,7 @@ Versión condensada de cada tema, pensada para repasar.
 15. [Usar archivos desde C](tema-15/)
 16. [Directorios, enlaces y protección](tema-16/)
 17. [Cómo se guarda un archivo en el disco](tema-17/)
-18. Tuberías desde C
+18. [Tuberías desde C](tema-18/)
 
 ## Coordinar procesos
 

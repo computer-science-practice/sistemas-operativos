@@ -19,8 +19,8 @@ opciones:
     es: Guardaba el número del siguiente.
     en: It held the next one's number.
 - texto:
-    es: Ese bloque y los siguientes
-    en: That block and the next ones
+    es: Ese y los siguientes
+    en: That one and the next
   correcta: true
   porque:
     es: Se pierde el camino.

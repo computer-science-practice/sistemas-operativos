@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tuberia-con-exec
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4
+
+  30
+
+  100'
+figura:
+  codigo:
+    es: "int t[2];\npipe(t);\nif (fork() == 0) {\n    dup2(t[0], 0);\n    close(t[0]);\n    close(t[1]);\n\
+      \    execlp(\"sort\", \"sort\", \"-n\", NULL);\n    _exit(127);\n}\nwrite(t[1], \"30\\n4\\n100\\\
+      n\", 9);\nclose(t[0]);\nclose(t[1]);\nwait(NULL);"
+    en: "int t[2];\npipe(t);\nif (fork() == 0) {\n    dup2(t[0], 0);\n    close(t[0]);\n    close(t[1]);\n\
+      \    execlp(\"sort\", \"sort\", \"-n\", NULL);\n    _exit(127);\n}\nwrite(t[1], \"30\\n4\\n100\\\
+      n\", 9);\nclose(t[0]);\nclose(t[1]);\nwait(NULL);"
+pistas:
+- es: 'El padre hace de primera orden: `sort` lee lo que él escribe.'
+  en: 'The parent acts as the first command: `sort` reads what it writes.'
+explicacion:
+  es: '`sort -n` ordena los números al ver el final. Ver [[tuberia-con-exec]].'
+  en: '`sort -n` sorts the numbers on seeing the end. See [[tuberia-con-exec]].'

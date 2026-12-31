@@ -1,0 +1,6 @@
+nombre: { es: "El final de una tubería", en: "The end of a pipe" }
+tipo: regla
+definicion:
+  es: "Llega cuando se cierran **todos** los descriptores de escritura."
+  en: "It comes when **all** the writing descriptors are closed."
+relacionados: [cerrar-lo-que-sobra, bucle-de-lectura]
