@@ -1,0 +1,29 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- elegir-hueco
+- compactar
+enunciado:
+  es: La memoria mide 1000 KB. Llegan A (300), B (200), C (250) y D (150), y se colocan seguidos desde
+    el principio. Acaban A y C.
+  en: Memory is 1000 KB long. A (300), B (200), C (250) and D (150) arrive and are placed one after another
+    from the start. A and C end.
+casillas:
+- nombre:
+    es: KB libres en total
+    en: Total free KB
+  respuesta: 650
+- nombre:
+    es: El hueco más grande, en KB
+    en: The largest hole, in KB
+  respuesta: 300
+- nombre:
+    es: El hueco más grande tras compactar
+    en: The largest hole after compacting
+  respuesta: 650
+pistas:
+- es: Cuenta también lo que quedaba al final.
+  en: Count what was left at the end too.
+explicacion:
+  es: Huecos de 300, 250 y 100. Ver [[compactar]].
+  en: Holes of 300, 250 and 100. See [[compactar]].

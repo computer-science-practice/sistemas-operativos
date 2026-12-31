@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cabecera-del-bloque
+enunciado:
+  es: Un programa escribe un poco **antes** de lo que le dio `malloc`, y falla en el `free`. ¿Por qué
+    ahí?
+  en: A program writes slightly **before** what `malloc` gave it, and fails at `free`. Why there?
+opciones:
+- texto:
+    es: '`free` ejecuta el código de esa zona'
+    en: '`free` runs the code in that area'
+  porque:
+    es: No ejecuta nada.
+    en: It runs nothing.
+- texto:
+    es: '`free` comprueba todas las tablas'
+    en: '`free` checks all arrays'
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: La MMU avisa tarde
+    en: The MMU warns late
+  porque:
+    es: Avisaría al momento, si la dirección no valiera.
+    en: It would warn at once, if the address were not valid.
+- texto:
+    es: Ha estropeado el tamaño apuntado
+    en: It has damaged the size noted down
+  correcta: true
+  porque:
+    es: '`free` lo lee justo antes de la dirección.'
+    en: '`free` reads it just before the address.'
+pistas:
+- es: ¿Dónde está apuntado cuánto mide el trozo?
+  en: Where is the size of the piece noted?
+explicacion:
+  es: Ver [[cabecera-del-bloque]].
+  en: See [[cabecera-del-bloque]].

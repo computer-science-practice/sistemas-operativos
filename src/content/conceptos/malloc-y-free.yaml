@@ -1,0 +1,6 @@
+nombre: { es: "malloc y free", en: "malloc and free" }
+tipo: definicion
+definicion:
+  es: "`malloc` reserva memoria del montón, que dura hasta que se devuelve con `free`."
+  en: "`malloc` reserves heap memory, which lasts until it is given back with `free`."
+relacionados: [fuga-de-memoria, uso-tras-free, quien-reparte-el-monton]

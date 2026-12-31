@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-de-llamadas
+- malloc-y-free
+enunciado:
+  es: ¿Por qué las variables locales no necesitan `free`?
+  en: Why do local variables not need `free`?
+opciones:
+- texto:
+    es: Se quitan al volver de la función
+    en: They are removed on returning from the function
+  correcta: true
+  porque:
+    es: La pila se deshace sola.
+    en: The stack undoes itself.
+- texto:
+    es: '`free` se llama solo al acabar `main`'
+    en: '`free` is called by itself when `main` ends'
+  porque:
+    es: No se llama a `free`.
+    en: '`free` is not called.'
+- texto:
+    es: Las devuelve la MMU cada segundo
+    en: The MMU gives them back every second
+  porque:
+    es: La MMU solo cambia direcciones.
+    en: The MMU only translates addresses.
+- texto:
+    es: No ocupan memoria
+    en: They take up no memory
+  porque:
+    es: Ocupan pila.
+    en: They take up stack.
+pistas:
+- es: ¿Qué pasa con la pila al volver?
+  en: What happens to the stack on returning?
+explicacion:
+  es: Ver [[pila-de-llamadas]].
+  en: See [[pila-de-llamadas]].

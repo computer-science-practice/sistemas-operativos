@@ -1,0 +1,55 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uso-tras-free
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: 'int *p = malloc(sizeof(int));
+
+      *p = 7;
+
+      free(p);
+
+      printf("%d\n", *p);'
+    en: 'int *p = malloc(sizeof(int));
+
+      *p = 7;
+
+      free(p);
+
+      printf("%d\n", *p);'
+opciones:
+- texto:
+    es: 'Pierde memoria: es una fuga'
+    en: 'It loses memory: a leak'
+  porque:
+    es: Sí se devuelve.
+    en: It is given back.
+- texto:
+    es: Usa memoria ya devuelta
+    en: It uses memory already given back
+  correcta: true
+  porque:
+    es: Tras `free`, `*p` ya no es suyo.
+    en: After `free`, `*p` is no longer its own.
+- texto:
+    es: Se sale de la tabla
+    en: It goes past the array
+  porque:
+    es: No hay tabla.
+    en: There is no array.
+- texto:
+    es: La devuelve dos veces
+    en: It gives it back twice
+  porque:
+    es: Se devuelve una vez.
+    en: It is given back once.
+pistas:
+- es: Mira el orden de las dos últimas líneas.
+  en: Look at the order of the last two lines.
+explicacion:
+  es: Ver [[uso-tras-free]].
+  en: See [[uso-tras-free]].

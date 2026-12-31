@@ -1,0 +1,7 @@
+nombre: { es: "Direcciones al azar", en: "Random addresses" }
+tipo: definicion
+definicion:
+  es: "Linux coloca la pila, el montón y las bibliotecas en sitios distintos cada vez, para dificultar los ataques."
+  en: "Linux places the stack, the heap and the libraries in different places each time, to make attacks harder."
+alias: { es: ["ASLR"], en: ["ASLR"] }
+relacionados: [salirse-de-una-tabla]

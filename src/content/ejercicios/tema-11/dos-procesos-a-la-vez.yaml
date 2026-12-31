@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reparto-contiguo
+- por-que-direcciones-virtuales
+enunciado:
+  es: El proceso A tiene base 1000 y límite 600; el B, base 1600 y límite 900. Los dos usan la dirección
+    virtual 550.
+  en: Process A has base 1000 and limit 600; B, base 1600 and limit 900. Both use virtual address 550.
+casillas:
+- nombre:
+    es: Física de A
+    en: A's physical address
+  respuesta: 1550
+- nombre:
+    es: Física de B
+    en: B's physical address
+  respuesta: 2150
+- nombre:
+    es: Primera virtual que ya no vale en A
+    en: First virtual address no longer valid in A
+  respuesta: 600
+pistas:
+- es: Cada uno, con su base.
+  en: Each with its own base.
+explicacion:
+  es: 'Los trozos no se pisan: el de A acaba en la 1599. Ver [[reparto-contiguo]].'
+  en: 'The chunks do not overlap: A''s ends at 1599. See [[reparto-contiguo]].'

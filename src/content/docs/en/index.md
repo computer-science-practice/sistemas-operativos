@@ -53,7 +53,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Memory
 
-11. The memory of a process
+11. [The memory of a process](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
 12. Paging
 13. Virtual memory: page faults and replacement
 

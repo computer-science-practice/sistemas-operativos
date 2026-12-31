@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desbordamiento-de-pila
+enunciado:
+  es: Una función se llama a sí misma sin parar nunca. ¿Cómo acaba el programa?
+  en: A function calls itself without ever stopping. How does the program end?
+opciones:
+- texto:
+    es: Con un desbordamiento de pila
+    en: With a stack overflow
+  correcta: true
+  porque:
+    es: Cada llamada gasta pila, y hay un límite.
+    en: Each call takes stack, and there is a limit.
+- texto:
+    es: Con una fuga de memoria
+    en: With a memory leak
+  porque:
+    es: No se usa el montón.
+    en: The heap is not used.
+- texto:
+    es: No acaba nunca
+    en: It never ends
+  porque:
+    es: La pila se acaba antes.
+    en: The stack runs out first.
+- texto:
+    es: Con un error al compilar
+    en: With a compile error
+  porque:
+    es: Se compila sin problema.
+    en: It compiles with no trouble.
+pistas:
+- es: ¿Qué gasta cada llamada?
+  en: What does each call take up?
+explicacion:
+  es: Ver [[desbordamiento-de-pila]].
+  en: See [[desbordamiento-de-pila]].

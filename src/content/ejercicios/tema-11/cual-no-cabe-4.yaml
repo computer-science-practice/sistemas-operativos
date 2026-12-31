@@ -1,0 +1,30 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- elegir-hueco
+- fragmentacion
+enunciado:
+  es: Con huecos de 500, 220 y 300 KB llegan programas de 210, 280, 290 y 200 KB. ¿Cuántos entran con
+    cada forma?
+  en: With holes of 500, 220 and 300 KB, programs of 210, 280, 290 and 200 KB arrive. How many fit with
+    each method?
+casillas:
+- nombre:
+    es: Primer ajuste
+    en: First fit
+  respuesta: 4
+- nombre:
+    es: Mejor ajuste
+    en: Best fit
+  respuesta: 4
+- nombre:
+    es: Peor ajuste
+    en: Worst fit
+  respuesta: 4
+pistas:
+- es: Resta lo que se usa de cada hueco.
+  en: Subtract what is used from each hole.
+explicacion:
+  es: 'primer ajuste: huecos 1, 1, 3, 2; mejor ajuste: huecos 2, 3, 1, 1; peor ajuste: huecos 1, 3, 1,
+    2. Ver [[elegir-hueco]].'
+  en: 'first fit: holes 1, 1, 3, 2; best fit: holes 2, 3, 1, 1; worst fit: holes 1, 3, 1, 2. See [[elegir-hueco]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: ¿Por qué solo el núcleo puede cambiar los registros de base y límite?
+  en: Why can only the kernel change the base and limit registers?
+opciones:
+- texto:
+    es: Porque cambian en cada instrucción
+    en: Because they change on each instruction
+  porque:
+    es: Cambian al cambiar de proceso.
+    en: They change when switching process.
+- texto:
+    es: Si no, un programa llegaría a todo
+    en: Otherwise a program would reach everything
+  correcta: true
+  porque:
+    es: Se pondría la base de otro.
+    en: It would set someone else's base.
+- texto:
+    es: Porque son muy lentos
+    en: Because they are very slow
+  porque:
+    es: Son registros.
+    en: They are registers.
+- texto:
+    es: Porque están en el disco
+    en: Because they are on the disk
+  porque:
+    es: Están en el procesador.
+    en: They are in the processor.
+pistas:
+- es: Piensa en para qué sirven.
+  en: Think of what they are for.
+explicacion:
+  es: Ver [[reparto-contiguo]].
+  en: See [[reparto-contiguo]].

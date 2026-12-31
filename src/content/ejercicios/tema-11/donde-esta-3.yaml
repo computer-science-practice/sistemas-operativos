@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- donde-esta-cada-variable
+enunciado:
+  es: 'Escribe dónde está cada cosa: D si está con los datos globales (con o sin valor inicial), P si
+    está en la pila y M si está en el montón.'
+  en: 'Write where each thing is: D if it is with the global data (with or without an initial value),
+    P if it is on the stack (from "pila") and M if it is in the heap (from "montón").'
+figura:
+  codigo:
+    es: "struct disco {\n    char *titulo;\n    int pistas;\n};\nstruct disco *lista[3];\n\nint main(void)\
+      \ {\n    struct disco *d = malloc(sizeof(struct disco));\n    d->titulo = malloc(20);\n    d->pistas\
+      \ = 9;\n    lista[1] = d;\n    return 0;\n}"
+    en: "struct disco {\n    char *titulo;\n    int pistas;\n};\nstruct disco *lista[3];\n\nint main(void)\
+      \ {\n    struct disco *d = malloc(sizeof(struct disco));\n    d->titulo = malloc(20);\n    d->pistas\
+      \ = 9;\n    lista[1] = d;\n    return 0;\n}"
+columnas:
+- es: Dato
+  en: Item
+- es: Zona
+  en: Area
+filas:
+- - '`d`'
+  - ?P
+- - '`d->pistas`'
+  - ?M
+- - '`d->titulo[0]`'
+  - ?M
+- - '`lista[1]`'
+  - ?D
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Un puntero puede estar en un sitio y apuntar a otro.
+  en: A pointer may be in one place and point to another.
+explicacion:
+  es: Ver [[donde-esta-cada-variable]].
+  en: See [[donde-esta-cada-variable]].

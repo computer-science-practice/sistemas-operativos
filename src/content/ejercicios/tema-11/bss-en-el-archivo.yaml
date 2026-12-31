@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- variables-sin-valor
+enunciado:
+  es: '`int t[1000000];` y `int u[1000000] = {1};` son globales. ¿Cuál hace más grande el archivo del
+    programa?'
+  en: '`int t[1000000];` and `int u[1000000] = {1};` are globals. Which makes the program''s file larger?'
+opciones:
+- texto:
+    es: Ninguna
+    en: Neither
+  porque:
+    es: Los datos con valor van en el archivo.
+    en: Data with a value goes in the file.
+- texto:
+    es: Las dos igual
+    en: Both the same
+  porque:
+    es: De `t` no se guardan los ceros.
+    en: '`t`''s zeros are not stored.'
+- texto:
+    es: '`t`'
+    en: '`t`'
+  porque:
+    es: Solo se apunta su tamaño.
+    en: Only its size is noted.
+- texto:
+    es: '`u`'
+    en: '`u`'
+  correcta: true
+  porque:
+    es: Tiene valor inicial y se guarda entera.
+    en: It has an initial value and is stored whole.
+pistas:
+- es: Los ceros no hace falta guardarlos.
+  en: Zeros need not be stored.
+explicacion:
+  es: Ver [[variables-sin-valor]].
+  en: See [[variables-sin-valor]].

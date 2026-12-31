@@ -1,0 +1,6 @@
+nombre: { es: "Para qué sirven las direcciones virtuales", en: "What virtual addresses are for" }
+tipo: regla
+definicion:
+  es: "Para aislar los procesos, colocarlos donde haya sitio y prometer más memoria de la que hay."
+  en: "To isolate processes, place them where there is room and promise more memory than there is."
+relacionados: [direccion-virtual]

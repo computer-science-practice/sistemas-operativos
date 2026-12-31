@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- buscar-fallos-de-memoria
+enunciado:
+  es: ¿Qué programa ejecuta otro mirando cada acceso a memoria, sin compilarlo de nuevo?
+  en: Which program runs another one watching each memory access, without compiling it again?
+respuestas:
+  es:
+  - valgrind
+  en:
+  - valgrind
+pistas:
+- es: Empieza por "val".
+  en: It starts with "val".
+explicacion:
+  es: Ver [[buscar-fallos-de-memoria]].
+  en: See [[buscar-fallos-de-memoria]].

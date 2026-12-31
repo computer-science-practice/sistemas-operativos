@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- desbordamiento-de-pila
+- pila-de-llamadas
+enunciado:
+  es: La pila tiene 8 MiB y cada llamada a una función gasta 128 bytes. ¿Cuántas llamadas, una dentro
+    de otra, caben como mucho?
+  en: The stack has 8 MiB and each call to a function takes 128 bytes. How many calls, one inside another,
+    fit at most?
+casillas:
+- respuesta: 65536
+pistas:
+- es: 8 MiB = 8 · 1024 · 1024 bytes.
+  en: 8 MiB = 8 · 1024 · 1024 bytes.
+explicacion:
+  es: 8 388 608 / 128 = 65 536. Ver [[desbordamiento-de-pila]].
+  en: 8,388,608 / 128 = 65,536. See [[desbordamiento-de-pila]].

@@ -28,3 +28,7 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 8. [Repartir el procesador: la planificación](tema-8/) · [examen](tema-8/examen/)
 9. [Hilos](tema-9/) · [examen](tema-9/examen/)
 10. [Señales](tema-10/) · [examen](tema-10/examen/)
+
+## Memoria
+
+11. [La memoria de un proceso](tema-11/) · [examen](tema-11/examen/)

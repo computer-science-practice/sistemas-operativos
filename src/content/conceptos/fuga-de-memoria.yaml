@@ -1,0 +1,7 @@
+nombre: { es: "Fuga de memoria", en: "Memory leak" }
+tipo: definicion
+definicion:
+  es: "Memoria pedida cuya dirección se ha perdido: ya no se puede devolver."
+  en: "Requested memory whose address has been lost: it can no longer be given back."
+alias: { es: ["memory leak"], en: ["leak"] }
+relacionados: [malloc-y-free, buscar-fallos-de-memoria]

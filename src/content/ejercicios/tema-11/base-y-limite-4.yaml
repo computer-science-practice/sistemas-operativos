@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: La base es 700 y el límite, 100. ¿A qué dirección física va la virtual 100? Si da un fallo, escribe
+    -1.
+  en: The base is 700 and the limit, 100. Which physical address does virtual address 100 go to? If there
+    is a fault, write -1.
+casillas:
+- respuesta: -1
+pistas:
+- es: Suma la base, si es menor que el límite.
+  en: Add the base, if it is less than the limit.
+explicacion:
+  es: Valen las virtuales de 0 a 99. Ver [[reparto-contiguo]].
+  en: Virtual addresses from 0 to 99 are valid. See [[reparto-contiguo]].

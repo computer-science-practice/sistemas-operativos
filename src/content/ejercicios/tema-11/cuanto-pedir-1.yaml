@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- malloc-y-free
+enunciado:
+  es: 'Un vector de 25 `int`, de 4 bytes cada uno: ¿cuántos bytes hay que pedir a `malloc`?'
+  en: 'An array of 25 `int`s, 4 bytes each: how many bytes must be requested from `malloc`?'
+casillas:
+- respuesta: 100
+pistas:
+- es: Elementos por lo que mide cada uno.
+  en: Elements times the size of each.
+explicacion:
+  es: 25 · 4 = 100. Ver [[malloc-y-free]].
+  en: 25 · 4 = 100. See [[malloc-y-free]].

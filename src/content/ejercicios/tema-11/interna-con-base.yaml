@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- fragmentacion
+- reparto-contiguo
+enunciado:
+  es: A un programa que usa 300 KB se le da un trozo de 512 KB. ¿Cómo se llama lo que sobra?
+  en: A program that uses 300 KB is given a 512 KB chunk. What is what is left over called?
+opciones:
+- texto:
+    es: Fragmentación externa
+    en: External fragmentation
+  porque:
+    es: Esa está entre los trozos.
+    en: That lies between chunks.
+- texto:
+    es: Montón
+    en: Heap
+  porque:
+    es: Es otra cosa.
+    en: That is something else.
+- texto:
+    es: Fragmentación interna
+    en: Internal fragmentation
+  correcta: true
+  porque:
+    es: Está dentro de lo que se le ha dado.
+    en: It is inside what it was given.
+- texto:
+    es: Fuga
+    en: Leak
+  porque:
+    es: No se ha perdido ninguna dirección.
+    en: No address has been lost.
+pistas:
+- es: ¿Dentro o fuera del trozo?
+  en: Inside or outside the chunk?
+explicacion:
+  es: Ver [[fragmentacion]].
+  en: See [[fragmentacion]].

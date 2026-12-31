@@ -1,0 +1,6 @@
+nombre: { es: "Buscar fallos de memoria", en: "Finding memory mistakes" }
+tipo: metodo
+definicion:
+  es: "Con `gcc -g -fsanitize=address` o con `valgrind`."
+  en: "With `gcc -g -fsanitize=address` or with `valgrind`."
+relacionados: [fuga-de-memoria, uso-tras-free]

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- zonas-de-la-memoria
+enunciado:
+  es: ¿En qué zona están las variables locales?
+  en: In which area are local variables?
+respuestas:
+  es:
+  - pila | la pila | stack
+  en:
+  - stack | the stack
+pistas:
+- es: Crece con cada llamada.
+  en: It grows with each call.
+explicacion:
+  es: Ver [[zonas-de-la-memoria]].
+  en: See [[zonas-de-la-memoria]].

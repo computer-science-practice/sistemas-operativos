@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- desbordamiento-de-pila
+- pila-de-llamadas
+enunciado:
+  es: Una función recursiva gasta 512 bytes de pila por llamada. Con una pila de 8 MiB, ¿cuántas llamadas
+    caben una dentro de otra?
+  en: A recursive function takes 512 bytes of stack per call. With an 8 MiB stack, how many calls fit
+    one inside another?
+casillas:
+- respuesta: 16384
+pistas:
+- es: Pasa los MiB a bytes.
+  en: Turn the MiB into bytes.
+explicacion:
+  es: 8 388 608 / 512 = 16 384. Ver [[desbordamiento-de-pila]].
+  en: 8,388,608 / 512 = 16,384. See [[desbordamiento-de-pila]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ver-la-memoria-de-un-proceso
+enunciado:
+  es: ¿Cuántos KiB ocupa esta zona?
+  en: How many KiB does this area take up?
+casillas:
+- respuesta: 132
+figura:
+  codigo:
+    es: 7ffd10400000-7ffd10421000 rw-p  [stack]
+    en: 7ffd10400000-7ffd10421000 rw-p  [stack]
+pistas:
+- es: Resta en hexadecimal. 0x1000 son 4 KiB.
+  en: Subtract in hexadecimal. 0x1000 is 4 KiB.
+explicacion:
+  es: 0x21000 = 135168 bytes = 132 KiB. Ver [[ver-la-memoria-de-un-proceso]].
+  en: 0x21000 = 135168 bytes = 132 KiB. See [[ver-la-memoria-de-un-proceso]].

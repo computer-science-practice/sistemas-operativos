@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- uso-tras-free
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: "void borra(struct nodo *n) {\n    while (n != NULL) {\n        free(n);\n        n = n->siguiente;\n\
+      \    }\n}"
+    en: "void borra(struct nodo *n) {\n    while (n != NULL) {\n        free(n);\n        n = n->siguiente;\n\
+      \    }\n}"
+opciones:
+- texto:
+    es: Usa memoria ya devuelta
+    en: It uses memory already given back
+  correcta: true
+  porque:
+    es: Lee `n->siguiente` después de devolver `n`.
+    en: It reads `n->siguiente` after giving `n` back.
+- texto:
+    es: 'Pierde memoria: es una fuga'
+    en: 'It loses memory: a leak'
+  porque:
+    es: Se intenta devolver todo.
+    en: It tries to give everything back.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Funciona a veces, por suerte.
+    en: It works sometimes, by luck.
+- texto:
+    es: La devuelve dos veces
+    en: It gives it back twice
+  porque:
+    es: Cada nodo se devuelve una vez.
+    en: Each node is given back once.
+pistas:
+- es: Hay que guardar el siguiente antes.
+  en: The next one must be kept first.
+explicacion:
+  es: Ver [[uso-tras-free]].
+  en: See [[uso-tras-free]].

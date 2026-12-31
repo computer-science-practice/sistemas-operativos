@@ -1,0 +1,6 @@
+nombre: { es: "Fragmentación externa e interna", en: "External and internal fragmentation" }
+tipo: definicion
+definicion:
+  es: "Externa: memoria libre en huecos que no sirven. Interna: lo que sobra dentro de lo que se ha dado."
+  en: "External: free memory in holes that are no use. Internal: what is left over inside what was given."
+relacionados: [elegir-hueco, compactar]

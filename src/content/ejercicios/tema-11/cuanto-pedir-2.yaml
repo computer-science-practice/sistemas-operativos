@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- malloc-y-free
+enunciado:
+  es: 'Una tabla de 6 filas y 5 columnas de `double`, de 8 bytes cada uno: ¿cuántos bytes hay que pedir
+    a `malloc`?'
+  en: 'A table of 6 rows and 5 columns of `double`s, 8 bytes each: how many bytes must be requested from
+    `malloc`?'
+casillas:
+- respuesta: 240
+pistas:
+- es: Elementos por lo que mide cada uno.
+  en: Elements times the size of each.
+explicacion:
+  es: 6 · 5 · 8 = 240. Ver [[malloc-y-free]].
+  en: 6 · 5 · 8 = 240. See [[malloc-y-free]].

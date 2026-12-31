@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ver-la-memoria-de-un-proceso
+- zonas-de-la-memoria
+enunciado:
+  es: Un proceso tiene zonas con estos permisos. Escribe 1 si se puede hacer y 0 si da un fallo.
+  en: A process has areas with these permissions. Write 1 if it can be done and 0 if it gives a fault.
+columnas:
+- es: Zona
+  en: Area
+- es: Leer
+  en: Read
+- es: Escribir
+  en: Write
+- es: Ejecutar
+  en: Execute
+filas:
+- - es: Código, `r-x`
+    en: Code, `r-x`
+  - ?1
+  - ?0
+  - ?1
+- - es: Datos, `rw-`
+    en: Data, `rw-`
+  - ?1
+  - ?1
+  - ?0
+- - es: Textos fijos, `r--`
+    en: Fixed texts, `r--`
+  - ?1
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Un guion es un permiso que falta.
+  en: A dash is a missing permission.
+explicacion:
+  es: Ver [[ver-la-memoria-de-un-proceso]].
+  en: See [[ver-la-memoria-de-un-proceso]].

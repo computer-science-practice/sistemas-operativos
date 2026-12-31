@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: La base es 5000 y el límite, 800. ¿A qué dirección física va la virtual 300?
+  en: The base is 5000 and the limit, 800. Which physical address does virtual address 300 go to?
+casillas:
+- respuesta: 5300
+pistas:
+- es: Suma la base, si es menor que el límite.
+  en: Add the base, if it is less than the limit.
+explicacion:
+  es: Valen las virtuales de 0 a 799. Ver [[reparto-contiguo]].
+  en: Virtual addresses from 0 to 799 are valid. See [[reparto-contiguo]].

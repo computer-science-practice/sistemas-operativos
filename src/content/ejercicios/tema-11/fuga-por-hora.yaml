@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: El programa de la emisora pierde 4 KB cada vez que alguien se conecta, y se conectan 50 personas
+    por minuto. ¿Cuántos MB pierde en 4 horas? (1 MB = 1000 KB)
+  en: The station's program loses 4 KB each time someone connects, and 50 people connect per minute. How
+    many MB does it lose in 4 hours? (1 MB = 1000 KB)
+casillas:
+- respuesta: 48
+pistas:
+- es: ¿Cuántas conexiones hay en 4 horas?
+  en: How many connections are there in 4 hours?
+explicacion:
+  es: 50 · 240 · 4 KB = 48 000 KB. Ver [[fuga-de-memoria]].
+  en: 50 · 240 · 4 KB = 48,000 KB. See [[fuga-de-memoria]].

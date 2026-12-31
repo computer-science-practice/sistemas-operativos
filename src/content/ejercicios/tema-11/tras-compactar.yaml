@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- compactar
+enunciado:
+  es: La memoria mide 1000 KB. Hay programas de 200, 150 y 320 KB con huecos entre ellos. Se compacta.
+    ¿Cuánto mide el hueco que queda?
+  en: Memory is 1000 KB long. There are programs of 200, 150 and 320 KB with holes between them. It is
+    compacted. How large is the hole left?
+casillas:
+- respuesta: 330
+pistas:
+- es: Todo lo libre queda junto.
+  en: Everything free ends up together.
+explicacion:
+  es: 1000 − 670 = 330. Ver [[compactar]].
+  en: 1000 − 670 = 330. See [[compactar]].

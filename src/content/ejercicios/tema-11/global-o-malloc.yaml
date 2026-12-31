@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-esta-cada-variable
+- desbordamiento-de-pila
+enunciado:
+  es: Un programa necesita una tabla de 40 MB dentro de una función. ¿Cómo conviene crearla?
+  en: A program needs a 40 MB array inside a function. How is it best created?
+opciones:
+- texto:
+    es: Como variable local
+    en: As a local variable
+  porque:
+    es: Desborda la pila, de 8 MiB.
+    en: It overflows the stack, which is 8 MiB.
+- texto:
+    es: En el código
+    en: In the code
+  porque:
+    es: El código no se cambia.
+    en: Code is not changed.
+- texto:
+    es: Con `malloc`
+    en: With `malloc`
+  correcta: true
+  porque:
+    es: El montón no tiene el límite de la pila.
+    en: The heap does not have the stack's limit.
+- texto:
+    es: Como argumento de la función
+    en: As the function's argument
+  porque:
+    es: También iría a la pila.
+    en: It would go on the stack too.
+pistas:
+- es: La pila tiene un límite pequeño.
+  en: The stack has a small limit.
+explicacion:
+  es: Ver [[desbordamiento-de-pila]].
+  en: See [[desbordamiento-de-pila]].

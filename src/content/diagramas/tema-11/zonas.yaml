@@ -1,0 +1,13 @@
+tipo: pila
+titulo: Direcciones de un proceso|A process's addresses
+ancho: 360
+celdas:
+  - { texto: 'Pila ↓|Stack ↓', tono: 1 }
+  - { texto: 'Hueco|Gap', tono: 0 }
+  - { texto: 'Bibliotecas|Libraries', tono: 2 }
+  - { texto: 'Hueco|Gap', tono: 0 }
+  - { texto: 'Montón ↑|Heap ↑', tono: 3 }
+  - { texto: 'Datos sin valor inicial|Data with no initial value', tono: 0 }
+  - { texto: 'Datos con valor inicial|Data with an initial value', tono: 0 }
+  - { texto: 'Código|Code', tono: 0 }
+descripcion: 'De las direcciones altas a las bajas: la pila, que crece hacia abajo; un hueco; las bibliotecas; otro hueco; el montón, que crece hacia arriba; los datos sin valor inicial; los datos con valor inicial, y el código|From high to low addresses: the stack, which grows downwards; a gap; the libraries; another gap; the heap, which grows upwards; data with no initial value; data with an initial value, and the code'

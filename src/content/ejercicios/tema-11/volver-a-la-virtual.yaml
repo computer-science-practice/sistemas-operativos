@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: Un proceso tiene base 9000 y límite 2500. Ha tocado la dirección física 10 750. Luego el sistema
+    lo mueve a la base 4000.
+  en: A process has base 9000 and limit 2500. It has touched physical address 10,750. Then the system
+    moves it to base 4000.
+casillas:
+- nombre:
+    es: ¿Qué dirección virtual usó?
+    en: Which virtual address did it use?
+  respuesta: 1750
+- nombre:
+    es: ¿Dónde está ese dato ahora?
+    en: Where is that data now?
+  respuesta: 5750
+pistas:
+- es: Al moverlo, la virtual no cambia.
+  en: On moving it, the virtual one does not change.
+explicacion:
+  es: 10 750 − 9000 = 1750 y 4000 + 1750 = 5750. El programa no se entera. Ver [[reparto-contiguo]].
+  en: 10,750 − 9000 = 1750 and 4000 + 1750 = 5750. The program does not notice. See [[reparto-contiguo]].

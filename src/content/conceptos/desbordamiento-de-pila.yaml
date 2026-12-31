@@ -1,0 +1,7 @@
+nombre: { es: "Desbordamiento de pila", en: "Stack overflow" }
+tipo: regla
+definicion:
+  es: "Pasarse del límite de la pila, por ejemplo con llamadas sin fin. El programa acaba con `SIGSEGV`."
+  en: "Going past the stack's limit, for example with endless calls. The program ends with `SIGSEGV`."
+alias: { es: ["stack overflow"], en: ["stack overflow"] }
+relacionados: [pila-de-llamadas, segmentation-fault]

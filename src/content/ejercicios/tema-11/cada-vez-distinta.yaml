@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-al-azar
+enunciado:
+  es: Un programa escribe `&n`, y cada vez sale una dirección distinta. ¿Por qué?
+  en: A program writes `&n`, and a different address comes out each time. Why?
+opciones:
+- texto:
+    es: Linux las elige al azar
+    en: Linux chooses them at random
+  correcta: true
+  porque:
+    es: Es ASLR, para dificultar los ataques.
+    en: It is ASLR, to make attacks harder.
+- texto:
+    es: El compilador la cambia
+    en: The compiler changes it
+  porque:
+    es: El programa es el mismo.
+    en: The program is the same.
+- texto:
+    es: '`n` cambia de valor'
+    en: '`n` changes value'
+  porque:
+    es: Se escribe su dirección, no su valor.
+    en: Its address is written, not its value.
+- texto:
+    es: La memoria está estropeada
+    en: The memory is damaged
+  porque:
+    es: Es normal.
+    en: It is normal.
+pistas:
+- es: Es a propósito.
+  en: It is on purpose.
+explicacion:
+  es: Ver [[direcciones-al-azar]].
+  en: See [[direcciones-al-azar]].

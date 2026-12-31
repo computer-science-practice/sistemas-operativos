@@ -1,0 +1,6 @@
+nombre: { es: "Lo que apunta malloc", en: "What malloc notes down" }
+tipo: regla
+definicion:
+  es: "El tamaño de cada trozo, justo antes de la dirección que devuelve."
+  en: "The size of each piece, just before the address it returns."
+relacionados: [malloc-y-free, salirse-de-una-tabla]

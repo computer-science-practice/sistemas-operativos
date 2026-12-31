@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: Un proceso usa direcciones virtuales hasta la 7423, y su base es 20 480.
+  en: A process uses virtual addresses up to 7423, and its base is 20,480.
+casillas:
+- nombre:
+    es: Límite más pequeño que sirve
+    en: Smallest limit that works
+  respuesta: 7424
+- nombre:
+    es: Última dirección física que usa
+    en: Last physical address it uses
+  respuesta: 27903
+pistas:
+- es: El límite no está incluido.
+  en: The limit is not included.
+explicacion:
+  es: 7423 tiene que ser menor que el límite. 20 480 + 7423 = 27 903. Ver [[reparto-contiguo]].
+  en: 7423 has to be less than the limit. 20,480 + 7423 = 27,903. See [[reparto-contiguo]].

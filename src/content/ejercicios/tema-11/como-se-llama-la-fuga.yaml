@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: ¿Cómo se llama la memoria pedida que ya no se puede devolver?
+  en: What is requested memory that can no longer be given back called?
+respuestas:
+  es:
+  - fuga | fuga de memoria | memory leak
+  en:
+  - memory leak | leak
+pistas:
+- es: Se va perdiendo, como el agua.
+  en: It is lost bit by bit, like water.
+explicacion:
+  es: Ver [[fuga-de-memoria]].
+  en: See [[fuga-de-memoria]].

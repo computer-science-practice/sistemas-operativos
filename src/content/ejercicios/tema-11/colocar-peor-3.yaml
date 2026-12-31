@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- elegir-hueco
+enunciado:
+  es: Hay huecos de 120, 300, 80 y 200 KB, en ese orden. Llega un programa de 70 KB. Con el peor ajuste,
+    ¿en qué hueco entra? Escribe su número, desde 1.
+  en: There are holes of 120, 300, 80 and 200 KB, in that order. A program of 70 KB arrives. With worst
+    fit, which hole does it go into? Write its number, from 1.
+casillas:
+- respuesta: 2
+pistas:
+- es: Lo que sobra de un hueco sigue siendo un hueco.
+  en: What is left of a hole is still a hole.
+explicacion:
+  es: Los huecos quedan en 120, 230, 80 y 200 KB. Ver [[elegir-hueco]].
+  en: The holes are left at 120, 230, 80 and 200 KB. See [[elegir-hueco]].

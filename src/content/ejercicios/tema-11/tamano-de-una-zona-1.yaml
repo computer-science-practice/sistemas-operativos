@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ver-la-memoria-de-un-proceso
+enunciado:
+  es: ¿Cuántos KiB ocupa esta zona?
+  en: How many KiB does this area take up?
+casillas:
+- respuesta: 12
+figura:
+  codigo:
+    es: 55e0c1a00000-55e0c1a03000 r-xp  /usr/bin/radio
+    en: 55e0c1a00000-55e0c1a03000 r-xp  /usr/bin/radio
+pistas:
+- es: Resta en hexadecimal. 0x1000 son 4 KiB.
+  en: Subtract in hexadecimal. 0x1000 is 4 KiB.
+explicacion:
+  es: 0x3000 = 12288 bytes = 12 KiB. Ver [[ver-la-memoria-de-un-proceso]].
+  en: 0x3000 = 12288 bytes = 12 KiB. See [[ver-la-memoria-de-un-proceso]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- direccion-virtual
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1 50
+
+  1 1'
+figura:
+  codigo:
+    es: "int n = 1;\n\nint main(void) {\n    int *p = &n;\n    if (fork() == 0) {\n        *p = 50;\n\
+      \        printf(\"%d %d\\n\", p == &n, n);\n        exit(0);\n    }\n    wait(NULL);\n    printf(\"\
+      %d %d\\n\", p == &n, n);\n    return 0;\n}"
+    en: "int n = 1;\n\nint main(void) {\n    int *p = &n;\n    if (fork() == 0) {\n        *p = 50;\n\
+      \        printf(\"%d %d\\n\", p == &n, n);\n        exit(0);\n    }\n    wait(NULL);\n    printf(\"\
+      %d %d\\n\", p == &n, n);\n    return 0;\n}"
+pistas:
+- es: La misma dirección virtual, en dos procesos.
+  en: The same virtual address, in two processes.
+explicacion:
+  es: '`p` vale lo mismo en los dos, pero lleva a sitios físicos distintos. Ver [[direccion-virtual]].'
+  en: '`p` is the same in both, but leads to different physical places. See [[direccion-virtual]].'

@@ -1,0 +1,35 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: ¿Cuántos bytes se quedan sin devolver al llegar a `return`?
+  en: How many bytes have not been given back on reaching `return`?
+casillas:
+- respuesta: 300
+figura:
+  codigo:
+    es: 'char *t = malloc(100);
+
+      t = malloc(200);
+
+      t = malloc(50);
+
+      free(t);
+
+      return 0;'
+    en: 'char *t = malloc(100);
+
+      t = malloc(200);
+
+      t = malloc(50);
+
+      free(t);
+
+      return 0;'
+pistas:
+- es: Mira qué direcciones se han perdido.
+  en: See which addresses have been lost.
+explicacion:
+  es: Se pierden los de 100 y los de 200. Los de 50 se devuelven. Ver [[fuga-de-memoria]].
+  en: The 100 and the 200 ones are lost. The 50 ones are given back. See [[fuga-de-memoria]].

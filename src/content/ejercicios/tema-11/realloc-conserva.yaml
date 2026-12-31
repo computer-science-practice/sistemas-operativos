@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- malloc-y-free
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '12'
+figura:
+  codigo:
+    es: "int main(void) {\n    int *v = malloc(2 * sizeof(int));\n    v[0] = 3;\n    v[1] = 4;\n    v\
+      \ = realloc(v, 100 * sizeof(int));\n    v[99] = 5;\n    printf(\"%d\\n\", v[0] + v[1] + v[99]);\n\
+      \    free(v);\n    return 0;\n}"
+    en: "int main(void) {\n    int *v = malloc(2 * sizeof(int));\n    v[0] = 3;\n    v[1] = 4;\n    v\
+      \ = realloc(v, 100 * sizeof(int));\n    v[99] = 5;\n    printf(\"%d\\n\", v[0] + v[1] + v[99]);\n\
+      \    free(v);\n    return 0;\n}"
+pistas:
+- es: '`realloc` conserva lo que había.'
+  en: '`realloc` keeps what was there.'
+explicacion:
+  es: 3 + 4 + 5 = 12, aunque los datos se hayan movido. Ver [[malloc-y-free]].
+  en: 3 + 4 + 5 = 12, even if the data has moved. See [[malloc-y-free]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-fallos-de-memoria
+enunciado:
+  es: ¿Qué cambia al compilar con `-fsanitize=address`?
+  en: What changes when compiling with `-fsanitize=address`?
+opciones:
+- texto:
+    es: El programa deja de usar el montón
+    en: The program stops using the heap
+  porque:
+    es: Lo usa igual.
+    en: It uses it all the same.
+- texto:
+    es: El programa va más rápido
+    en: The program goes faster
+  porque:
+    es: Va más lento, por las comprobaciones.
+    en: It goes slower, because of the checks.
+- texto:
+    es: El programa para en el primer fallo
+    en: The program stops at the first mistake
+  correcta: true
+  porque:
+    es: Y dice en qué línea ha sido.
+    en: And says on which line it was.
+- texto:
+    es: El programa corrige los fallos solo
+    en: The program fixes mistakes by itself
+  porque:
+    es: Solo los señala.
+    en: It only points them out.
+pistas:
+- es: Añade comprobaciones.
+  en: It adds checks.
+explicacion:
+  es: Ver [[buscar-fallos-de-memoria]].
+  en: See [[buscar-fallos-de-memoria]].

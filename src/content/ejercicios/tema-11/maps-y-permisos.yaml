@@ -1,0 +1,39 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- ver-la-memoria-de-un-proceso
+enunciado:
+  es: Estas son todas las zonas de un proceso.
+  en: These are all of a process's areas.
+casillas:
+- nombre:
+    es: KiB que se pueden escribir
+    en: KiB that can be written
+  respuesta: 152
+- nombre:
+    es: KiB que se pueden ejecutar
+    en: KiB that can be executed
+  respuesta: 32
+figura:
+  codigo:
+    es: '400000-408000 r-xp  radio
+
+      408000-409000 rw-p  radio
+
+      61a000-61e000 rw-p  [heap]
+
+      7ff000-820000 rw-p  [stack]'
+    en: '400000-408000 r-xp  radio
+
+      408000-409000 rw-p  radio
+
+      61a000-61e000 rw-p  [heap]
+
+      7ff000-820000 rw-p  [stack]'
+pistas:
+- es: Mira las letras y resta las direcciones.
+  en: Look at the letters and subtract the addresses.
+explicacion:
+  es: 'Se escriben 0x1000, 0x4000 y 0x21000 bytes: 4 + 16 + 132 KiB. Se ejecutan 0x8000: 32 KiB. Ver [[ver-la-memoria-de-un-proceso]].'
+  en: '0x1000, 0x4000 and 0x21000 bytes can be written: 4 + 16 + 132 KiB. 0x8000 can be executed: 32 KiB.
+    See [[ver-la-memoria-de-un-proceso]].'

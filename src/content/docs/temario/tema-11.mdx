@@ -1,0 +1,313 @@
+---
+title: 'Tema 11. La memoria de un proceso'
+description: 'Qué hay en la memoria de un proceso, cómo se pide y se devuelve, los fallos más comunes y cómo se colocan varios programas en la memoria.'
+sidebar:
+  label: '11. La memoria de un proceso'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El reproductor de Leo ocupa 80 MB al empezar y 3 GB por la noche. Algo pide memoria y no la devuelve. Para encontrarlo hay que saber qué hay en la memoria de un proceso y quién la reparte.
+
+## Direcciones
+
+<Explica concepto="direccion-virtual">
+
+
+Las direcciones que usa un programa son **virtuales**: no son el sitio de verdad en la memoria del ordenador. Las de verdad son las **físicas**.
+
+En cada acceso, una parte del procesador, la **MMU**, cambia la virtual por la física. El núcleo le dice cómo.
+
+
+</Explica>
+
+<Explica concepto="por-que-direcciones-virtuales">
+
+
+- **Aislar.** La dirección 5000 de un proceso y la 5000 de otro son sitios distintos. Ninguno puede llegar a lo del otro.
+- **Colocar.** El programa se escribe igual, caiga donde caiga en la memoria física.
+- **Prometer más de lo que hay.** Parte de la memoria puede no estar cargada todavía.
+
+
+</Explica>
+
+## Las zonas de la memoria
+
+<Explica concepto="zonas-de-la-memoria">
+
+
+<Diagrama nombre="tema-11/zonas" />
+
+| Zona | Qué tiene |
+|---|---|
+| Código (*text*) | Las instrucciones. Se lee y se ejecuta, pero no se cambia |
+| Datos (*data*) | Variables globales con un valor inicial |
+| Sin valor inicial (*bss*) | Variables globales sin él: empiezan a 0 |
+| Montón (*heap*) | Lo que se pide con `malloc` |
+| Bibliotecas | El código que usa el programa, como el de `printf` |
+| Pila (*stack*) | Variables locales y llamadas a funciones |
+
+
+</Explica>
+
+<Explica concepto="donde-esta-cada-variable">
+
+
+```c
+int total = 5;              // datos
+int veces;                  // bss
+int main(void) {
+    int n = 3;              // pila
+    static int s = 1;       // datos
+    int *p = malloc(40);    // p, en la pila; los 40 bytes, en el montón
+    char *t = "hola";       // t, en la pila; el texto, en una zona que no se cambia
+}
+```
+
+Una local `static` vive con las globales: conserva su valor entre llamadas.
+
+
+</Explica>
+
+<Explica concepto="variables-sin-valor">
+
+
+Las globales y las `static` sin valor inicial **valen 0**. Las locales, no: tienen lo que hubiera antes en ese trozo de pila. Lo que da `malloc` tampoco está a 0; con `calloc`, sí.
+
+El archivo del programa no guarda los ceros del *bss*, solo cuántos son. Una tabla global de 1 MB sin valor inicial no hace el archivo más grande.
+
+
+</Explica>
+
+<Explica concepto="ver-la-memoria-de-un-proceso">
+
+
+El archivo `/proc/PID/maps` tiene una línea por zona:
+
+```text
+aaaac0f30000-aaaac0f3b000 r-xp  /usr/bin/cat
+aaaac0f50000-aaaac0f51000 rw-p  /usr/bin/cat
+aaaacbdc1000-aaaacbde2000 rw-p  [heap]
+fffff9164000-fffff9185000 rw-p  [stack]
+```
+
+Las letras son los permisos: leer (`r`), escribir (`w`) y ejecutar (`x`). El tamaño de una zona es la resta de sus dos direcciones, en hexadecimal.
+
+
+**Ejemplo.** El montón de arriba ocupa 0x21000 bytes, que son 132 KiB.
+
+
+</Explica>
+
+<Explica concepto="direcciones-al-azar">
+
+
+Cada vez que se ejecuta un programa, Linux coloca la pila, el montón y las bibliotecas en direcciones distintas, elegidas al azar. Se llama **ASLR**.
+
+Así, un atacante que consiga escribir en la memoria de un programa no sabe a qué dirección tiene que apuntar.
+
+
+</Explica>
+
+## La pila
+
+<Explica concepto="pila-de-llamadas">
+
+
+Cada llamada a una función añade a la pila un trozo con sus variables locales y la dirección a la que tiene que volver. Al volver, ese trozo se quita.
+
+Por eso una local deja de existir al salir de su función, y por eso pedir y devolver pila cuesta tan poco: basta con mover un registro.
+
+
+</Explica>
+
+<Explica concepto="desbordamiento-de-pila">
+
+
+La pila tiene un límite, en Linux 8 MiB si no se cambia. Si se pasa, el núcleo cierra el programa con `SIGSEGV`: es un **desbordamiento de pila** (*stack overflow*).
+
+Suele pasar por una función que se llama a sí misma sin parar o por una tabla local enorme. Lo grande se pide con `malloc`.
+
+
+</Explica>
+
+## El montón
+
+<Explica concepto="malloc-y-free">
+
+
+`malloc(n)` reserva `n` bytes y devuelve su dirección. `free(p)` los devuelve. Esa memoria dura hasta el `free`, aunque acabe la función que la pidió.
+
+```c
+int *crea(int n) {
+    int *v = malloc(n * sizeof(int));
+    if (v == NULL) {
+        perror("malloc");
+        exit(1);
+    }
+    for (int i = 0; i < n; i++)
+        v[i] = i * i;
+    return v;
+}
+
+int main(void) {
+    int *v = crea(5);
+    printf("%d\n", v[4]);
+    free(v);
+    return 0;
+}
+```
+
+```text
+16
+```
+
+`realloc(p, n)` cambia el tamaño. Puede mover los datos: hay que usar la dirección que devuelve.
+
+
+</Explica>
+
+<Explica concepto="quien-reparte-el-monton">
+
+
+`malloc` y `free` **no** son llamadas al sistema: son funciones de la biblioteca. Piden al núcleo trozos grandes, con `brk` o `mmap`, y los reparten en trozos pequeños.
+
+- Así no se entra en el núcleo en cada `malloc`.
+- Al hacer `free`, la memoria suele quedarse en el proceso, lista para el siguiente `malloc`. Por eso el proceso puede no encoger.
+
+
+</Explica>
+
+<Explica concepto="cabecera-del-bloque">
+
+
+`malloc` apunta el tamaño de cada trozo justo **antes** de lo que devuelve. Así `free` solo necesita la dirección.
+
+Esos bytes de más y el redondeo hacen que pedir muchos trozos pequeños gaste más de lo pedido.
+
+
+</Explica>
+
+## Fallos con la memoria
+
+<Explica concepto="fuga-de-memoria">
+
+
+Una **fuga de memoria** (*memory leak*) es memoria pedida que ya nadie puede devolver, porque se ha perdido su dirección:
+
+```c
+char *t = malloc(100);
+t = malloc(200);        // los 100 primeros se han perdido
+```
+
+Al acabar el proceso, el núcleo recupera todo. El problema está en los programas que no acaban, como el de la emisora.
+
+
+</Explica>
+
+<Explica concepto="uso-tras-free">
+
+
+Tras `free(p)`, `p` sigue apuntando al mismo sitio, pero ya no es suyo. Leer o escribir ahí es un fallo que a veces no se nota y a veces estropea otro dato.
+
+Llamar a `free` **dos veces** con la misma dirección también es un fallo. Ayuda poner `p = NULL` después: `free(NULL)` no hace nada.
+
+
+</Explica>
+
+<Explica concepto="salirse-de-una-tabla">
+
+
+C no comprueba los límites de una tabla. Escribir en `v[10]` si solo hay 10 casillas cambia lo que haya al lado: otra variable, el tamaño que apuntó `malloc` o la dirección de vuelta de una función.
+
+Este fallo, el **desbordamiento de búfer**, es una puerta de entrada clásica de los ataques.
+
+
+</Explica>
+
+<Explica concepto="segmentation-fault">
+
+
+`Segmentation fault` sale al tocar una dirección que no está en ninguna zona, o al escribir en una que es solo de lectura:
+
+- usar un puntero que vale `NULL`;
+- usar uno sin valor inicial;
+- escribir en un texto fijo, como `"hola"`;
+- pasarse del límite de la pila.
+
+**No** sale siempre que hay un error: si la dirección está en una zona del proceso, el fallo pasa sin aviso.
+
+
+</Explica>
+
+<Explica concepto="buscar-fallos-de-memoria">
+
+
+Hay programas que los encuentran:
+
+- `gcc -g -fsanitize=address` añade comprobaciones: al primer fallo, para y dice en qué línea.
+- `valgrind ./programa` lo ejecuta mirando cada acceso, sin compilarlo de nuevo. Va mucho más lento.
+
+
+</Explica>
+
+## Colocar programas en la memoria
+
+<Explica concepto="reparto-contiguo">
+
+
+Los primeros sistemas con varios programas daban a cada uno **un solo trozo seguido** de memoria física. El procesador tenía dos registros:
+
+- la **base**: dónde empieza el trozo;
+- el **límite**: cuánto mide.
+
+La dirección física es la virtual más la base. Si la virtual no es menor que el límite, hay una excepción.
+
+**Ejemplo.** Con base 3000 y límite 500, la dirección 120 es la 3120, y la 600 da un fallo.
+
+
+
+</Explica>
+
+<Explica concepto="elegir-hueco">
+
+
+Cuando un programa acaba, deja un hueco. Para el siguiente hay que elegir en cuál entra:
+
+| Forma | Elige |
+|---|---|
+| Primer ajuste (*first fit*) | El primero en el que cabe |
+| Mejor ajuste (*best fit*) | El más pequeño en el que cabe |
+| Peor ajuste (*worst fit*) | El más grande |
+
+**Ejemplo.** Con huecos de 100, 400, 200 y 600 KB, un programa de 180 KB va al de 400 con el primero, al de 200 con el mejor y al de 600 con el peor.
+
+El mejor ajuste parece el más listo, pero deja restos tan pequeños que no sirven. El primero suele dar buen resultado y es rápido. `malloc` tiene el mismo problema dentro del montón.
+
+
+</Explica>
+
+<Explica concepto="fragmentacion">
+
+
+- **Externa**: hay memoria libre de sobra, pero partida en huecos que no sirven. Con dos huecos de 100 no cabe un programa de 150.
+- **Interna**: se da más de lo pedido, y lo que sobra **dentro** del trozo no lo usa nadie. Si se reparte de 4 en 4 KB, quien pide 5 recibe 8 y desaprovecha 3.
+
+
+</Explica>
+
+<Explica concepto="compactar">
+
+
+**Compactar** es mover los programas para juntar los huecos en uno. Arregla la fragmentación externa, pero copiar tanta memoria es lento.
+
+La solución de hoy es otra: que un programa no tenga que estar seguido. Es la **paginación**, el tema siguiente.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 11](../../ejercicios/tema-11/).

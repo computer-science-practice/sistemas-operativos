@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: "int lee(char *nombre) {\n    char *t = malloc(4096);\n    FILE *f = fopen(nombre, \"r\");\n \
+      \   if (f == NULL)\n        return -1;\n    fread(t, 1, 4096, f);\n    fclose(f);\n    free(t);\n\
+      \    return 0;\n}"
+    en: "int lee(char *nombre) {\n    char *t = malloc(4096);\n    FILE *f = fopen(nombre, \"r\");\n \
+      \   if (f == NULL)\n        return -1;\n    fread(t, 1, 4096, f);\n    fclose(f);\n    free(t);\n\
+      \    return 0;\n}"
+opciones:
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Mira qué pasa si no hay archivo.
+    en: See what happens if there is no file.
+- texto:
+    es: Usa memoria ya devuelta
+    en: It uses memory already given back
+  porque:
+    es: El `free` va después de usarla.
+    en: '`free` comes after using it.'
+- texto:
+    es: 'Pierde memoria: es una fuga'
+    en: 'It loses memory: a leak'
+  correcta: true
+  porque:
+    es: Si `fopen` falla, se sale sin `free`.
+    en: If `fopen` fails, it leaves without `free`.
+- texto:
+    es: Se sale de la tabla
+    en: It goes past the array
+  porque:
+    es: Se leen 4096, que caben.
+    en: 4096 are read, and they fit.
+pistas:
+- es: Sigue el camino del error.
+  en: Follow the error path.
+explicacion:
+  es: Ver [[fuga-de-memoria]].
+  en: See [[fuga-de-memoria]].

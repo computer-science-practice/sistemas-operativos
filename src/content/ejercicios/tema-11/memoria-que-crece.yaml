@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: El reproductor de Leo ocupa 80 MB a las 9:00 y 440 MB a las 12:00, y crece siempre al mismo ritmo.
+  en: Leo's player takes up 80 MB at 9:00 and 440 MB at 12:00, and always grows at the same rate.
+casillas:
+- nombre:
+    es: MB que pierde por hora
+    en: MB it loses per hour
+  respuesta: 120
+- nombre:
+    es: ¿Cuántas horas desde las 9:00 tarda en ocupar 2000 MB?
+    en: How many hours from 9:00 does it take to reach 2000 MB?
+  respuesta: 16
+pistas:
+- es: Crece 360 MB en 3 horas.
+  en: It grows 360 MB in 3 hours.
+explicacion:
+  es: 360 / 3 = 120 y (2000 − 80) / 120 = 16. Ver [[fuga-de-memoria]].
+  en: 360 / 3 = 120 and (2000 − 80) / 120 = 16. See [[fuga-de-memoria]].

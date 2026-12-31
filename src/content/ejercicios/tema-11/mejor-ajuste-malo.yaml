@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-hueco
+- fragmentacion
+enunciado:
+  es: ¿Por qué el mejor ajuste no suele ser el mejor?
+  en: Why is best fit not usually the best?
+opciones:
+- texto:
+    es: Deja restos demasiado pequeños
+    en: It leaves leftovers that are too small
+  correcta: true
+  porque:
+    es: No sirven para nadie, y hay que mirar todos los huecos.
+    en: They are no use to anyone, and all the holes must be checked.
+- texto:
+    es: Deja programas sin colocar aunque quepan
+    en: It leaves programs out even if they fit
+  porque:
+    es: Si caben, los coloca.
+    en: If they fit, it places them.
+- texto:
+    es: Necesita compactar cada vez
+    en: It needs to compact each time
+  porque:
+    es: No compacta.
+    en: It does not compact.
+- texto:
+    es: Elige siempre el hueco más grande
+    en: It always chooses the largest hole
+  porque:
+    es: Eso es el peor ajuste.
+    en: That is worst fit.
+pistas:
+- es: ¿Qué queda del hueco tras colocar el programa?
+  en: What is left of the hole after placing the program?
+explicacion:
+  es: Ver [[elegir-hueco]].
+  en: See [[elegir-hueco]].

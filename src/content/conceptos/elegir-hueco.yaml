@@ -1,0 +1,7 @@
+nombre: { es: "Primer, mejor y peor ajuste", en: "First, best and worst fit" }
+tipo: metodo
+definicion:
+  es: "El primer hueco en el que cabe, el más pequeño o el más grande."
+  en: "The first hole it fits in, the smallest or the largest."
+alias: { es: ["first fit, best fit, worst fit"], en: ["first fit, best fit, worst fit"] }
+relacionados: [fragmentacion]

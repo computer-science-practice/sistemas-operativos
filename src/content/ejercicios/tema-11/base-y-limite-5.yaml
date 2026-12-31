@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: La base es 40000 y el límite, 6000. ¿A qué dirección física van las virtuales 5500 y 6200? Si da
+    un fallo, escribe -1.
+  en: The base is 40000 and the limit, 6000. Which physical address do virtual addresses 5500 and 6200
+    go to? If there is a fault, write -1.
+casillas:
+- nombre:
+    es: '5500'
+    en: '5500'
+  respuesta: 45500
+- nombre:
+    es: '6200'
+    en: '6200'
+  respuesta: -1
+pistas:
+- es: Suma la base, si es menor que el límite.
+  en: Add the base, if it is less than the limit.
+explicacion:
+  es: Valen las virtuales de 0 a 5999. Ver [[reparto-contiguo]].
+  en: Virtual addresses from 0 to 5999 are valid. See [[reparto-contiguo]].

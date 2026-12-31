@@ -1,0 +1,6 @@
+nombre: { es: "Quién reparte el montón", en: "Who shares out the heap" }
+tipo: regla
+definicion:
+  es: "La biblioteca: pide trozos grandes al núcleo con `brk` o `mmap` y los reparte sin entrar en él cada vez."
+  en: "The library: it requests large chunks from the kernel with `brk` or `mmap` and shares them out without entering it each time."
+relacionados: [malloc-y-free]

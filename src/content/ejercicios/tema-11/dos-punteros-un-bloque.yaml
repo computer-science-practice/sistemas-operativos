@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- malloc-y-free
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '9'
+figura:
+  codigo:
+    es: "int main(void) {\n    int *p = malloc(sizeof(int));\n    int *q = p;\n    *p = 1;\n    *q = *q\
+      \ + 8;\n    p = malloc(sizeof(int));\n    *p = 100;\n    printf(\"%d\\n\", *q);\n    free(p);\n\
+      \    free(q);\n    return 0;\n}"
+    en: "int main(void) {\n    int *p = malloc(sizeof(int));\n    int *q = p;\n    *p = 1;\n    *q = *q\
+      \ + 8;\n    p = malloc(sizeof(int));\n    *p = 100;\n    printf(\"%d\\n\", *q);\n    free(p);\n\
+      \    free(q);\n    return 0;\n}"
+pistas:
+- es: '`q` sigue apuntando al primer trozo.'
+  en: '`q` still points to the first piece.'
+explicacion:
+  es: El primer trozo vale 9; el segundo, 100. Ver [[malloc-y-free]].
+  en: The first piece is 9; the second, 100. See [[malloc-y-free]].

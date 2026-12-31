@@ -1,0 +1,6 @@
+nombre: { es: "Desbordamiento de búfer", en: "Buffer overflow" }
+tipo: regla
+definicion:
+  es: "Escribir más allá de una tabla cambia lo que hay al lado. C no lo comprueba."
+  en: "Writing past an array changes what is next to it. C does not check it."
+relacionados: [segmentation-fault, direcciones-al-azar]

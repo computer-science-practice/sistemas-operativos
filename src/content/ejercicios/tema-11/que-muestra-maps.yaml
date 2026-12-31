@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ver-la-memoria-de-un-proceso
+enunciado:
+  es: ¿Qué hay en `/proc/812/maps`?
+  en: What is in `/proc/812/maps`?
+opciones:
+- texto:
+    es: Las zonas de memoria del proceso 812
+    en: Process 812's memory areas
+  correcta: true
+  porque:
+    es: Con sus direcciones y permisos.
+    en: With their addresses and permissions.
+- texto:
+    es: Los hijos del proceso 812
+    en: Process 812's children
+  porque:
+    es: Eso lo da `ps`.
+    en: '`ps` gives that.'
+- texto:
+    es: El código fuente del programa 812
+    en: Program 812's source code
+  porque:
+    es: No está ahí.
+    en: It is not there.
+- texto:
+    es: Los archivos que ha borrado el 812
+    en: The files 812 has deleted
+  porque:
+    es: No tiene que ver.
+    en: It has nothing to do with it.
+pistas:
+- es: '*Maps* son mapas.'
+  en: Think of a map of its memory.
+explicacion:
+  es: Ver [[ver-la-memoria-de-un-proceso]].
+  en: See [[ver-la-memoria-de-un-proceso]].

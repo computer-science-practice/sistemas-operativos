@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- desbordamiento-de-pila
+enunciado:
+  es: ¿Cuántos `double` (8 bytes) llenan por sí solos una pila de 8 MiB?
+  en: How many `double`s (8 bytes) fill an 8 MiB stack on their own?
+casillas:
+- respuesta: 1048576
+pistas:
+- es: Divide los bytes.
+  en: Divide the bytes.
+explicacion:
+  es: 8 · 1024 · 1024 / 8. Una tabla local así ya desborda la pila. Ver [[desbordamiento-de-pila]].
+  en: 8 · 1024 · 1024 / 8. A local array like that already overflows the stack. See [[desbordamiento-de-pila]].

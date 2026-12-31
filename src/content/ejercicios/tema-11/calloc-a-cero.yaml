@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- variables-sin-valor
+- malloc-y-free
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 6 0
+figura:
+  codigo:
+    es: "int main(void) {\n    int *v = calloc(4, sizeof(int));\n    v[1] = 6;\n    printf(\"%d %d\\n\"\
+      , v[1], v[3]);\n    free(v);\n    return 0;\n}"
+    en: "int main(void) {\n    int *v = calloc(4, sizeof(int));\n    v[1] = 6;\n    printf(\"%d %d\\n\"\
+      , v[1], v[3]);\n    free(v);\n    return 0;\n}"
+pistas:
+- es: '`calloc` da la memoria a 0.'
+  en: '`calloc` gives memory set to 0.'
+explicacion:
+  es: Solo ha cambiado `v[1]`. Ver [[variables-sin-valor]].
+  en: Only `v[1]` has changed. See [[variables-sin-valor]].

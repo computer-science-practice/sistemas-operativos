@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-reparte-el-monton
+enunciado:
+  es: ¿Es `malloc` una llamada al sistema?
+  en: Is `malloc` a system call?
+opciones:
+- texto:
+    es: 'No: es de la biblioteca'
+    en: 'No: it belongs to the library'
+  correcta: true
+  porque:
+    es: Solo llama al núcleo cuando le falta memoria.
+    en: It only calls the kernel when it runs short of memory.
+- texto:
+    es: 'No: la hace el compilador'
+    en: 'No: the compiler does it'
+  porque:
+    es: Se ejecuta con el programa.
+    en: It runs with the program.
+- texto:
+    es: Sí, pero solo en Linux
+    en: Yes, but only on Linux
+  porque:
+    es: En Linux tampoco.
+    en: Not on Linux either.
+- texto:
+    es: Sí, como `read`
+    en: Yes, like `read`
+  porque:
+    es: '`read` sí lo es.'
+    en: '`read` is one.'
+pistas:
+- es: ¿Entra en el núcleo cada vez?
+  en: Does it enter the kernel each time?
+explicacion:
+  es: Ver [[quien-reparte-el-monton]].
+  en: See [[quien-reparte-el-monton]].

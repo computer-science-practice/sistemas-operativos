@@ -1,0 +1,6 @@
+nombre: { es: "Base y límite", en: "Base and limit" }
+tipo: metodo
+definicion:
+  es: "Cada programa, en un trozo seguido. Física = virtual + base, si la virtual es menor que el límite."
+  en: "Each program, in one contiguous chunk. Physical = virtual + base, if the virtual one is less than the limit."
+relacionados: [direccion-virtual, elegir-hueco]

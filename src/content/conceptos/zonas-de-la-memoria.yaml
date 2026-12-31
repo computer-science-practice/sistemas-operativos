@@ -1,0 +1,7 @@
+nombre: { es: "Zonas de la memoria de un proceso", en: "Areas of a process's memory" }
+tipo: definicion
+definicion:
+  es: "Código, datos, bss, montón, bibliotecas y pila."
+  en: "Code, data, bss, heap, libraries and stack."
+alias: { es: ["montón, heap"], en: ["heap, stack"] }
+relacionados: [donde-esta-cada-variable]

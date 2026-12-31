@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fuga-de-memoria
+- malloc-y-free
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: "char *t = malloc(100);\nif (realloc(t, 5000) == NULL)\n    exit(1);\nt[0] = 'a';\nfree(t);"
+    en: "char *t = malloc(100);\nif (realloc(t, 5000) == NULL)\n    exit(1);\nt[0] = 'a';\nfree(t);"
+opciones:
+- texto:
+    es: Usa memoria ya devuelta
+    en: It uses memory already given back
+  correcta: true
+  porque:
+    es: '`realloc` puede haberla movido: la nueva dirección no se guarda.'
+    en: '`realloc` may have moved it: the new address is not kept.'
+- texto:
+    es: Devuelve la dirección de una local
+    en: It returns a local's address
+  porque:
+    es: No hay función.
+    en: There is no function.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Solo si no se mueve.
+    en: Only if it does not move.
+- texto:
+    es: Se sale de la tabla
+    en: It goes past the array
+  porque:
+    es: La casilla 0 existe siempre.
+    en: Element 0 always exists.
+pistas:
+- es: ¿Dónde está ahora la memoria?
+  en: Where is the memory now?
+explicacion:
+  es: Ver [[fuga-de-memoria]].
+  en: See [[fuga-de-memoria]].

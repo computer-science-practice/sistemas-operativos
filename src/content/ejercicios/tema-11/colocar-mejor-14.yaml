@@ -1,0 +1,34 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- elegir-hueco
+enunciado:
+  es: Hay huecos de 300, 600, 350 y 200 KB, en ese orden. Llegan programas de 212, 417, 112 y 300 KB,
+    uno detrás de otro. Con el mejor ajuste, ¿en qué hueco entra cada uno? Escribe su número, desde 1,
+    o 0 si no cabe.
+  en: There are holes of 300, 600, 350 and 200 KB, in that order. Programs of 212, 417, 112 and 300 KB
+    arrive, one after another. With best fit, which hole does each go into? Write its number, from 1,
+    or 0 if it does not fit.
+casillas:
+- nombre:
+    es: 212 KB
+    en: 212 KB
+  respuesta: 1
+- nombre:
+    es: 417 KB
+    en: 417 KB
+  respuesta: 2
+- nombre:
+    es: 112 KB
+    en: 112 KB
+  respuesta: 2
+- nombre:
+    es: 300 KB
+    en: 300 KB
+  respuesta: 3
+pistas:
+- es: Lo que sobra de un hueco sigue siendo un hueco.
+  en: What is left of a hole is still a hole.
+explicacion:
+  es: Los huecos quedan en 88, 71, 50 y 200 KB. Ver [[elegir-hueco]].
+  en: The holes are left at 88, 71, 50 and 200 KB. See [[elegir-hueco]].

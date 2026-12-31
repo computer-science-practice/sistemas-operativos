@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- segmentation-fault
+enunciado:
+  es: ¿Qué señal acaba un programa que usa un puntero `NULL`?
+  en: Which signal ends a program that uses a `NULL` pointer?
+respuestas:
+  es:
+  - SIGSEGV | SEGV | 11
+  en:
+  - SIGSEGV | SEGV | 11
+pistas:
+- es: Sale "Segmentation fault".
+  en: '"Segmentation fault" comes up.'
+explicacion:
+  es: Ver [[segmentation-fault]].
+  en: See [[segmentation-fault]].

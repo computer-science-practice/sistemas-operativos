@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- zonas-de-la-memoria
+enunciado:
+  es: ¿Por qué el código de un programa está en una zona que no se puede escribir?
+  en: Why is a program's code in an area that cannot be written to?
+opciones:
+- texto:
+    es: Para que un fallo no lo cambie
+    en: So that a mistake does not change it
+  correcta: true
+  porque:
+    es: Y así varios procesos pueden compartir una sola copia.
+    en: And that way several processes can share a single copy.
+- texto:
+    es: Para que ocupe menos
+    en: So that it takes up less
+  porque:
+    es: Ocupa lo mismo.
+    en: It takes up the same.
+- texto:
+    es: Para que no se pueda leer
+    en: So that it cannot be read
+  porque:
+    es: Se lee para ejecutarlo.
+    en: It is read in order to run it.
+- texto:
+    es: Porque está en el disco
+    en: Because it is on the disk
+  porque:
+    es: Está en la memoria.
+    en: It is in memory.
+pistas:
+- es: ¿Hace falta cambiarlo alguna vez?
+  en: Does it ever need to change?
+explicacion:
+  es: Ver [[zonas-de-la-memoria]].
+  en: See [[zonas-de-la-memoria]].

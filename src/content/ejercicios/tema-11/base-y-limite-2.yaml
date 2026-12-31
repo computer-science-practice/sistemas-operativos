@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: La base es 12000 y el límite, 4096. ¿A qué dirección física van las virtuales 4095 y 4096? Si da
+    un fallo, escribe -1.
+  en: The base is 12000 and the limit, 4096. Which physical address do virtual addresses 4095 and 4096
+    go to? If there is a fault, write -1.
+casillas:
+- nombre:
+    es: '4095'
+    en: '4095'
+  respuesta: 16095
+- nombre:
+    es: '4096'
+    en: '4096'
+  respuesta: -1
+pistas:
+- es: Suma la base, si es menor que el límite.
+  en: Add the base, if it is less than the limit.
+explicacion:
+  es: Valen las virtuales de 0 a 4095. Ver [[reparto-contiguo]].
+  en: Virtual addresses from 0 to 4095 are valid. See [[reparto-contiguo]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- por-que-direcciones-virtuales
+- direccion-virtual
+enunciado:
+  es: Dos procesos usan la dirección 4096. ¿Comparten ese dato?
+  en: Two processes use address 4096. Do they share that data?
+opciones:
+- texto:
+    es: Solo uno puede usarla
+    en: Only one can use it
+  porque:
+    es: Los dos pueden.
+    en: Both can.
+- texto:
+    es: Solo si son del mismo usuario
+    en: Only if they belong to the same user
+  porque:
+    es: No depende del usuario.
+    en: It does not depend on the user.
+- texto:
+    es: 'No: van a sitios distintos'
+    en: 'No: they go to different places'
+  correcta: true
+  porque:
+    es: La virtual es la misma; la física, no.
+    en: The virtual one is the same; the physical one is not.
+- texto:
+    es: Sí, siempre
+    en: Yes, always
+  porque:
+    es: Cada uno tiene sus direcciones.
+    en: Each has its own addresses.
+pistas:
+- es: ¿Son direcciones virtuales o físicas?
+  en: Are they virtual or physical addresses?
+explicacion:
+  es: Ver [[por-que-direcciones-virtuales]].
+  en: See [[por-que-direcciones-virtuales]].

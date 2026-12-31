@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- elegir-hueco
+enunciado:
+  es: Hay huecos de 250, 400 y 390 KB, en ese orden. Llega un programa de 240 KB. Con el peor ajuste,
+    ¿en qué hueco entra? Escribe su número, desde 1.
+  en: There are holes of 250, 400 and 390 KB, in that order. A program of 240 KB arrives. With worst fit,
+    which hole does it go into? Write its number, from 1.
+casillas:
+- respuesta: 2
+pistas:
+- es: Lo que sobra de un hueco sigue siendo un hueco.
+  en: What is left of a hole is still a hole.
+explicacion:
+  es: Los huecos quedan en 250, 160 y 390 KB. Ver [[elegir-hueco]].
+  en: The holes are left at 250, 160 and 390 KB. See [[elegir-hueco]].

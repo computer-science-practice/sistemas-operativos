@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- fragmentacion
+enunciado:
+  es: La memoria se reparte de 4 en 4 KB. Se pide 5 KB. ¿Cuántos KB se desaprovechan?
+  en: Memory is shared out 4 KB at a time. 5 KB are requested. How many KB are wasted?
+casillas:
+- respuesta: 3
+pistas:
+- es: Redondea cada uno hacia arriba.
+  en: Round each one up.
+explicacion:
+  es: (8 − 5) = 3. Ver [[fragmentacion]].
+  en: (8 − 5) = 3. See [[fragmentacion]].

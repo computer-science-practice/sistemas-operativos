@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fragmentacion
+enunciado:
+  es: Hay 500 KB libres en trozos de 50 y no cabe un programa de 80. ¿Qué es?
+  en: There are 500 KB free in pieces of 50 and an 80 KB program does not fit. What is it?
+opciones:
+- texto:
+    es: Un desbordamiento
+    en: An overflow
+  porque:
+    es: Nadie se ha salido.
+    en: Nobody has gone past anything.
+- texto:
+    es: Fragmentación interna
+    en: Internal fragmentation
+  porque:
+    es: Eso es lo que sobra dentro de lo dado.
+    en: That is what is left over inside what was given.
+- texto:
+    es: Una fuga de memoria
+    en: A memory leak
+  porque:
+    es: Esa memoria está libre.
+    en: That memory is free.
+- texto:
+    es: Fragmentación externa
+    en: External fragmentation
+  correcta: true
+  porque:
+    es: El sitio libre está partido.
+    en: The free space is split up.
+pistas:
+- es: ¿Lo que sobra está dentro o fuera de los trozos dados?
+  en: Is what is left over inside or outside the pieces given out?
+explicacion:
+  es: Ver [[fragmentacion]].
+  en: See [[fragmentacion]].

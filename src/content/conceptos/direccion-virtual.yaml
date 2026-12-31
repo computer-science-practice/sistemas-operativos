@@ -1,0 +1,7 @@
+nombre: { es: "Dirección virtual y física", en: "Virtual and physical address" }
+tipo: definicion
+definicion:
+  es: "La virtual es la que usa el programa; la física, el sitio de verdad en la memoria. La MMU cambia una por otra."
+  en: "The virtual one is what the program uses; the physical one, the real place in memory. The MMU turns one into the other."
+alias: { es: ["MMU"], en: ["MMU"] }
+relacionados: [por-que-direcciones-virtuales, memoria-protegida]

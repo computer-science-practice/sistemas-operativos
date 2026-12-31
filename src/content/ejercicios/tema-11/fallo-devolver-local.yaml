@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-de-llamadas
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: "char *saludo(void) {\n    char t[20];\n    strcpy(t, \"hola\");\n    return t;\n}"
+    en: "char *saludo(void) {\n    char t[20];\n    strcpy(t, \"hola\");\n    return t;\n}"
+opciones:
+- texto:
+    es: Se sale de la tabla
+    en: It goes past the array
+  porque:
+    es: '"hola" cabe de sobra.'
+    en: '"hola" fits easily.'
+- texto:
+    es: Devuelve la dirección de una local
+    en: It returns a local's address
+  correcta: true
+  porque:
+    es: '`t` desaparece al volver.'
+    en: '`t` disappears on returning.'
+- texto:
+    es: 'Pierde memoria: es una fuga'
+    en: 'It loses memory: a leak'
+  porque:
+    es: No se usa `malloc`.
+    en: '`malloc` is not used.'
+- texto:
+    es: La devuelve dos veces
+    en: It gives it back twice
+  porque:
+    es: No hay `free`.
+    en: There is no `free`.
+pistas:
+- es: ¿Dónde vive `t`?
+  en: Where does `t` live?
+explicacion:
+  es: Ver [[pila-de-llamadas]].
+  en: See [[pila-de-llamadas]].

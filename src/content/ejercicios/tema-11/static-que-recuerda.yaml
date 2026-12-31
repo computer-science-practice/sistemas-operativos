@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- donde-esta-cada-variable
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '66
+
+  76'
+figura:
+  codigo:
+    es: "int f(void) {\n    static int a = 5;\n    int b = 5;\n    a++;\n    b++;\n    return a * 10 +\
+      \ b;\n}\n\nint main(void) {\n    printf(\"%d\\n\", f());\n    printf(\"%d\\n\", f());\n    return\
+      \ 0;\n}"
+    en: "int f(void) {\n    static int a = 5;\n    int b = 5;\n    a++;\n    b++;\n    return a * 10 +\
+      \ b;\n}\n\nint main(void) {\n    printf(\"%d\\n\", f());\n    printf(\"%d\\n\", f());\n    return\
+      \ 0;\n}"
+pistas:
+- es: '`a` conserva su valor; `b` empieza de nuevo.'
+  en: '`a` keeps its value; `b` starts again.'
+explicacion:
+  es: La primera vez, 6 y 6; la segunda, 7 y 6. Ver [[donde-esta-cada-variable]].
+  en: The first time, 6 and 6; the second, 7 and 6. See [[donde-esta-cada-variable]].

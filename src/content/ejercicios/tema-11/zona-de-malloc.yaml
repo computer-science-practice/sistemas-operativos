@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- zonas-de-la-memoria
+enunciado:
+  es: ¿En qué zona está lo que se pide con `malloc`?
+  en: In which area is what is requested with `malloc`?
+respuestas:
+  es:
+  - montón | el montón | heap | monton
+  en:
+  - heap | the heap
+pistas:
+- es: En inglés, *heap*.
+  en: It means "pile".
+explicacion:
+  es: Ver [[zonas-de-la-memoria]].
+  en: See [[zonas-de-la-memoria]].

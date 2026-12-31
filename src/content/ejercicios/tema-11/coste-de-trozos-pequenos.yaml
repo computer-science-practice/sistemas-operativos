@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cabecera-del-bloque
+enunciado:
+  es: Un `malloc` apunta 8 bytes por trozo y redondea el total (lo pedido más los 8) hacia arriba, a un
+    múltiplo de 16.
+  en: A `malloc` notes 8 bytes per piece and rounds the total (what is requested plus the 8) up to a multiple
+    of 16.
+casillas:
+- nombre:
+    es: Bytes que gasta `malloc(20)`
+    en: Bytes `malloc(20)` takes
+  respuesta: 32
+- nombre:
+    es: Bytes que gastan 1000 `malloc(4)`, si el trozo más pequeño es de 32
+    en: Bytes 1000 `malloc(4)` take, if the smallest piece is 32
+  respuesta: 32000
+- nombre:
+    es: Bytes que gasta un `malloc(4000)`
+    en: Bytes one `malloc(4000)` takes
+  respuesta: 4016
+pistas:
+- es: 20 + 8 = 28, y se redondea.
+  en: 20 + 8 = 28, then it is rounded.
+explicacion:
+  es: Los mismos 4000 bytes cuestan 8 veces más en trozos de 4. Ver [[cabecera-del-bloque]].
+  en: The same 4000 bytes cost 8 times more in pieces of 4. See [[cabecera-del-bloque]].

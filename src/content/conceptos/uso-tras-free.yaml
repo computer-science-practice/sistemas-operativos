@@ -1,0 +1,6 @@
+nombre: { es: "Usar tras free", en: "Use after free" }
+tipo: regla
+definicion:
+  es: "Tras `free`, la dirección ya no es del programa. Usarla o liberarla otra vez es un fallo."
+  en: "After `free`, the address no longer belongs to the program. Using it or freeing it again is a mistake."
+relacionados: [malloc-y-free]

@@ -1,0 +1,311 @@
+---
+title: 'Topic 11. The memory of a process'
+description: 'What is in a process''s memory, how it is requested and given back, the most common mistakes and how several programs are placed in memory.'
+sidebar:
+  label: '11. The memory of a process'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Leo's player takes 80 MB when it starts and 3 GB at night. Something requests memory and does not give it back. To find it you need to know what is in a process's memory and who shares it out.
+
+## Addresses
+
+<Explica concepto="direccion-virtual">
+
+
+The addresses a program uses are **virtual**: they are not the real place in the computer's memory. The real ones are the **physical** ones.
+
+On each access, a part of the processor, the **MMU**, turns the virtual one into the physical one. The kernel tells it how.
+
+
+</Explica>
+
+<Explica concepto="por-que-direcciones-virtuales">
+
+
+- **Isolating.** Address 5000 of one process and 5000 of another are different places. Neither can reach what belongs to the other.
+- **Placing.** The program is written the same way, wherever it lands in physical memory.
+- **Promising more than there is.** Part of the memory may not be loaded yet.
+
+
+</Explica>
+
+## The areas of memory
+
+<Explica concepto="zonas-de-la-memoria">
+
+
+<Diagrama nombre="tema-11/zonas" />
+
+| Area | What it holds |
+|---|---|
+| Code (*text*) | The instructions. It is read and run, but not changed |
+| Data | Global variables with an initial value |
+| No initial value (*bss*) | Global variables without one: they start at 0 |
+| Heap | What is requested with `malloc` |
+| Libraries | The code the program uses, such as `printf`'s |
+| Stack | Local variables and function calls |
+
+
+</Explica>
+
+<Explica concepto="donde-esta-cada-variable">
+
+
+```c
+int total = 5;              // data
+int veces;                  // bss
+int main(void) {
+    int n = 3;              // stack
+    static int s = 1;       // data
+    int *p = malloc(40);    // p, en la pila; p, on the stack; the 40 bytes, on the heap
+    char *t = "hola";       // t, en la pila; t, on the stack; the text, in an area that cannot be changed
+}
+```
+
+A `static` local lives with the globals: it keeps its value between calls.
+
+
+</Explica>
+
+<Explica concepto="variables-sin-valor">
+
+
+Globals and `static` variables with no initial value **are 0**. Locals are not: they hold whatever was in that piece of stack before. What `malloc` gives is not set to 0 either; with `calloc`, it is.
+
+The program's file does not store the *bss* zeros, only how many there are. A 1 MB global array with no initial value does not make the file larger.
+
+
+</Explica>
+
+<Explica concepto="ver-la-memoria-de-un-proceso">
+
+
+The file `/proc/PID/maps` has one line per area:
+
+```text
+aaaac0f30000-aaaac0f3b000 r-xp  /usr/bin/cat
+aaaac0f50000-aaaac0f51000 rw-p  /usr/bin/cat
+aaaacbdc1000-aaaacbde2000 rw-p  [heap]
+fffff9164000-fffff9185000 rw-p  [stack]
+```
+
+The letters are the permissions: read (`r`), write (`w`) and execute (`x`). The size of an area is the difference between its two addresses, in hexadecimal.
+
+**Example.** The heap above takes up 0x21000 bytes, which is 132 KiB.
+
+
+</Explica>
+
+<Explica concepto="direcciones-al-azar">
+
+
+Each time a program runs, Linux places the stack, the heap and the libraries at different addresses, chosen at random. It is called **ASLR**.
+
+That way, an attacker who manages to write in a program's memory does not know which address to point to.
+
+
+</Explica>
+
+## The stack
+
+<Explica concepto="pila-de-llamadas">
+
+
+Each function call adds to the stack a piece with its local variables and the address it has to return to. On returning, that piece is removed.
+
+That is why a local ceases to exist on leaving its function, and why requesting and giving back stack costs so little: moving a register is enough.
+
+
+</Explica>
+
+<Explica concepto="desbordamiento-de-pila">
+
+
+The stack has a limit, 8 MiB on Linux unless changed. If it is exceeded, the kernel closes the program with `SIGSEGV`: it is a **stack overflow**.
+
+It usually happens because of a function that calls itself without stopping or a huge local array. Large things are requested with `malloc`.
+
+
+</Explica>
+
+## The heap
+
+<Explica concepto="malloc-y-free">
+
+
+`malloc(n)` reserves `n` bytes and returns their address. `free(p)` gives them back. That memory lasts until `free`, even if the function that requested it ends.
+
+```c
+int *crea(int n) {
+    int *v = malloc(n * sizeof(int));
+    if (v == NULL) {
+        perror("malloc");
+        exit(1);
+    }
+    for (int i = 0; i < n; i++)
+        v[i] = i * i;
+    return v;
+}
+
+int main(void) {
+    int *v = crea(5);
+    printf("%d\n", v[4]);
+    free(v);
+    return 0;
+}
+```
+
+```text
+16
+```
+
+`realloc(p, n)` changes the size. It may move the data: the address it returns must be used.
+
+
+</Explica>
+
+<Explica concepto="quien-reparte-el-monton">
+
+
+`malloc` and `free` are **not** system calls: they are library functions. They ask the kernel for large chunks, with `brk` or `mmap`, and share them out in small pieces.
+
+- That way the kernel is not entered on each `malloc`.
+- On `free`, the memory usually stays in the process, ready for the next `malloc`. That is why the process may not shrink.
+
+
+</Explica>
+
+<Explica concepto="cabecera-del-bloque">
+
+
+`malloc` notes the size of each piece just **before** what it returns. That way `free` only needs the address.
+
+Those extra bytes and the rounding mean that requesting many small pieces takes more than what is requested.
+
+
+</Explica>
+
+## Memory mistakes
+
+<Explica concepto="fuga-de-memoria">
+
+
+A **memory leak** is requested memory that nobody can give back any more, because its address has been lost:
+
+```c
+char *t = malloc(100);
+t = malloc(200);        // the first 100 are lost
+```
+
+When the process ends, the kernel recovers everything. The problem lies in programs that do not end, like the station's.
+
+
+</Explica>
+
+<Explica concepto="uso-tras-free">
+
+
+After `free(p)`, `p` still points to the same place, but it is no longer its own. Reading or writing there is a mistake that sometimes goes unnoticed and sometimes damages other data.
+
+Calling `free` **twice** with the same address is also a mistake. Setting `p = NULL` afterwards helps: `free(NULL)` does nothing.
+
+
+</Explica>
+
+<Explica concepto="salirse-de-una-tabla">
+
+
+C does not check the bounds of an array. Writing to `v[10]` if there are only 10 elements changes whatever is next to it: another variable, the size `malloc` noted or a function's return address.
+
+This mistake, the **buffer overflow**, is a classic way in for attacks.
+
+
+</Explica>
+
+<Explica concepto="segmentation-fault">
+
+
+`Segmentation fault` comes up on touching an address that is in no area, or on writing to one that is read-only:
+
+- using a pointer that is `NULL`;
+- using one with no initial value;
+- writing to a fixed text, such as `"hola"`;
+- going past the stack's limit.
+
+It does **not** come up every time there is a mistake: if the address is in one of the process's areas, the mistake goes by without warning.
+
+
+</Explica>
+
+<Explica concepto="buscar-fallos-de-memoria">
+
+
+There are programs that find them:
+
+- `gcc -g -fsanitize=address` adds checks: at the first mistake, it stops and says on which line.
+- `valgrind ./program` runs it watching each access, without compiling it again. It is much slower.
+
+
+</Explica>
+
+## Placing programs in memory
+
+<Explica concepto="reparto-contiguo">
+
+
+The first systems with several programs gave each one **a single contiguous chunk** of physical memory. The processor had two registers:
+
+- the **base**: where the chunk starts;
+- the **limit**: how long it is.
+
+The physical address is the virtual one plus the base. If the virtual one is not less than the limit, there is an exception.
+
+**Example.** With base 3000 and limit 500, address 120 is 3120, and 600 gives a fault.
+
+
+</Explica>
+
+<Explica concepto="elegir-hueco">
+
+
+When a program ends, it leaves a hole. For the next one, a hole has to be chosen:
+
+| Method | Chooses |
+|---|---|
+| First fit | The first one it fits in |
+| Best fit | The smallest one it fits in |
+| Worst fit | The largest |
+
+**Example.** With holes of 100, 400, 200 and 600 KB, a 180 KB program goes to the 400 one with first fit, to the 200 one with best fit and to the 600 one with worst fit.
+
+Best fit seems the cleverest, but it leaves leftovers so small that they are useless. First fit usually gives good results and is fast. `malloc` has the same problem inside the heap.
+
+
+</Explica>
+
+<Explica concepto="fragmentacion">
+
+
+- **External**: there is plenty of free memory, but split into holes that are no use. A program of 150 does not fit with two holes of 100.
+- **Internal**: more is given than requested, and nobody uses what is left over **inside** the chunk. If memory is shared out 4 KB at a time, whoever requests 5 receives 8 and wastes 3.
+
+
+</Explica>
+
+<Explica concepto="compactar">
+
+
+**Compacting** is moving the programs to join the holes into one. It fixes external fragmentation, but copying so much memory is slow.
+
+Today's solution is another one: a program need not be contiguous. That is **paging**, the next topic.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 11](../../ejercicios/tema-11/).

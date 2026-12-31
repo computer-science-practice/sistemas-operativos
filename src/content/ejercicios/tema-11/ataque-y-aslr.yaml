@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direcciones-al-azar
+- salirse-de-una-tabla
+enunciado:
+  es: Un fallo deja a un atacante cambiar la dirección de vuelta de una función. ¿Qué le complica ASLR?
+  en: A bug lets an attacker change a function's return address. What does ASLR make harder?
+opciones:
+- texto:
+    es: Escribir fuera de la tabla
+    en: Writing outside the array
+  porque:
+    es: El fallo sigue ahí.
+    en: The bug is still there.
+- texto:
+    es: Saber qué dirección poner
+    en: Knowing which address to put
+  correcta: true
+  porque:
+    es: Cada vez cambia de sitio.
+    en: It changes place each time.
+- texto:
+    es: Leer el código fuente
+    en: Reading the source code
+  porque:
+    es: No lo protege.
+    en: It does not protect it.
+- texto:
+    es: Ejecutar el programa
+    en: Running the program
+  porque:
+    es: Funciona igual.
+    en: It works the same.
+pistas:
+- es: ¿Qué es lo que va al azar?
+  en: What is it that is random?
+explicacion:
+  es: Ver [[direcciones-al-azar]].
+  en: See [[direcciones-al-azar]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- ver-la-memoria-de-un-proceso
+enunciado:
+  es: ¿Cuántos KiB ocupa esta zona?
+  en: How many KiB does this area take up?
+casillas:
+- respuesta: 552
+figura:
+  codigo:
+    es: 55e0c2b10000-55e0c2b9a000 rw-p  [heap]
+    en: 55e0c2b10000-55e0c2b9a000 rw-p  [heap]
+pistas:
+- es: Resta en hexadecimal. 0x1000 son 4 KiB.
+  en: Subtract in hexadecimal. 0x1000 is 4 KiB.
+explicacion:
+  es: 0x8A000 = 565248 bytes = 552 KiB. Ver [[ver-la-memoria-de-un-proceso]].
+  en: 0x8A000 = 565248 bytes = 552 KiB. See [[ver-la-memoria-de-un-proceso]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-reparte-el-monton
+enunciado:
+  es: Un programa devuelve con `free` casi todo lo que pidió, pero `ps` dice que ocupa lo mismo. ¿Por
+    qué?
+  en: A program gives back with `free` almost everything it requested, but `ps` says it takes up the same.
+    Why?
+opciones:
+- texto:
+    es: '`ps` solo mira la pila'
+    en: '`ps` only looks at the stack'
+  porque:
+    es: Mira toda la memoria.
+    en: It looks at all the memory.
+- texto:
+    es: Hay que cerrar la terminal
+    en: The terminal must be closed
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: '`free` no ha funcionado'
+    en: '`free` has not worked'
+  porque:
+    es: Sí ha funcionado.
+    en: It has worked.
+- texto:
+    es: La biblioteca se la guarda
+    en: The library keeps it
+  correcta: true
+  porque:
+    es: La dará en el siguiente `malloc`.
+    en: It will hand it out in the next `malloc`.
+pistas:
+- es: ¿A quién se la devuelve `free`?
+  en: Who does `free` give it back to?
+explicacion:
+  es: Ver [[quien-reparte-el-monton]].
+  en: See [[quien-reparte-el-monton]].

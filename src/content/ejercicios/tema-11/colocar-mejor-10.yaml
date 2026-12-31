@@ -1,0 +1,29 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- elegir-hueco
+enunciado:
+  es: Hay huecos de 80, 130 y 50 KB, en ese orden. Llegan programas de 45, 75 y 60 KB, uno detrás de otro.
+    Con el mejor ajuste, ¿en qué hueco entra cada uno? Escribe su número, desde 1, o 0 si no cabe.
+  en: There are holes of 80, 130 and 50 KB, in that order. Programs of 45, 75 and 60 KB arrive, one after
+    another. With best fit, which hole does each go into? Write its number, from 1, or 0 if it does not
+    fit.
+casillas:
+- nombre:
+    es: 45 KB
+    en: 45 KB
+  respuesta: 3
+- nombre:
+    es: 75 KB
+    en: 75 KB
+  respuesta: 1
+- nombre:
+    es: 60 KB
+    en: 60 KB
+  respuesta: 2
+pistas:
+- es: Lo que sobra de un hueco sigue siendo un hueco.
+  en: What is left of a hole is still a hole.
+explicacion:
+  es: Los huecos quedan en 5, 70 y 5 KB. Ver [[elegir-hueco]].
+  en: The holes are left at 5, 70 and 5 KB. See [[elegir-hueco]].

@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- segmentation-fault
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '11
+
+  padre'
+figura:
+  codigo:
+    es: "int main(void) {\n    int e;\n    if (fork() == 0) {\n        int *p = NULL;\n        *p = 3;\n\
+      \        printf(\"hijo\\n\");\n        exit(0);\n    }\n    wait(&e);\n    if (WIFSIGNALED(e))\n\
+      \        printf(\"%d\\n\", WTERMSIG(e));\n    printf(\"padre\\n\");\n    return 0;\n}"
+    en: "int main(void) {\n    int e;\n    if (fork() == 0) {\n        int *p = NULL;\n        *p = 3;\n\
+      \        printf(\"hijo\\n\");\n        exit(0);\n    }\n    wait(&e);\n    if (WIFSIGNALED(e))\n\
+      \        printf(\"%d\\n\", WTERMSIG(e));\n    printf(\"padre\\n\");\n    return 0;\n}"
+pistas:
+- es: '`SIGSEGV` es la 11.'
+  en: '`SIGSEGV` is number 11.'
+explicacion:
+  es: El hijo acaba con `SIGSEGV`; al padre no le pasa nada. Ver [[segmentation-fault]].
+  en: The child ends with `SIGSEGV`; nothing happens to the parent. See [[segmentation-fault]].

@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- donde-esta-cada-variable
+enunciado:
+  es: 'Escribe dónde está cada cosa: D si está con los datos globales (con o sin valor inicial), P si
+    está en la pila y M si está en el montón.'
+  en: 'Write where each thing is: D if it is with the global data (with or without an initial value),
+    P if it is on the stack (from "pila") and M if it is in the heap (from "montón").'
+figura:
+  codigo:
+    es: "int total;\n\nint main(void) {\n    int n = 4;\n    int *v = malloc(16);\n    v[0] = n;\n   \
+      \ free(v);\n    return 0;\n}"
+    en: "int total;\n\nint main(void) {\n    int n = 4;\n    int *v = malloc(16);\n    v[0] = n;\n   \
+      \ free(v);\n    return 0;\n}"
+columnas:
+- es: Dato
+  en: Item
+- es: Zona
+  en: Area
+filas:
+- - '`total`'
+  - ?D
+- - '`n`'
+  - ?P
+- - '`v[0]`'
+  - ?M
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Un puntero puede estar en un sitio y apuntar a otro.
+  en: A pointer may be in one place and point to another.
+explicacion:
+  es: Ver [[donde-esta-cada-variable]].
+  en: See [[donde-esta-cada-variable]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-virtual
+enunciado:
+  es: ¿Qué hace la MMU?
+  en: What does the MMU do?
+opciones:
+- texto:
+    es: Guarda en el disco lo que no cabe en memoria
+    en: It stores on disk what does not fit in memory
+  porque:
+    es: Eso lo decide el núcleo.
+    en: The kernel decides that.
+- texto:
+    es: Reparte el procesador entre los procesos
+    en: It shares the processor among processes
+  porque:
+    es: Eso es el planificador.
+    en: That is the scheduler.
+- texto:
+    es: Cambia cada dirección virtual por la física
+    en: It turns each virtual address into the physical one
+  correcta: true
+  porque:
+    es: Lo hace en cada acceso.
+    en: It does so on each access.
+- texto:
+    es: Reserva memoria cuando se llama a `malloc`
+    en: It reserves memory when `malloc` is called
+  porque:
+    es: Eso lo hace la biblioteca.
+    en: The library does that.
+pistas:
+- es: Es una parte del procesador.
+  en: It is a part of the processor.
+explicacion:
+  es: Ver [[direccion-virtual]].
+  en: See [[direccion-virtual]].

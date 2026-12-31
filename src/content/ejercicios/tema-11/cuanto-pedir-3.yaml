@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- malloc-y-free
+enunciado:
+  es: 'Una copia del texto "radio", con su `\0` final: ¿cuántos bytes hay que pedir a `malloc`?'
+  en: 'A copy of the text "radio", with its final `\0`: how many bytes must be requested from `malloc`?'
+casillas:
+- respuesta: 6
+pistas:
+- es: Elementos por lo que mide cada uno.
+  en: Elements times the size of each.
+explicacion:
+  es: 5 + 1 = 6. Ver [[malloc-y-free]].
+  en: 5 + 1 = 6. See [[malloc-y-free]].

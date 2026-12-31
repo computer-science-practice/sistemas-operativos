@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fuga-de-memoria
+enunciado:
+  es: Una orden que dura un segundo tiene una fuga de 1 MB. ¿Es grave?
+  en: A command that lasts one second has a 1 MB leak. Is it serious?
+opciones:
+- texto:
+    es: 'Mucho: la hereda su padre'
+    en: 'Very: its parent inherits it'
+  porque:
+    es: No se hereda.
+    en: It is not inherited.
+- texto:
+    es: 'Poco: al acabar, se recupera'
+    en: 'Not very: it is recovered on ending'
+  correcta: true
+  porque:
+    es: El núcleo recoge toda la memoria del proceso.
+    en: The kernel collects all the process's memory.
+- texto:
+    es: 'Mucho: se pierde hasta apagar'
+    en: 'Very: it is lost until shutdown'
+  porque:
+    es: No sobrevive al proceso.
+    en: It does not outlive the process.
+- texto:
+    es: 'Nada: `free` se hace solo'
+    en: 'Not at all: `free` happens by itself'
+  porque:
+    es: No se hace solo; en un programa largo sería grave.
+    en: It does not; in a long-running program it would be serious.
+pistas:
+- es: ¿Qué hace el núcleo cuando acaba un proceso?
+  en: What does the kernel do when a process ends?
+explicacion:
+  es: Ver [[fuga-de-memoria]].
+  en: See [[fuga-de-memoria]].

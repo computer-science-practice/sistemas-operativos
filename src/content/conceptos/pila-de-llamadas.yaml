@@ -1,0 +1,6 @@
+nombre: { es: "La pila de llamadas", en: "The call stack" }
+tipo: definicion
+definicion:
+  es: "Cada llamada añade sus variables locales y la dirección de vuelta; al volver, se quitan."
+  en: "Each call adds its local variables and the return address; on returning, they are removed."
+relacionados: [desbordamiento-de-pila]

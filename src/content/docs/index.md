@@ -53,7 +53,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Memoria
 
-11. La memoria de un proceso
+11. [La memoria de un proceso](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 12. Paginación
 13. Memoria virtual: fallos de página y reemplazo
 

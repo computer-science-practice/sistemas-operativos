@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- malloc-y-free
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: "int *v = malloc(3 * sizeof(int));\nif (v == NULL)\n    return 1;\nv[2] = 9;\nfree(v);\nv = NULL;\n\
+      free(v);"
+    en: "int *v = malloc(3 * sizeof(int));\nif (v == NULL)\n    return 1;\nv[2] = 9;\nfree(v);\nv = NULL;\n\
+      free(v);"
+opciones:
+- texto:
+    es: Se sale de la tabla
+    en: It goes past the array
+  porque:
+    es: Hay casillas 0, 1 y 2.
+    en: There are elements 0, 1 and 2.
+- texto:
+    es: Ninguno
+    en: None
+  correcta: true
+  porque:
+    es: '`free(NULL)` no hace nada.'
+    en: '`free(NULL)` does nothing.'
+- texto:
+    es: 'Pierde memoria: es una fuga'
+    en: 'It loses memory: a leak'
+  porque:
+    es: Se devuelve.
+    en: It is given back.
+- texto:
+    es: La devuelve dos veces
+    en: It gives it back twice
+  porque:
+    es: La segunda vez vale `NULL`.
+    en: The second time it is `NULL`.
+pistas:
+- es: ¿Qué recibe el segundo `free`?
+  en: What does the second `free` receive?
+explicacion:
+  es: Ver [[malloc-y-free]].
+  en: See [[malloc-y-free]].

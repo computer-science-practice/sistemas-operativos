@@ -28,3 +28,7 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 8. [Sharing the processor: scheduling](tema-8/) · [exam](tema-8/examen/)
 9. [Threads](tema-9/) · [exam](tema-9/examen/)
 10. [Signals](tema-10/) · [exam](tema-10/examen/)
+
+## Memory
+
+11. [The memory of a process](tema-11/) · [exam](tema-11/examen/)

@@ -1,0 +1,6 @@
+nombre: { es: "Segmentation fault", en: "Segmentation fault" }
+tipo: regla
+definicion:
+  es: "Tocar una dirección que no está en ninguna zona, o escribir en una de solo lectura."
+  en: "Touching an address that is in no area, or writing to a read-only one."
+relacionados: [senales-habituales, zonas-de-la-memoria]

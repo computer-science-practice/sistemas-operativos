@@ -1,0 +1,6 @@
+nombre: { es: "Compactar", en: "Compacting" }
+tipo: definicion
+definicion:
+  es: "Mover los programas para juntar los huecos. Es lento."
+  en: "Moving the programs to join the holes. It is slow."
+relacionados: [fragmentacion]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- segmentation-fault
+- salirse-de-una-tabla
+enunciado:
+  es: Un programa escribe en `v[12]`, de una tabla de 10, y no pasa nada raro. ¿Qué ocurre?
+  en: A program writes to `v[12]`, in an array of 10, and nothing strange happens. What is going on?
+opciones:
+- texto:
+    es: La escritura se ignora
+    en: The write is ignored
+  porque:
+    es: Se escribe de verdad.
+    en: It really writes.
+- texto:
+    es: Ha cambiado otro dato
+    en: It has changed other data
+  correcta: true
+  porque:
+    es: Esa dirección también es del proceso.
+    en: That address belongs to the process too.
+- texto:
+    es: No es un fallo
+    en: It is not a mistake
+  porque:
+    es: Lo es, aunque no se note.
+    en: It is, even if it goes unnoticed.
+- texto:
+    es: C amplía la tabla sola
+    en: C extends the array by itself
+  porque:
+    es: No lo hace.
+    en: It does not.
+pistas:
+- es: Solo hay `SIGSEGV` fuera de las zonas del proceso.
+  en: '`SIGSEGV` only comes up outside the process''s areas.'
+explicacion:
+  es: Ver [[segmentation-fault]].
+  en: See [[segmentation-fault]].

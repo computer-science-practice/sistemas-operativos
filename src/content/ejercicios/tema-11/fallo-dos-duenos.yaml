@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- uso-tras-free
+enunciado:
+  es: ¿Qué fallo de memoria tiene este código?
+  en: Which memory mistake does this code have?
+figura:
+  codigo:
+    es: 'char *a = malloc(30);
+
+      char *b = a;
+
+      free(a);
+
+      free(b);'
+    en: 'char *a = malloc(30);
+
+      char *b = a;
+
+      free(a);
+
+      free(b);'
+opciones:
+- texto:
+    es: 'Pierde memoria: es una fuga'
+    en: 'It loses memory: a leak'
+  porque:
+    es: Se devuelve, y de sobra.
+    en: It is given back, and more.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: ¿Cuántos `malloc` hay?
+    en: How many `malloc`s are there?
+- texto:
+    es: Se sale de la tabla
+    en: It goes past the array
+  porque:
+    es: No se escribe nada.
+    en: Nothing is written.
+- texto:
+    es: La devuelve dos veces
+    en: It gives it back twice
+  correcta: true
+  porque:
+    es: '`a` y `b` son la misma dirección.'
+    en: '`a` and `b` are the same address.'
+pistas:
+- es: Hay un `malloc` y dos `free`.
+  en: There is one `malloc` and two `free`s.
+explicacion:
+  es: Ver [[uso-tras-free]].
+  en: See [[uso-tras-free]].

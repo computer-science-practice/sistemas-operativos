@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- variables-sin-valor
+enunciado:
+  es: ¿Qué vale una variable local sin valor inicial?
+  en: What is the value of a local variable with no initial value?
+opciones:
+- texto:
+    es: Un error al compilar
+    en: A compile error
+  porque:
+    es: El compilador, como mucho, avisa.
+    en: The compiler warns at most.
+- texto:
+    es: '`NULL`'
+    en: '`NULL`'
+  porque:
+    es: No se le da ningún valor.
+    en: It is given no value.
+- texto:
+    es: Lo que hubiera ahí antes
+    en: Whatever was there before
+  correcta: true
+  porque:
+    es: 'Es un trozo de pila usado: no se pone a 0.'
+    en: 'It is a used piece of stack: it is not set to 0.'
+- texto:
+    es: Siempre 0
+    en: Always 0
+  porque:
+    es: Eso es para las globales.
+    en: That is for globals.
+pistas:
+- es: La pila se reutiliza.
+  en: The stack is reused.
+explicacion:
+  es: Ver [[variables-sin-valor]].
+  en: See [[variables-sin-valor]].

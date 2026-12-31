@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- reparto-contiguo
+enunciado:
+  es: La base es 2048 y el límite, 1000. ¿A qué dirección física van las virtuales 0 y 999?
+  en: The base is 2048 and the limit, 1000. Which physical address do virtual addresses 0 and 999 go to?
+casillas:
+- nombre:
+    es: '0'
+    en: '0'
+  respuesta: 2048
+- nombre:
+    es: '999'
+    en: '999'
+  respuesta: 3047
+pistas:
+- es: Suma la base, si es menor que el límite.
+  en: Add the base, if it is less than the limit.
+explicacion:
+  es: Valen las virtuales de 0 a 999. Ver [[reparto-contiguo]].
+  en: Virtual addresses from 0 to 999 are valid. See [[reparto-contiguo]].

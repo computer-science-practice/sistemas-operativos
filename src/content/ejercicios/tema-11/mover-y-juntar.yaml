@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- compactar
+enunciado:
+  es: ¿Cómo se llama mover los programas para juntar los huecos?
+  en: What is moving the programs to join the holes called?
+respuestas:
+  es:
+  - compactar | compactación | compactacion
+  en:
+  - compacting | compaction | compact
+pistas:
+- es: Queda todo apretado a un lado.
+  en: Everything ends up packed to one side.
+explicacion:
+  es: Ver [[compactar]].
+  en: See [[compactar]].

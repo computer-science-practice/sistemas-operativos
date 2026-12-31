@@ -1,0 +1,6 @@
+nombre: { es: "Dónde está cada variable", en: "Where each variable is" }
+tipo: regla
+definicion:
+  es: "Globales y `static`, en datos o bss; locales, en la pila; lo de `malloc`, en el montón."
+  en: "Globals and `static` ones, in data or bss; locals, on the stack; what `malloc` gives, on the heap."
+relacionados: [zonas-de-la-memoria, variables-sin-valor]

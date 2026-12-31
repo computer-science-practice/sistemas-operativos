@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pila-de-llamadas
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0 2 4 6 '
+figura:
+  codigo:
+    es: "void f(int n) {\n    int doble = n * 2;\n    if (n > 0)\n        f(n - 1);\n    printf(\"%d \"\
+      , doble);\n}\n\nint main(void) {\n    f(3);\n    printf(\"\\n\");\n    return 0;\n}"
+    en: "void f(int n) {\n    int doble = n * 2;\n    if (n > 0)\n        f(n - 1);\n    printf(\"%d \"\
+      , doble);\n}\n\nint main(void) {\n    f(3);\n    printf(\"\\n\");\n    return 0;\n}"
+pistas:
+- es: Cada llamada tiene su `doble`, y escribe al volver.
+  en: Each call has its own `doble`, and writes on returning.
+explicacion:
+  es: 'Vuelve primero la última: 0, 2, 4, 6. Ver [[pila-de-llamadas]].'
+  en: 'The last one returns first: 0, 2, 4, 6. See [[pila-de-llamadas]].'

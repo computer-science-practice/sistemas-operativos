@@ -1,0 +1,6 @@
+nombre: { es: "/proc/PID/maps", en: "/proc/PID/maps" }
+tipo: definicion
+definicion:
+  es: "Archivo con las zonas de la memoria de un proceso, sus direcciones y sus permisos."
+  en: "File with the areas of a process's memory, their addresses and their permissions."
+relacionados: [proc, zonas-de-la-memoria]

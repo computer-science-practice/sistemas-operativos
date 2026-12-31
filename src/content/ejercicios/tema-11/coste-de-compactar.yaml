@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- compactar
+enunciado:
+  es: Compactar obliga a copiar 6 GB, y la memoria copia 12 GB por segundo. ¿Cuántos milisegundos está
+    todo parado?
+  en: Compacting requires copying 6 GB, and memory copies 12 GB per second. For how many milliseconds
+    is everything stopped?
+casillas:
+- respuesta: 500
+pistas:
+- es: Primero, en segundos.
+  en: First, in seconds.
+explicacion:
+  es: '6 / 12 = 0,5 s: en ese rato la emisión se cortaría. Ver [[compactar]].'
+  en: '6 / 12 = 0.5 s: the broadcast would be cut off in that time. See [[compactar]].'

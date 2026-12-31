@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- segmentation-fault
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'bola
+
+  1'
+figura:
+  codigo:
+    es: "int main(void) {\n    int e;\n    char copia[] = \"hola\";\n    copia[0] = 'b';\n    printf(\"\
+      %s\\n\", copia);\n    if (fork() == 0) {\n        char *fijo = \"hola\";\n        fijo[0] = 'b';\n\
+      \        printf(\"%s\\n\", fijo);\n        exit(0);\n    }\n    wait(&e);\n    printf(\"%d\\n\"\
+      , WIFSIGNALED(e) != 0);\n    return 0;\n}"
+    en: "int main(void) {\n    int e;\n    char copia[] = \"hola\";\n    copia[0] = 'b';\n    printf(\"\
+      %s\\n\", copia);\n    if (fork() == 0) {\n        char *fijo = \"hola\";\n        fijo[0] = 'b';\n\
+      \        printf(\"%s\\n\", fijo);\n        exit(0);\n    }\n    wait(&e);\n    printf(\"%d\\n\"\
+      , WIFSIGNALED(e) != 0);\n    return 0;\n}"
+pistas:
+- es: Una es una tabla en la pila; la otra apunta a un texto fijo.
+  en: One is an array on the stack; the other points to a fixed text.
+explicacion:
+  es: '`copia` se puede cambiar; el texto fijo está en una zona de solo lectura. Ver [[segmentation-fault]].'
+  en: '`copia` can be changed; the fixed text is in a read-only area. See [[segmentation-fault]].'

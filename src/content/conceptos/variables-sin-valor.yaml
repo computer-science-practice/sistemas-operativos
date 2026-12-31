@@ -1,0 +1,6 @@
+nombre: { es: "Variables sin valor inicial", en: "Variables with no initial value" }
+tipo: regla
+definicion:
+  es: "Las globales y las `static` valen 0. Las locales y lo de `malloc`, cualquier cosa."
+  en: "Globals and `static` ones are 0. Locals and what `malloc` gives, anything."
+relacionados: [donde-esta-cada-variable]

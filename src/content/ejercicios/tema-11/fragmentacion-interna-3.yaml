@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- fragmentacion
+enunciado:
+  es: La memoria se reparte de 16 en 16 KB. Se piden 20 y 50 KB por separado. ¿Cuántos KB se desaprovechan?
+  en: Memory is shared out 16 KB at a time. 20 and 50 KB are requested separately. How many KB are wasted?
+casillas:
+- respuesta: 26
+pistas:
+- es: Redondea cada uno hacia arriba.
+  en: Round each one up.
+explicacion:
+  es: (32 − 20) + (64 − 50) = 26. Ver [[fragmentacion]].
+  en: (32 − 20) + (64 − 50) = 26. See [[fragmentacion]].
