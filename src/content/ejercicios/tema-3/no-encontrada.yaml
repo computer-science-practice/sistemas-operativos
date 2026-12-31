@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- donde-estan-las-ordenes
+enunciado:
+  es: '¿Qué significa `lss: command not found`?'
+  en: 'What does `lss: command not found` mean?'
+opciones:
+- texto:
+    es: No hay ningún programa `lss` en PATH
+    en: There is no `lss` program in PATH
+  correcta: true
+  porque:
+    es: Probablemente es una errata.
+    en: It is probably a typo.
+- texto:
+    es: Falta un permiso
+    en: A permission is missing
+  porque:
+    es: Diría "Permission denied".
+    en: It would say "Permission denied".
+- texto:
+    es: No existe el archivo que se quiere ver
+    en: The file to be viewed does not exist
+  porque:
+    es: Eso lo diría `ls`.
+    en: '`ls` would say that.'
+- texto:
+    es: La carpeta está vacía
+    en: The folder is empty
+  porque:
+    es: '`ls` no escribiría nada.'
+    en: '`ls` would write nothing.'
+pistas:
+- es: ¿Dónde busca el shell?
+  en: Where does the shell look?
+explicacion:
+  es: Ver [[donde-estan-las-ordenes]].
+  en: See [[donde-estan-las-ordenes]].

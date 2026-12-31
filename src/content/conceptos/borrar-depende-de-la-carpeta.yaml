@@ -1,0 +1,6 @@
+nombre: { es: "Borrar depende de la carpeta", en: "Deleting depends on the folder" }
+tipo: regla
+definicion:
+  es: "Para borrar un archivo hacen falta `w` y `x` en su carpeta, no en el archivo."
+  en: "To delete a file you need `w` and `x` on its folder, not on the file."
+relacionados: [permisos, borrar]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ejecutar-un-programa-propio
+- donde-estan-las-ordenes
+enunciado:
+  es: Alguien añade `.` al principio de PATH. ¿Qué riesgo tiene?
+  en: Someone adds `.` at the beginning of PATH. What is the risk?
+opciones:
+- texto:
+    es: 'Ninguno: la carpeta actual ya está en PATH'
+    en: 'None: the current folder is already in PATH'
+  porque:
+    es: No lo está, a propósito.
+    en: It is not, on purpose.
+- texto:
+    es: '`cd` dejaría de funcionar'
+    en: '`cd` would stop working'
+  porque:
+    es: Es interna, no usa PATH.
+    en: It is a builtin, it does not use PATH.
+- texto:
+    es: Los archivos ocultos dejarían de estarlo
+    en: Hidden files would stop being hidden
+  porque:
+    es: Ese punto no tiene que ver.
+    en: That dot is unrelated.
+- texto:
+    es: Ejecutar un `ls` malicioso sin saberlo
+    en: Running a malicious `ls` unknowingly
+  correcta: true
+  porque:
+    es: La carpeta actual se miraría la primera.
+    en: The current folder would be searched first.
+pistas:
+- es: PATH se recorre en orden.
+  en: PATH is searched in order.
+explicacion:
+  es: Ver [[ejecutar-un-programa-propio]].
+  en: See [[ejecutar-un-programa-propio]].

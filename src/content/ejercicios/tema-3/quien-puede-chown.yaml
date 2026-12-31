@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- chown
+enunciado:
+  es: Ana quiere que `rock.txt`, que es suyo, pase a ser de Leo. Escribe `chown leo rock.txt` y falla.
+    ¿Por qué?
+  en: Ana wants `rock.txt`, which is hers, to become Leo's. She types `chown leo rock.txt` and it fails.
+    Why?
+opciones:
+- texto:
+    es: Falta el permiso `x`
+    en: The `x` permission is missing
+  porque:
+    es: No influye.
+    en: It has no effect.
+- texto:
+    es: Se cambia con `chmod`
+    en: It is changed with `chmod`
+  porque:
+    es: '`chmod` cambia permisos, no el dueño.'
+    en: '`chmod` changes permissions, not the owner.'
+- texto:
+    es: El archivo tendría que ser de Leo
+    en: The file would have to be Leo's
+  porque:
+    es: Entonces no haría falta cambiarlo.
+    en: Then there would be nothing to change.
+- texto:
+    es: Solo root puede cambiar el dueño
+    en: Only root can change the owner
+  correcta: true
+  porque:
+    es: Tendría que usar `sudo`.
+    en: She would have to use `sudo`.
+pistas:
+- es: Si no, se podría cargar a otra persona con archivos enormes.
+  en: Otherwise, you could burden someone else with huge files.
+explicacion:
+  es: Ver [[chown]].
+  en: See [[chown]].

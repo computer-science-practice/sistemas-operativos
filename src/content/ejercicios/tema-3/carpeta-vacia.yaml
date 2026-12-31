@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- borrar
+enunciado:
+  es: '`rmdir copias` contesta "Directory not empty". ¿Qué pasa?'
+  en: '`rmdir copias` replies "Directory not empty". What is going on?'
+opciones:
+- texto:
+    es: '`copias` es un archivo'
+    en: '`copias` is a file'
+  porque:
+    es: Diría "Not a directory".
+    en: It would say "Not a directory".
+- texto:
+    es: La carpeta tiene algo dentro
+    en: The folder has something inside
+  correcta: true
+  porque:
+    es: '`rmdir` solo borra las vacías.'
+    en: '`rmdir` only deletes empty ones.'
+- texto:
+    es: La carpeta no existe
+    en: The folder does not exist
+  porque:
+    es: El mensaje sería otro.
+    en: The message would be different.
+- texto:
+    es: No tienes permiso
+    en: You have no permission
+  porque:
+    es: Diría "Permission denied".
+    en: It would say "Permission denied".
+pistas:
+- es: Traduce el mensaje.
+  en: Read the message literally.
+explicacion:
+  es: Ver [[borrar]].
+  en: See [[borrar]].

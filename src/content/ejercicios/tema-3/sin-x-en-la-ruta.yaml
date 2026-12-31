@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- borrar-depende-de-la-carpeta
+- permisos
+enunciado:
+  es: '`/home/leo/lista.txt` tiene `rw-r--r--`, y `/home/leo`, `rwx------`. Ana no es Leo. ¿Puede leer
+    la lista?'
+  en: '`/home/leo/lista.txt` has `rw-r--r--`, and `/home/leo`, `rwx------`. Ana is not Leo. Can she read
+    the list?'
+opciones:
+- texto:
+    es: Solo si antes entra con `cd`
+    en: Only if she enters with `cd` first
+  porque:
+    es: '`cd` también necesita `x`.'
+    en: '`cd` needs `x` too.'
+- texto:
+    es: Sí, si sabe el nombre exacto
+    en: Yes, if she knows the exact name
+  porque:
+    es: Eso bastaría con `x` sin `r`.
+    en: That would work with `x` but no `r`.
+- texto:
+    es: 'No: le falta `x` en la carpeta'
+    en: 'No: she lacks `x` on the folder'
+  correcta: true
+  porque:
+    es: Hace falta en todas las de la ruta.
+    en: It is needed on every one in the path.
+- texto:
+    es: 'Sí: el archivo da lectura a todos'
+    en: 'Yes: the file gives everyone read access'
+  porque:
+    es: No llega hasta el archivo.
+    en: She never gets to the file.
+pistas:
+- es: Mira la ruta entera, no solo el final.
+  en: Look at the whole path, not just the end.
+explicacion:
+  es: Ver [[borrar-depende-de-la-carpeta]].
+  en: See [[borrar-depende-de-la-carpeta]].

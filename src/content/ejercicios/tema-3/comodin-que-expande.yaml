@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- quien-cambia-los-comodines
+enunciado:
+  es: 'En la carpeta hay cuatro archivos: `faro.txt`, `boya.txt`, `ancla.log` y `.notas.txt`. ¿Qué muestra
+    esta orden?'
+  en: 'There are four files in the folder: `faro.txt`, `boya.txt`, `ancla.log` and `.notas.txt`. What
+    does this command show?'
+salida: boya.txt faro.txt
+figura:
+  codigo:
+    es: echo *.txt
+    en: echo *.txt
+pistas:
+- es: El shell pone los nombres en orden alfabético.
+  en: The shell puts the names in alphabetical order.
+explicacion:
+  es: El shell cambia `*.txt` por los dos nombres; el oculto no entra. Ver [[quien-cambia-los-comodines]].
+  en: The shell replaces `*.txt` with the two names; the hidden one is left out. See [[quien-cambia-los-comodines]].

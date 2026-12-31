@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- carpeta-actual
+enunciado:
+  es: Estás en `/var/log` y escribes `cd` sin nada más. ¿Dónde acabas?
+  en: You are in `/var/log` and type `cd` with nothing else. Where do you end up?
+opciones:
+- texto:
+    es: En `/`
+    en: In `/`
+  porque:
+    es: Para eso, `cd /`.
+    en: For that, `cd /`.
+- texto:
+    es: Donde estabas
+    en: Where you were
+  porque:
+    es: '`cd` solo sí cambia.'
+    en: '`cd` alone does change it.'
+- texto:
+    es: En tu carpeta
+    en: In your folder
+  correcta: true
+  porque:
+    es: La de `/home`.
+    en: The one in `/home`.
+- texto:
+    es: En `/var`
+    en: In `/var`
+  porque:
+    es: Para eso, `cd ..`.
+    en: For that, `cd ..`.
+pistas:
+- es: El sitio de siempre.
+  en: The usual place.
+explicacion:
+  es: Ver [[carpeta-actual]].
+  en: See [[carpeta-actual]].

@@ -1,0 +1,7 @@
+nombre: { es: "Ver un archivo", en: "Viewing a file" }
+tipo: definicion
+definicion:
+  es: "`cat` lo muestra entero y `less`, por páginas."
+  en: "`cat` shows it whole and `less`, page by page."
+alias: { es: ["cat", "less"], en: ["cat", "less"] }
+relacionados: [orden-ls]

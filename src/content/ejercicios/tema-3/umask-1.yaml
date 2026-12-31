@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- umask
+- permisos-en-octal
+enunciado:
+  es: Con la umask 022, ¿con qué permisos sale un archivo nuevo? En octal.
+  en: With umask 022, what permissions does a new file come out with? In octal.
+respuestas:
+  es:
+  - 644 | 0644
+  en:
+  - 644 | 0644
+pistas:
+- es: Parte de 666.
+  en: Start from 666.
+explicacion:
+  es: 'Son 666 con los bits de 022 apagados: 644. Ver [[umask]].'
+  en: 'It is 666 with the bits of 022 switched off: 644. See [[umask]].'

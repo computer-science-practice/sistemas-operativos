@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-con-find
+- quien-cambia-los-comodines
+enunciado:
+  es: En la carpeta actual hay un solo `.log`, `lunes.log`. ¿Qué busca `find . -name *.log`, sin comillas?
+  en: The current folder has a single `.log`, `lunes.log`. What does `find . -name *.log`, without quotes,
+    look for?
+opciones:
+- texto:
+    es: Solo archivos llamados `lunes.log`
+    en: Only files called `lunes.log`
+  correcta: true
+  porque:
+    es: El shell ha cambiado el patrón antes.
+    en: The shell replaced the pattern first.
+- texto:
+    es: Todos los `.log`, también los de dentro
+    en: All the `.log` files, inside ones too
+  porque:
+    es: Eso es con comillas.
+    en: That is with quotes.
+- texto:
+    es: 'Nada: da un error'
+    en: 'Nothing: it gives an error'
+  porque:
+    es: Lo daría con dos o más.
+    en: It would with two or more.
+- texto:
+    es: Archivos llamados literalmente `*.log`
+    en: Files literally called `*.log`
+  porque:
+    es: Sería así si no hubiera ninguno.
+    en: It would be so if there were none.
+pistas:
+- es: ¿Qué recibe `find`?
+  en: What does `find` receive?
+explicacion:
+  es: Ver [[quien-cambia-los-comodines]].
+  en: See [[quien-cambia-los-comodines]].

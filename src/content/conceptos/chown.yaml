@@ -1,0 +1,6 @@
+nombre: { es: "chown", en: "chown" }
+tipo: definicion
+definicion:
+  es: "Cambia el dueño de un archivo, y si se quiere, el grupo. Solo root puede cambiar el dueño."
+  en: "It changes a file's owner and, if you like, the group. Only root can change the owner."
+relacionados: [usuarios-y-grupos, chmod]

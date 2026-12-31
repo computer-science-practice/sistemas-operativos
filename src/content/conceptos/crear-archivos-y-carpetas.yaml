@@ -1,0 +1,7 @@
+nombre: { es: "Crear archivos y carpetas", en: "Creating files and folders" }
+tipo: definicion
+definicion:
+  es: "`mkdir` crea una carpeta, y con `-p`, también las que falten por el camino. `touch` crea un archivo vacío."
+  en: "`mkdir` creates a folder, and with `-p`, any missing along the way too. `touch` creates an empty file."
+alias: { es: ["mkdir", "touch"], en: ["mkdir", "touch"] }
+relacionados: [copiar, borrar]

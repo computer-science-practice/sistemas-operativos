@@ -1,0 +1,9 @@
+nombre: { es: "Archivos ocultos", en: "Hidden files" }
+tipo: definicion
+definicion:
+  es: "Los que empiezan por un punto. `ls` solo los enseña con `-a`."
+  en: "Those starting with a dot. `ls` only shows them with `-a`."
+relacionados: [orden-ls]
+errores:
+  - es: "Pensar que estar oculto protege un archivo."
+    en: "Thinking that being hidden protects a file."

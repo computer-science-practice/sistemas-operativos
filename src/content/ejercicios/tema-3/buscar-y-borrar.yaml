@@ -1,0 +1,37 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- buscar-con-find
+- borrar
+enunciado:
+  es: Borra todos los archivos `.bak` de la carpeta actual y de todas las de dentro. Hay archivos `.txt`
+    que no se deben tocar.
+  en: Delete all the `.bak` files in the current folder and in all those inside it. There are `.txt` files
+    that must not be touched.
+archivos:
+  a.bak: 'x
+
+    '
+  musica/b.bak: 'x
+
+    '
+  musica/directos/c.bak: 'x
+
+    '
+  musica/rock.txt: 'x
+
+    '
+  notas.txt: 'x
+
+    '
+otros:
+- copias/viejas/d.bak: 'x
+
+    '
+solucion: find . -name "*.bak" -delete
+pistas:
+- es: '`find` tiene una acción para borrar.'
+  en: '`find` has an action for deleting.'
+explicacion:
+  es: Ver [[buscar-con-find]].
+  en: See [[buscar-con-find]].

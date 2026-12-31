@@ -1,0 +1,513 @@
+---
+title: 'Tema 3. Órdenes, archivos y permisos'
+description: 'La terminal desde cero: moverse por las carpetas, copiar, mover y borrar archivos, buscarlos y decidir quién puede usarlos.'
+sidebar:
+  label: '3. Órdenes, archivos y permisos'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana cuida el ordenador de Radio Marejada, que está en un cuarto sin pantalla. Se conecta desde casa y solo ve texto. Con unas veinte órdenes hace casi todo su trabajo. Este tema enseña esas órdenes. Puedes probarlas en la [terminal](../../terminal/) de esta web, que ya tiene los archivos de los ejemplos.
+
+## Escribir una orden
+
+<Explica concepto="orden-de-la-terminal">
+
+
+En la terminal se escribe una **orden** y se pulsa Intro. Tiene hasta tres partes, separadas por espacios:
+
+```text
+$ ls -l musica
+total 12
+drwxr-xr-x 2 ana radio 4096 Oct  2 10:32 directos
+-rw-r--r-- 1 ana radio   31 Oct  2 10:31 jazz.txt
+-rw-r--r-- 1 ana radio   73 Oct  2 10:30 rock.txt
+```
+
+- `ls` es el **nombre**: qué programa se ejecuta.
+- `-l` es una **opción**: cómo lo hace. Suele empezar por un guion.
+- `musica` es un **argumento**: sobre qué trabaja.
+
+El signo `$` no se escribe. Lo pone el *shell* para decir que espera una orden.
+
+
+</Explica>
+
+<Explica concepto="mayusculas-y-espacios">
+
+
+Tres cosas que sorprenden al principio:
+
+- Las **mayúsculas cuentan**: `Musica` y `musica` son dos nombres distintos, y `LS` no existe.
+- Los **espacios separan**: `ls -l` son dos palabras y `ls-l`, una que no existe.
+- Si todo va bien, muchas órdenes **no dicen nada**.
+
+```text
+$ LS
+bash: LS: command not found
+```
+
+
+</Explica>
+
+<Explica concepto="opciones">
+
+
+Las opciones de una letra se pueden juntar: `ls -l -a` es lo mismo que `ls -la`. Algunas tienen además un nombre largo, con dos guiones: `ls -a` y `ls --all`.
+
+Para saber cuáles hay, `man ls` abre el manual, y muchas órdenes aceptan `--help`.
+
+
+</Explica>
+
+## Moverse por las carpetas
+
+<Explica concepto="arbol-de-carpetas">
+
+
+Las carpetas, o **directorios**, forman un árbol. Arriba está la **raíz**, que se escribe `/`. No hay letras de unidad como `C:`: los demás discos aparecen como carpetas dentro del mismo árbol.
+
+| Carpeta | Qué guarda |
+|---|---|
+| `/home` | Las carpetas de las personas |
+| `/etc` | La configuración |
+| `/bin`, `/usr/bin` | Las órdenes |
+| `/tmp` | Archivos temporales |
+| `/dev` | Los dispositivos |
+| `/var/log` | Los registros del sistema |
+
+La carpeta de Ana es `/home/ana`. Se abrevia con `~`.
+
+
+</Explica>
+
+<Explica concepto="ruta-absoluta-y-relativa">
+
+
+Una **ruta** dice dónde está un archivo:
+
+- **Absoluta**: empieza por `/` y sale de la raíz. Vale desde cualquier sitio: `/home/ana/musica/rock.txt`.
+- **Relativa**: no empieza por `/` y sale de la carpeta en la que estás. Desde `/home/ana`, el mismo archivo es `musica/rock.txt`.
+
+
+</Explica>
+
+<Explica concepto="punto-y-dos-puntos">
+
+
+Todas las carpetas tienen dos nombres especiales:
+
+- `.` es la propia carpeta.
+- `..` es la que la contiene.
+
+**Ejemplo.** Desde `/home/ana/musica`, la ruta `../registros/lunes.log` sube a `/home/ana`, entra en `registros` y llega al archivo.
+
+
+</Explica>
+
+<Explica concepto="carpeta-actual">
+
+
+El *shell* está siempre en una carpeta, la **carpeta actual**:
+
+- `pwd` dice cuál es.
+- `cd carpeta` cambia a otra.
+- `cd`, sin nada más, vuelve a la tuya.
+- `cd ..` sube una.
+- `cd -` vuelve a la anterior.
+
+```text
+$ cd musica/directos
+$ pwd
+/home/ana/musica/directos
+$ cd ../..
+$ pwd
+/home/ana
+```
+
+
+</Explica>
+
+## Mirar
+
+<Explica concepto="orden-ls">
+
+
+`ls` muestra lo que hay en una carpeta. Sin argumentos, en la actual. Sus opciones más útiles:
+
+| Opción | Qué hace |
+|---|---|
+| `-l` | Una línea por archivo, con sus detalles |
+| `-a` | También los ocultos |
+| `-d` | La propia carpeta, no lo que tiene dentro |
+| `-R` | También lo de las carpetas de dentro |
+| `-t` | Primero, lo más reciente |
+| `-S` | Primero, lo más grande |
+| `-r` | Al revés |
+
+En una terminal de verdad, `ls` reparte los nombres en columnas. En los ejemplos salen uno por línea.
+
+
+</Explica>
+
+<Explica concepto="archivos-ocultos">
+
+
+Un archivo cuyo nombre empieza por un punto está **oculto**: `ls` no lo enseña si no se le pide. Suelen ser de configuración. No es una protección, solo un orden.
+
+```text
+$ ls
+emitir.sh
+musica
+notas.txt
+registros
+$ ls -a
+.
+..
+.ajustes
+emitir.sh
+musica
+notas.txt
+registros
+```
+
+
+</Explica>
+
+<Explica concepto="leer-ls-l">
+
+
+Cada línea de `ls -l` dice siete cosas:
+
+```text
+$ ls -l notas.txt emitir.sh
+-rwxr-xr-x 1 ana radio 28 Oct  2 10:36 emitir.sh
+-rw-r--r-- 1 ana radio 52 Oct  2 10:35 notas.txt
+```
+
+1. El tipo y los permisos: `-rw-r--r--`. El primer carácter es `-` en un archivo normal, `d` en una carpeta y `l` en un enlace.
+2. Cuántos enlaces tiene (tema 16).
+3. El dueño: `ana`.
+4. El grupo: `radio`.
+5. El tamaño en bytes.
+6. La fecha del último cambio.
+7. El nombre.
+
+
+</Explica>
+
+<Explica concepto="ver-un-archivo">
+
+
+`cat` muestra un archivo entero. Con varios, uno detrás de otro. Para los largos es mejor `less`, que va por páginas y se cierra con `q`.
+
+```text
+$ cat notas.txt
+Llamar al puerto.
+Revisar la antena.
+Comprar cable.
+```
+
+
+</Explica>
+
+## Crear, copiar, mover y borrar
+
+<Explica concepto="crear-archivos-y-carpetas">
+
+
+- `mkdir nombre` crea una carpeta. Con `-p` crea también las que falten por el camino, y no se queja si ya está.
+- `touch nombre` crea un archivo vacío. Si ya existe, solo cambia su fecha.
+
+```text
+$ mkdir copias
+$ mkdir verano/playa
+mkdir: cannot create directory 'verano/playa': No such file or directory
+$ mkdir -p verano/playa
+$ ls -R verano
+verano:
+playa
+
+verano/playa:
+```
+
+
+</Explica>
+
+<Explica concepto="copiar">
+
+
+`cp origen destino` copia. Si el destino es una carpeta que existe, la copia va dentro con el mismo nombre. Si es un archivo que existe, lo **sustituye sin preguntar**.
+
+- `cp a.txt b.txt c.txt carpeta` copia varios a una carpeta.
+- `cp -r carpeta otra` copia una carpeta con todo lo que tiene.
+
+
+</Explica>
+
+<Explica concepto="mover-y-cambiar-el-nombre">
+
+
+`mv origen destino` mueve. Cambiar el nombre es lo mismo: mover al mismo sitio con otro nombre. Con las carpetas no hace falta ninguna opción.
+
+```text
+$ mv notas.txt pendiente.txt
+$ mv pendiente.txt registros
+$ ls registros
+lunes.log
+martes.log
+pendiente.txt
+```
+
+Como `cp`, sustituye el destino sin preguntar.
+
+
+</Explica>
+
+<Explica concepto="borrar">
+
+
+- `rm archivo` borra un archivo.
+- `rmdir carpeta` borra una carpeta **vacía**.
+- `rm -r carpeta` borra una carpeta y todo lo que tiene.
+
+**No hay papelera.** Lo borrado no se recupera. Con `-i`, `rm` pregunta antes de cada uno.
+
+
+</Explica>
+
+## Varios archivos a la vez
+
+<Explica concepto="comodines">
+
+
+Un **comodín** vale por muchos nombres:
+
+| Comodín | Vale por |
+|---|---|
+| `*` | Cualquier texto, también ninguno |
+| `?` | Un carácter, el que sea |
+| `[abc]` | Uno de esos |
+| `[0-9]` | Uno de ese rango |
+| `[!abc]` | Uno que no sea de esos |
+
+```text
+$ ls registros/*.log
+registros/lunes.log
+registros/martes.log
+$ echo musica/????.txt
+musica/jazz.txt musica/rock.txt
+```
+
+
+</Explica>
+
+<Explica concepto="quien-cambia-los-comodines">
+
+
+Los comodines los cambia el ***shell***, no la orden. Al escribir `ls *.txt`, el *shell* busca los nombres y ejecuta `ls notas.txt`. La orden nunca ve el asterisco.
+
+De ahí salen tres reglas:
+
+- `*` no incluye los archivos ocultos.
+- Si no hay ningún nombre que coincida, `bash` deja el comodín tal cual, y la orden suele quejarse.
+- `echo` sirve para ver qué va a pasar antes de borrar: `echo *.log` y después `rm *.log`.
+
+```text
+$ ls *.mp3
+ls: cannot access '*.mp3': No such file or directory
+```
+
+
+</Explica>
+
+<Explica concepto="comillas-en-la-terminal">
+
+
+Un nombre con espacios necesita **comillas**, porque si no son dos argumentos: `cat "lista nueva.txt"`. También se puede poner `\` delante del espacio.
+
+Entre comillas, `*` es un asterisco normal. Las comillas simples, `'…'`, no cambian nada de lo que hay dentro; las dobles, `"…"`, sí cambian las variables, que se explican en el tema 5.
+
+
+</Explica>
+
+<Explica concepto="buscar-con-find">
+
+
+`find` busca en una carpeta y en todas las de dentro:
+
+```text
+$ find . -name "*.log"
+./registros/lunes.log
+./registros/martes.log
+$ find musica -type d
+musica
+musica/directos
+```
+
+- `-name "patrón"`: por el nombre. El patrón va entre comillas para que no lo cambie el *shell*.
+- `-type f` o `-type d`: solo archivos o solo carpetas.
+- `-size +1M`: de más de 1 MiB.
+- `-mtime -7`: cambiados en los últimos 7 días.
+- `-delete`: borra lo que encuentra.
+
+Si se ponen varias condiciones, tienen que cumplirse todas.
+
+
+</Explica>
+
+## Quién puede hacer qué
+
+<Explica concepto="usuarios-y-grupos">
+
+
+Cada persona tiene un **usuario**, y cada usuario pertenece a uno o varios **grupos**. Cada archivo tiene un dueño y un grupo.
+
+El administrador es el usuario **root**. Puede leer y cambiar cualquier archivo. `sudo orden` ejecuta una sola orden como root, si se tiene ese permiso.
+
+```text
+$ whoami
+ana
+$ id
+uid=1000(ana) gid=1000(radio) groups=1000(radio)
+```
+
+
+</Explica>
+
+<Explica concepto="permisos">
+
+
+Los permisos son tres letras para el dueño (**u**), tres para el grupo (**g**) y tres para los demás (**o**). Un guion quiere decir que no lo tiene.
+
+| Letra | En un archivo | En una carpeta |
+|---|---|---|
+| `r` | Leerlo | Ver los nombres que hay dentro |
+| `w` | Cambiarlo | Crear, borrar y cambiar nombres dentro |
+| `x` | Ejecutarlo | Entrar y usar lo que hay dentro |
+
+**Ejemplo.** Con `-rw-r-----`, el dueño lee y escribe, el grupo solo lee y los demás no pueden nada.
+
+
+</Explica>
+
+<Explica concepto="que-permisos-se-miran">
+
+
+El sistema mira **un solo grupo de tres**. Si eres el dueño, usa las del dueño. Si no, y estás en el grupo, las del grupo. Si no, las de los demás.
+
+**Ejemplo.** Un archivo tiene `----rw-rw-` y es de Ana. Ana no puede leerlo, aunque los demás sí: para ella solo cuentan las tres primeras.
+
+
+</Explica>
+
+<Explica concepto="borrar-depende-de-la-carpeta">
+
+
+Para **borrar** un archivo no hace falta permiso sobre él, sino `w` y `x` en la **carpeta**. Borrar es cambiar la lista de nombres de la carpeta.
+
+Para usar un archivo hace falta además `x` en todas las carpetas de su ruta.
+
+
+</Explica>
+
+<Explica concepto="permisos-en-octal">
+
+
+Cada grupo de tres letras se escribe con una cifra: `r` vale 4, `w` vale 2 y `x` vale 1. Se suman.
+
+| Letras | Suma | Cifra |
+|---|---|---|
+| `rwx` | 4 + 2 + 1 | 7 |
+| `rw-` | 4 + 2 | 6 |
+| `r-x` | 4 + 1 | 5 |
+| `r--` | 4 | 4 |
+| `---` | 0 | 0 |
+
+Así, `rw-r-----` es 640 y `rwxr-xr-x`, 755.
+
+
+</Explica>
+
+<Explica concepto="chmod">
+
+
+`chmod` cambia los permisos. Solo pueden el dueño y root. Hay dos formas:
+
+- Con números, que los pone **todos**: `chmod 640 notas.txt`.
+- Con letras, que cambia **solo lo que se dice**: quién (`u`, `g`, `o` o `a`, todos), qué se hace (`+`, `-` o `=`) y qué permiso.
+
+```text
+$ chmod 640 notas.txt
+$ ls -l notas.txt
+-rw-r----- 1 ana radio 52 Oct  2 10:35 notas.txt
+$ chmod u+x,g-r notas.txt
+$ ls -l notas.txt
+-rwx------ 1 ana radio 52 Oct  2 10:35 notas.txt
+```
+
+
+</Explica>
+
+<Explica concepto="umask">
+
+
+Un archivo nuevo no nace con todos los permisos. La **umask** dice cuáles se quitan. Los programas piden 666 para los archivos y 777 para las carpetas, y la umask apaga los suyos.
+
+Con la umask habitual, 022, los archivos salen con 644 y las carpetas, con 755.
+
+No es una resta: se apagan bits. Con la umask 033, un archivo sale con 644, no con 633.
+
+
+</Explica>
+
+<Explica concepto="chown">
+
+
+`chown leo archivo` cambia el dueño y `chown leo:radio archivo`, el dueño y el grupo. Cambiar el dueño es cosa de root: si no, se podría dejar un archivo enorme a nombre de otra persona.
+
+
+</Explica>
+
+## Dónde están las órdenes
+
+<Explica concepto="donde-estan-las-ordenes">
+
+
+Casi todas las órdenes son programas guardados en un archivo. El *shell* los busca en las carpetas de la variable **PATH**, en orden. Si no lo encuentra, dice `command not found`.
+
+Unas pocas las hace el propio *shell*, como `cd`: son **internas**. `type` dice de cuál se trata.
+
+```text
+$ type cd
+cd is a shell builtin
+$ type ls
+ls is /usr/bin/ls
+```
+
+`cd` tiene que ser interna. Si fuese un programa aparte, cambiaría su propia carpeta actual, no la del *shell*.
+
+
+</Explica>
+
+<Explica concepto="ejecutar-un-programa-propio">
+
+
+La carpeta actual no está en PATH. Para ejecutar un programa tuyo hay que decir dónde está: `./emitir.sh`. Hace falta el permiso `x`.
+
+```text
+$ emitir.sh
+bash: emitir.sh: command not found
+$ ./emitir.sh Bruma
+Suena Bruma
+```
+
+Es una protección: así nadie puede dejar en una carpeta un programa malicioso llamado `ls` y esperar a que lo ejecutes.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 3](../../ejercicios/tema-3/). En muchos escribes la orden. Antes de comprobarla, pulsa "Probar" y mira qué sale.

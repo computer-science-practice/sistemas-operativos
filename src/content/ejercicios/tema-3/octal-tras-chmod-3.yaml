@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- chmod
+- permisos-en-octal
+enunciado:
+  es: Un archivo tiene permisos 644 y se ejecuta `chmod u=rwx,go= archivo`. ¿Cuáles tiene después? En
+    octal.
+  en: A file has permissions 644 and `chmod u=rwx,go= file` is run. What does it have afterwards? In octal.
+respuestas:
+  es:
+  - 700 | 0700
+  en:
+  - 700 | 0700
+pistas:
+- es: Pasa a letras, cambia lo que se dice y vuelve a números.
+  en: Turn it into letters, change what is said and go back to numbers.
+explicacion:
+  es: Queda `rwx------`, que es 700. Ver [[chmod]].
+  en: It becomes `rwx------`, which is 700. See [[chmod]].

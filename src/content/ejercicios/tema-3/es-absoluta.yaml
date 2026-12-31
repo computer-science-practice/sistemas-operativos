@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ruta-absoluta-y-relativa
+enunciado:
+  es: ¿Cuál es una ruta absoluta?
+  en: Which is an absolute path?
+opciones:
+- texto:
+    es: '`../notas.txt`'
+    en: '`../notas.txt`'
+  porque:
+    es: Depende de dónde estés.
+    en: It depends on where you are.
+- texto:
+    es: '`./notas.txt`'
+    en: '`./notas.txt`'
+  porque:
+    es: El punto es la carpeta actual.
+    en: The dot is the current folder.
+- texto:
+    es: '`ana/notas.txt`'
+    en: '`ana/notas.txt`'
+  porque:
+    es: Sale de la carpeta actual.
+    en: It goes from the current folder.
+- texto:
+    es: '`/home/ana/notas.txt`'
+    en: '`/home/ana/notas.txt`'
+  correcta: true
+  porque:
+    es: Empieza por la raíz.
+    en: It starts at the root.
+pistas:
+- es: Vale desde cualquier sitio.
+  en: It works from anywhere.
+explicacion:
+  es: Ver [[ruta-absoluta-y-relativa]].
+  en: See [[ruta-absoluta-y-relativa]].

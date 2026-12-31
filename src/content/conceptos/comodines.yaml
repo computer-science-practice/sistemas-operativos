@@ -1,0 +1,6 @@
+nombre: { es: "Comodines", en: "Wildcards" }
+tipo: definicion
+definicion:
+  es: "`*` vale por cualquier texto; `?`, por un carácter; `[abc]`, por uno de esos; `[!abc]`, por uno que no sea de esos."
+  en: "`*` stands for any text; `?`, for one character; `[abc]`, for one of those; `[!abc]`, for one that is not any of those."
+relacionados: [quien-cambia-los-comodines]

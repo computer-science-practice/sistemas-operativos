@@ -1,0 +1,24 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- chmod
+enunciado:
+  es: 'Con una sola orden: en `emitir.sh`, da ejecución a todos y quita la escritura al grupo y a los
+    demás. No cambies nada más.'
+  en: 'With a single command: on `emitir.sh`, give execution to everyone and remove writing from the group
+    and the others. Change nothing else.'
+archivos:
+  emitir.sh 666: 'echo
+
+    '
+otros:
+- emitir.sh 642: 'echo
+
+    '
+solucion: chmod a+x,go-w emitir.sh
+pistas:
+- es: Se pueden poner dos cambios separados por una coma.
+  en: You can put two changes separated by a comma.
+explicacion:
+  es: Ver [[chmod]].
+  en: See [[chmod]].

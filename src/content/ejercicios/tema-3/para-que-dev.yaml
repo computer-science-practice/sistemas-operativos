@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbol-de-carpetas
+enunciado:
+  es: ¿Dónde aparece un segundo disco en Linux?
+  en: Where does a second disk appear on Linux?
+opciones:
+- texto:
+    es: En `D:`
+    en: In `D:`
+  porque:
+    es: Eso es de Windows.
+    en: That is Windows.
+- texto:
+    es: En otra raíz
+    en: In another root
+  porque:
+    es: Solo hay una.
+    en: There is only one.
+- texto:
+    es: En una carpeta del mismo árbol
+    en: In a folder of the same tree
+  correcta: true
+  porque:
+    es: No hay letras de unidad.
+    en: There are no drive letters.
+- texto:
+    es: En PATH
+    en: In PATH
+  porque:
+    es: PATH es una lista de carpetas con órdenes.
+    en: PATH is a list of folders with commands.
+pistas:
+- es: Todo cuelga de `/`.
+  en: Everything hangs from `/`.
+explicacion:
+  es: Ver [[arbol-de-carpetas]].
+  en: See [[arbol-de-carpetas]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- permisos-en-octal
+enunciado:
+  es: Escribe los permisos `rwx--x--x` en octal, con tres cifras.
+  en: Write the permissions `rwx--x--x` in octal, with three digits.
+respuestas:
+  es:
+  - 711 | 0711
+  en:
+  - 711 | 0711
+pistas:
+- es: 'Cada grupo de tres letras es una cifra: 4 + 2 + 1.'
+  en: 'Each group of three letters is one digit: 4 + 2 + 1.'
+explicacion:
+  es: '`rwx` es 7, `--x` es 1, `--x` es 1. Ver [[permisos-en-octal]].'
+  en: '`rwx` is 7, `--x` is 1, `--x` is 1. See [[permisos-en-octal]].'

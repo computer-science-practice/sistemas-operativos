@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: media
+conceptos:
+- comillas-en-la-terminal
+enunciado:
+  es: Muestra el contenido del archivo `lista nueva.txt`, que tiene un espacio en el nombre.
+  en: Show the content of the file `lista nueva.txt`, which has a space in its name.
+archivos:
+  lista nueva.txt: 'Bruma
+
+    Salitre
+
+    '
+  nueva.txt: 'otra
+
+    '
+solucion: cat "lista nueva.txt"
+pistas:
+- es: Sin más, el shell ve dos argumentos.
+  en: As is, the shell sees two arguments.
+explicacion:
+  es: Ver [[comillas-en-la-terminal]].
+  en: See [[comillas-en-la-terminal]].

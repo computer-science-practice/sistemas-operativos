@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- chmod
+- permisos
+enunciado:
+  es: Ana y Leo, los dos del grupo `radio`, tienen que crear y borrar archivos en `/srv/emisora`, y nadie
+    más puede ni mirar. ¿Qué permisos pones?
+  en: Ana and Leo, both in the group `radio`, have to create and delete files in `/srv/emisora`, and nobody
+    else may even look. Which permissions do you set?
+opciones:
+- texto:
+    es: '777'
+    en: '777'
+  porque:
+    es: Podría entrar cualquiera.
+    en: Anyone could enter.
+- texto:
+    es: 760, con el grupo `radio`
+    en: 760, with the group `radio`
+  porque:
+    es: Sin `x`, el grupo no puede usar la carpeta.
+    en: Without `x`, the group cannot use the folder.
+- texto:
+    es: 770, con el grupo `radio`
+    en: 770, with the group `radio`
+  correcta: true
+  porque:
+    es: '`w` y `x` para el grupo, y nada para los demás.'
+    en: '`w` and `x` for the group, and nothing for the others.'
+- texto:
+    es: 700, de Ana
+    en: 700, Ana's
+  porque:
+    es: Leo se queda fuera.
+    en: Leo is left out.
+pistas:
+- es: ¿Qué hace falta en una carpeta para crear en ella?
+  en: What does a folder need for creating in it?
+explicacion:
+  es: Ver [[permisos]].
+  en: See [[permisos]].

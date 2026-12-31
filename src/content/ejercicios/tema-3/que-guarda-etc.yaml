@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- arbol-de-carpetas
+enunciado:
+  es: ¿En qué carpeta está la configuración del sistema?
+  en: In which folder is the system configuration?
+respuestas:
+  es:
+  - /etc | etc
+  en:
+  - /etc | etc
+pistas:
+- es: Tiene tres letras.
+  en: It has three letters.
+explicacion:
+  es: Ver [[arbol-de-carpetas]].
+  en: See [[arbol-de-carpetas]].

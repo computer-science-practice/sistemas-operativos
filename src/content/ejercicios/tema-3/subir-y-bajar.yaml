@@ -1,0 +1,26 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- punto-y-dos-puntos
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: Estás en `musica/directos`. Mueve `puerto.txt`, que está aquí, a la carpeta `archivo`, que está
+    en tu carpeta, y llámalo `puerto-2026.txt`. Usa rutas relativas o absolutas, sin cambiar de carpeta.
+  en: You are in `musica/directos`. Move `puerto.txt`, which is here, to the folder `archivo`, which is
+    in your home folder, and call it `puerto-2026.txt`. Use relative or absolute paths, without changing
+    folder.
+archivos:
+  musica/directos/puerto.txt: 'x
+
+    '
+  archivo/: ''
+carpeta: musica/directos
+solucion: mv puerto.txt ../../archivo/puerto-2026.txt
+sin:
+- cd
+pistas:
+- es: ¿Cuántas carpetas hay que subir?
+  en: How many folders up?
+explicacion:
+  es: Ver [[punto-y-dos-puntos]].
+  en: See [[punto-y-dos-puntos]].

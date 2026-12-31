@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- umask
+enunciado:
+  es: Haz que los archivos nuevos no den ningún permiso al grupo ni a los demás, y crea después un archivo
+    vacío `claves.txt`. Sin usar `chmod`.
+  en: Make new files give no permission to the group or the others, and then create an empty file `claves.txt`.
+    Without using `chmod`.
+solucion: umask 077; touch claves.txt
+sin:
+- chmod
+pistas:
+- es: Hay que apagar todos los bits de dos de las tres cifras.
+  en: All the bits of two of the three digits have to be switched off.
+explicacion:
+  es: Ver [[umask]].
+  en: See [[umask]].

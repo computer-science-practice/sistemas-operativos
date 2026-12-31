@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- crear-archivos-y-carpetas
+enunciado:
+  es: Crea una carpeta llamada `copias`.
+  en: Create a folder called `copias`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: mkdir copias
+pistas:
+- es: '*Make directory*.'
+  en: Make directory.
+explicacion:
+  es: Ver [[crear-archivos-y-carpetas]].
+  en: See [[crear-archivos-y-carpetas]].

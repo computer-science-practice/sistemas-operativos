@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- chmod
+- permisos-en-octal
+enunciado:
+  es: Un archivo tiene permisos 755 y se ejecuta `chmod go-x,g+w archivo`. ¿Cuáles tiene después? En octal.
+  en: A file has permissions 755 and `chmod go-x,g+w file` is run. What does it have afterwards? In octal.
+respuestas:
+  es:
+  - 764 | 0764
+  en:
+  - 764 | 0764
+pistas:
+- es: Pasa a letras, cambia lo que se dice y vuelve a números.
+  en: Turn it into letters, change what is said and go back to numbers.
+explicacion:
+  es: Queda `rwxrw-r--`, que es 764. Ver [[chmod]].
+  en: It becomes `rwxrw-r--`, which is 764. See [[chmod]].

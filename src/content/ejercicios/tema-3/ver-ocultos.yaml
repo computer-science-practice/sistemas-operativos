@@ -1,0 +1,22 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- archivos-ocultos
+- orden-ls
+enunciado:
+  es: Muestra los nombres de todo lo que hay en la carpeta actual, también lo oculto.
+  en: Show the names of everything in the current folder, hidden files too.
+archivos:
+  .ajustes: 'v=1
+
+    '
+  notas.txt: 'x
+
+    '
+solucion: ls -a
+pistas:
+- es: Hace falta una opción de `ls`.
+  en: An option of `ls` is needed.
+explicacion:
+  es: La opción `-a` (*all*) añade los que empiezan por un punto, con `.` y `..`. Ver [[archivos-ocultos]].
+  en: The option `-a` (all) adds the ones starting with a dot, with `.` and `..`. See [[archivos-ocultos]].

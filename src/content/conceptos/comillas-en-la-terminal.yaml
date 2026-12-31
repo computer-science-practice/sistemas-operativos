@@ -1,0 +1,6 @@
+nombre: { es: "Comillas en la terminal", en: "Quotes in the terminal" }
+tipo: regla
+definicion:
+  es: "Juntan en un solo argumento un texto con espacios y quitan su significado especial a `*`. Las simples no cambian nada; las dobles sí cambian las variables."
+  en: "They join text with spaces into a single argument and take away the special meaning of `*`. Single ones change nothing; double ones do replace variables."
+relacionados: [comodines, mayusculas-y-espacios]

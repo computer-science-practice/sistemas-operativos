@@ -1,0 +1,6 @@
+nombre: { es: "Qué permisos se miran", en: "Which permissions are looked at" }
+tipo: regla
+definicion:
+  es: "Solo un grupo de tres: el del dueño si lo eres; si no, el del grupo si estás en él; si no, el de los demás."
+  en: "Only one group of three: the owner's if you are the owner; if not, the group's if you are in it; if not, the others'."
+relacionados: [permisos]

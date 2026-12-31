@@ -1,0 +1,33 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- carpeta-actual
+- punto-y-dos-puntos
+enunciado:
+  es: Estás en `/home/ana`, que tiene la carpeta `musica/directos`. ¿Qué muestran estas órdenes?
+  en: You are in `/home/ana`, which has the folder `musica/directos`. What do these commands show?
+salida: '/home/ana/musica
+
+  /home/ana/musica/directos'
+figura:
+  codigo:
+    es: 'cd musica/directos
+
+      cd ..
+
+      pwd
+
+      cd -'
+    en: 'cd musica/directos
+
+      cd ..
+
+      pwd
+
+      cd -'
+pistas:
+- es: '`cd -` vuelve a la anterior y dice cuál es.'
+  en: '`cd -` goes back to the previous one and says which it is.'
+explicacion:
+  es: Tras `cd ..` estás en `musica`; la anterior era `directos`. Ver [[carpeta-actual]].
+  en: After `cd ..` you are in `musica`; the previous one was `directos`. See [[carpeta-actual]].

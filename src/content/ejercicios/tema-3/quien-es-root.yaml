@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- usuarios-y-grupos
+enunciado:
+  es: ¿Quién es `root`?
+  en: Who is `root`?
+opciones:
+- texto:
+    es: El primer usuario que se crea
+    en: The first user created
+  porque:
+    es: Existe siempre, aunque no se cree a nadie.
+    en: It always exists, even if nobody is created.
+- texto:
+    es: El dueño de cada archivo
+    en: The owner of each file
+  porque:
+    es: Cada archivo tiene el suyo.
+    en: Each file has its own.
+- texto:
+    es: La carpeta de arriba del todo
+    en: The folder at the very top
+  porque:
+    es: Esa es la raíz, `/`, que en inglés se llama igual.
+    en: That is the root directory, `/`.
+- texto:
+    es: El administrador
+    en: The administrator
+  correcta: true
+  porque:
+    es: Puede con todos los archivos.
+    en: It can handle every file.
+pistas:
+- es: '`sudo` ejecuta órdenes en su nombre.'
+  en: '`sudo` runs commands on its behalf.'
+explicacion:
+  es: Ver [[usuarios-y-grupos]].
+  en: See [[usuarios-y-grupos]].

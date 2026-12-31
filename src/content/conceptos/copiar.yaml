@@ -1,0 +1,7 @@
+nombre: { es: "cp", en: "cp" }
+tipo: definicion
+definicion:
+  es: "Copia archivos, y con `-r`, carpetas enteras. Sustituye el destino sin preguntar."
+  en: "It copies files and, with `-r`, whole folders. It replaces the destination without asking."
+alias: { es: ["copiar"], en: ["copy"] }
+relacionados: [mover-y-cambiar-el-nombre]

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-estan-las-ordenes
+enunciado:
+  es: PATH vale `/usr/local/bin:/usr/bin`, y hay un programa `radio` en las dos carpetas. ¿Cuál se ejecuta
+    al escribir `radio`?
+  en: PATH is `/usr/local/bin:/usr/bin`, and there is a program `radio` in both folders. Which one runs
+    when you type `radio`?
+opciones:
+- texto:
+    es: El de `/usr/local/bin`
+    en: The one in `/usr/local/bin`
+  correcta: true
+  porque:
+    es: Se busca en orden y se para en el primero.
+    en: It searches in order and stops at the first.
+- texto:
+    es: El más nuevo
+    en: The newest
+  porque:
+    es: No se mira la fecha.
+    en: The date is not checked.
+- texto:
+    es: El de `/usr/bin`
+    en: The one in `/usr/bin`
+  porque:
+    es: No llega a mirarla.
+    en: It never gets to look there.
+- texto:
+    es: Los dos
+    en: Both
+  porque:
+    es: Solo se ejecuta uno.
+    en: Only one runs.
+pistas:
+- es: Las carpetas van separadas por dos puntos.
+  en: The folders are separated by colons.
+explicacion:
+  es: Ver [[donde-estan-las-ordenes]].
+  en: See [[donde-estan-las-ordenes]].

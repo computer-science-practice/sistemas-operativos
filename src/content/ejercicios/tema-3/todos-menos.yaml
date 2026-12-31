@@ -1,0 +1,35 @@
+tipo: orden
+dificultad: media
+conceptos:
+- comodines
+- borrar
+enunciado:
+  es: Borra los archivos `.txt` cuyo nombre **no** empieza por `m`.
+  en: Delete the `.txt` files whose name does **not** start with `m`.
+archivos:
+  marea.txt: 'x
+
+    '
+  mapa.txt: 'x
+
+    '
+  norte.txt: 'x
+
+    '
+  faro.txt: 'x
+
+    '
+  norte.log: 'x
+
+    '
+otros:
+- boya.txt: 'x
+
+    '
+solucion: rm [!m]*.txt
+pistas:
+- es: El signo `!` dentro de los corchetes niega.
+  en: The `!` sign inside the brackets negates.
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: media
+conceptos:
+- crear-archivos-y-carpetas
+enunciado:
+  es: No existe la carpeta `archivo`. Crea con una sola orden la carpeta `archivo/2026/enero`.
+  en: The folder `archivo` does not exist. Create the folder `archivo/2026/enero` with a single command.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: mkdir -p archivo/2026/enero
+pistas:
+- es: Una opción crea también las que faltan por el camino.
+  en: One option also creates those missing along the way.
+explicacion:
+  es: Ver [[crear-archivos-y-carpetas]].
+  en: See [[crear-archivos-y-carpetas]].

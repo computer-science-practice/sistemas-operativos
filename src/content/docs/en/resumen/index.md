@@ -15,7 +15,7 @@ A condensed version of each topic, for revision.
 
 ## The terminal
 
-3. Commands, files and permissions
+3. [Commands, files and permissions](tema-3/)
 4. Redirections, pipes and filters
 5. Shell scripts
 

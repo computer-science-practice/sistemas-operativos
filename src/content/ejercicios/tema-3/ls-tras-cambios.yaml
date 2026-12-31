@@ -1,0 +1,37 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- copiar
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué muestra la última orden? Un nombre por línea.
+  en: The current folder is empty. What does the last command show? One name per line.
+salida: 'tres.txt
+
+  uno.txt'
+figura:
+  codigo:
+    es: 'touch uno.txt dos.txt
+
+      mkdir caja
+
+      cp uno.txt caja
+
+      mv dos.txt caja/tres.txt
+
+      ls caja'
+    en: 'touch uno.txt dos.txt
+
+      mkdir caja
+
+      cp uno.txt caja
+
+      mv dos.txt caja/tres.txt
+
+      ls caja'
+pistas:
+- es: '`mv` mueve y cambia el nombre a la vez.'
+  en: '`mv` moves and renames at the same time.'
+explicacion:
+  es: Ver [[mover-y-cambiar-el-nombre]].
+  en: See [[mover-y-cambiar-el-nombre]].

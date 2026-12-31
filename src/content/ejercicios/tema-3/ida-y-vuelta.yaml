@@ -1,0 +1,22 @@
+tipo: orden
+dificultad: media
+conceptos:
+- carpeta-actual
+enunciado:
+  es: Entra en `musica/directos` y, desde ahí, muestra la ruta absoluta de la carpeta en la que estás.
+    Hazlo en una sola línea, con las dos órdenes separadas por `;`.
+  en: Enter `musica/directos` and, from there, show the absolute path of the folder you are in. Do it
+    on a single line, with the two commands separated by `;`.
+archivos:
+  musica/directos/uno.txt: 'x
+
+    '
+solucion: cd musica/directos; pwd
+con:
+- pwd
+pistas:
+- es: '*Print working directory*.'
+  en: Print working directory.
+explicacion:
+  es: Ver [[carpeta-actual]].
+  en: See [[carpeta-actual]].

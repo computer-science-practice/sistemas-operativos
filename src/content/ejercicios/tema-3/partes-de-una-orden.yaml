@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-la-terminal
+enunciado:
+  es: En `cp -r musica copias`, ¿qué es `-r`?
+  en: In `cp -r musica copias`, what is `-r`?
+opciones:
+- texto:
+    es: Una carpeta
+    en: A folder
+  porque:
+    es: Los guiones suelen indicar opciones.
+    en: Hyphens usually mark options.
+- texto:
+    es: Una opción
+    en: An option
+  correcta: true
+  porque:
+    es: Cambia cómo trabaja la orden.
+    en: It changes how the command works.
+- texto:
+    es: El nombre de la orden
+    en: The command's name
+  porque:
+    es: Es `cp`.
+    en: That is `cp`.
+- texto:
+    es: Un argumento
+    en: An argument
+  porque:
+    es: Los argumentos son `musica` y `copias`.
+    en: The arguments are `musica` and `copias`.
+pistas:
+- es: Empieza por un guion.
+  en: It starts with a hyphen.
+explicacion:
+  es: Ver [[orden-de-la-terminal]].
+  en: See [[orden-de-la-terminal]].

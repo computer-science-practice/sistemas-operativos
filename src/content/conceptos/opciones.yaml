@@ -1,0 +1,9 @@
+nombre: { es: "Opciones", en: "Options" }
+tipo: definicion
+definicion:
+  es: "Cambian cómo trabaja una orden. Las de una letra llevan un guion y se pueden juntar; las largas, dos guiones."
+  en: "They change how a command works. One-letter ones have one hyphen and can be joined; long ones, two hyphens."
+ejemplo:
+  es: "`ls -la` es `ls -l -a`."
+  en: "`ls -la` is `ls -l -a`."
+relacionados: [orden-de-la-terminal]

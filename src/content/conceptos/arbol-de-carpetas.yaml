@@ -1,0 +1,7 @@
+nombre: { es: "Árbol de carpetas", en: "Folder tree" }
+tipo: definicion
+definicion:
+  es: "Todas las carpetas cuelgan de la raíz, `/`. Las de las personas están en `/home`, la configuración en `/etc` y los dispositivos en `/dev`."
+  en: "All folders hang from the root, `/`. People's folders are in `/home`, configuration in `/etc` and devices in `/dev`."
+alias: { es: ["directorio", "raíz"], en: ["directory", "root directory"] }
+relacionados: [ruta-absoluta-y-relativa]

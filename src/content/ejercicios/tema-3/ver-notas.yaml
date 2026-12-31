@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- ver-un-archivo
+enunciado:
+  es: Muestra lo que hay escrito en `notas.txt`.
+  en: Show what is written in `notas.txt`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: cat notas.txt
+pistas:
+- es: Tiene nombre de animal en inglés.
+  en: It is named like an animal.
+explicacion:
+  es: Ver [[ver-un-archivo]].
+  en: See [[ver-un-archivo]].

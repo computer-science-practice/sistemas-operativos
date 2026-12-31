@@ -1,0 +1,32 @@
+tipo: orden
+dificultad: media
+conceptos:
+- punto-y-dos-puntos
+- copiar
+enunciado:
+  es: Estás dentro de la carpeta `musica`. Copia aquí el archivo `notas.txt`, que está en la carpeta de
+    arriba.
+  en: You are inside the folder `musica`. Copy here the file `notas.txt`, which is in the folder above.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+carpeta: musica
+solucion: cp ../notas.txt .
+pistas:
+- es: Aquí se escribe con un punto.
+  en: Here is written with a dot.
+explicacion:
+  es: Ver [[punto-y-dos-puntos]].
+  en: See [[punto-y-dos-puntos]].

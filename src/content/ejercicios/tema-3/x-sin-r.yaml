@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- permisos
+enunciado:
+  es: Una carpeta tiene `--x` para ti, y dentro hay un archivo `plan.txt` que puedes leer. ¿Cuáles funcionan?
+    Marca todas.
+  en: A folder `caja` has `--x` for you, and inside there is a file `plan.txt` you can read. Which work?
+    Mark all.
+opciones:
+- texto:
+    es: '`cd caja`'
+    en: '`cd caja`'
+  correcta: true
+  porque:
+    es: Entrar es `x`.
+    en: Entering is `x`.
+- texto:
+    es: '`rm caja/plan.txt`'
+    en: '`rm caja/plan.txt`'
+  porque:
+    es: Borrar necesita `w` y `x`.
+    en: Deleting needs `w` and `x`.
+- texto:
+    es: '`cat caja/plan.txt`'
+    en: '`cat caja/plan.txt`'
+  correcta: true
+  porque:
+    es: Con `x` y el nombre basta.
+    en: '`x` and the name are enough.'
+- texto:
+    es: '`ls caja`'
+    en: '`ls caja`'
+  porque:
+    es: Ver los nombres necesita `r`.
+    en: Seeing the names needs `r`.
+pistas:
+- es: '`x` deja usar lo que hay dentro si sabes cómo se llama.'
+  en: '`x` lets you use what is inside if you know its name.'
+explicacion:
+  es: Ver [[permisos]].
+  en: See [[permisos]].

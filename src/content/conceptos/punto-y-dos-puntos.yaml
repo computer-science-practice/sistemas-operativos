@@ -1,0 +1,6 @@
+nombre: { es: "Los nombres . y ..", en: "The names . and .." }
+tipo: definicion
+definicion:
+  es: "`.` es la propia carpeta y `..`, la que la contiene."
+  en: "`.` is the folder itself and `..`, the one that contains it."
+relacionados: [ruta-absoluta-y-relativa]

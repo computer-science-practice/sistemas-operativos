@@ -1,0 +1,41 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- comodines
+- copiar
+enunciado:
+  es: Copia a la carpeta `copias`, que ya existe, los `.txt` y los `.log` cuyo nombre empieza por una
+    vocal minúscula sin tilde.
+  en: Copy to the folder `copias`, which already exists, the `.txt` and `.log` files whose name starts
+    with a lower-case vowel.
+archivos:
+  ancla.txt: '1
+
+    '
+  isla.log: '2
+
+    '
+  boya.txt: '3
+
+    '
+  ola.md: '4
+
+    '
+  norte.log: '5
+
+    '
+  copias/: ''
+otros:
+- espuma.log: 'x
+
+    '
+  ultima.txt: 'x
+
+    '
+solucion: cp [aeiou]*.txt [aeiou]*.log copias
+pistas:
+- es: Dos comodines, uno por cada final.
+  en: Two wildcards, one for each ending.
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

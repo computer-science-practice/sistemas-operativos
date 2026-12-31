@@ -1,0 +1,10 @@
+nombre: { es: "Ruta absoluta y ruta relativa", en: "Absolute path and relative path" }
+tipo: definicion
+definicion:
+  es: "La absoluta empieza por `/` y sale de la raíz; la relativa sale de la carpeta actual."
+  en: "An absolute one starts with `/` and goes from the root; a relative one goes from the current folder."
+ejemplo:
+  es: "`/home/ana/notas.txt` y `notas.txt`."
+  en: "`/home/ana/notas.txt` and `notas.txt`."
+alias: { es: ["ruta"], en: ["path"] }
+relacionados: [punto-y-dos-puntos, carpeta-actual]

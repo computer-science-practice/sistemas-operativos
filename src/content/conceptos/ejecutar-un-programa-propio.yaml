@@ -1,0 +1,6 @@
+nombre: { es: "Ejecutar un programa propio", en: "Running your own program" }
+tipo: metodo
+definicion:
+  es: "Con su ruta, como `./programa`, y con el permiso `x`. La carpeta actual no está en PATH."
+  en: "With its path, like `./programa`, and the `x` permission. The current folder is not in PATH."
+relacionados: [donde-estan-las-ordenes, permisos]

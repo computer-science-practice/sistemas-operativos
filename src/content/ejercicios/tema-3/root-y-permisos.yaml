@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- usuarios-y-grupos
+- que-permisos-se-miran
+enunciado:
+  es: Un archivo tiene permisos 000 y es de Ana. ¿Quién puede leer su contenido ahora mismo?
+  en: A file has permissions 000 and belongs to Ana. Who can read its content right now?
+opciones:
+- texto:
+    es: Solo root
+    en: Only root
+  correcta: true
+  porque:
+    es: Para él no se miran los de lectura.
+    en: Read permissions are not checked for it.
+- texto:
+    es: Nadie, ni root
+    en: Nobody, not even root
+  porque:
+    es: root puede leer cualquier archivo.
+    en: root can read any file.
+- texto:
+    es: Cualquiera del grupo
+    en: Anyone in the group
+  porque:
+    es: El grupo tiene `---`.
+    en: The group has `---`.
+- texto:
+    es: Ana
+    en: Ana
+  porque:
+    es: Primero tendría que cambiarlos.
+    en: She would have to change them first.
+pistas:
+- es: Hay alguien para quien los permisos no cuentan.
+  en: There is someone for whom permissions do not count.
+explicacion:
+  es: Ver [[usuarios-y-grupos]].
+  en: See [[usuarios-y-grupos]].

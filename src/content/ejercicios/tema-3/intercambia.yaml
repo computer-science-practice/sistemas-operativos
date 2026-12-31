@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: Intercambia los nombres de `a.txt` y `b.txt`. En una línea; puedes usar un nombre provisional, que
+    no tiene que quedar.
+  en: Swap the names of `a.txt` and `b.txt`. On one line; you may use a temporary name, which must not
+    remain.
+archivos:
+  a.txt: 'soy a
+
+    '
+  b.txt: 'soy b
+
+    '
+solucion: mv a.txt c.txt; mv b.txt a.txt; mv c.txt b.txt
+pistas:
+- es: Con dos `mv` se pierde uno.
+  en: With two `mv` one is lost.
+explicacion:
+  es: Ver [[mover-y-cambiar-el-nombre]].
+  en: See [[mover-y-cambiar-el-nombre]].

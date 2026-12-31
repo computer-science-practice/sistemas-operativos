@@ -1,0 +1,6 @@
+nombre: { es: "Mayúsculas y espacios", en: "Upper case and spaces" }
+tipo: regla
+definicion:
+  es: "Las mayúsculas cuentan, los espacios separan palabras y muchas órdenes no dicen nada si todo va bien."
+  en: "Upper case matters, spaces separate words and many commands say nothing if all goes well."
+relacionados: [orden-de-la-terminal, comillas-en-la-terminal]

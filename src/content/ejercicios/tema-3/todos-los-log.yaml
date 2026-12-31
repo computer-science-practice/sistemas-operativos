@@ -1,0 +1,34 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- comodines
+enunciado:
+  es: Muestra solo los nombres de los archivos que acaban en `.log`.
+  en: Show only the names of the files ending in `.log`.
+archivos:
+  lunes.log: 'ok
+
+    '
+  martes.log: 'ERROR red
+
+    '
+  jueves.log: 'ok
+
+    '
+  resumen.txt: 'Todo bien.
+
+    '
+  cuentas.txt: 'agua;30
+
+    '
+otros:
+- viernes.log: 'x
+
+    '
+solucion: ls *.log
+pistas:
+- es: Un asterisco vale por cualquier texto.
+  en: An asterisk stands for any text.
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

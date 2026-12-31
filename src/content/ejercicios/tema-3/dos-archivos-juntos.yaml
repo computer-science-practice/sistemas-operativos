@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: media
+conceptos:
+- ver-un-archivo
+enunciado:
+  es: Muestra con una sola orden `cat` el contenido de `musica/jazz.txt` y, a continuación, el de `musica/rock.txt`.
+  en: With a single `cat` command, show the content of `musica/jazz.txt` followed by that of `musica/rock.txt`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: cat musica/jazz.txt musica/rock.txt
+pistas:
+- es: '`cat` admite varios archivos.'
+  en: '`cat` accepts several files.'
+explicacion:
+  es: Ver [[ver-un-archivo]].
+  en: See [[ver-un-archivo]].

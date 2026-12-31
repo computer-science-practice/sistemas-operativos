@@ -1,0 +1,38 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- comodines
+enunciado:
+  es: Muestra los nombres que tienen exactamente tres caracteres, un punto y la extensión `txt` o `log`.
+  en: Show the names that have exactly three characters, a dot and the extension `txt` or `log`.
+archivos:
+  uno.txt: 'x
+
+    '
+  dos.log: 'x
+
+    '
+  tres.txt: 'x
+
+    '
+  mar.md: 'x
+
+    '
+  a.log: 'x
+
+    '
+otros:
+- sol.txt: 'x
+
+    '
+  faro.log: 'x
+
+    '
+solucion: ls ???.txt ???.log
+enorden: false
+pistas:
+- es: Un `?` por cada carácter.
+  en: One `?` for each character.
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

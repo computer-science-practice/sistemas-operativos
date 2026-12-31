@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- borrar
+enunciado:
+  es: Has borrado un archivo con `rm` por error. ¿Dónde lo buscas?
+  en: You deleted a file with `rm` by mistake. Where do you look for it?
+opciones:
+- texto:
+    es: Se recupera con `rm -r`
+    en: It is recovered with `rm -r`
+  porque:
+    es: Eso borra carpetas.
+    en: That deletes folders.
+- texto:
+    es: En la papelera
+    en: In the bin
+  porque:
+    es: '`rm` no la usa.'
+    en: '`rm` does not use it.'
+- texto:
+    es: En una copia, si la hay
+    en: In a backup, if any
+  correcta: true
+  porque:
+    es: '`rm` no guarda nada.'
+    en: '`rm` keeps nothing.'
+- texto:
+    es: En `/tmp`
+    en: In `/tmp`
+  porque:
+    es: Ahí no va lo borrado.
+    en: Deleted files do not go there.
+pistas:
+- es: ¿Qué hace `rm` con el archivo?
+  en: What does `rm` do with the file?
+explicacion:
+  es: Ver [[borrar]].
+  en: See [[borrar]].

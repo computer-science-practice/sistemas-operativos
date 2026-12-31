@@ -14,3 +14,7 @@ escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" 
 
 1. [Qué es un sistema operativo y cómo se organiza](tema-1/) · [examen](tema-1/examen/)
 2. [Modo usuario, modo núcleo y llamadas al sistema](tema-2/) · [examen](tema-2/examen/)
+
+## La terminal
+
+3. [Órdenes, archivos y permisos](tema-3/) · [examen](tema-3/examen/)

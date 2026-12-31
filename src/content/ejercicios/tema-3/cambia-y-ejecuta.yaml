@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- ejecutar-un-programa-propio
+- chmod
+enunciado:
+  es: '`./saluda.sh` contesta "Permission denied". Arréglalo y ejecútalo, en una línea. Solo tiene que
+    cambiar el permiso del dueño.'
+  en: '`./saluda.sh` replies "Permission denied". Fix it and run it, on one line. Only the owner''s permission
+    should change.'
+archivos:
+  saluda.sh: '#!/bin/bash
+
+    echo "Buenos dias, Marejada"
+
+    '
+solucion: chmod u+x saluda.sh; ./saluda.sh
+pistas:
+- es: Falta una `x`.
+  en: An `x` is missing.
+explicacion:
+  es: Ver [[ejecutar-un-programa-propio]].
+  en: See [[ejecutar-un-programa-propio]].

@@ -1,0 +1,53 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- borrar-depende-de-la-carpeta
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué muestran estas órdenes? Los mensajes de error también cuentan,
+    y los nombres van uno por línea.
+  en: The current folder is empty. What do these commands show? Error messages count too, and names go
+    one per line.
+salida: 'dos
+
+  rm: cannot remove ''caja/dos'': Permission denied
+
+  dos'
+figura:
+  codigo:
+    es: 'mkdir caja
+
+      touch caja/uno caja/dos
+
+      chmod 444 caja/uno
+
+      rm -f caja/uno
+
+      ls caja
+
+      chmod 555 caja
+
+      rm -f caja/dos
+
+      ls caja'
+    en: 'mkdir caja
+
+      touch caja/uno caja/dos
+
+      chmod 444 caja/uno
+
+      rm -f caja/uno
+
+      ls caja
+
+      chmod 555 caja
+
+      rm -f caja/dos
+
+      ls caja'
+pistas:
+- es: El permiso del archivo no cuenta para borrarlo; el de la carpeta, sí.
+  en: The file's permission does not matter for deleting it; the folder's does.
+explicacion:
+  es: '`uno` se borra aunque sea de solo lectura; `dos` no, porque la carpeta ya no tiene `w`. Ver [[borrar-depende-de-la-carpeta]].'
+  en: '`uno` is deleted although it is read-only; `dos` is not, because the folder no longer has `w`.
+    See [[borrar-depende-de-la-carpeta]].'

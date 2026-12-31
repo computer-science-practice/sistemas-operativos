@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- chmod
+- permisos-en-octal
+enunciado:
+  es: Un archivo tiene permisos 640 y se ejecuta `chmod u+x,g+w,o+r archivo`. ¿Cuáles tiene después? En
+    octal.
+  en: A file has permissions 640 and `chmod u+x,g+w,o+r file` is run. What does it have afterwards? In
+    octal.
+respuestas:
+  es:
+  - 764 | 0764
+  en:
+  - 764 | 0764
+pistas:
+- es: Pasa a letras, cambia lo que se dice y vuelve a números.
+  en: Turn it into letters, change what is said and go back to numbers.
+explicacion:
+  es: Queda `rwxrw-r--`, que es 764. Ver [[chmod]].
+  en: It becomes `rwxrw-r--`, which is 764. See [[chmod]].

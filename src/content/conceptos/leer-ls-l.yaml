@@ -1,0 +1,6 @@
+nombre: { es: "Leer ls -l", en: "Reading ls -l" }
+tipo: metodo
+definicion:
+  es: "Tipo y permisos, enlaces, dueño, grupo, tamaño en bytes, fecha y nombre. El primer carácter es `-` (archivo), `d` (carpeta) o `l` (enlace)."
+  en: "Type and permissions, links, owner, group, size in bytes, date and name. The first character is `-` (file), `d` (folder) or `l` (link)."
+relacionados: [orden-ls, permisos]

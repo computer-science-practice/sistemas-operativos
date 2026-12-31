@@ -1,0 +1,30 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- buscar-con-find
+enunciado:
+  es: Muestra las rutas de los **archivos** (no carpetas) que hay en `registros` y dentro de sus carpetas,
+    y cuyo nombre empieza por `error`.
+  en: Show the paths of the **files** (not folders) in `registros` and inside its folders whose name starts
+    with `error`.
+archivos:
+  registros/error-1.log: 'x
+
+    '
+  registros/errores/error-2.log: 'x
+
+    '
+  registros/errores/aviso.log: 'x
+
+    '
+  registros/ok.log: 'x
+
+    '
+solucion: find registros -type f -name "error*"
+enorden: false
+pistas:
+- es: Dos condiciones seguidas tienen que cumplirse las dos.
+  en: Two conditions in a row must both be met.
+explicacion:
+  es: Ver [[buscar-con-find]].
+  en: See [[buscar-con-find]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mayusculas-y-espacios
+enunciado:
+  es: Ana escribe `cp notas.txt copia.txt`, pulsa Intro y no aparece nada. ¿Qué ha pasado?
+  en: Ana types `cp notas.txt copia.txt`, presses Enter and nothing appears. What happened?
+opciones:
+- texto:
+    es: Está esperando otra orden de Ana para copiar
+    en: It is waiting for another command to copy
+  porque:
+    es: '`cp` no necesita más.'
+    en: '`cp` needs nothing else.'
+- texto:
+    es: No ha hecho nada
+    en: It did nothing
+  porque:
+    es: Lo habría dicho.
+    en: It would have said so.
+- texto:
+    es: El archivo no existe
+    en: The file does not exist
+  porque:
+    es: Saldría un mensaje.
+    en: A message would appear.
+- texto:
+    es: Se ha copiado bien
+    en: It was copied correctly
+  correcta: true
+  porque:
+    es: Muchas órdenes solo hablan si algo falla.
+    en: Many commands only speak if something fails.
+pistas:
+- es: ¿Cuándo escribe algo `cp`?
+  en: When does `cp` write something?
+explicacion:
+  es: Ver [[mayusculas-y-espacios]].
+  en: See [[mayusculas-y-espacios]].

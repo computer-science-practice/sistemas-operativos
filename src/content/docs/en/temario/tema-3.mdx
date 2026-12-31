@@ -1,0 +1,513 @@
+---
+title: 'Topic 3. Commands, files and permissions'
+description: 'The terminal from scratch: moving around folders, copying, moving and deleting files, finding them and deciding who can use them.'
+sidebar:
+  label: '3. Commands, files and permissions'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana looks after Radio Marejada's computer, which is in a room with no screen. She connects from home and only sees text. With about twenty commands she does almost all her work. This topic teaches those commands. You can try them in the [terminal](../../terminal/) on this website, which already has the files used in the examples.
+
+## Typing a command
+
+<Explica concepto="orden-de-la-terminal">
+
+
+In the terminal you type a **command** and press Enter. It has up to three parts, separated by spaces:
+
+```text
+$ ls -l musica
+total 12
+drwxr-xr-x 2 ana radio 4096 Oct  2 10:32 directos
+-rw-r--r-- 1 ana radio   31 Oct  2 10:31 jazz.txt
+-rw-r--r-- 1 ana radio   73 Oct  2 10:30 rock.txt
+```
+
+- `ls` is the **name**: which program runs.
+- `-l` is an **option**: how it does it. It usually starts with a hyphen.
+- `musica` is an **argument**: what it works on.
+
+The `$` sign is not typed. The shell writes it to say it is waiting for a command.
+
+
+</Explica>
+
+<Explica concepto="mayusculas-y-espacios">
+
+
+Three things that are surprising at first:
+
+- **Upper case matters**: `Musica` and `musica` are two different names, and `LS` does not exist.
+- **Spaces separate**: `ls -l` is two words and `ls-l`, one that does not exist.
+- If all goes well, many commands **say nothing**.
+
+```text
+$ LS
+bash: LS: command not found
+```
+
+
+</Explica>
+
+<Explica concepto="opciones">
+
+
+One-letter options can be joined: `ls -l -a` is the same as `ls -la`. Some also have a long name, with two hyphens: `ls -a` and `ls --all`.
+
+To find out which there are, `man ls` opens the manual, and many commands accept `--help`.
+
+
+</Explica>
+
+## Moving around folders
+
+<Explica concepto="arbol-de-carpetas">
+
+
+Folders, or **directories**, form a tree. At the top is the **root**, written `/`. There are no drive letters like `C:`: other disks appear as folders inside the same tree.
+
+| Folder | What it keeps |
+|---|---|
+| `/home` | People's folders |
+| `/etc` | The configuration |
+| `/bin`, `/usr/bin` | The commands |
+| `/tmp` | Temporary files |
+| `/dev` | The devices |
+| `/var/log` | The system's logs |
+
+Ana's folder is `/home/ana`. It is shortened to `~`.
+
+
+</Explica>
+
+<Explica concepto="ruta-absoluta-y-relativa">
+
+
+A **path** says where a file is:
+
+- **Absolute**: it starts with `/` and goes from the root. It works from anywhere: `/home/ana/musica/rock.txt`.
+- **Relative**: it does not start with `/` and goes from the folder you are in. From `/home/ana`, the same file is `musica/rock.txt`.
+
+
+</Explica>
+
+<Explica concepto="punto-y-dos-puntos">
+
+
+Every folder has two special names:
+
+- `.` is the folder itself.
+- `..` is the one that contains it.
+
+**Example.** From `/home/ana/musica`, the path `../registros/lunes.log` goes up to `/home/ana`, enters `registros` and reaches the file.
+
+
+</Explica>
+
+<Explica concepto="carpeta-actual">
+
+
+The shell is always in a folder, the **current folder**:
+
+- `pwd` says which one it is.
+- `cd folder` changes to another.
+- `cd`, with nothing else, goes back to yours.
+- `cd ..` goes up one.
+- `cd -` goes back to the previous one.
+
+```text
+$ cd musica/directos
+$ pwd
+/home/ana/musica/directos
+$ cd ../..
+$ pwd
+/home/ana
+```
+
+
+</Explica>
+
+## Looking
+
+<Explica concepto="orden-ls">
+
+
+`ls` shows what is in a folder. With no arguments, in the current one. Its most useful options:
+
+| Option | What it does |
+|---|---|
+| `-l` | One line per file, with its details |
+| `-a` | Hidden ones too |
+| `-d` | The folder itself, not what is inside |
+| `-R` | What is in the inner folders too |
+| `-t` | The most recent first |
+| `-S` | The largest first |
+| `-r` | In reverse |
+
+In a real terminal, `ls` spreads the names over columns. In the examples there is one per line.
+
+
+</Explica>
+
+<Explica concepto="archivos-ocultos">
+
+
+A file whose name starts with a dot is **hidden**: `ls` does not show it unless asked. They are usually configuration files. It is not protection, just tidiness.
+
+```text
+$ ls
+emitir.sh
+musica
+notas.txt
+registros
+$ ls -a
+.
+..
+.ajustes
+emitir.sh
+musica
+notas.txt
+registros
+```
+
+
+</Explica>
+
+<Explica concepto="leer-ls-l">
+
+
+Each line of `ls -l` says seven things:
+
+```text
+$ ls -l notas.txt emitir.sh
+-rwxr-xr-x 1 ana radio 28 Oct  2 10:36 emitir.sh
+-rw-r--r-- 1 ana radio 52 Oct  2 10:35 notas.txt
+```
+
+1. The type and permissions: `-rw-r--r--`. The first character is `-` for a normal file, `d` for a folder and `l` for a link.
+2. How many links it has (topic 16).
+3. The owner: `ana`.
+4. The group: `radio`.
+5. The size in bytes.
+6. The date of the last change.
+7. The name.
+
+
+</Explica>
+
+<Explica concepto="ver-un-archivo">
+
+
+`cat` shows a whole file. With several, one after another. For long ones `less` is better: it goes page by page and closes with `q`.
+
+```text
+$ cat notas.txt
+Llamar al puerto.
+Revisar la antena.
+Comprar cable.
+```
+
+
+</Explica>
+
+## Creating, copying, moving and deleting
+
+<Explica concepto="crear-archivos-y-carpetas">
+
+
+- `mkdir name` creates a folder. With `-p` it also creates any missing along the way, and does not complain if it is already there.
+- `touch name` creates an empty file. If it already exists, it only changes its date.
+
+```text
+$ mkdir copias
+$ mkdir verano/playa
+mkdir: cannot create directory 'verano/playa': No such file or directory
+$ mkdir -p verano/playa
+$ ls -R verano
+verano:
+playa
+
+verano/playa:
+```
+
+
+</Explica>
+
+<Explica concepto="copiar">
+
+
+`cp source destination` copies. If the destination is an existing folder, the copy goes inside with the same name. If it is an existing file, it **replaces it without asking**.
+
+- `cp a.txt b.txt c.txt folder` copies several into a folder.
+- `cp -r folder other` copies a folder with everything in it.
+
+
+</Explica>
+
+<Explica concepto="mover-y-cambiar-el-nombre">
+
+
+`mv source destination` moves. Renaming is the same thing: moving to the same place with another name. Folders need no option.
+
+```text
+$ mv notas.txt pendiente.txt
+$ mv pendiente.txt registros
+$ ls registros
+lunes.log
+martes.log
+pendiente.txt
+```
+
+Like `cp`, it replaces the destination without asking.
+
+
+</Explica>
+
+<Explica concepto="borrar">
+
+
+- `rm file` deletes a file.
+- `rmdir folder` deletes an **empty** folder.
+- `rm -r folder` deletes a folder and everything in it.
+
+**There is no bin.** What is deleted cannot be recovered. With `-i`, `rm` asks before each one.
+
+
+</Explica>
+
+## Several files at once
+
+<Explica concepto="comodines">
+
+
+A **wildcard** stands for many names:
+
+| Wildcard | Stands for |
+|---|---|
+| `*` | Any text, including none |
+| `?` | One character, whatever it is |
+| `[abc]` | One of those |
+| `[0-9]` | One in that range |
+| `[!abc]` | One that is not any of those |
+
+```text
+$ ls registros/*.log
+registros/lunes.log
+registros/martes.log
+$ echo musica/????.txt
+musica/jazz.txt musica/rock.txt
+```
+
+
+</Explica>
+
+<Explica concepto="quien-cambia-los-comodines">
+
+
+Wildcards are replaced by the **shell**, not the command. When you type `ls *.txt`, the shell looks for the names and runs `ls notas.txt`. The command never sees the asterisk.
+
+Three rules follow from that:
+
+- `*` does not include hidden files.
+- If no name matches, `bash` leaves the wildcard as it is, and the command usually complains.
+- `echo` shows what is going to happen before deleting: `echo *.log` and then `rm *.log`.
+
+```text
+$ ls *.mp3
+ls: cannot access '*.mp3': No such file or directory
+```
+
+
+</Explica>
+
+<Explica concepto="comillas-en-la-terminal">
+
+
+A name with spaces needs **quotes**, because otherwise it is two arguments: `cat "lista nueva.txt"`. You can also put `\` before the space.
+
+Inside quotes, `*` is a normal asterisk. Single quotes, `'…'`, change nothing inside them; double quotes, `"…"`, do replace variables, which are explained in topic 5.
+
+
+</Explica>
+
+<Explica concepto="buscar-con-find">
+
+
+`find` searches a folder and all those inside it:
+
+```text
+$ find . -name "*.log"
+./registros/lunes.log
+./registros/martes.log
+$ find musica -type d
+musica
+musica/directos
+```
+
+- `-name "pattern"`: by name. The pattern goes in quotes so that the shell does not replace it.
+- `-type f` or `-type d`: only files or only folders.
+- `-size +1M`: larger than 1 MiB.
+- `-mtime -7`: changed in the last 7 days.
+- `-delete`: deletes what it finds.
+
+If there are several conditions, all must be met.
+
+
+</Explica>
+
+## Who can do what
+
+<Explica concepto="usuarios-y-grupos">
+
+
+Each person has a **user**, and each user belongs to one or more **groups**. Each file has an owner and a group.
+
+The administrator is the user **root**. It can read and change any file. `sudo command` runs a single command as root, if you are allowed to.
+
+```text
+$ whoami
+ana
+$ id
+uid=1000(ana) gid=1000(radio) groups=1000(radio)
+```
+
+
+</Explica>
+
+<Explica concepto="permisos">
+
+
+Permissions are three letters for the owner (**u**), three for the group (**g**) and three for the others (**o**). A hyphen means the permission is missing.
+
+| Letter | On a file | On a folder |
+|---|---|---|
+| `r` | Read it | See the names inside |
+| `w` | Change it | Create, delete and rename inside |
+| `x` | Run it | Enter it and use what is inside |
+
+**Example.** With `-rw-r-----`, the owner reads and writes, the group only reads and the others can do nothing.
+
+
+</Explica>
+
+<Explica concepto="que-permisos-se-miran">
+
+
+The system looks at **only one group of three**. If you are the owner, it uses the owner's. If not, and you are in the group, the group's. If not, the others'.
+
+**Example.** A file has `----rw-rw-` and belongs to Ana. Ana cannot read it, although others can: for her only the first three count.
+
+
+</Explica>
+
+<Explica concepto="borrar-depende-de-la-carpeta">
+
+
+To **delete** a file you do not need permission on it, but `w` and `x` on the **folder**. Deleting means changing the folder's list of names.
+
+To use a file you also need `x` on all the folders in its path.
+
+
+</Explica>
+
+<Explica concepto="permisos-en-octal">
+
+
+Each group of three letters is written with one digit: `r` is worth 4, `w` is worth 2 and `x` is worth 1. They are added up.
+
+| Letters | Sum | Digit |
+|---|---|---|
+| `rwx` | 4 + 2 + 1 | 7 |
+| `rw-` | 4 + 2 | 6 |
+| `r-x` | 4 + 1 | 5 |
+| `r--` | 4 | 4 |
+| `---` | 0 | 0 |
+
+So `rw-r-----` is 640 and `rwxr-xr-x`, 755.
+
+
+</Explica>
+
+<Explica concepto="chmod">
+
+
+`chmod` changes permissions. Only the owner and root can. There are two ways:
+
+- With numbers, which sets **all** of them: `chmod 640 notas.txt`.
+- With letters, which changes **only what you say**: who (`u`, `g`, `o` or `a`, all), what to do (`+`, `-` or `=`) and which permission.
+
+```text
+$ chmod 640 notas.txt
+$ ls -l notas.txt
+-rw-r----- 1 ana radio 52 Oct  2 10:35 notas.txt
+$ chmod u+x,g-r notas.txt
+$ ls -l notas.txt
+-rwx------ 1 ana radio 52 Oct  2 10:35 notas.txt
+```
+
+
+</Explica>
+
+<Explica concepto="umask">
+
+
+A new file is not born with every permission. The **umask** says which are removed. Programs ask for 666 for files and 777 for folders, and the umask switches its own bits off.
+
+With the usual umask, 022, files come out with 644 and folders with 755.
+
+It is not a subtraction: bits are switched off. With umask 033, a file comes out with 644, not 633.
+
+
+</Explica>
+
+<Explica concepto="chown">
+
+
+`chown leo file` changes the owner and `chown leo:radio file`, the owner and the group. Changing the owner is up to root: otherwise, you could leave a huge file in someone else's name.
+
+
+</Explica>
+
+## Where the commands are
+
+<Explica concepto="donde-estan-las-ordenes">
+
+
+Almost all commands are programs stored in a file. The shell looks for them in the folders in the **PATH** variable, in order. If it cannot find one, it says `command not found`.
+
+A few are done by the shell itself, like `cd`: they are **builtins**. `type` says which kind it is.
+
+```text
+$ type cd
+cd is a shell builtin
+$ type ls
+ls is /usr/bin/ls
+```
+
+`cd` has to be a builtin. If it were a separate program, it would change its own current folder, not the shell's.
+
+
+</Explica>
+
+<Explica concepto="ejecutar-un-programa-propio">
+
+
+The current folder is not in PATH. To run a program of your own you have to say where it is: `./emitir.sh`. It needs the `x` permission.
+
+```text
+$ emitir.sh
+bash: emitir.sh: command not found
+$ ./emitir.sh Bruma
+Suena Bruma
+```
+
+It is a protection: that way nobody can leave a malicious program called `ls` in a folder and wait for you to run it.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 3](../../ejercicios/tema-3/). In many you write the command. Before checking it, press "Try it" and see what comes out.

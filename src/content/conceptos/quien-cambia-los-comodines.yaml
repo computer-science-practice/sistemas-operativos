@@ -1,0 +1,6 @@
+nombre: { es: "Los comodines los cambia el shell", en: "The shell replaces wildcards" }
+tipo: regla
+definicion:
+  es: "El shell pone los nombres que coinciden antes de ejecutar la orden. `*` no incluye los ocultos, y si no coincide ninguno, bash lo deja tal cual."
+  en: "The shell puts in the matching names before running the command. `*` does not include hidden files, and if none matches, bash leaves it as it is."
+relacionados: [comodines, comillas-en-la-terminal]

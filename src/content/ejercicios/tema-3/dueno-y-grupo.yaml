@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- chown
+- usuarios-y-grupos
+enunciado:
+  es: ¿Qué hace `sudo chown leo:radio lista.txt`?
+  en: What does `sudo chown leo:radio lista.txt` do?
+opciones:
+- texto:
+    es: Cambia el dueño a `leo` y el grupo a `radio`
+    en: It changes the owner to `leo` and the group to `radio`
+  correcta: true
+  porque:
+    es: Dueño, dos puntos, grupo.
+    en: Owner, colon, group.
+- texto:
+    es: Da permiso de lectura a `leo` y a `radio`
+    en: It gives read permission to `leo` and `radio`
+  porque:
+    es: Los permisos no cambian.
+    en: Permissions do not change.
+- texto:
+    es: Mete a `leo` en el grupo `radio`
+    en: It puts `leo` in the group `radio`
+  porque:
+    es: Cambia el archivo, no a la persona.
+    en: It changes the file, not the person.
+- texto:
+    es: Copia el archivo a la carpeta de `leo`
+    en: It copies the file to `leo`'s folder
+  porque:
+    es: No copia nada.
+    en: It copies nothing.
+pistas:
+- es: '*Change owner*.'
+  en: Change owner.
+explicacion:
+  es: Ver [[chown]].
+  en: See [[chown]].

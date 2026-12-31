@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- umask
+- permisos-en-octal
+enunciado:
+  es: Con la umask 077, ¿con qué permisos sale un archivo nuevo? En octal.
+  en: With umask 077, what permissions does a new file come out with? In octal.
+respuestas:
+  es:
+  - 600 | 0600
+  en:
+  - 600 | 0600
+pistas:
+- es: Parte de 666.
+  en: Start from 666.
+explicacion:
+  es: 'Son 666 con los bits de 077 apagados: 600. Ver [[umask]].'
+  en: 'It is 666 with the bits of 077 switched off: 600. See [[umask]].'

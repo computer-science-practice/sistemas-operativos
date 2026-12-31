@@ -1,0 +1,10 @@
+nombre: { es: "Orden de la terminal", en: "Terminal command" }
+tipo: definicion
+definicion:
+  es: "Nombre del programa, opciones y argumentos, separados por espacios."
+  en: "The program's name, options and arguments, separated by spaces."
+ejemplo:
+  es: "En `ls -l musica`, `ls` es el nombre, `-l` una opción y `musica` un argumento."
+  en: "In `ls -l musica`, `ls` is the name, `-l` an option and `musica` an argument."
+alias: { es: ["argumento"], en: ["argument"] }
+relacionados: [opciones, mayusculas-y-espacios]

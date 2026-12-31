@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- opciones
+enunciado:
+  es: ¿Cuál es igual que `ls -l -a -t`?
+  en: Which is the same as `ls -l -a -t`?
+opciones:
+- texto:
+    es: '`ls --lat`'
+    en: '`ls --lat`'
+  porque:
+    es: Dos guiones son para un nombre largo.
+    en: Two hyphens are for a long name.
+- texto:
+    es: '`ls-lat`'
+    en: '`ls-lat`'
+  porque:
+    es: 'Falta el espacio: es otra orden.'
+    en: 'The space is missing: it is another command.'
+- texto:
+    es: '`ls -lat`'
+    en: '`ls -lat`'
+  correcta: true
+  porque:
+    es: Las opciones de una letra se juntan.
+    en: One-letter options are joined.
+- texto:
+    es: '`ls lat`'
+    en: '`ls lat`'
+  porque:
+    es: Sin guion, busca un archivo `lat`.
+    en: With no hyphen, it looks for a file `lat`.
+pistas:
+- es: Un solo guion para todas.
+  en: A single hyphen for them all.
+explicacion:
+  es: Ver [[opciones]].
+  en: See [[opciones]].

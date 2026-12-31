@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- punto-y-dos-puntos
+- ruta-absoluta-y-relativa
+enunciado:
+  es: Estás en `/var/log`. Escribe la ruta absoluta, sin puntos de más, de `../../etc/./hosts`.
+  en: You are in `/var/log`. Write the absolute path, with no extra dots, of `../../etc/./hosts`.
+respuestas:
+  es:
+  - /etc/hosts
+  en:
+  - /etc/hosts
+pistas:
+- es: Cada `..` quita la última carpeta.
+  en: Each `..` removes the last folder.
+explicacion:
+  es: Es `/etc/hosts`. Ver [[punto-y-dos-puntos]].
+  en: It is `/etc/hosts`. See [[punto-y-dos-puntos]].

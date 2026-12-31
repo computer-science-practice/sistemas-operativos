@@ -1,0 +1,37 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- mover-y-cambiar-el-nombre
+- copiar
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué muestra la última orden? Un nombre por línea.
+  en: The current folder is empty. What does the last command show? One name per line.
+salida: 'caja
+
+  uno'
+figura:
+  codigo:
+    es: 'mkdir caja
+
+      touch caja/uno
+
+      cp -r caja copia
+
+      cp -r caja copia
+
+      ls copia'
+    en: 'mkdir caja
+
+      touch caja/uno
+
+      cp -r caja copia
+
+      cp -r caja copia
+
+      ls copia'
+pistas:
+- es: La segunda vez, el destino ya es una carpeta que existe.
+  en: The second time, the destination is already an existing folder.
+explicacion:
+  es: La primera crea `copia`; la segunda mete `caja` dentro de ella. Ver [[copiar]].
+  en: The first creates `copia`; the second puts `caja` inside it. See [[copiar]].

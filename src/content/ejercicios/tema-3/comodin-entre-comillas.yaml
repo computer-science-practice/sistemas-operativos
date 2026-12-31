@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- comillas-en-la-terminal
+- quien-cambia-los-comodines
+enunciado:
+  es: 'En la carpeta hay dos archivos: `faro.txt` y `boya.txt`. ¿Qué muestran estas órdenes?'
+  en: 'There are two files in the folder: `faro.txt` and `boya.txt`. What do these commands show?'
+salida: '*.txt
+
+  *.mp3
+
+  boya.txt'
+figura:
+  codigo:
+    es: 'echo "*.txt"
+
+      echo *.mp3
+
+      echo b*'
+    en: 'echo "*.txt"
+
+      echo *.mp3
+
+      echo b*'
+pistas:
+- es: Mira primero cuáles puede cambiar el shell.
+  en: First see which ones the shell can replace.
+explicacion:
+  es: Entre comillas no se cambia; `*.mp3` no coincide con nada y se queda igual. Ver [[quien-cambia-los-comodines]].
+  en: Inside quotes it is not replaced; `*.mp3` matches nothing and stays the same. See [[quien-cambia-los-comodines]].

@@ -1,0 +1,10 @@
+nombre: { es: "rm y rmdir", en: "rm and rmdir" }
+tipo: definicion
+definicion:
+  es: "`rm` borra archivos; `rmdir`, carpetas vacías, y `rm -r`, carpetas con todo lo que tienen. No hay papelera."
+  en: "`rm` deletes files; `rmdir`, empty folders, and `rm -r`, folders with everything in them. There is no bin."
+alias: { es: ["rm", "rmdir"], en: ["rm", "rmdir"] }
+relacionados: [borrar-depende-de-la-carpeta, comodines]
+errores:
+  - es: "Escribir un espacio de más: `rm * .log` borra todo."
+    en: "Typing one space too many: `rm * .log` deletes everything."

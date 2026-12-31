@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-estan-las-ordenes
+enunciado:
+  es: ¿Por qué `cd` es una orden interna del shell?
+  en: Why is `cd` a shell builtin?
+opciones:
+- texto:
+    es: Un programa solo cambiaría la suya
+    en: A program would only change its own
+  correcta: true
+  porque:
+    es: La del shell seguiría igual.
+    en: The shell's would stay the same.
+- texto:
+    es: Porque necesita ser root
+    en: Because it needs to be root
+  porque:
+    es: La usa cualquiera.
+    en: Anyone can use it.
+- texto:
+    es: Porque se usa mucho
+    en: Because it is used a lot
+  porque:
+    es: '`ls` también, y es un programa.'
+    en: So is `ls`, and it is a program.
+- texto:
+    es: Porque no cabe en `/bin`
+    en: Because it does not fit in `/bin`
+  porque:
+    es: El tamaño no importa.
+    en: Size does not matter.
+pistas:
+- es: ¿De quién es la carpeta actual?
+  en: Whose is the current folder?
+explicacion:
+  es: Ver [[donde-estan-las-ordenes]].
+  en: See [[donde-estan-las-ordenes]].

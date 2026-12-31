@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- borrar-depende-de-la-carpeta
+enunciado:
+  es: Un archivo es de Leo y tiene `r--------`. La carpeta es de Ana, con `rwx` para ella. ¿Puede Ana
+    borrarlo?
+  en: A file belongs to Leo and has `r--------`. The folder is Ana's, with `rwx` for her. Can Ana delete
+    it?
+opciones:
+- texto:
+    es: 'No: el archivo no es suyo'
+    en: 'No: the file is not hers'
+  porque:
+    es: El permiso que se mira es el de la carpeta.
+    en: The permission checked is the folder's.
+- texto:
+    es: Solo si es root
+    en: Only if she is root
+  porque:
+    es: Le basta con el permiso de la carpeta.
+    en: The folder's permission is enough.
+- texto:
+    es: 'No: no puede leerlo'
+    en: 'No: she cannot read it'
+  porque:
+    es: Para borrar no hace falta leer.
+    en: Deleting does not require reading.
+- texto:
+    es: 'Sí: borrar cambia la carpeta'
+    en: 'Yes: deleting changes the folder'
+  correcta: true
+  porque:
+    es: Y ella tiene `w` y `x` en la carpeta.
+    en: And she has `w` and `x` on the folder.
+pistas:
+- es: ¿Qué se modifica al borrar?
+  en: What is modified when deleting?
+explicacion:
+  es: Ver [[borrar-depende-de-la-carpeta]].
+  en: See [[borrar-depende-de-la-carpeta]].

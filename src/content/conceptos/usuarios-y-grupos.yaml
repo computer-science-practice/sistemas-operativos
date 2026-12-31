@@ -1,0 +1,7 @@
+nombre: { es: "Usuarios y grupos", en: "Users and groups" }
+tipo: definicion
+definicion:
+  es: "Cada archivo tiene un dueño y un grupo. El administrador, root, puede con todos. `sudo` ejecuta una orden como root."
+  en: "Each file has an owner and a group. The administrator, root, can handle them all. `sudo` runs a command as root."
+alias: { es: ["root", "sudo"], en: ["root", "sudo"] }
+relacionados: [permisos]

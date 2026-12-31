@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar
+enunciado:
+  es: '`informe.txt` ya existe. ¿Qué hace `cp notas.txt informe.txt`?'
+  en: '`informe.txt` already exists. What does `cp notas.txt informe.txt` do?'
+opciones:
+- texto:
+    es: Añade las notas al final
+    en: It adds the notes at the end
+  porque:
+    es: '`cp` no añade.'
+    en: '`cp` does not append.'
+- texto:
+    es: 'Falla: el destino ya existe'
+    en: 'It fails: the destination already exists'
+  porque:
+    es: No es un error para `cp`.
+    en: It is not an error for `cp`.
+- texto:
+    es: Sustituye el contenido de `informe.txt`
+    en: It replaces the content of `informe.txt`
+  correcta: true
+  porque:
+    es: Y no avisa.
+    en: And gives no warning.
+- texto:
+    es: Pregunta si se quiere sustituir
+    en: It asks whether to replace it
+  porque:
+    es: Solo con `-i`.
+    en: Only with `-i`.
+pistas:
+- es: Piensa en qué diría `cp`.
+  en: Think about what `cp` would say.
+explicacion:
+  es: Ver [[copiar]].
+  en: See [[copiar]].

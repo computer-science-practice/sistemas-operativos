@@ -1,0 +1,26 @@
+tipo: orden
+dificultad: media
+conceptos:
+- chmod
+enunciado:
+  es: Quita a los demás (ni dueño ni grupo) todos los permisos de `cuentas.txt`, y no cambies los otros.
+  en: Remove all permissions on `cuentas.txt` from the others (neither owner nor group), and do not change
+    the rest.
+archivos:
+  cuentas.txt 664: 'agua;30
+
+    '
+otros:
+- cuentas.txt 664: 'x
+
+    '
+  cuentas.txt 755: 'y
+
+    '
+solucion: chmod o= cuentas.txt
+pistas:
+- es: La letra es `o`.
+  en: The letter is `o`.
+explicacion:
+  es: Ver [[chmod]].
+  en: See [[chmod]].

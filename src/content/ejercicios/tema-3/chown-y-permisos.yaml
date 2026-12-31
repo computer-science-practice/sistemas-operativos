@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- chown
+- que-permisos-se-miran
+enunciado:
+  es: '`lista.txt` es de Ana, del grupo `radio`, con `rw-r-----`. root ejecuta `chown leo lista.txt`,
+    y Ana y Leo están en `radio`. ¿Qué puede hacer Ana ahora?'
+  en: '`lista.txt` is Ana''s, of the group `radio`, with `rw-r-----`. root runs `chown leo lista.txt`,
+    and Ana and Leo are in `radio`. What can Ana do now?'
+opciones:
+- texto:
+    es: Leerla y cambiarla
+    en: Read it and change it
+  porque:
+    es: Eso es ahora de Leo.
+    en: That is now Leo's.
+- texto:
+    es: Leerla, pero no cambiarla
+    en: Read it, but not change it
+  correcta: true
+  porque:
+    es: 'Ya no es la dueña: usa las letras del grupo.'
+    en: 'She is no longer the owner: she uses the group''s letters.'
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: El grupo puede leer.
+    en: The group can read.
+- texto:
+    es: Cambiar sus permisos con `chmod`
+    en: Change its permissions with `chmod`
+  porque:
+    es: Solo el dueño y root.
+    en: Only the owner and root can.
+pistas:
+- es: ¿Qué grupo de tres letras le toca ahora?
+  en: Which group of three letters applies to her now?
+explicacion:
+  es: Ver [[que-permisos-se-miran]].
+  en: See [[que-permisos-se-miran]].

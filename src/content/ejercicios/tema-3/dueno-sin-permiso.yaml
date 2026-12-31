@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- que-permisos-se-miran
+enunciado:
+  es: Un archivo es de Ana y del grupo `radio`, con permisos `---rw-rw-`. Ana también está en `radio`.
+    ¿Puede leerlo?
+  en: A file belongs to Ana and to the group `radio`, with permissions `---rw-rw-`. Ana is also in `radio`.
+    Can she read it?
+opciones:
+- texto:
+    es: Sí, por los demás
+    en: Yes, through the others
+  porque:
+    es: Tampoco se miran.
+    en: They are not checked either.
+- texto:
+    es: Sí, por el grupo
+    en: Yes, through the group
+  porque:
+    es: No se llega a mirar el grupo.
+    en: The group is never checked.
+- texto:
+    es: 'Sí: el dueño siempre puede leer'
+    en: 'Yes: the owner can always read'
+  porque:
+    es: Eso solo le pasa a root.
+    en: Only root can.
+- texto:
+    es: 'No: es la dueña'
+    en: 'No: she is the owner'
+  correcta: true
+  porque:
+    es: Solo cuentan las tres primeras letras. Eso sí, puede cambiarlas con `chmod`.
+    en: Only the first three letters count. She can change them with `chmod`, though.
+pistas:
+- es: ¿Se suman los tres grupos?
+  en: Are the three groups added up?
+explicacion:
+  es: Ver [[que-permisos-se-miran]].
+  en: See [[que-permisos-se-miran]].

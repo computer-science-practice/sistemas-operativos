@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- umask
+enunciado:
+  es: ¿Para qué sirve la umask?
+  en: What is the umask for?
+opciones:
+- texto:
+    es: Cambia el dueño
+    en: It changes the owner
+  porque:
+    es: Eso es `chown`.
+    en: That is `chown`.
+- texto:
+    es: Oculta archivos
+    en: It hides files
+  porque:
+    es: Eso lo hace un punto en el nombre.
+    en: A dot in the name does that.
+- texto:
+    es: Dice qué permisos se quitan a lo nuevo
+    en: It says which permissions are removed from anything new
+  correcta: true
+  porque:
+    es: No toca los archivos que ya existen.
+    en: It does not touch existing files.
+- texto:
+    es: Quita permisos a todos los archivos
+    en: It removes permissions from every file
+  porque:
+    es: Solo a los que se crean después.
+    en: Only from those created afterwards.
+pistas:
+- es: Es una máscara.
+  en: It is a mask.
+explicacion:
+  es: Ver [[umask]].
+  en: See [[umask]].

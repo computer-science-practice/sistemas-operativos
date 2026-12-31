@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- comodines
+- quien-cambia-los-comodines
+enunciado:
+  es: La carpeta actual está vacía. ¿Qué muestra la última orden?
+  en: The current folder is empty. What does the last command show?
+salida: a/uno.txt b/dos.txt
+figura:
+  codigo:
+    es: 'mkdir -p a/x b/y c
+
+      touch a/uno.txt b/dos.txt b/y/tres.txt c/.cuatro.txt
+
+      echo */*.txt'
+    en: 'mkdir -p a/x b/y c
+
+      touch a/uno.txt b/dos.txt b/y/tres.txt c/.cuatro.txt
+
+      echo */*.txt'
+pistas:
+- es: '`*/` es cualquier carpeta de aquí, pero solo un nivel.'
+  en: '`*/` is any folder here, but only one level.'
+explicacion:
+  es: Ni `b/y/tres.txt`, que está más abajo, ni `.cuatro.txt`, que está oculto. Ver [[quien-cambia-los-comodines]].
+  en: Neither `b/y/tres.txt`, which is deeper, nor `.cuatro.txt`, which is hidden. See [[quien-cambia-los-comodines]].

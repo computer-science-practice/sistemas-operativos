@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: media
+conceptos:
+- borrar
+enunciado:
+  es: Borra la carpeta `musica` y todo lo que tiene dentro.
+  en: Delete the folder `musica` and everything in it.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: rm -r musica
+pistas:
+- es: '`rmdir` no sirve: no está vacía.'
+  en: '`rmdir` will not do: it is not empty.'
+explicacion:
+  es: Ver [[borrar]].
+  en: See [[borrar]].

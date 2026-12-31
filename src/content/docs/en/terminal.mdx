@@ -1,0 +1,29 @@
+---
+title: Terminal
+description: A terminal with made-up files to try the Linux commands explained in the subject, without installing anything.
+tableOfContents: false
+---
+import Terminal from '@computer-science-practice/toolkit/system/components/Terminal.astro';
+
+This terminal works inside the page, with the files of Ana, Radio Marejada's technician. Break whatever you like: "Start again" puts everything back.
+
+<Terminal archivos={{"musica/rock.txt": "Faro;Marea alta;240\nNorte;Salitre;198\nFaro;Bruma;305\nBoya;Marea baja;187\n", "musica/jazz.txt": "Quilla;Azul;410\nBoya;Lento;365\n", "musica/directos/puerto.txt": "Faro;En directo;3600\n", "registros/lunes.log": "08:00 INFO arranca la emision\n08:12 ERROR red caida\n08:13 INFO red recuperada\n09:40 AVISO disco al 80\n11:05 ERROR red caida\n", "registros/martes.log": "08:00 INFO arranca la emision\n10:30 AVISO disco al 85\n12:00 ERROR disco lleno\n", "notas.txt": "Llamar al puerto.\nRevisar la antena.\nComprar cable.\n", "emitir.sh 755": "#!/bin/bash\necho \"Suena $1\"\n", ".ajustes": "volumen=7\n"}} />
+
+## To begin with
+
+- `ls -l` shows the files and `cat notas.txt`, what is in one.
+- `grep ERROR registros/*.log` looks for the errors.
+- `./emitir.sh Bruma` runs a script.
+
+## What it includes
+
+It is an imitation of `bash` made for practising. It includes the commands in topics 3 to 5, with their most common options:
+
+`cat`, `cd`, `chmod`, `chown`, `cp`, `cut`, `echo`, `env`, `find`, `grep`, `head`, `id`, `ln`, `ls`, `mkdir`, `mv`, `nl`, `printf`, `pwd`, `read`,
+`readlink`, `rm`, `rmdir`, `sed`, `seq`, `sort`, `tac`, `tail`, `tee`, `test`, `touch`, `tr`, `type`, `umask`, `uniq`, `wc`, `whoami` and `xargs`.
+
+Pipes, redirections, variables, `if`, `for`, `while`, `case` and functions are there too. If you type something that exists on Linux and is not here, it
+says so.
+
+In a real terminal, `ls` spreads the names over columns; here there is one per line. Processes, signals and the network are not included: for those you
+need a real Linux. On Windows WSL works, and on any system, a container: `docker run -it debian`.

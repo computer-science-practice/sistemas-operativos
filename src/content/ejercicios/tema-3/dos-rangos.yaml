@@ -1,0 +1,39 @@
+tipo: orden
+dificultad: media
+conceptos:
+- comodines
+enunciado:
+  es: Muestra los nombres de los discos del 3 al 6, que son archivos como `disco3.txt`.
+  en: Show the names of discs 3 to 6, which are files like `disco3.txt`.
+archivos:
+  disco1.txt: 'x
+
+    '
+  disco2.txt: 'x
+
+    '
+  disco3.txt: 'x
+
+    '
+  disco4.txt: 'x
+
+    '
+  disco5.txt: 'x
+
+    '
+  disco6.txt: 'x
+
+    '
+  disco7.txt: 'x
+
+    '
+  disco8.txt: 'x
+
+    '
+solucion: ls disco[3-6].txt
+pistas:
+- es: Un rango entre corchetes.
+  en: A range in square brackets.
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

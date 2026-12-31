@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-ls-l
+enunciado:
+  es: Una línea de `ls -l` empieza por `drwxr-xr-x`. ¿Qué es?
+  en: A line of `ls -l` starts with `drwxr-xr-x`. What is it?
+opciones:
+- texto:
+    es: Una carpeta
+    en: A folder
+  correcta: true
+  porque:
+    es: Por la `d`, de *directory*.
+    en: Because of the `d`, for directory.
+- texto:
+    es: Un archivo normal
+    en: A normal file
+  porque:
+    es: Empezaría por un guion.
+    en: It would start with a hyphen.
+- texto:
+    es: Un enlace
+    en: A link
+  porque:
+    es: Empezaría por `l`.
+    en: It would start with `l`.
+- texto:
+    es: Un dispositivo
+    en: A device
+  porque:
+    es: Empezaría por `b` o `c`.
+    en: It would start with `b` or `c`.
+pistas:
+- es: Mira solo la primera letra.
+  en: Look only at the first letter.
+explicacion:
+  es: Ver [[leer-ls-l]].
+  en: See [[leer-ls-l]].

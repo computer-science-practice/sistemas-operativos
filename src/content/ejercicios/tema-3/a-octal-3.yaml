@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- permisos-en-octal
+enunciado:
+  es: Escribe los permisos `rw-rw-r--` en octal, con tres cifras.
+  en: Write the permissions `rw-rw-r--` in octal, with three digits.
+respuestas:
+  es:
+  - 664 | 0664
+  en:
+  - 664 | 0664
+pistas:
+- es: 'Cada grupo de tres letras es una cifra: 4 + 2 + 1.'
+  en: 'Each group of three letters is one digit: 4 + 2 + 1.'
+explicacion:
+  es: '`rw-` es 6, `rw-` es 6, `r--` es 4. Ver [[permisos-en-octal]].'
+  en: '`rw-` is 6, `rw-` is 6, `r--` is 4. See [[permisos-en-octal]].'

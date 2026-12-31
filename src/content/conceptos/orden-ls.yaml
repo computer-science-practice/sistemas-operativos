@@ -1,0 +1,6 @@
+nombre: { es: "ls", en: "ls" }
+tipo: definicion
+definicion:
+  es: "Muestra lo que hay en una carpeta. `-l`, con detalles; `-a`, con los ocultos; `-R`, también dentro; `-t`, por fecha; `-S`, por tamaño."
+  en: "It shows what is in a folder. `-l`, with details; `-a`, with hidden ones; `-R`, inside too; `-t`, by date; `-S`, by size."
+relacionados: [leer-ls-l, archivos-ocultos]

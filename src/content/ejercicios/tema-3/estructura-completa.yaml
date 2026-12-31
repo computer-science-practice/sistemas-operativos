@@ -1,0 +1,16 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- crear-archivos-y-carpetas
+enunciado:
+  es: Crea la carpeta `programa` con otras dos dentro, `lunes` y `martes`, y un archivo vacío `guion.txt`
+    dentro de `lunes`. En una línea; puedes usar varias órdenes separadas por `;`.
+  en: Create the folder `programa` with two others inside, `lunes` and `martes`, and an empty file `guion.txt`
+    inside `lunes`. On one line; you may use several commands separated by `;`.
+solucion: mkdir -p programa/lunes programa/martes; touch programa/lunes/guion.txt
+pistas:
+- es: '`mkdir -p` admite varias rutas.'
+  en: '`mkdir -p` accepts several paths.'
+explicacion:
+  es: Ver [[crear-archivos-y-carpetas]].
+  en: See [[crear-archivos-y-carpetas]].

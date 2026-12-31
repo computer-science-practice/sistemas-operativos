@@ -1,0 +1,7 @@
+nombre: { es: "Carpeta actual", en: "Current folder" }
+tipo: definicion
+definicion:
+  es: "Aquella en la que está el shell. `pwd` la dice y `cd` la cambia."
+  en: "The one the shell is in. `pwd` says it and `cd` changes it."
+alias: { es: ["cd", "pwd"], en: ["cd", "pwd"] }
+relacionados: [ruta-absoluta-y-relativa]

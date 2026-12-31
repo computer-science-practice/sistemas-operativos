@@ -1,0 +1,12 @@
+nombre: { es: "umask", en: "umask" }
+tipo: definicion
+definicion:
+  es: "Los permisos que se quitan a lo que se crea. Los archivos parten de 666 y las carpetas, de 777."
+  en: "The permissions removed from whatever is created. Files start from 666 and folders, from 777."
+ejemplo:
+  es: "Con 022: archivos 644 y carpetas 755."
+  en: "With 022: files 644 and folders 755."
+relacionados: [permisos-en-octal]
+errores:
+  - es: "Restarla: se apagan bits, y con 033 un archivo sale con 644."
+    en: "Subtracting it: bits are switched off, and with 033 a file comes out with 644."

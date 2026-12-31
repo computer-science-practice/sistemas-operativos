@@ -1,0 +1,35 @@
+tipo: orden
+dificultad: media
+conceptos:
+- buscar-con-find
+- comillas-en-la-terminal
+enunciado:
+  es: Busca, desde la carpeta actual y en todas las de dentro, lo que se llame algo acabado en `.txt`.
+    Muestra las rutas.
+  en: Find, from the current folder and in all those inside it, whatever has a name ending in `.txt`.
+    Show the paths.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: find . -name "*.txt"
+enorden: false
+con:
+- find
+pistas:
+- es: '`find`, dónde y qué. El patrón, entre comillas.'
+  en: '`find`, where and what. The pattern, in quotes.'
+explicacion:
+  es: Ver [[buscar-con-find]].
+  en: See [[buscar-con-find]].

@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- chmod
+enunciado:
+  es: Da permiso de ejecución al dueño de `emitir.sh`, sin cambiar los demás permisos.
+  en: Give the owner of `emitir.sh` permission to execute it, without changing the other permissions.
+archivos:
+  emitir.sh: 'echo hola
+
+    '
+solucion: chmod u+x emitir.sh
+pistas:
+- es: Quién, qué se hace y qué permiso, sin espacios.
+  en: Who, what to do and which permission, with no spaces.
+explicacion:
+  es: Ver [[chmod]].
+  en: See [[chmod]].

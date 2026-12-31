@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- umask
+enunciado:
+  es: Con la umask 033 se crean un archivo y una carpeta. ¿Qué permisos tienen, en octal?
+  en: With umask 033 a file and a folder are created. What permissions do they have, in octal?
+casillas:
+- nombre:
+    es: Archivo
+    en: File
+  respuesta: 644
+- nombre:
+    es: Carpeta
+    en: Folder
+  respuesta: 744
+pistas:
+- es: 'No restes: apaga bits.'
+  en: 'Do not subtract: switch bits off.'
+explicacion:
+  es: 'El archivo, 666 sin los bits de 033: 644. La carpeta, 777 sin ellos: 744. Ver [[umask]].'
+  en: 'The file, 666 without the bits of 033: 644. The folder, 777 without them: 744. See [[umask]].'

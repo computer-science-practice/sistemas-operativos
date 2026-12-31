@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-ls-l
+- permisos
+enunciado:
+  es: '`-rwxr-x--- 1 eva radio 2048 Oct  2 10:30 mezcla`. ¿Qué es cierto? Marca todas.'
+  en: '`-rwxr-x--- 1 eva radio 2048 Oct  2 10:30 mezcla`. What is true? Mark all.'
+opciones:
+- texto:
+    es: Es una carpeta
+    en: It is a folder
+  porque:
+    es: Empieza por un guion.
+    en: It starts with a hyphen.
+- texto:
+    es: Ocupa 2048 bytes
+    en: It takes 2048 bytes
+  correcta: true
+  porque:
+    es: Es la quinta columna.
+    en: It is the fifth column.
+- texto:
+    es: El grupo `radio` puede ejecutarlo
+    en: The group `radio` can run it
+  correcta: true
+  porque:
+    es: Tiene `r-x`.
+    en: It has `r-x`.
+- texto:
+    es: Cualquiera puede leerlo
+    en: Anyone can read it
+  porque:
+    es: Los demás tienen `---`.
+    en: The others have `---`.
+pistas:
+- es: Ve columna a columna.
+  en: Go column by column.
+explicacion:
+  es: Ver [[leer-ls-l]].
+  en: See [[leer-ls-l]].

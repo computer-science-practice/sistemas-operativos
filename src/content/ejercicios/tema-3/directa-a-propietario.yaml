@@ -1,0 +1,32 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- chmod
+- permisos
+enunciado:
+  es: Deja la carpeta `musica` de forma que el dueño pueda todo, el grupo pueda ver los nombres y entrar
+    pero no crear, y los demás, nada.
+  en: Leave the folder `musica` so that the owner can do everything, the group can see the names and enter
+    but not create, and the others, nothing.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: chmod 750 musica
+pistas:
+- es: Entrar es `x`.
+  en: Entering is `x`.
+explicacion:
+  es: Ver [[chmod]].
+  en: See [[chmod]].

@@ -1,0 +1,22 @@
+tipo: orden
+dificultad: media
+conceptos:
+- ejecutar-un-programa-propio
+enunciado:
+  es: Ejecuta `emitir.sh`, que está en la carpeta actual, con el argumento `Bruma`. Ya tiene el permiso
+    que hace falta.
+  en: Run `emitir.sh`, which is in the current folder, with the argument `Bruma`. It already has the permission
+    it needs.
+archivos:
+  emitir.sh 755: '#!/bin/bash
+
+    echo "Suena $1"
+
+    '
+solucion: ./emitir.sh Bruma
+pistas:
+- es: La carpeta actual no está en PATH.
+  en: The current folder is not in PATH.
+explicacion:
+  es: Ver [[ejecutar-un-programa-propio]].
+  en: See [[ejecutar-un-programa-propio]].

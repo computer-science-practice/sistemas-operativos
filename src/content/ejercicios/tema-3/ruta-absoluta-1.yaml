@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- punto-y-dos-puntos
+- ruta-absoluta-y-relativa
+enunciado:
+  es: Estás en `/home/ana/musica`. Escribe la ruta absoluta, sin puntos de más, de `../registros/lunes.log`.
+  en: You are in `/home/ana/musica`. Write the absolute path, with no extra dots, of `../registros/lunes.log`.
+respuestas:
+  es:
+  - /home/ana/registros/lunes.log
+  en:
+  - /home/ana/registros/lunes.log
+pistas:
+- es: Cada `..` quita la última carpeta.
+  en: Each `..` removes the last folder.
+explicacion:
+  es: Es `/home/ana/registros/lunes.log`. Ver [[punto-y-dos-puntos]].
+  en: It is `/home/ana/registros/lunes.log`. See [[punto-y-dos-puntos]].

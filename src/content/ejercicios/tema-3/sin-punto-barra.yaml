@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- ejecutar-un-programa-propio
+enunciado:
+  es: Estás en la carpeta de `emitir.sh`, que tiene permiso de ejecución. ¿Cómo lo ejecutas?
+  en: You are in the folder of `emitir.sh`, which has execute permission. How do you run it?
+respuestas:
+  es:
+  - ./emitir.sh | /home/ana/emitir.sh | bash emitir.sh | ~/emitir.sh
+  en:
+  - ./emitir.sh | /home/ana/emitir.sh | bash emitir.sh | ~/emitir.sh
+pistas:
+- es: Hay que decir dónde está.
+  en: You have to say where it is.
+explicacion:
+  es: La carpeta actual no está en PATH. Ver [[ejecutar-un-programa-propio]].
+  en: The current folder is not in PATH. See [[ejecutar-un-programa-propio]].

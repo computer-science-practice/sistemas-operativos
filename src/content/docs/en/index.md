@@ -39,7 +39,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### The terminal
 
-3. Commands, files and permissions
+3. [Commands, files and permissions](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
 4. Redirections, pipes and filters
 5. Shell scripts
 

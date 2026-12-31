@@ -1,0 +1,6 @@
+nombre: { es: "Permisos", en: "Permissions" }
+tipo: definicion
+definicion:
+  es: "Lectura (r), escritura (w) y ejecución (x), para el dueño, el grupo y los demás. En una carpeta: ver los nombres, crear y borrar, y entrar."
+  en: "Read (r), write (w) and execute (x), for the owner, the group and the others. On a folder: see the names, create and delete, and enter."
+relacionados: [que-permisos-se-miran, permisos-en-octal, chmod]

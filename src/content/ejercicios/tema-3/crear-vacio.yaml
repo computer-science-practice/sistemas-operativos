@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- crear-archivos-y-carpetas
+enunciado:
+  es: Crea un archivo vacío llamado `pendiente.txt`.
+  en: Create an empty file called `pendiente.txt`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: touch pendiente.txt
+pistas:
+- es: También sirve para cambiar la fecha de uno que ya existe.
+  en: It is also used to change the date of an existing one.
+explicacion:
+  es: Ver [[crear-archivos-y-carpetas]].
+  en: See [[crear-archivos-y-carpetas]].

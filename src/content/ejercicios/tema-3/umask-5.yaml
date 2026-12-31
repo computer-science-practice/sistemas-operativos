@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- umask
+enunciado:
+  es: Con la umask 137 se crean un archivo y una carpeta. ¿Qué permisos tienen, en octal?
+  en: With umask 137 a file and a folder are created. What permissions do they have, in octal?
+casillas:
+- nombre:
+    es: Archivo
+    en: File
+  respuesta: 640
+- nombre:
+    es: Carpeta
+    en: Folder
+  respuesta: 640
+pistas:
+- es: 'No restes: apaga bits.'
+  en: 'Do not subtract: switch bits off.'
+explicacion:
+  es: 'El archivo, 666 sin los bits de 137: 640. La carpeta, 777 sin ellos: 640. Ver [[umask]].'
+  en: 'The file, 666 without the bits of 137: 640. The folder, 777 without them: 640. See [[umask]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: La carpeta se llama `registros`, pero Ana escribe `mv lunes.log registro`. ¿Qué pasa?
+  en: The folder is called `registros`, but Ana types `mv lunes.log registro`. What happens?
+opciones:
+- texto:
+    es: Se borra
+    en: It is deleted
+  porque:
+    es: Sigue ahí, con otro nombre.
+    en: It is still there, with another name.
+- texto:
+    es: El archivo pasa a llamarse `registro`
+    en: The file is renamed `registro`
+  correcta: true
+  porque:
+    es: No hay ninguna carpeta con ese nombre.
+    en: There is no folder with that name.
+- texto:
+    es: Se crea la carpeta `registro`
+    en: The folder `registro` is created
+  porque:
+    es: '`mv` no crea carpetas.'
+    en: '`mv` does not create folders.'
+- texto:
+    es: Va a la carpeta `registros`
+    en: It goes to the folder `registros`
+  porque:
+    es: El shell no adivina erratas.
+    en: The shell does not guess typos.
+pistas:
+- es: Con una barra al final, `registro/`, habría avisado.
+  en: With a slash at the end, `registro/`, it would have warned.
+explicacion:
+  es: Ver [[mover-y-cambiar-el-nombre]].
+  en: See [[mover-y-cambiar-el-nombre]].

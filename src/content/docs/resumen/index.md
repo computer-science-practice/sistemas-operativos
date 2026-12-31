@@ -15,7 +15,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## La terminal
 
-3. Órdenes, archivos y permisos
+3. [Órdenes, archivos y permisos](tema-3/)
 4. Redirecciones, tuberías y filtros
 5. Guiones de shell
 

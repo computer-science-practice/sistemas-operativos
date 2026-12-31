@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- permisos-en-octal
+enunciado:
+  es: 'Completa la tabla: pon la cifra que falta.'
+  en: 'Complete the table: put the missing digit.'
+columnas:
+- es: Letras
+  en: Letters
+- es: Dueño
+  en: Owner
+- es: Grupo
+  en: Group
+- es: Demás
+  en: Others
+filas:
+- - '`rwxr-x---`'
+  - ?7
+  - ?5
+  - ?0
+- - '`rw-rw-r--`'
+  - ?6
+  - ?6
+  - ?4
+- - '`r-x--x--x`'
+  - ?5
+  - ?1
+  - ?1
+- - '`-wx-w---x`'
+  - ?3
+  - ?2
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: r = 4, w = 2, x = 1.
+  en: r = 4, w = 2, x = 1.
+explicacion:
+  es: Ver [[permisos-en-octal]].
+  en: See [[permisos-en-octal]].

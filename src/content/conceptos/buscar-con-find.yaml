@@ -1,0 +1,12 @@
+nombre: { es: "find", en: "find" }
+tipo: definicion
+definicion:
+  es: "Busca en una carpeta y en todas las de dentro, por nombre, tipo, tamaño o fecha."
+  en: "It searches a folder and all those inside, by name, type, size or date."
+ejemplo:
+  es: "`find . -name \"*.log\" -type f`"
+  en: "`find . -name \"*.log\" -type f`"
+relacionados: [comodines]
+errores:
+  - es: "No poner comillas en el patrón: lo cambia el shell."
+    en: "Not putting quotes around the pattern: the shell replaces it."

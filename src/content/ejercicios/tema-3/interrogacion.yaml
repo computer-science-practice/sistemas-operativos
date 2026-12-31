@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comodines
+enunciado:
+  es: ¿Qué nombre encaja con `disco?.txt`?
+  en: Which name matches `disco?.txt`?
+opciones:
+- texto:
+    es: '`disco12.txt`'
+    en: '`disco12.txt`'
+  porque:
+    es: Sobra uno.
+    en: There is one too many.
+- texto:
+    es: '`disco7.txt`'
+    en: '`disco7.txt`'
+  correcta: true
+  porque:
+    es: '`?` es un carácter.'
+    en: '`?` is one character.'
+- texto:
+    es: '`disco.txt`'
+    en: '`disco.txt`'
+  porque:
+    es: Falta el carácter.
+    en: The character is missing.
+- texto:
+    es: '`Disco7.txt`'
+    en: '`Disco7.txt`'
+  porque:
+    es: La mayúscula cuenta.
+    en: Upper case matters.
+pistas:
+- es: Ni cero ni dos.
+  en: Neither zero nor two.
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

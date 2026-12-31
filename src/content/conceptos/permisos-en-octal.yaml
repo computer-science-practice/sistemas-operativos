@@ -1,0 +1,9 @@
+nombre: { es: "Permisos en octal", en: "Octal permissions" }
+tipo: metodo
+definicion:
+  es: "Una cifra por cada grupo de tres letras, sumando r = 4, w = 2 y x = 1."
+  en: "One digit per group of three letters, adding r = 4, w = 2 and x = 1."
+ejemplo:
+  es: "`rw-r-----` es 640."
+  en: "`rw-r-----` is 640."
+relacionados: [permisos, chmod]

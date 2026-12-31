@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: Cambia el nombre de `notas.txt` por `avisos.txt`.
+  en: Rename `notas.txt` to `avisos.txt`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: mv notas.txt avisos.txt
+pistas:
+- es: Es la misma orden que mueve.
+  en: It is the same command that moves.
+explicacion:
+  es: Ver [[mover-y-cambiar-el-nombre]].
+  en: See [[mover-y-cambiar-el-nombre]].

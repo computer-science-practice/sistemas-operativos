@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: media
+conceptos:
+- orden-ls
+enunciado:
+  es: Muestra los nombres de los archivos de `musica`, de mayor a menor tamaño.
+  en: Show the names of the files in `musica`, from largest to smallest.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+otros:
+- musica/pop.txt: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+    '
+solucion: ls -S musica
+pistas:
+- es: La opción es una mayúscula, la inicial de *size*.
+  en: The option is a capital letter, the initial of size.
+explicacion:
+  es: Ver [[orden-ls]].
+  en: See [[orden-ls]].

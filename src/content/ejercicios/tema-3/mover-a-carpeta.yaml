@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: Mueve `notas.txt` a la carpeta `musica`.
+  en: Move `notas.txt` into the folder `musica`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: mv notas.txt musica
+pistas:
+- es: El destino es una carpeta que ya existe.
+  en: The destination is an existing folder.
+explicacion:
+  es: Ver [[mover-y-cambiar-el-nombre]].
+  en: See [[mover-y-cambiar-el-nombre]].

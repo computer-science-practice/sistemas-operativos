@@ -1,0 +1,7 @@
+nombre: { es: "PATH y las órdenes internas", en: "PATH and builtins" }
+tipo: definicion
+definicion:
+  es: "El shell busca los programas en las carpetas de PATH, en orden. Unas pocas órdenes, como `cd`, las hace él mismo."
+  en: "The shell looks for programs in the folders in PATH, in order. A few commands, like `cd`, it does itself."
+alias: { es: ["PATH"], en: ["PATH"] }
+relacionados: [ejecutar-un-programa-propio]

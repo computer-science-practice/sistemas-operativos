@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- umask
+- permisos-en-octal
+enunciado:
+  es: Con la umask 027, ¿con qué permisos sale una carpeta nueva? En octal.
+  en: With umask 027, what permissions does a new folder come out with? In octal.
+respuestas:
+  es:
+  - 750 | 0750
+  en:
+  - 750 | 0750
+pistas:
+- es: Parte de 777.
+  en: Start from 777.
+explicacion:
+  es: 'Son 777 con los bits de 027 apagados: 750. Ver [[umask]].'
+  en: 'It is 777 with the bits of 027 switched off: 750. See [[umask]].'

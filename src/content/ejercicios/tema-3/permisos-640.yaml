@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: media
+conceptos:
+- chmod
+- permisos-en-octal
+enunciado:
+  es: Deja `cuentas.txt` con lectura y escritura para el dueño, solo lectura para el grupo y nada para
+    los demás.
+  en: Leave `cuentas.txt` with read and write for the owner, read only for the group and nothing for the
+    others.
+archivos:
+  lunes.log: 'ok
+
+    '
+  martes.log: 'ERROR red
+
+    '
+  jueves.log: 'ok
+
+    '
+  resumen.txt: 'Todo bien.
+
+    '
+  cuentas.txt: 'agua;30
+
+    '
+solucion: chmod 640 cuentas.txt
+pistas:
+- es: Calcula las tres cifras.
+  en: Work out the three digits.
+explicacion:
+  es: Ver [[chmod]].
+  en: See [[chmod]].

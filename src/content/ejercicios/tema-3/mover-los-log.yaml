@@ -1,0 +1,36 @@
+tipo: orden
+dificultad: media
+conceptos:
+- comodines
+- mover-y-cambiar-el-nombre
+enunciado:
+  es: Mueve todos los archivos que acaban en `.log` a la carpeta `registros`, que ya existe.
+  en: Move all the files ending in `.log` to the folder `registros`, which already exists.
+archivos:
+  lunes.log: 'ok
+
+    '
+  martes.log: 'ERROR red
+
+    '
+  jueves.log: 'ok
+
+    '
+  resumen.txt: 'Todo bien.
+
+    '
+  cuentas.txt: 'agua;30
+
+    '
+  registros/: ''
+otros:
+- extra.log: 'x
+
+    '
+solucion: mv *.log registros
+pistas:
+- es: '`mv` admite varios archivos si el último argumento es una carpeta.'
+  en: '`mv` accepts several files if the last argument is a folder.'
+explicacion:
+  es: Ver [[comodines]].
+  en: See [[comodines]].

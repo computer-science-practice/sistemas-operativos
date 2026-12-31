@@ -1,0 +1,30 @@
+---
+title: Terminal
+description: Una terminal con archivos inventados para probar las órdenes de Linux que explica la asignatura, sin instalar nada.
+tableOfContents: false
+---
+import Terminal from '@computer-science-practice/toolkit/system/components/Terminal.astro';
+
+Esta terminal funciona dentro de la página, con los archivos de Ana, la técnica de Radio Marejada. Puedes romper lo que quieras: "Empezar de nuevo" lo
+deja todo como estaba.
+
+<Terminal archivos={{"musica/rock.txt": "Faro;Marea alta;240\nNorte;Salitre;198\nFaro;Bruma;305\nBoya;Marea baja;187\n", "musica/jazz.txt": "Quilla;Azul;410\nBoya;Lento;365\n", "musica/directos/puerto.txt": "Faro;En directo;3600\n", "registros/lunes.log": "08:00 INFO arranca la emision\n08:12 ERROR red caida\n08:13 INFO red recuperada\n09:40 AVISO disco al 80\n11:05 ERROR red caida\n", "registros/martes.log": "08:00 INFO arranca la emision\n10:30 AVISO disco al 85\n12:00 ERROR disco lleno\n", "notas.txt": "Llamar al puerto.\nRevisar la antena.\nComprar cable.\n", "emitir.sh 755": "#!/bin/bash\necho \"Suena $1\"\n", ".ajustes": "volumen=7\n"}} />
+
+## Para empezar
+
+- `ls -l` enseña los archivos y `cat notas.txt`, lo que hay en uno.
+- `grep ERROR registros/*.log` busca los errores.
+- `./emitir.sh Bruma` ejecuta un guion.
+
+## Qué incluye
+
+Es una imitación de `bash` hecha para practicar. Incluye las órdenes de los temas 3 a 5, con sus opciones más usadas:
+
+`cat`, `cd`, `chmod`, `chown`, `cp`, `cut`, `echo`, `env`, `find`, `grep`, `head`, `id`, `ln`, `ls`, `mkdir`, `mv`, `nl`, `printf`, `pwd`, `read`,
+`readlink`, `rm`, `rmdir`, `sed`, `seq`, `sort`, `tac`, `tail`, `tee`, `test`, `touch`, `tr`, `type`, `umask`, `uniq`, `wc`, `whoami` y `xargs`.
+
+También las tuberías, las redirecciones, las variables, `if`, `for`, `while`, `case` y las funciones. Si escribes algo que existe en Linux y aquí no
+está, lo dice.
+
+En una terminal de verdad, `ls` reparte los nombres en columnas; aquí salen uno por línea. Los procesos, las señales y la red no están: para eso hace
+falta un Linux de verdad. En Windows sirve WSL, y en cualquier sistema, un contenedor: `docker run -it debian`.

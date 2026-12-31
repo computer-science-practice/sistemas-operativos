@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- que-permisos-se-miran
+- permisos
+enunciado:
+  es: Un archivo es de Ana y del grupo `radio`, con `rw-r-----`. Leo está en `radio` y Eva, no. Pon 1
+    si puede y 0 si no.
+  en: A file belongs to Ana and to the group `radio`, with `rw-r-----`. Leo is in `radio` and Eva is not.
+    Put 1 if they can and 0 if not.
+columnas:
+- es: Persona
+  en: Person
+- es: Leer
+  en: Read
+- es: Escribir
+  en: Write
+filas:
+- - Ana
+  - ?1
+  - ?1
+- - Leo
+  - ?1
+  - ?0
+- - Eva
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Cada persona usa un solo grupo de tres letras.
+  en: Each person uses only one group of three letters.
+explicacion:
+  es: Ana usa `rw-`, Leo `r--` y Eva `---`. Ver [[que-permisos-se-miran]].
+  en: Ana uses `rw-`, Leo `r--` and Eva `---`. See [[que-permisos-se-miran]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar
+enunciado:
+  es: ¿Cuándo falla `cp uno.txt dos.txt tres.txt`?
+  en: When does `cp uno.txt dos.txt tres.txt` fail?
+opciones:
+- texto:
+    es: Siempre
+    en: Always
+  porque:
+    es: Si `tres.txt` fuera una carpeta, funcionaría.
+    en: If `tres.txt` were a folder, it would work.
+- texto:
+    es: Si `tres.txt` no es una carpeta
+    en: If `tres.txt` is not a folder
+  correcta: true
+  porque:
+    es: Con varios orígenes, el destino tiene que serlo.
+    en: With several sources, the destination has to be one.
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: No se pueden juntar dos archivos en uno con `cp`.
+    en: '`cp` cannot join two files into one.'
+- texto:
+    es: Si `dos.txt` ya existe
+    en: If `dos.txt` already exists
+  porque:
+    es: 'Tiene que existir: es un origen.'
+    en: 'It has to exist: it is a source.'
+pistas:
+- es: El último argumento es el destino.
+  en: The last argument is the destination.
+explicacion:
+  es: Ver [[copiar]].
+  en: See [[copiar]].

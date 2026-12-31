@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buscar-con-find
+- borrar
+enunciado:
+  es: Antes de `find . -name "*.tmp" -delete`, ¿qué conviene ejecutar?
+  en: Before `find . -name "*.tmp" -delete`, what should you run?
+opciones:
+- texto:
+    es: Lo mismo sin `-delete`
+    en: The same without `-delete`
+  correcta: true
+  porque:
+    es: Enseña justo lo que se borraría.
+    en: It shows exactly what would be deleted.
+- texto:
+    es: '`rm -r .`'
+    en: '`rm -r .`'
+  porque:
+    es: Eso intenta borrarlo todo.
+    en: That tries to delete everything.
+- texto:
+    es: '`ls *.tmp`'
+    en: '`ls *.tmp`'
+  porque:
+    es: No mira en las carpetas de dentro.
+    en: It does not look in inner folders.
+- texto:
+    es: '`find . -delete`'
+    en: '`find . -delete`'
+  porque:
+    es: Sin condición, borra todo.
+    en: With no condition, it deletes everything.
+pistas:
+- es: '`find` sin acción solo muestra.'
+  en: '`find` with no action only shows.'
+explicacion:
+  es: Ver [[buscar-con-find]].
+  en: See [[buscar-con-find]].

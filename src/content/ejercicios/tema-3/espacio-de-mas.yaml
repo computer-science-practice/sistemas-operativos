@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- borrar
+- comodines
+enunciado:
+  es: Ana quería borrar los `.bak` y escribe `rm * .bak`, con un espacio de más. ¿Qué pasa?
+  en: Ana wanted to delete the `.bak` files and types `rm * .bak`, with an extra space. What happens?
+opciones:
+- texto:
+    es: Pregunta antes de cada uno
+    en: It asks before each one
+  porque:
+    es: Solo con `-i`.
+    en: Only with `-i`.
+- texto:
+    es: Borra todos los no ocultos
+    en: It deletes all non-hidden ones
+  correcta: true
+  porque:
+    es: '`*` es un argumento por sí solo.'
+    en: '`*` is an argument on its own.'
+- texto:
+    es: Borra solo los `.bak`
+    en: It deletes only the `.bak` files
+  porque:
+    es: Eso sería `rm *.bak`.
+    en: That would be `rm *.bak`.
+- texto:
+    es: No borra nada, porque hay un error
+    en: It deletes nothing, because there is an error
+  porque:
+    es: Se queja de `.bak`, pero después de borrar.
+    en: It complains about `.bak`, but after deleting.
+pistas:
+- es: ¿Cuántos argumentos hay?
+  en: How many arguments are there?
+explicacion:
+  es: Ver [[borrar]].
+  en: See [[borrar]].

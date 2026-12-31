@@ -1,0 +1,29 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- borrar
+enunciado:
+  es: Borra el archivo `vieja.bak`, que está en la carpeta `musica`.
+  en: Delete the file `vieja.bak`, which is in the folder `musica`.
+archivos:
+  musica/rock.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    '
+  musica/jazz.txt: 'Quilla;Azul;410
+
+    '
+  musica/vieja.bak: 'x
+
+    '
+  notas.txt: 'Revisar la antena.
+
+    '
+solucion: rm musica/vieja.bak
+pistas:
+- es: No hace falta entrar en la carpeta.
+  en: There is no need to enter the folder.
+explicacion:
+  es: Ver [[borrar]].
+  en: See [[borrar]].

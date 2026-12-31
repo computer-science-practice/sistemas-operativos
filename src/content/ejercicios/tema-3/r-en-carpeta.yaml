@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- permisos
+enunciado:
+  es: Una carpeta tiene `r` pero no `x` para ti. ¿Qué puedes hacer?
+  en: A folder has `r` but not `x` for you. What can you do?
+opciones:
+- texto:
+    es: Crear archivos
+    en: Create files
+  porque:
+    es: Hacen falta `w` y `x`.
+    en: That needs `w` and `x`.
+- texto:
+    es: Ver los nombres, y nada más
+    en: See the names, and nothing else
+  correcta: true
+  porque:
+    es: Para usarlo hace falta `x`.
+    en: Using it needs `x`.
+- texto:
+    es: Entrar, pero no ver los nombres
+    en: Enter, but not see the names
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: '`r` permite leer la lista de nombres.'
+    en: '`r` allows reading the list of names.'
+pistas:
+- es: ¿Qué se "lee" de una carpeta?
+  en: What is "read" from a folder?
+explicacion:
+  es: Ver [[permisos]].
+  en: See [[permisos]].

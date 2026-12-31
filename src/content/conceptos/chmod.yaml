@@ -1,0 +1,9 @@
+nombre: { es: "chmod", en: "chmod" }
+tipo: definicion
+definicion:
+  es: "Cambia los permisos: con números, todos; con letras, solo los que se dicen."
+  en: "It changes permissions: with numbers, all of them; with letters, only those you say."
+ejemplo:
+  es: "`chmod 755 a.sh`, `chmod g+w a.txt`."
+  en: "`chmod 755 a.sh`, `chmod g+w a.txt`."
+relacionados: [permisos-en-octal, umask]

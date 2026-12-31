@@ -1,0 +1,7 @@
+nombre: { es: "mv", en: "mv" }
+tipo: definicion
+definicion:
+  es: "Mueve un archivo o una carpeta, o le cambia el nombre. Sustituye el destino sin preguntar."
+  en: "It moves a file or folder, or renames it. It replaces the destination without asking."
+alias: { es: ["mover"], en: ["move"] }
+relacionados: [copiar]
