@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion
+enunciado:
+  es: Se puede repartir el 75 % de un programa. ¿Qué aceleración se consigue con 3 procesadores? Con dos
+    decimales.
+  en: 75% of a program can be shared out. What speedup is achieved with 3 processors? With two decimals.
+casillas:
+- respuesta: 2
+pistas:
+- es: Usa la ley de Amdahl.
+  en: Use Amdahl's law.
+explicacion:
+  es: 1 / (0,25 + 0,75 / 3). Ver [[aceleracion]].
+  en: 1 / (0.25 + 0.75 / 3). See [[aceleracion]].

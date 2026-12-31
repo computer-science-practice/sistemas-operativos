@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pthread-join
+enunciado:
+  es: ¿Cómo acaba un hilo sin acabar el proceso?
+  en: How does a thread end without ending the process?
+opciones:
+- texto:
+    es: Con `return` en su función
+    en: With `return` in its function
+  correcta: true
+  porque:
+    es: Acaba solo ese hilo.
+    en: Only that thread ends.
+- texto:
+    es: Con `kill`
+    en: With `kill`
+  porque:
+    es: Manda una señal al proceso.
+    en: It sends a signal to the process.
+- texto:
+    es: Con `exit(0)`
+    en: With `exit(0)`
+  porque:
+    es: Acaba el proceso.
+    en: It ends the process.
+- texto:
+    es: Con `wait(NULL)`
+    en: With `wait(NULL)`
+  porque:
+    es: Espera a un hijo.
+    en: It waits for a child.
+pistas:
+- es: '`exit` es para el proceso.'
+  en: '`exit` is for the process.'
+explicacion:
+  es: Ver [[pthread-join]].
+  en: See [[pthread-join]].

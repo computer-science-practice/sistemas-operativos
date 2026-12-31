@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pthread-create
+enunciado:
+  es: ¿Cómo tiene que ser la función que ejecuta un hilo?
+  en: What must the function a thread runs look like?
+opciones:
+- texto:
+    es: '`void f(void)`'
+    en: '`void f(void)`'
+  porque:
+    es: Tiene que recibir y devolver un puntero.
+    en: It must receive and return a pointer.
+- texto:
+    es: '`int f(int argc)`'
+    en: '`int f(int argc)`'
+  porque:
+    es: No es esa forma.
+    en: That is not the form.
+- texto:
+    es: '`pthread_t f(void)`'
+    en: '`pthread_t f(void)`'
+  porque:
+    es: Eso es el tipo del identificador.
+    en: That is the identifier's type.
+- texto:
+    es: '`void *f(void *arg)`'
+    en: '`void *f(void *arg)`'
+  correcta: true
+  porque:
+    es: Recibe un puntero y devuelve otro.
+    en: It receives a pointer and returns another.
+pistas:
+- es: Puede recibir y devolver cualquier cosa, por su dirección.
+  en: It can receive and return anything, by its address.
+explicacion:
+  es: Ver [[pthread-create]].
+  en: See [[pthread-create]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- hilo-o-proceso
+enunciado:
+  es: ¿Por qué es más rápido pasar de un hilo a otro del mismo proceso que de un proceso a otro?
+  en: Why is it faster to go from one thread to another in the same process than from one process to another?
+opciones:
+- texto:
+    es: Los hilos no usan pila
+    en: Threads use no stack
+  porque:
+    es: Cada uno tiene la suya.
+    en: Each has its own.
+- texto:
+    es: No interviene el núcleo
+    en: The kernel is not involved
+  porque:
+    es: En los hilos normales de Linux, sí.
+    en: With normal Linux threads, it is.
+- texto:
+    es: No hay que guardar registros
+    en: Registers need not be saved
+  porque:
+    es: Sí hay que guardarlos.
+    en: They do.
+- texto:
+    es: La memoria es la misma
+    en: The memory is the same
+  correcta: true
+  porque:
+    es: No hay que cambiar la tabla de memoria, y la caché sigue sirviendo.
+    en: The memory table does not change, and the cache is still useful.
+pistas:
+- es: ¿Qué paso del cambio de contexto sobra?
+  en: Which step of the context switch is not needed?
+explicacion:
+  es: Ver [[hilo-o-proceso]].
+  en: See [[hilo-o-proceso]].

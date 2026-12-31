@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- aceleracion
+enunciado:
+  es: Con 4 procesadores, un programa va 2,5 veces más deprisa. ¿Qué porcentaje del programa se ha podido
+    repartir?
+  en: With 4 processors, a program goes 2.5 times faster. What percentage of the program could be shared
+    out?
+casillas:
+- respuesta: 80
+pistas:
+- es: Despeja p.
+  en: Solve for p.
+explicacion:
+  es: 1 / 2,5 = 0,4 = 1 − p · (1 − 1/4), así que p = 0,8. Ver [[aceleracion]].
+  en: 1 / 2.5 = 0.4 = 1 − p · (1 − 1/4), so p = 0.8. See [[aceleracion]].

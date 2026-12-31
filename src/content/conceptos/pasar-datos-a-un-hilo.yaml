@@ -1,0 +1,6 @@
+nombre: { es: "Dar datos a un hilo", en: "Giving data to a thread" }
+tipo: metodo
+definicion:
+  es: "Se le pasa un puntero. Cada hilo necesita su propio dato, por ejemplo una casilla de un vector."
+  en: "It is given a pointer. Each thread needs its own piece of data, for example one element of an array."
+relacionados: [error-del-bucle]

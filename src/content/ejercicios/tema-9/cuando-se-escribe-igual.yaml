@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dato-compartido
+enunciado:
+  es: Ocho hilos suman cada uno su trozo de un vector. ¿Dónde guarda cada uno su suma para no estorbar
+    a los demás?
+  en: Eight threads each add up their piece of an array. Where does each keep its sum so as not to get
+    in the others' way?
+opciones:
+- texto:
+    es: En el identificador del hilo
+    en: In the thread's identifier
+  porque:
+    es: No es para datos.
+    en: It is not for data.
+- texto:
+    es: En una casilla propia
+    en: In an element of its own
+  correcta: true
+  porque:
+    es: Nadie más escribe ahí.
+    en: Nobody else writes there.
+- texto:
+    es: En la pila de `main` , todos en `s`
+    en: On `main`'s stack, all in `s`
+  porque:
+    es: Sigue siendo la misma variable para todos.
+    en: It is still the same variable for all.
+- texto:
+    es: En la misma variable global
+    en: In the same global variable
+  porque:
+    es: Se estorbarían al escribir.
+    en: They would get in each other's way when writing.
+pistas:
+- es: Cada dato, con un solo hilo que lo escriba.
+  en: Each piece of data, with a single thread that writes it.
+explicacion:
+  es: Ver [[dato-compartido]].
+  en: See [[dato-compartido]].

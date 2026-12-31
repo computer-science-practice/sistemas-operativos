@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    printf(\"C\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h0, h1;\n    printf(\"\
+      A\\n\");\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0, NULL);\n    pthread_create(&h1,\
+      \ NULL, dos, NULL);\n    printf(\"D\\n\");\n    pthread_join(h1, NULL);\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"B\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    printf(\"C\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h0, h1;\n    printf(\"\
+      A\\n\");\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0, NULL);\n    pthread_create(&h1,\
+      \ NULL, dos, NULL);\n    printf(\"D\\n\");\n    pthread_join(h1, NULL);\n    return 0;\n}"
+opciones:
+- texto:
+    es: A B D C
+    en: A B D C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A B C D
+    en: A B C D
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A D C B
+    en: A D C B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A D B C
+    en: A D B C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: La B ya ha salido cuando se crea el segundo hilo.
+  en: B is already out when the second thread is created.
+explicacion:
+  es: A y B van primero; C y D, como sea. Ver [[orden-de-los-hilos]].
+  en: A and B go first; C and D, either way. See [[orden-de-los-hilos]].

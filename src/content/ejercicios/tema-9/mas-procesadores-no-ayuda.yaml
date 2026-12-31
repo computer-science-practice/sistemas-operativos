@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- aceleracion
+enunciado:
+  es: Un programa que reparte el 50 % pasa de 4 a 400 procesadores. ¿Qué se nota?
+  en: A program that shares out 50% goes from 4 to 400 processors. What is noticed?
+opciones:
+- texto:
+    es: Va 100 veces más rápido
+    en: It goes 100 times faster
+  porque:
+    es: La mitad no se reparte.
+    en: Half is not shared.
+- texto:
+    es: 'Poco: de 1,6 a casi 2 veces'
+    en: 'Little: from 1.6 to almost 2 times'
+  correcta: true
+  porque:
+    es: El límite es 1 / 0,5 = 2.
+    en: The limit is 1 / 0.5 = 2.
+- texto:
+    es: Va 200 veces más rápido
+    en: It goes 200 times faster
+  porque:
+    es: Se olvida la parte que no se reparte.
+    en: That forgets the part that is not shared.
+- texto:
+    es: Nada en absoluto
+    en: Nothing at all
+  porque:
+    es: Mejora un poco.
+    en: It improves a little.
+pistas:
+- es: Calcula el límite.
+  en: Work out the limit.
+explicacion:
+  es: Ver [[aceleracion]].
+  en: See [[aceleracion]].

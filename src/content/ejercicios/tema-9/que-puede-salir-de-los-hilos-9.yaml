@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas.
+  en: What can this program write? Each letter goes on its own line; here, in a row.
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    return NULL;\n}\n\n\
+      int main(void) {\n    pthread_t h0;\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0,\
+      \ NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    return NULL;\n}\n\n\
+      int main(void) {\n    pthread_t h0;\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0,\
+      \ NULL);\n    printf(\"C\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: A B C
+    en: A B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: C A B
+    en: C A B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B C A
+    en: B C A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: C B A
+    en: C B A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: Dentro del hilo hay un orden, y `main` espera.
+  en: There is an order inside the thread, and `main` waits.
+explicacion:
+  es: 'Todo está en orden: A, B, C. Ver [[orden-de-los-hilos]].'
+  en: 'Everything is in order: A, B, C. See [[orden-de-los-hilos]].'

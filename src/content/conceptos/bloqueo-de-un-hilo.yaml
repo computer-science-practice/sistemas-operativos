@@ -1,0 +1,6 @@
+nombre: { es: "Un hilo bloqueado", en: "A blocked thread" }
+tipo: regla
+definicion:
+  es: "Los demás hilos del proceso siguen, porque el núcleo los reparte uno a uno."
+  en: "The process's other threads go on, because the kernel schedules them one by one."
+relacionados: [hilo, cambios-de-estado]

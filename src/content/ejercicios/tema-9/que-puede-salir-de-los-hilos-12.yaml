@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-los-hilos
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    printf(\"B\\n\");\n    printf(\"C\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n\
+      \    printf(\"D\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h0, h1, h2;\n   \
+      \ pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0, NULL);\n    pthread_create(&h1, NULL,\
+      \ dos, NULL);\n    pthread_create(&h2, NULL, tres, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    printf(\"B\\n\");\n    printf(\"C\\n\");\n    return NULL;\n}\n\nvoid *tres(void *arg) {\n\
+      \    printf(\"D\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h0, h1, h2;\n   \
+      \ pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0, NULL);\n    pthread_create(&h1, NULL,\
+      \ dos, NULL);\n    pthread_create(&h2, NULL, tres, NULL);\n    pthread_join(h1, NULL);\n    pthread_join(h2,\
+      \ NULL);\n    return 0;\n}"
+opciones:
+- texto:
+    es: C B D A
+    en: C B D A
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: A B D C
+    en: A B D C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A D B C
+    en: A D B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: B D A C
+    en: B D A C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: El primer hilo ha acabado cuando empiezan los otros.
+  en: The first thread has ended when the others start.
+explicacion:
+  es: A, la primera; B antes que C; D, donde quepa. Ver [[orden-de-los-hilos]].
+  en: A, first; B before C; D, wherever it fits. See [[orden-de-los-hilos]].

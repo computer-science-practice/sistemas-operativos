@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pthread-join
+enunciado:
+  es: ¿A qué llamada de los procesos se parece `pthread_join`?
+  en: Which process call is `pthread_join` like?
+opciones:
+- texto:
+    es: '`exec`'
+    en: '`exec`'
+  porque:
+    es: No tiene equivalente entre los hilos.
+    en: It has no equivalent among threads.
+- texto:
+    es: '`fork`'
+    en: '`fork`'
+  porque:
+    es: Esa se parece a `pthread_create`.
+    en: That one is like `pthread_create`.
+- texto:
+    es: '`getpid`'
+    en: '`getpid`'
+  porque:
+    es: Esa se parece a `pthread_self`.
+    en: That one is like `pthread_self`.
+- texto:
+    es: '`waitpid`'
+    en: '`waitpid`'
+  correcta: true
+  porque:
+    es: Espera a uno concreto y recoge su resultado.
+    en: It waits for a given one and collects its result.
+pistas:
+- es: Espera a que acabe.
+  en: It waits for it to end.
+explicacion:
+  es: Ver [[pthread-join]].
+  en: See [[pthread-join]].

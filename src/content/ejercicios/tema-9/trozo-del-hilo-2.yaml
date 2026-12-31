@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- repartir-el-trabajo
+enunciado:
+  es: Un vector de 1200 casillas se reparte en trozos iguales y seguidos entre 8 hilos, numerados desde
+    0. ¿Qué casillas recorre el hilo 5?
+  en: An array of 1200 elements is split into equal consecutive pieces among 8 threads, numbered from
+    0. Which elements does thread 5 go through?
+casillas:
+- nombre:
+    es: Primera
+    en: First
+  respuesta: 750
+- nombre:
+    es: Última
+    en: Last
+  respuesta: 899
+pistas:
+- es: A cada uno le tocan 150.
+  en: Each gets 150.
+explicacion:
+  es: Empieza en 5 · 150 y acaba una antes de 6 · 150. Ver [[repartir-el-trabajo]].
+  en: It starts at 5 · 150 and ends one before 6 · 150. See [[repartir-el-trabajo]].

@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Cuántas salidas distintas puede dar este programa?
+  en: How many different outputs can this program give?
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"B\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h0;\n    printf(\"A\\n\");\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0, NULL);\n\
+      \    printf(\"C\\n\");\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"B\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h0;\n    printf(\"A\\n\");\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_join(h0, NULL);\n\
+      \    printf(\"C\\n\");\n    return 0;\n}"
+base: 10
+solucion: '1'
+pistas:
+- es: ¿Hay algo que vaya a la vez?
+  en: Does anything run at once?
+explicacion:
+  es: Solo A B C. Ver [[orden-de-los-hilos]].
+  en: Only A B C. See [[orden-de-los-hilos]].

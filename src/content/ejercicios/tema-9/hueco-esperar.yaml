@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pthread-join
+enunciado:
+  es: ¿Qué va en el hueco para que siempre salga lo que escribe el hilo?
+  en: What goes in the gap so that what the thread writes always comes out?
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    printf(\"%d\\n\", *(int *) arg);\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h;\n    int n = 4;\n    pthread_create(&h, NULL, f, &n);\n    ____\n    return\
+      \ 0;\n}"
+    en: "void *f(void *arg) {\n    printf(\"%d\\n\", *(int *) arg);\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h;\n    int n = 4;\n    pthread_create(&h, NULL, f, &n);\n    ____\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`pthread_create(&h, NULL, f, &n);`'
+    en: '`pthread_create(&h, NULL, f, &n);`'
+  porque:
+    es: Empieza otro.
+    en: It starts another.
+- texto:
+    es: '`wait(NULL);`'
+    en: '`wait(NULL);`'
+  porque:
+    es: Es para procesos hijos.
+    en: That is for child processes.
+- texto:
+    es: '`pthread_join(h, NULL);`'
+    en: '`pthread_join(h, NULL);`'
+  correcta: true
+  porque:
+    es: Espera a que acabe.
+    en: It waits for it to end.
+- texto:
+    es: '`exit(0);`'
+    en: '`exit(0);`'
+  porque:
+    es: Acaba el proceso, con el hilo dentro.
+    en: It ends the process, with the thread in it.
+pistas:
+- es: Si `main` vuelve, se acaba todo.
+  en: If `main` returns, everything ends.
+explicacion:
+  es: Ver [[pthread-join]].
+  en: See [[pthread-join]].

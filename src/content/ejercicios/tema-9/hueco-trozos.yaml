@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repartir-el-trabajo
+enunciado:
+  es: El hilo `k`, de 4, suma su cuarto de un vector de 400. ¿Qué va en el hueco?
+  en: Thread `k`, out of 4, adds up its quarter of an array of 400. What goes in the gap?
+figura:
+  codigo:
+    es: "int v[400], parte[4];\n\nvoid *f(void *arg) {\n    int k = *(int *) arg;\n    for (____)\n  \
+      \      parte[k] += v[i];\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+    en: "int v[400], parte[4];\n\nvoid *f(void *arg) {\n    int k = *(int *) arg;\n    for (____)\n  \
+      \      parte[k] += v[i];\n    return NULL;\n}\n\nint main(void) {\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`int i = k * 100; i < (k + 1) * 100; i++`'
+    en: '`int i = k * 100; i < (k + 1) * 100; i++`'
+  correcta: true
+  porque:
+    es: Del 100·k al siguiente trozo.
+    en: From 100·k to the next piece.
+- texto:
+    es: '`int i = k * 100; i <= (k + 1) * 100; i++`'
+    en: '`int i = k * 100; i <= (k + 1) * 100; i++`'
+  porque:
+    es: Suma una de más, y el último se sale.
+    en: It adds one too many, and the last goes out of bounds.
+- texto:
+    es: '`int i = 0; i < k * 100; i++`'
+    en: '`int i = 0; i < k * 100; i++`'
+  porque:
+    es: Los trozos se pisan.
+    en: The pieces overlap.
+- texto:
+    es: '`int i = k; i < 100; i++`'
+    en: '`int i = k; i < 100; i++`'
+  porque:
+    es: Todos sumarían casi lo mismo.
+    en: They would all add up almost the same.
+pistas:
+- es: Los trozos no se pisan ni dejan huecos.
+  en: The pieces neither overlap nor leave gaps.
+explicacion:
+  es: Ver [[repartir-el-trabajo]].
+  en: See [[repartir-el-trabajo]].

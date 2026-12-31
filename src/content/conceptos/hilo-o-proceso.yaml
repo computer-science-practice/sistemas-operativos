@@ -1,0 +1,6 @@
+nombre: { es: "Hilos o procesos", en: "Threads or processes" }
+tipo: regla
+definicion:
+  es: "Los hilos son más baratos y se pasan datos por la memoria. Los procesos están aislados: si uno falla, los demás siguen."
+  en: "Threads are cheaper and pass data through memory. Processes are isolated: if one fails, the others go on."
+relacionados: [hilo, proceso]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fork-con-hilos
+enunciado:
+  es: Un proceso tiene un hilo que está escribiendo en una lista, y otro hace `fork`. ¿Qué riesgo hay
+    en el hijo?
+  en: A process has a thread writing to a list, and another calls `fork`. What is the risk in the child?
+opciones:
+- texto:
+    es: '`fork` falla siempre'
+    en: '`fork` always fails'
+  porque:
+    es: Funciona, y ahí está el peligro.
+    en: It works, and there lies the danger.
+- texto:
+    es: La lista se borra
+    en: The list is deleted
+  porque:
+    es: Se copia tal como está.
+    en: It is copied as it is.
+- texto:
+    es: La lista queda a medias para siempre
+    en: The list stays half done for ever
+  correcta: true
+  porque:
+    es: El hilo que la escribía no existe en el hijo.
+    en: The thread that was writing it does not exist in the child.
+- texto:
+    es: Los dos hilos escriben a la vez
+    en: Both threads write at once
+  porque:
+    es: En el hijo solo hay uno.
+    en: There is only one in the child.
+pistas:
+- es: ¿Qué hilos se copian?
+  en: Which threads are copied?
+explicacion:
+  es: Ver [[fork-con-hilos]].
+  en: See [[fork-con-hilos]].

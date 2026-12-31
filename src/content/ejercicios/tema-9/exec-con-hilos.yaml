@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- fork-con-hilos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: nuevo
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    sleep(1);\n    printf(\"hilo\\n\");\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    execlp(\"echo\", \"echo\", \"\
+      nuevo\", NULL);\n    return 1;\n}"
+    en: "void *f(void *arg) {\n    sleep(1);\n    printf(\"hilo\\n\");\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    execlp(\"echo\", \"echo\", \"\
+      nuevo\", NULL);\n    return 1;\n}"
+pistas:
+- es: ¿Qué pasa con el hilo al cambiar de programa?
+  en: What happens to the thread when the program changes?
+explicacion:
+  es: '`exec` acaba con todos los hilos: el que dormía no llega a escribir. Ver [[fork-con-hilos]].'
+  en: '`exec` ends all threads: the sleeping one never gets to write. See [[fork-con-hilos]].'

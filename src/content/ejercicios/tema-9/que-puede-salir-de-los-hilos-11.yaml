@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h0;\n    pthread_create(&h0, NULL, uno, NULL);\n    printf(\"B\\n\");\n    printf(\"C\\n\");\n\
+      \    pthread_join(h0, NULL);\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h0;\n    pthread_create(&h0, NULL, uno, NULL);\n    printf(\"B\\n\");\n    printf(\"C\\n\");\n\
+      \    pthread_join(h0, NULL);\n    return 0;\n}"
+opciones:
+- texto:
+    es: A B C
+    en: A B C
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: A C B
+    en: A C B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B C A
+    en: B C A
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: C A B
+    en: C A B
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: La A cabe en cualquier sitio.
+  en: A fits anywhere.
+explicacion:
+  es: B va antes que C; A, donde quepa. Ver [[orden-de-los-hilos]].
+  en: B goes before C; A, wherever it fits. See [[orden-de-los-hilos]].

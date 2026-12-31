@@ -1,0 +1,6 @@
+nombre: { es: "Una sola variable global", en: "A single global variable" }
+tipo: regla
+definicion:
+  es: "Todos los hilos ven la misma. Si dos la cambian a la vez, el resultado puede salir mal."
+  en: "All threads see the same one. If two change it at once, the result may come out wrong."
+relacionados: [que-comparten-los-hilos]

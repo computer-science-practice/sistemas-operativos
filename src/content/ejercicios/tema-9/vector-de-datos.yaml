@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pasar-datos-a-un-hilo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '63'
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    int *p = arg;\n    *p = *p + 1;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h[3];\n    int v[3] = {10, 20, 30};\n    for (int i = 0; i < 3; i++)\n      \
+      \  pthread_create(&h[i], NULL, f, &v[i]);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i],\
+      \ NULL);\n    printf(\"%d\\n\", v[0] + v[1] + v[2]);\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    int *p = arg;\n    *p = *p + 1;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h[3];\n    int v[3] = {10, 20, 30};\n    for (int i = 0; i < 3; i++)\n      \
+      \  pthread_create(&h[i], NULL, f, &v[i]);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i],\
+      \ NULL);\n    printf(\"%d\\n\", v[0] + v[1] + v[2]);\n    return 0;\n}"
+pistas:
+- es: Cada hilo suma 1 en su casilla.
+  en: Each thread adds 1 to its own element.
+explicacion:
+  es: 11 + 21 + 31 = 63. Ver [[pasar-datos-a-un-hilo]].
+  en: 11 + 21 + 31 = 63. See [[pasar-datos-a-un-hilo]].

@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pthread-join
+- orden-de-los-hilos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '10'
+figura:
+  codigo:
+    es: "int n = 2;\n\nvoid *suma(void *arg) {\n    n = n + 3;\n    return NULL;\n}\n\nvoid *dobla(void\
+      \ *arg) {\n    n = n * 2;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h;\n    pthread_create(&h,\
+      \ NULL, suma, NULL);\n    pthread_join(h, NULL);\n    pthread_create(&h, NULL, dobla, NULL);\n \
+      \   pthread_join(h, NULL);\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "int n = 2;\n\nvoid *suma(void *arg) {\n    n = n + 3;\n    return NULL;\n}\n\nvoid *dobla(void\
+      \ *arg) {\n    n = n * 2;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h;\n    pthread_create(&h,\
+      \ NULL, suma, NULL);\n    pthread_join(h, NULL);\n    pthread_create(&h, NULL, dobla, NULL);\n \
+      \   pthread_join(h, NULL);\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: El segundo empieza cuando el primero ha acabado.
+  en: The second starts when the first has ended.
+explicacion:
+  es: (2 + 3) · 2 = 10. Ver [[pthread-join]].
+  en: (2 + 3) · 2 = 10. See [[pthread-join]].

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- errores-de-pthread
+enunciado:
+  es: ¿Qué va en el hueco para mostrar por qué ha fallado?
+  en: What goes in the gap to show why it failed?
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h;\n    int e =\
+      \ pthread_create(&h, NULL, f, NULL);\n    if (e != 0) {\n        ____\n        exit(1);\n    }\n\
+      \    pthread_join(h, NULL);\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h;\n    int e =\
+      \ pthread_create(&h, NULL, f, NULL);\n    if (e != 0) {\n        ____\n        exit(1);\n    }\n\
+      \    pthread_join(h, NULL);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`fprintf(stderr, "%s\n", e);`'
+    en: '`fprintf(stderr, "%s\n", e);`'
+  porque:
+    es: '`e` es un número, no un texto.'
+    en: '`e` is a number, not a text.'
+- texto:
+    es: '`fprintf(stderr, "%s\n", strerror(e));`'
+    en: '`fprintf(stderr, "%s\n", strerror(e));`'
+  correcta: true
+  porque:
+    es: El error está en lo que ha devuelto.
+    en: The error is in what it returned.
+- texto:
+    es: '`perror("pthread_create");`'
+    en: '`perror("pthread_create");`'
+  porque:
+    es: '`perror` mira `errno`, que no se ha usado.'
+    en: '`perror` looks at `errno`, which was not used.'
+- texto:
+    es: '`fprintf(stderr, "%d\n", errno);`'
+    en: '`fprintf(stderr, "%d\n", errno);`'
+  porque:
+    es: '`errno` no tiene que ver.'
+    en: '`errno` has nothing to do with it.'
+pistas:
+- es: Estas funciones no tocan `errno`.
+  en: These functions do not touch `errno`.
+explicacion:
+  es: Ver [[errores-de-pthread]].
+  en: See [[errores-de-pthread]].

@@ -1,0 +1,6 @@
+nombre: { es: "El error de pasar &i", en: "The mistake of passing &i" }
+tipo: regla
+definicion:
+  es: "Todos los hilos reciben la dirección de la misma variable, que el bucle sigue cambiando."
+  en: "All the threads receive the address of the same variable, which the loop keeps changing."
+relacionados: [pasar-datos-a-un-hilo]

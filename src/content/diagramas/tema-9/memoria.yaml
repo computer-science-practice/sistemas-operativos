@@ -1,0 +1,10 @@
+tipo: pila
+titulo: Memoria del proceso|Process memory
+ancho: 330
+celdas:
+  - { texto: 'Pila del hilo 1|Stack of thread 1', tono: 1 }
+  - { texto: 'Pila del hilo 2|Stack of thread 2', tono: 2 }
+  - { texto: 'Memoria de malloc|malloc memory', tono: 0 }
+  - { texto: 'Variables globales|Global variables', tono: 0 }
+  - { texto: 'Código|Code', tono: 0 }
+descripcion: 'La memoria de un proceso con dos hilos: una pila para cada uno y, en común, la memoria de malloc, las variables globales y el código|The memory of a process with two threads: one stack each and, in common, the malloc memory, the global variables and the code'

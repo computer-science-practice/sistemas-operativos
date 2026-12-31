@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hilo-o-proceso
+enunciado:
+  es: Un navegador usa un proceso por página en lugar de un hilo por página. ¿Qué gana y qué paga?
+  en: A browser uses a process per page instead of a thread per page. What does it gain and what does
+    it pay?
+opciones:
+- texto:
+    es: Velocidad, a cambio de seguridad
+    en: Speed, in exchange for security
+  porque:
+    es: Es más seguro y más pesado.
+    en: It is safer and heavier.
+- texto:
+    es: Memoria, a cambio de velocidad
+    en: Memory, in exchange for speed
+  porque:
+    es: Gasta más memoria.
+    en: It uses more memory.
+- texto:
+    es: Aislamiento, a cambio de más memoria
+    en: Isolation, in exchange for more memory
+  correcta: true
+  porque:
+    es: Si una página falla, las demás siguen.
+    en: If one page fails, the others go on.
+- texto:
+    es: Compartir datos con facilidad
+    en: Sharing data easily
+  porque:
+    es: Es más difícil.
+    en: It is harder.
+pistas:
+- es: ¿Qué pasa con las demás si una falla?
+  en: What happens to the others if one fails?
+explicacion:
+  es: Ver [[hilo-o-proceso]].
+  en: See [[hilo-o-proceso]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hilo
+enunciado:
+  es: ¿Qué es un hilo?
+  en: What is a thread?
+opciones:
+- texto:
+    es: Un trozo del archivo del programa
+    en: A piece of the program file
+  porque:
+    es: Es algo en marcha.
+    en: It is something running.
+- texto:
+    es: Un camino dentro de un proceso
+    en: A path inside a process
+  correcta: true
+  porque:
+    es: Un proceso puede tener varios.
+    en: A process can have several.
+- texto:
+    es: Una copia del proceso
+    en: A copy of the process
+  porque:
+    es: Eso lo hace `fork`.
+    en: '`fork` does that.'
+- texto:
+    es: Un proceso que no usa memoria
+    en: A process that uses no memory
+  porque:
+    es: No es un proceso aparte.
+    en: It is not a separate process.
+pistas:
+- es: ¿Dónde vive un hilo?
+  en: Where does a thread live?
+explicacion:
+  es: Ver [[hilo]].
+  en: See [[hilo]].

@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- que-comparten-los-hilos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1'
+figura:
+  codigo:
+    es: "int n = 1;\n\nvoid *f(void *arg) {\n    int n = 8;\n    n = n + 1;\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n\
+      \    printf(\"%d\\n\", n);\n    return 0;\n}"
+    en: "int n = 1;\n\nvoid *f(void *arg) {\n    int n = 8;\n    n = n + 1;\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n\
+      \    printf(\"%d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: Hay dos variables que se llaman `n`.
+  en: There are two variables called `n`.
+explicacion:
+  es: El hilo cambia una local suya, que tapa a la global. Ver [[que-comparten-los-hilos]].
+  en: The thread changes a local of its own, which hides the global one. See [[que-comparten-los-hilos]].

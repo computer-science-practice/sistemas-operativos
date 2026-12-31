@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- aceleracion
+enunciado:
+  es: Un cálculo de 40 s se reparte entero entre 4 procesadores, sin ningún coste. ¿Cuántos segundos tarda?
+  en: A 40 s calculation is entirely shared among 4 processors, at no cost. How many seconds does it take?
+casillas:
+- respuesta: 10
+pistas:
+- es: Solo se divide la parte repartida.
+  en: Only the shared part is divided.
+explicacion:
+  es: 0 + 40 / 4. Ver [[aceleracion]].
+  en: 0 + 40 / 4. See [[aceleracion]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- hilo
+enunciado:
+  es: ¿Cuántos hilos tiene un programa de C que no crea ninguno?
+  en: How many threads does a C program that creates none have?
+respuestas:
+  es:
+  - 1 | uno
+  en:
+  - 1 | one
+pistas:
+- es: El que ejecuta `main`.
+  en: The one that runs `main`.
+explicacion:
+  es: Ver [[hilo]].
+  en: See [[hilo]].

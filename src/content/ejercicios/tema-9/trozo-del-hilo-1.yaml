@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- repartir-el-trabajo
+enunciado:
+  es: Un vector de 1000 casillas se reparte en trozos iguales y seguidos entre 4 hilos, numerados desde
+    0. ¿Qué casillas recorre el hilo 1?
+  en: An array of 1000 elements is split into equal consecutive pieces among 4 threads, numbered from
+    0. Which elements does thread 1 go through?
+casillas:
+- nombre:
+    es: Primera
+    en: First
+  respuesta: 250
+- nombre:
+    es: Última
+    en: Last
+  respuesta: 499
+pistas:
+- es: A cada uno le tocan 250.
+  en: Each gets 250.
+explicacion:
+  es: Empieza en 1 · 250 y acaba una antes de 2 · 250. Ver [[repartir-el-trabajo]].
+  en: It starts at 1 · 250 and ends one before 2 · 250. See [[repartir-el-trabajo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloqueo-de-un-hilo
+enunciado:
+  es: El reproductor de Leo se congela mientras abre un archivo grande. ¿Cómo se arregla?
+  en: Leo's player freezes while it opens a large file. How is it fixed?
+opciones:
+- texto:
+    es: Leyendo el archivo en otro hilo
+    en: Reading the file in another thread
+  correcta: true
+  porque:
+    es: El de la pantalla sigue atendiendo.
+    en: The screen one keeps responding.
+- texto:
+    es: Poniendo otro procesador
+    en: Adding another processor
+  porque:
+    es: El único hilo seguiría bloqueado.
+    en: The only thread would still be blocked.
+- texto:
+    es: Con `exec`
+    en: With `exec`
+  porque:
+    es: Dejaría de ser el reproductor.
+    en: It would stop being the player.
+- texto:
+    es: Subiendo el nice del reproductor
+    en: Raising the player's nice
+  porque:
+    es: 'No le falta procesador: está bloqueado.'
+    en: 'It does not lack processor: it is blocked.'
+pistas:
+- es: ¿Quién está bloqueado?
+  en: Who is blocked?
+explicacion:
+  es: Ver [[bloqueo-de-un-hilo]].
+  en: See [[bloqueo-de-un-hilo]].

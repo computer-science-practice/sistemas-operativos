@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- que-comparten-los-hilos
+- dato-compartido
+enunciado:
+  es: Hay un hilo en marcha además de `main`. ¿Cuántas copias hay en la memoria de cada variable?
+  en: There is a thread running besides `main`. How many copies of each variable are there in memory?
+columnas:
+- Variable
+- es: Copias
+  en: Copies
+filas:
+- - es: '`total`, global'
+    en: '`total`, global'
+  - ?1
+- - es: '`i`, local de la función que ejecutan 3 hilos a la vez'
+    en: '`i`, local to the function that 3 threads run at once'
+  - ?3
+- - es: '`*p`, con `p = malloc(4)` hecho una vez y pasado a los 3'
+    en: '`*p`, with `p = malloc(4)` done once and passed to all 3'
+  - ?1
+- - es: '`n`, `static` dentro de esa función'
+    en: '`n`, `static` inside that function'
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Las locales están en la pila; las `static`, con las globales.
+  en: Locals are on the stack; `static` ones, with the globals.
+explicacion:
+  es: Solo las locales normales están en la pila de cada hilo. Ver [[que-comparten-los-hilos]].
+  en: Only normal locals are on each thread's stack. See [[que-comparten-los-hilos]].

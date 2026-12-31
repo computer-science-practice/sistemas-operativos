@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- hilo
+enunciado:
+  es: Un proceso crea 5 hilos con `pthread_create` y aún no ha acabado ninguno. ¿Cuántos hilos tiene?
+  en: A process creates 5 threads with `pthread_create` and none has ended yet. How many threads does
+    it have?
+casillas:
+- respuesta: 6
+pistas:
+- es: Cuenta también el de `main`.
+  en: Count `main`'s too.
+explicacion:
+  es: 5 + el de `main`. Ver [[hilo]].
+  en: 5 + `main`'s. See [[hilo]].

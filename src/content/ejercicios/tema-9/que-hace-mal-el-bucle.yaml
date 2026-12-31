@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- error-del-bucle
+enunciado:
+  es: Tres hilos creados en un bucle con `&i` como argumento escriben su número. ¿Qué puede salir?
+  en: Three threads created in a loop with `&i` as the argument write their number. What can come out?
+opciones:
+- texto:
+    es: Números repetidos, como 2 3 3
+    en: Repeated numbers, like 2 3 3
+  correcta: true
+  porque:
+    es: Todos leen la misma `i`, que va cambiando.
+    en: They all read the same `i`, which keeps changing.
+- texto:
+    es: Siempre 0 0 0
+    en: Always 0 0 0
+  porque:
+    es: La `i` ya ha cambiado cuando la leen.
+    en: '`i` has already changed when they read it.'
+- texto:
+    es: Siempre un error al compilar
+    en: Always a compile error
+  porque:
+    es: El compilador lo acepta.
+    en: The compiler accepts it.
+- texto:
+    es: Siempre 0 1 2
+    en: Always 0 1 2
+  porque:
+    es: Solo por suerte.
+    en: Only by luck.
+pistas:
+- es: ¿Cuándo lee cada hilo la `i`?
+  en: When does each thread read `i`?
+explicacion:
+  es: Ver [[error-del-bucle]].
+  en: See [[error-del-bucle]].

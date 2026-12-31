@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Qué puede escribir este programa? Cada letra va en su línea; aquí, seguidas. Marca todas.
+  en: What can this program write? Each letter goes on its own line; here, in a row. Mark all.
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    printf(\"B\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h0, h1;\n    pthread_create(&h0,\
+      \ NULL, uno, NULL);\n    pthread_create(&h1, NULL, dos, NULL);\n    pthread_join(h0, NULL);\n  \
+      \  printf(\"C\\n\");\n    pthread_join(h1, NULL);\n    printf(\"D\\n\");\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    return NULL;\n}\n\nvoid *dos(void *arg) {\n\
+      \    printf(\"B\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h0, h1;\n    pthread_create(&h0,\
+      \ NULL, uno, NULL);\n    pthread_create(&h1, NULL, dos, NULL);\n    pthread_join(h0, NULL);\n  \
+      \  printf(\"C\\n\");\n    pthread_join(h1, NULL);\n    printf(\"D\\n\");\n    return 0;\n}"
+opciones:
+- texto:
+    es: A B C D
+    en: A B C D
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: C B A D
+    en: C B A D
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+- texto:
+    es: B A C D
+    en: B A C D
+  correcta: true
+  porque:
+    es: Hay un orden de ejecución que da esto.
+    en: Some order of execution gives this.
+- texto:
+    es: B D A C
+    en: B D A C
+  porque:
+    es: No hay ningún orden de ejecución que lo dé.
+    en: No order of execution gives it.
+pistas:
+- es: La C solo espera al primer hilo.
+  en: C only waits for the first thread.
+explicacion:
+  es: C va detrás de A, y D, la última. B puede ir delante o detrás de C. Ver [[orden-de-los-hilos]].
+  en: C goes after A, and D, last. B may go before or after C. See [[orden-de-los-hilos]].

@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- resultado-de-un-hilo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 31 1
+figura:
+  codigo:
+    es: "void *mayor(void *arg) {\n    int *v = arg;\n    int *m = &v[0];\n    for (int i = 1; i < 4;\
+      \ i++)\n        if (v[i] > *m)\n            m = &v[i];\n    return m;\n}\n\nint main(void) {\n \
+      \   pthread_t h;\n    int v[4] = {7, 31, 12, 25};\n    int *r;\n    pthread_create(&h, NULL, mayor,\
+      \ v);\n    pthread_join(h, (void **) &r);\n    printf(\"%d %d\\n\", *r, (int) (r - v));\n    return\
+      \ 0;\n}"
+    en: "void *mayor(void *arg) {\n    int *v = arg;\n    int *m = &v[0];\n    for (int i = 1; i < 4;\
+      \ i++)\n        if (v[i] > *m)\n            m = &v[i];\n    return m;\n}\n\nint main(void) {\n \
+      \   pthread_t h;\n    int v[4] = {7, 31, 12, 25};\n    int *r;\n    pthread_create(&h, NULL, mayor,\
+      \ v);\n    pthread_join(h, (void **) &r);\n    printf(\"%d %d\\n\", *r, (int) (r - v));\n    return\
+      \ 0;\n}"
+pistas:
+- es: Devuelve la dirección de una casilla del vector.
+  en: It returns the address of an array element.
+explicacion:
+  es: 'El mayor es 31, en la casilla 1. El vector es de `main`, que sigue vivo: por eso vale devolver
+    su dirección. Ver [[resultado-de-un-hilo]].'
+  en: 'The largest is 31, in element 1. The array is `main`''s, which is still alive: that is why returning
+    its address is fine. See [[resultado-de-un-hilo]].'

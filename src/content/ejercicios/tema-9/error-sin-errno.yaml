@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- errores-de-pthread
+enunciado:
+  es: '`pthread_create` devuelve 11. ¿Qué significa?'
+  en: '`pthread_create` returns 11. What does it mean?'
+opciones:
+- texto:
+    es: Que ha fallado, con el error 11
+    en: That it failed, with error 11
+  correcta: true
+  porque:
+    es: Devuelve el error, en lugar de ponerlo en `errno`.
+    en: It returns the error, instead of setting `errno`.
+- texto:
+    es: Que el hilo es el número 11
+    en: That the thread is number 11
+  porque:
+    es: El identificador va en el primer argumento.
+    en: The identifier goes in the first argument.
+- texto:
+    es: Que hay 11 hilos
+    en: That there are 11 threads
+  porque:
+    es: No los cuenta.
+    en: It does not count them.
+- texto:
+    es: Que ha ido bien
+    en: That it went well
+  porque:
+    es: Eso es 0.
+    en: That is 0.
+pistas:
+- es: ¿Qué devuelve si va bien?
+  en: What does it return if it goes well?
+explicacion:
+  es: Ver [[errores-de-pthread]].
+  en: See [[errores-de-pthread]].

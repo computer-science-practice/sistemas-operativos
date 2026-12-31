@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-los-hilos
+enunciado:
+  es: Un programa con dos hilos ha escrito "A B" mil veces seguidas. ¿Qué se sabe?
+  en: A program with two threads has written "A B" a thousand times in a row. What is known?
+opciones:
+- texto:
+    es: Que siempre saldrá así
+    en: That it will always come out so
+  porque:
+    es: Probar no lo demuestra.
+    en: Testing does not prove it.
+- texto:
+    es: Que ese orden es posible
+    en: That this order is possible
+  correcta: true
+  porque:
+    es: Si nada lo fija, mañana puede salir otro.
+    en: If nothing fixes it, another may come out tomorrow.
+- texto:
+    es: Que A espera a B
+    en: That A waits for B
+  porque:
+    es: La que sale antes no espera.
+    en: The one that comes first does not wait.
+- texto:
+    es: Que hay un solo hilo
+    en: That there is only one thread
+  porque:
+    es: Hay dos.
+    en: There are two.
+pistas:
+- es: ¿Demuestra algo que haya salido muchas veces?
+  en: Does it prove anything that it came out many times?
+explicacion:
+  es: Ver [[orden-de-los-hilos]].
+  en: See [[orden-de-los-hilos]].

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuantos-hilos
+- bloqueo-de-un-hilo
+enunciado:
+  es: Atender una visita son 2 ms de procesador y 18 ms bloqueado por el disco. Hay un procesador. ¿Cuántos
+    hilos hacen falta, como mínimo, para tenerlo siempre ocupado, si los cambios no cuestan?
+  en: Serving a visit takes 2 ms of processor and 18 ms blocked by the disk. There is one processor. How
+    many threads are needed, at least, to keep it always busy, if switches cost nothing?
+casillas:
+- respuesta: 10
+pistas:
+- es: Mientras uno espera 18 ms, ¿cuántos trozos de 2 ms caben?
+  en: While one waits 18 ms, how many 2 ms pieces fit?
+explicacion:
+  es: (2 + 18) / 2 = 10. Ver [[cuantos-hilos]].
+  en: (2 + 18) / 2 = 10. See [[cuantos-hilos]].

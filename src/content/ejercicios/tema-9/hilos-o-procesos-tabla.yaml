@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- hilo-o-proceso
+enunciado:
+  es: Escribe H si conviene usar hilos y P si convienen procesos.
+  en: Write H if threads are a better choice and P if processes are (H is for "hilo", thread).
+columnas:
+- es: Situación
+  en: Situation
+- es: ¿H o P?
+  en: H or P?
+filas:
+- - es: Mezclar voz y música en el mismo vector
+    en: Mixing voice and music in the same array
+  - ?H
+- - es: Ejecutar un programa ajeno que puede fallar
+    en: Running someone else's program that may fail
+  - ?P
+- - es: Sumar un vector enorme entre 8
+    en: Adding up a huge array among 8
+  - ?H
+- - es: Abrir páginas de webs desconocidas
+    en: Opening pages of unknown websites
+  - ?P
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Colaboran mucho o hay que aislarlos?
+  en: Do they work closely together or do they need to be isolated?
+explicacion:
+  es: Ver [[hilo-o-proceso]].
+  en: See [[hilo-o-proceso]].

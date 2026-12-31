@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- error-del-bucle
+- pasar-datos-a-un-hilo
+enunciado:
+  es: Cada hilo tiene que escribir un número distinto, del 0 al 2. ¿Qué va en el hueco?
+  en: Each thread has to write a different number, from 0 to 2. What goes in the gap?
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    printf(\"%d\\n\", *(int *) arg);\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h[3];\n    int id[3] = {0, 1, 2};\n    for (int i = 0; i < 3; i++)\n        pthread_create(&h[i],\
+      \ NULL, f, ____);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i], NULL);\n    return\
+      \ 0;\n}"
+    en: "void *f(void *arg) {\n    printf(\"%d\\n\", *(int *) arg);\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h[3];\n    int id[3] = {0, 1, 2};\n    for (int i = 0; i < 3; i++)\n        pthread_create(&h[i],\
+      \ NULL, f, ____);\n    for (int i = 0; i < 3; i++)\n        pthread_join(h[i], NULL);\n    return\
+      \ 0;\n}"
+opciones:
+- texto:
+    es: '`id`'
+    en: '`id`'
+  porque:
+    es: Todos leerían `id[0]`.
+    en: They would all read `id[0]`.
+- texto:
+    es: '`&id[i]`'
+    en: '`&id[i]`'
+  correcta: true
+  porque:
+    es: Cada uno recibe una dirección distinta.
+    en: Each one receives a different address.
+- texto:
+    es: '`&i`'
+    en: '`&i`'
+  porque:
+    es: Todos miran la misma `i`, que cambia.
+    en: They all look at the same `i`, which changes.
+- texto:
+    es: '`&h[i]`'
+    en: '`&h[i]`'
+  porque:
+    es: Eso es el identificador del hilo.
+    en: That is the thread's identifier.
+pistas:
+- es: Cada hilo necesita su dato.
+  en: Each thread needs its own data.
+explicacion:
+  es: Ver [[error-del-bucle]].
+  en: See [[error-del-bucle]].

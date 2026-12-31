@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- que-comparten-los-hilos
+enunciado:
+  es: Un proceso reserva 8 MiB para la pila de cada hilo y tiene 25 hilos, contando el de `main`. ¿Cuántos
+    MiB de direcciones ocupan las pilas?
+  en: A process reserves 8 MiB for each thread's stack and has 25 threads, counting `main`'s. How many
+    MiB of addresses do the stacks take up?
+casillas:
+- respuesta: 200
+pistas:
+- es: Una pila por hilo.
+  en: One stack per thread.
+explicacion:
+  es: '25 · 8 = 200. Son direcciones reservadas: solo ocupa memoria lo que se usa. Ver [[que-comparten-los-hilos]].'
+  en: '25 · 8 = 200. These are reserved addresses: only what is used takes up memory. See [[que-comparten-los-hilos]].'

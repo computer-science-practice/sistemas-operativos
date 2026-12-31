@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuantos-hilos
+enunciado:
+  es: Hay 4 procesadores y un cálculo que se reparte bien. ¿Cuántos hilos conviene usar?
+  en: There are 4 processors and a calculation that splits well. How many threads is it best to use?
+opciones:
+- texto:
+    es: '40'
+    en: '40'
+  porque:
+    es: Solo añade cambios de contexto.
+    en: It only adds context switches.
+- texto:
+    es: Tantos como datos
+    en: As many as there are data
+  porque:
+    es: Crear hilos también cuesta.
+    en: Creating threads also costs.
+- texto:
+    es: '4'
+    en: '4'
+  correcta: true
+  porque:
+    es: Uno por procesador.
+    en: One per processor.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Tres procesadores no harían nada.
+    en: Three processors would do nothing.
+pistas:
+- es: Los hilos no esperan nada.
+  en: The threads wait for nothing.
+explicacion:
+  es: Ver [[cuantos-hilos]].
+  en: See [[cuantos-hilos]].

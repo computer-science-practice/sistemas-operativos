@@ -1,0 +1,6 @@
+nombre: { es: "pthread_join", en: "pthread_join" }
+tipo: definicion
+definicion:
+  es: "Espera a que acabe un hilo. Sin ella, al volver `main` se acaban todos."
+  en: "It waits for a thread to end. Without it, when `main` returns they all end."
+relacionados: [pthread-create, resultado-de-un-hilo]

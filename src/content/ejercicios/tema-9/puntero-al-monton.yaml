@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- que-comparten-los-hilos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '8'
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    int *p = arg;\n    p[1] = 7;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h;\n    int *p = malloc(2 * sizeof(int));\n    p[0] = 1;\n    p[1] = 2;\n   \
+      \ pthread_create(&h, NULL, f, p);\n    pthread_join(h, NULL);\n    printf(\"%d\\n\", p[0] + p[1]);\n\
+      \    free(p);\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    int *p = arg;\n    p[1] = 7;\n    return NULL;\n}\n\nint main(void)\
+      \ {\n    pthread_t h;\n    int *p = malloc(2 * sizeof(int));\n    p[0] = 1;\n    p[1] = 2;\n   \
+      \ pthread_create(&h, NULL, f, p);\n    pthread_join(h, NULL);\n    printf(\"%d\\n\", p[0] + p[1]);\n\
+      \    free(p);\n    return 0;\n}"
+pistas:
+- es: El montón es de todos los hilos.
+  en: The heap belongs to all threads.
+explicacion:
+  es: 'El hilo cambia la casilla 1 del mismo vector: 1 + 7 = 8. Ver [[que-comparten-los-hilos]].'
+  en: 'The thread changes element 1 of the same array: 1 + 7 = 8. See [[que-comparten-los-hilos]].'

@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- dato-compartido
+- hilo-o-proceso
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '11'
+figura:
+  codigo:
+    es: "int n = 1;\n\nvoid *f(void *arg) {\n    n = n + 10;\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    if (fork()\
+      \ == 0) {\n        n = n + 100;\n        exit(0);\n    }\n    wait(NULL);\n    printf(\"%d\\n\"\
+      , n);\n    return 0;\n}"
+    en: "int n = 1;\n\nvoid *f(void *arg) {\n    n = n + 10;\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    if (fork()\
+      \ == 0) {\n        n = n + 100;\n        exit(0);\n    }\n    wait(NULL);\n    printf(\"%d\\n\"\
+      , n);\n    return 0;\n}"
+pistas:
+- es: Lo que cambia un hilo se ve; lo que cambia un hijo, no.
+  en: What a thread changes is seen; what a child changes is not.
+explicacion:
+  es: El hilo suma 10 en la misma `n`; el hijo suma 100 en su copia. Ver [[dato-compartido]].
+  en: The thread adds 10 to the same `n`; the child adds 100 to its copy. See [[dato-compartido]].

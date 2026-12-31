@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pthread-create
+enunciado:
+  es: ¿Con qué opción de `gcc` se compila un programa con hilos?
+  en: Which `gcc` option is used to compile a program with threads?
+respuestas:
+  es:
+  - -pthread | pthread
+  en:
+  - -pthread | pthread
+pistas:
+- es: Se llama como la biblioteca.
+  en: It is named after the library.
+explicacion:
+  es: Ver [[pthread-create]].
+  en: See [[pthread-create]].

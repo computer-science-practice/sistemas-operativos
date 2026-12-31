@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion
+enunciado:
+  es: Un programa tiene 6 s que no se pueden repartir y 54 s que sí. ¿Cuántos segundos tarda con 9 procesadores?
+  en: A program has 6 s that cannot be shared and 54 s that can. How many seconds does it take with 9
+    processors?
+casillas:
+- respuesta: 12
+pistas:
+- es: Solo se divide la parte repartida.
+  en: Only the shared part is divided.
+explicacion:
+  es: 6 + 54 / 9. Ver [[aceleracion]].
+  en: 6 + 54 / 9. See [[aceleracion]].

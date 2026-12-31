@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion
+enunciado:
+  es: Se puede repartir el 96 % de un programa. ¿Cuál es la mayor aceleración posible, por muchos procesadores
+    que haya?
+  en: 96% of a program can be shared out. What is the greatest possible speedup, however many processors
+    there are?
+casillas:
+- respuesta: 25
+pistas:
+- es: Con infinitos procesadores, la parte repartida no cuesta nada.
+  en: With infinite processors, the shared part costs nothing.
+explicacion:
+  es: 1 / 0,04. Ver [[aceleracion]].
+  en: 1 / 0.04. See [[aceleracion]].

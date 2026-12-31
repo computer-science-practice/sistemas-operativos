@@ -1,0 +1,29 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- repartir-el-trabajo
+- pasar-datos-a-un-hilo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 10 26
+figura:
+  codigo:
+    es: "int v[8] = {1, 2, 3, 4, 5, 6, 7, 8};\nint parte[2];\n\nvoid *f(void *arg) {\n    int k = *(int\
+      \ *) arg;\n    for (int i = k * 4; i < (k + 1) * 4; i++)\n        parte[k] += v[i];\n    return\
+      \ NULL;\n}\n\nint main(void) {\n    pthread_t h[2];\n    int id[2] = {0, 1};\n    for (int i = 0;\
+      \ i < 2; i++)\n        pthread_create(&h[i], NULL, f, &id[i]);\n    for (int i = 0; i < 2; i++)\n\
+      \        pthread_join(h[i], NULL);\n    printf(\"%d %d\\n\", parte[0], parte[1]);\n    return 0;\n\
+      }"
+    en: "int v[8] = {1, 2, 3, 4, 5, 6, 7, 8};\nint parte[2];\n\nvoid *f(void *arg) {\n    int k = *(int\
+      \ *) arg;\n    for (int i = k * 4; i < (k + 1) * 4; i++)\n        parte[k] += v[i];\n    return\
+      \ NULL;\n}\n\nint main(void) {\n    pthread_t h[2];\n    int id[2] = {0, 1};\n    for (int i = 0;\
+      \ i < 2; i++)\n        pthread_create(&h[i], NULL, f, &id[i]);\n    for (int i = 0; i < 2; i++)\n\
+      \        pthread_join(h[i], NULL);\n    printf(\"%d %d\\n\", parte[0], parte[1]);\n    return 0;\n\
+      }"
+pistas:
+- es: El hilo 0 suma las casillas 0 a 3.
+  en: Thread 0 adds up elements 0 to 3.
+explicacion:
+  es: 1 + 2 + 3 + 4 = 10 y 5 + 6 + 7 + 8 = 26. Ver [[repartir-el-trabajo]].
+  en: 1 + 2 + 3 + 4 = 10 and 5 + 6 + 7 + 8 = 26. See [[repartir-el-trabajo]].

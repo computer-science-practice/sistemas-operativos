@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- repartir-el-trabajo
+- pthread-join
+enunciado:
+  es: Cuatro hilos, cada uno en su procesador, tardan 5, 9, 6 y 4 s. `main` los crea a la vez y los espera
+    por orden. ¿A los cuántos segundos sigue `main`?
+  en: Four threads, each on its own processor, take 5, 9, 6 and 4 s. `main` creates them at once and waits
+    for them in order. After how many seconds does `main` go on?
+casillas:
+- respuesta: 9
+pistas:
+- es: Van a la vez.
+  en: They run at once.
+explicacion:
+  es: 'Manda el más lento: cuando acaba, los demás ya han acabado. Ver [[repartir-el-trabajo]].'
+  en: 'The slowest one decides: when it ends, the others have already ended. See [[repartir-el-trabajo]].'

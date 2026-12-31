@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- resultado-de-un-hilo
+enunciado:
+  es: El hilo tiene que devolver un resultado que `main` pueda leer. ¿Qué va en el hueco?
+  en: The thread has to return a result that `main` can read. What goes in the gap?
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    ____\n    *r = 42;\n    return r;\n}\n\nint main(void) {\n    pthread_t\
+      \ h;\n    int *r;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, (void **) &r);\n\
+      \    printf(\"%d\\n\", *r);\n    free(r);\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    ____\n    *r = 42;\n    return r;\n}\n\nint main(void) {\n    pthread_t\
+      \ h;\n    int *r;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, (void **) &r);\n\
+      \    printf(\"%d\\n\", *r);\n    free(r);\n    return 0;\n}"
+opciones:
+- texto:
+    es: '`int *r = arg;`'
+    en: '`int *r = arg;`'
+  porque:
+    es: '`arg` es `NULL`.'
+    en: '`arg` is `NULL`.'
+- texto:
+    es: '`int *r = malloc(sizeof(int));`'
+    en: '`int *r = malloc(sizeof(int));`'
+  correcta: true
+  porque:
+    es: Esa memoria sigue ahí cuando acaba el hilo.
+    en: That memory is still there when the thread ends.
+- texto:
+    es: '`int x = 0, *r; r = &x;`'
+    en: '`int x = 0, *r; r = &x;`'
+  porque:
+    es: '`x` está en la pila del hilo, que desaparece.'
+    en: '`x` is on the thread''s stack, which disappears.'
+- texto:
+    es: '`int *r; r = NULL;`'
+    en: '`int *r; r = NULL;`'
+  porque:
+    es: No apunta a ningún sitio.
+    en: It points nowhere.
+pistas:
+- es: ¿Qué memoria sobrevive al hilo?
+  en: Which memory outlives the thread?
+explicacion:
+  es: Ver [[resultado-de-un-hilo]].
+  en: See [[resultado-de-un-hilo]].

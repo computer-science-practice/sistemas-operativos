@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuantos-hilos
+enunciado:
+  es: Un servidor crea un hilo por visita y lo destruye al acabar. ¿Qué mejora un grupo de hilos (*thread
+    pool*)?
+  en: A server creates a thread per visit and destroys it at the end. What does a thread pool improve?
+opciones:
+- texto:
+    es: Ya no hay que esperar al disco
+    en: There is no more waiting for the disk
+  porque:
+    es: Cada hilo sigue esperando.
+    en: Each thread still waits.
+- texto:
+    es: Cada visita usa menos memoria global
+    en: Each visit uses less global memory
+  porque:
+    es: No cambia.
+    en: It does not change.
+- texto:
+    es: No se crean ni destruyen sin parar
+    en: They are not created and destroyed all the time
+  correcta: true
+  porque:
+    es: Los mismos van cogiendo trabajo.
+    en: The same ones keep taking work.
+- texto:
+    es: Hace falta menos procesador para calcular
+    en: Less processor is needed to compute
+  porque:
+    es: El cálculo es el mismo.
+    en: The calculation is the same.
+pistas:
+- es: ¿Qué coste se repite en cada visita?
+  en: Which cost is repeated on each visit?
+explicacion:
+  es: Ver [[cuantos-hilos]].
+  en: See [[cuantos-hilos]].

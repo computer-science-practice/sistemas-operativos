@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloqueo-de-un-hilo
+enunciado:
+  es: Un proceso tiene 3 hilos y uno espera al disco. ¿Qué hacen los otros dos?
+  en: A process has 3 threads and one waits for the disk. What do the other two do?
+opciones:
+- texto:
+    es: Se bloquean también
+    en: They block too
+  porque:
+    es: Cada hilo tiene su estado.
+    en: Each thread has its own state.
+- texto:
+    es: Pasan a otro proceso
+    en: They move to another process
+  porque:
+    es: Un hilo no se muda.
+    en: A thread does not move.
+- texto:
+    es: Se acaban
+    en: They end
+  porque:
+    es: Esperar no acaba nada.
+    en: Waiting ends nothing.
+- texto:
+    es: Pueden seguir
+    en: They can go on
+  correcta: true
+  porque:
+    es: Se bloquea solo el que espera.
+    en: Only the one waiting blocks.
+pistas:
+- es: Cada hilo tiene su propio estado.
+  en: Each thread has its own state.
+explicacion:
+  es: Ver [[bloqueo-de-un-hilo]].
+  en: See [[bloqueo-de-un-hilo]].

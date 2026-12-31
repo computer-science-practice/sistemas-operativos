@@ -24,7 +24,7 @@ Explicación completa de cada tema de la asignatura.
 6. [Qué es un proceso y sus estados](tema-6/)
 7. [Crear procesos: fork, exec y wait](tema-7/)
 8. [Repartir el procesador: la planificación](tema-8/)
-9. Hilos
+9. [Hilos](tema-9/)
 10. Señales
 
 ## Memoria

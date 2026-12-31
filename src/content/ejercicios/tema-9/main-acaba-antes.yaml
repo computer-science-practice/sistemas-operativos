@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pthread-join
+enunciado:
+  es: '`main` vuelve cuando uno de sus hilos aún trabaja. ¿Qué le pasa al hilo?'
+  en: '`main` returns while one of its threads is still working. What happens to the thread?'
+opciones:
+- texto:
+    es: Se acaba con el proceso
+    en: It ends with the process
+  correcta: true
+  porque:
+    es: Volver de `main` acaba todo.
+    en: Returning from `main` ends everything.
+- texto:
+    es: Se queda zombi
+    en: It becomes a zombie
+  porque:
+    es: No queda proceso.
+    en: There is no process left.
+- texto:
+    es: Sigue hasta terminar
+    en: It goes on until it finishes
+  porque:
+    es: Solo si se espera.
+    en: Only if it is waited for.
+- texto:
+    es: Lo adopta el proceso 1
+    en: Process 1 adopts it
+  porque:
+    es: Eso es para procesos huérfanos.
+    en: That is for orphan processes.
+pistas:
+- es: ¿Dónde vive el hilo?
+  en: Where does the thread live?
+explicacion:
+  es: Ver [[pthread-join]].
+  en: See [[pthread-join]].

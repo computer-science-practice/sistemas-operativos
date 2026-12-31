@@ -1,0 +1,6 @@
+nombre: { es: "El orden de los hilos", en: "The order of threads" }
+tipo: regla
+definicion:
+  es: "No se sabe, salvo que lo de antes de crear un hilo va antes que él y lo de después de esperarlo, después."
+  en: "It is not known, except that what comes before creating a thread goes before it and what comes after waiting for it, after."
+relacionados: [orden-no-fijado, pthread-join]

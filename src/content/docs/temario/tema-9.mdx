@@ -1,0 +1,314 @@
+---
+title: 'Tema 9. Hilos'
+description: 'Varios hilos dentro de un mismo proceso: qué comparten, cómo se crean en C y cuándo hacen que un programa vaya más deprisa.'
+sidebar:
+  label: '9. Hilos'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El programa que emite en Radio Marejada hace tres cosas a la vez: lee canciones del disco, mezcla la voz y envía el sonido. Podrían ser tres procesos, pero trabajan con los mismos datos. Para eso están los **hilos**.
+
+Los programas de este tema necesitan `<pthread.h>`, además de las cabeceras de siempre, y se compilan con `gcc -pthread`.
+
+## Qué es un hilo
+
+<Explica concepto="hilo">
+
+
+Un **hilo** (*thread*) es un camino de ejecución dentro de un proceso. Hasta ahora cada proceso tenía uno, el que empieza en `main`. Puede tener más, y todos avanzan a la vez.
+
+El planificador reparte el procesador entre **hilos**. En dos procesadores pueden ir dos hilos del mismo proceso.
+
+
+</Explica>
+
+<Explica concepto="que-comparten-los-hilos">
+
+
+| Compartido por todos | Propio de cada hilo |
+|---|---|
+| Código | Registros, con el contador de programa |
+| Variables globales | Pila, con sus variables locales |
+| Memoria de `malloc` | Identificador |
+| Archivos abiertos | `errno` |
+| PID y carpeta actual | |
+
+<Diagrama nombre="tema-9/memoria" />
+
+Lo compartido es la ventaja y el peligro: pasar un dato a otro hilo es escribirlo en una variable global, pero los dos pueden tocarla a la vez.
+
+
+</Explica>
+
+<Explica concepto="hilo-o-proceso">
+
+
+| | Hilos | Procesos |
+|---|---|---|
+| Crear uno | Barato | Más caro |
+| Pasarse datos | Por la memoria, sin hacer nada | Con ayuda del núcleo |
+| Cambiar de uno a otro | La memoria es la misma: más rápido | Hay que cambiar de memoria |
+| Si uno falla | **Acaba todo el proceso** | Los demás siguen |
+
+Hilos, cuando colaboran mucho. Procesos, cuando conviene aislarlos: un navegador abre las páginas en procesos distintos para que una que falla no cierre las demás.
+
+
+</Explica>
+
+## Hilos en C
+
+<Explica concepto="pthread-create">
+
+
+`pthread_create` empieza un hilo, que ejecuta una función:
+
+```c
+void *saluda(void *arg) {
+    printf("hola desde el hilo\n");
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    pthread_create(&h, NULL, saluda, NULL);
+    pthread_join(h, NULL);
+    printf("fin\n");
+    return 0;
+}
+```
+
+```text
+hola desde el hilo
+fin
+```
+
+Sus cuatro argumentos son: dónde guardar el identificador, las opciones (`NULL`, las normales), la función y lo que recibe la función.
+
+La función recibe un `void *` y devuelve otro: así sirve para cualquier tipo de dato.
+
+
+</Explica>
+
+<Explica concepto="errores-de-pthread">
+
+
+Las funciones de hilos **no usan `errno`**. Devuelven 0 si van bien y, si no, el número del error:
+
+```c
+int e = pthread_create(&h, NULL, saluda, NULL);
+if (e != 0) {
+    fprintf(stderr, "pthread_create: %s\n", strerror(e));
+    exit(1);
+}
+```
+
+En los ejemplos no se comprueba para que sean cortos. En un programa de verdad, sí.
+
+
+</Explica>
+
+<Explica concepto="pthread-join">
+
+
+`pthread_join(h, NULL)` espera a que acabe el hilo `h`. Es lo que `waitpid` a los procesos.
+
+Si `main` vuelve sin esperar, **se acaba el proceso entero**, con todos sus hilos, estén como estén. Lo mismo pasa si cualquier hilo llama a `exit`.
+
+Para acabar solo un hilo, se vuelve de su función o se llama a `pthread_exit(NULL)`.
+
+
+</Explica>
+
+<Explica concepto="pasar-datos-a-un-hilo">
+
+
+El argumento es un puntero. Para dar un dato a cada hilo, cada uno necesita **el suyo**:
+
+```c
+void *doble(void *arg) {
+    int *n = arg;
+    *n = *n * 2;
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h[3];
+    int dato[3] = {5, 6, 7};
+    for (int i = 0; i < 3; i++)
+        pthread_create(&h[i], NULL, doble, &dato[i]);
+    for (int i = 0; i < 3; i++)
+        pthread_join(h[i], NULL);
+    printf("%d %d %d\n", dato[0], dato[1], dato[2]);
+    return 0;
+}
+```
+
+```text
+10 12 14
+```
+
+El hilo deja el resultado en el mismo sitio, y `main` lo lee **después** de esperarlo.
+
+
+</Explica>
+
+<Explica concepto="error-del-bucle">
+
+
+Este es el fallo más típico:
+
+```c
+for (int i = 0; i < 3; i++)
+    pthread_create(&h[i], NULL, escribe, &i);
+```
+
+Todos los hilos reciben la dirección de **la misma** `i`. Cuando un hilo la lee, el bucle quizá ya la ha cambiado. Pueden salir 1, 2, 3 o 3, 3, 3 o cualquier mezcla. La solución es un vector con un dato para cada uno, como arriba.
+
+
+</Explica>
+
+<Explica concepto="resultado-de-un-hilo">
+
+
+Con el segundo argumento de `pthread_join` se recoge lo que devuelve la función:
+
+```c
+void *suma(void *arg) {
+    int *v = arg;
+    int *r = malloc(sizeof(int));
+    *r = v[0] + v[1];
+    return r;
+}
+
+int main(void) {
+    pthread_t h;
+    int v[2] = {30, 12};
+    int *r;
+    pthread_create(&h, NULL, suma, v);
+    pthread_join(h, (void **) &r);
+    printf("%d\n", *r);
+    free(r);
+    return 0;
+}
+```
+
+```text
+42
+```
+
+No se puede devolver la dirección de una variable local: su pila desaparece al acabar el hilo. Por eso se usa `malloc`.
+
+
+</Explica>
+
+## A la vez
+
+<Explica concepto="orden-de-los-hilos">
+
+
+Como con `fork`, no se sabe qué hilo va antes. Lo único seguro:
+
+- dentro de un hilo, las instrucciones van en orden;
+- lo de antes de `pthread_create` va antes que el hilo;
+- lo de después de `pthread_join` va después del hilo.
+
+
+</Explica>
+
+<Explica concepto="dato-compartido">
+
+
+Las variables globales son una sola para todos:
+
+```c
+int total = 0;
+
+void *suma_diez(void *arg) {
+    total = total + 10;
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    pthread_create(&h, NULL, suma_diez, NULL);
+    pthread_join(h, NULL);
+    printf("%d\n", total);
+    return 0;
+}
+```
+
+```text
+10
+```
+
+Con `fork` habría escrito 0. Si dos hilos la cambian **a la vez**, el resultado puede salir mal: es el asunto del bloque "Coordinar procesos". En este tema, cada hilo escribe solo en lo suyo o se espera al anterior.
+
+
+</Explica>
+
+## Cuándo van más deprisa
+
+<Explica concepto="repartir-el-trabajo">
+
+
+Un cálculo grande se puede partir: con 4 hilos, cada uno suma un cuarto del vector, y `main` junta los cuatro resultados. Con 4 procesadores tarda cerca de la cuarta parte.
+
+Con **un** procesador no se gana nada en un cálculo. Sí se gana cuando hay esperas: mientras un hilo está bloqueado por el disco, otro trabaja.
+
+
+</Explica>
+
+<Explica concepto="aceleracion">
+
+
+La **aceleración** es el tiempo con un hilo entre el tiempo con varios. Casi nunca llega al número de procesadores, porque hay una parte que no se puede repartir.
+
+Si se puede repartir una parte $p$ del trabajo entre $n$ procesadores:
+
+$$\text{aceleración} = \frac{1}{(1 - p) + \dfrac{p}{n}}$$
+
+Es la **ley de Amdahl**. **Ejemplo.** Si se reparte el 80 % entre 4: 1 / (0,2 + 0,2) = 2,5 veces más rápido, no 4. Ni con infinitos procesadores pasaría de 1 / 0,2 = 5.
+
+
+
+</Explica>
+
+<Explica concepto="cuantos-hilos">
+
+
+- Si los hilos **calculan**, tantos como procesadores. Más no acelera: solo añade cambios de contexto.
+- Si **esperan** mucho (la red, el disco), conviene que haya más.
+
+Crear y destruir hilos sin parar también cuesta. Muchos programas crean unos cuantos al empezar y les van dando trabajo: un ***thread pool***, o grupo de hilos.
+
+
+</Explica>
+
+<Explica concepto="bloqueo-de-un-hilo">
+
+
+Si un hilo hace una llamada que se bloquea, los demás del proceso siguen. Por eso un reproductor puede leer del disco sin que se congelen los botones: un hilo atiende la pantalla y otro lee.
+
+Eso es posible porque el núcleo **conoce** los hilos y los reparte uno a uno. Es lo que hacen Linux, Windows y macOS.
+
+Hay lenguajes que además crean hilos propios, muy ligeros, que el núcleo no ve. Se cambia de uno a otro sin entrar en el núcleo, pero hay que evitar que uno bloquee al hilo de verdad en el que van todos.
+
+
+</Explica>
+
+<Explica concepto="fork-con-hilos">
+
+
+En un proceso con varios hilos, `fork` copia **solo el hilo que la llama**. Los demás no existen en el hijo. Lo seguro es que el hijo haga `exec` enseguida, porque todo se sustituye.
+
+`exec` acaba con todos los hilos del proceso antes de empezar el programa nuevo.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 9](../../ejercicios/tema-9/).

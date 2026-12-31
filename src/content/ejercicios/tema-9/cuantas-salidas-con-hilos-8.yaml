@@ -1,0 +1,28 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Cuántas salidas distintas puede dar este programa?
+  en: How many different outputs can this program give?
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    return NULL;\n}\n\n\
+      void *dos(void *arg) {\n    printf(\"C\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h0, h1;\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_create(&h1, NULL, dos, NULL);\n\
+      \    pthread_join(h0, NULL);\n    printf(\"D\\n\");\n    pthread_join(h1, NULL);\n    return 0;\n\
+      }"
+    en: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    return NULL;\n}\n\n\
+      void *dos(void *arg) {\n    printf(\"C\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t\
+      \ h0, h1;\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_create(&h1, NULL, dos, NULL);\n\
+      \    pthread_join(h0, NULL);\n    printf(\"D\\n\");\n    pthread_join(h1, NULL);\n    return 0;\n\
+      }"
+base: 10
+solucion: '4'
+pistas:
+- es: A, B y D van en ese orden; busca sitio a la C.
+  en: A, B and D go in that order; find a place for C.
+explicacion:
+  es: 'Son 4: A B C D, A B D C, A C B D, C A B D. Ver [[orden-de-los-hilos]].'
+  en: 'There are 4: A B C D, A B D C, A C B D, C A B D. See [[orden-de-los-hilos]].'

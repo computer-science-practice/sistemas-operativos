@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloqueo-de-un-hilo
+- cuantos-hilos
+enunciado:
+  es: Cada visita son 5 ms de procesador y 45 ms de espera al disco. El disco atiende a todos a la vez.
+    ¿Cuántas visitas por segundo se atienden en un ordenador con un procesador?
+  en: Each visit takes 5 ms of processor and 45 ms waiting for the disk. The disk serves everyone at once.
+    How many visits per second are served on a computer with one processor?
+casillas:
+- nombre:
+    es: Con un hilo
+    en: With one thread
+  respuesta: 20
+- nombre:
+    es: Con 4 hilos
+    en: With 4 threads
+  respuesta: 80
+pistas:
+- es: Con uno, cada visita ocupa los 50 ms enteros.
+  en: With one, each visit takes up the whole 50 ms.
+explicacion:
+  es: '1000 / 50 = 20 por hilo. Con 4, el procesador está ocupado el 40 %: no estorba. Ver [[bloqueo-de-un-hilo]].'
+  en: '1000 / 50 = 20 per thread. With 4, the processor is 40% busy: it does not get in the way. See [[bloqueo-de-un-hilo]].'

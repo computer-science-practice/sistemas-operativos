@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- hilo
+- cuantos-hilos
+enunciado:
+  es: Un proceso tiene 6 hilos que solo calculan y el ordenador, 4 procesadores libres. ¿Cuántos hilos
+    pueden ir a la vez?
+  en: A process has 6 threads that only compute and the computer has 4 free processors. How many threads
+    can run at once?
+respuestas:
+  es:
+  - 4 | cuatro
+  en:
+  - 4 | four
+pistas:
+- es: Uno por procesador.
+  en: One per processor.
+explicacion:
+  es: Ver [[hilo]].
+  en: See [[hilo]].

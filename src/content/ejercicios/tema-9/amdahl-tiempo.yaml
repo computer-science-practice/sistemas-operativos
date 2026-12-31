@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- aceleracion
+enunciado:
+  es: 'Un programa tarda 100 s: 20 s que no se pueden repartir y 80 s que sí. ¿Cuántos segundos tarda
+    con 4 procesadores, si además repartir el trabajo cuesta 3 s?'
+  en: 'A program takes 100 s: 20 s that cannot be shared and 80 s that can. How many seconds does it take
+    with 4 processors, if sharing the work also costs 3 s?'
+casillas:
+- respuesta: 43
+pistas:
+- es: Suma las tres partes.
+  en: Add up the three parts.
+explicacion:
+  es: 20 + 80 / 4 + 3 = 43. Ver [[aceleracion]].
+  en: 20 + 80 / 4 + 3 = 43. See [[aceleracion]].

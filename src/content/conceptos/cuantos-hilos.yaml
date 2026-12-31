@@ -1,0 +1,7 @@
+nombre: { es: "Cuántos hilos usar", en: "How many threads to use" }
+tipo: regla
+definicion:
+  es: "Para calcular, tantos como procesadores. Si esperan mucho, más."
+  en: "To compute, as many as processors. If they wait a lot, more."
+alias: { es: ["thread pool"], en: ["thread pool"] }
+relacionados: [aceleracion]

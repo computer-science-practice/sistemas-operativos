@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hilo-o-proceso
+enunciado:
+  es: Un hilo toca memoria que no es del proceso. ¿Qué pasa?
+  en: A thread touches memory that is not the process's. What happens?
+opciones:
+- texto:
+    es: Acaba solo ese hilo
+    en: Only that thread ends
+  porque:
+    es: El sistema acaba con el proceso.
+    en: The system ends the process.
+- texto:
+    es: Acaba el proceso entero
+    en: The whole process ends
+  correcta: true
+  porque:
+    es: Todos sus hilos caen con él.
+    en: All its threads fall with it.
+- texto:
+    es: Los demás hilos siguen en otro proceso
+    en: The other threads go on in another process
+  porque:
+    es: No se mudan.
+    en: They do not move.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: El procesador lo detecta.
+    en: The processor detects it.
+pistas:
+- es: Es la desventaja frente a los procesos.
+  en: It is the disadvantage compared with processes.
+explicacion:
+  es: Ver [[hilo-o-proceso]].
+  en: See [[hilo-o-proceso]].

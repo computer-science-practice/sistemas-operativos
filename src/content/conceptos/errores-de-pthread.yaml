@@ -1,0 +1,6 @@
+nombre: { es: "Errores de las funciones de hilos", en: "Errors of thread functions" }
+tipo: definicion
+definicion:
+  es: "No usan `errno`: devuelven 0 o el número del error, que se traduce con `strerror`."
+  en: "They do not use `errno`: they return 0 or the error number, which `strerror` translates."
+relacionados: [errores-y-errno, pthread-create]

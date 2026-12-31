@@ -1,0 +1,6 @@
+nombre: { es: "Resultado de un hilo", en: "Result of a thread" }
+tipo: metodo
+definicion:
+  es: "Lo que devuelve su función se recoge con `pthread_join(h, (void **) &r)`. No puede ser la dirección de una variable local."
+  en: "What its function returns is picked up with `pthread_join(h, (void **) &r)`. It cannot be the address of a local variable."
+relacionados: [pthread-join]

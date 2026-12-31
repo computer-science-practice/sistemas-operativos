@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- aceleracion
+enunciado:
+  es: Se puede repartir el 95 % de un programa. ¿Qué aceleración se consigue con 19 procesadores? Con
+    dos decimales.
+  en: 95% of a program can be shared out. What speedup is achieved with 19 processors? With two decimals.
+casillas:
+- respuesta: 10
+pistas:
+- es: Usa la ley de Amdahl.
+  en: Use Amdahl's law.
+explicacion:
+  es: 1 / (0,05 + 0,95 / 19). Ver [[aceleracion]].
+  en: 1 / (0.05 + 0.95 / 19). See [[aceleracion]].

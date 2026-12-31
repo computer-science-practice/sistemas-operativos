@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion
+enunciado:
+  es: Un cálculo tarda 60 s con un hilo y 20 s con 4. ¿Cuál es la aceleración?
+  en: A calculation takes 60 s with one thread and 20 s with 4. What is the speedup?
+casillas:
+- respuesta: 3
+pistas:
+- es: Tiempo con uno entre tiempo con varios.
+  en: Time with one divided by time with several.
+explicacion:
+  es: 60 / 20. Ver [[aceleracion]].
+  en: 60 / 20. See [[aceleracion]].

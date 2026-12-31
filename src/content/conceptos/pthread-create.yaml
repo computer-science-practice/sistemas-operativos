@@ -1,0 +1,6 @@
+nombre: { es: "pthread_create", en: "pthread_create" }
+tipo: definicion
+definicion:
+  es: "Empieza un hilo que ejecuta una función con un argumento `void *`."
+  en: "It starts a thread that runs a function with a `void *` argument."
+relacionados: [pthread-join, pasar-datos-a-un-hilo, errores-de-pthread]

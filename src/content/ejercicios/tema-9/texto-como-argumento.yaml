@@ -1,0 +1,23 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- pthread-create
+- pasar-datos-a-un-hilo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: hola, Leo
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    char *t = arg;\n    printf(\"hola, %s\\n\", t);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h;\n    pthread_create(&h, NULL, f, \"Leo\");\n    pthread_join(h,\
+      \ NULL);\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    char *t = arg;\n    printf(\"hola, %s\\n\", t);\n    return NULL;\n\
+      }\n\nint main(void) {\n    pthread_t h;\n    pthread_create(&h, NULL, f, \"Leo\");\n    pthread_join(h,\
+      \ NULL);\n    return 0;\n}"
+pistas:
+- es: El cuarto argumento llega a la función.
+  en: The fourth argument reaches the function.
+explicacion:
+  es: '`arg` apunta al texto "Leo". Ver [[pthread-create]].'
+  en: '`arg` points to the text "Leo". See [[pthread-create]].'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- hilo
+- bloqueo-de-un-hilo
+enunciado:
+  es: ¿Quién tiene los estados "listo", "en ejecución" y "bloqueado" en Linux?
+  en: What has the states "ready", "running" and "blocked" in Linux?
+opciones:
+- texto:
+    es: Cada hilo
+    en: Each thread
+  correcta: true
+  porque:
+    es: El planificador reparte el procesador entre hilos.
+    en: The scheduler shares the processor among threads.
+- texto:
+    es: Cada usuario
+    en: Each user
+  porque:
+    es: No es eso lo que se planifica.
+    en: That is not what is scheduled.
+- texto:
+    es: Cada función
+    en: Each function
+  porque:
+    es: Una función no se planifica.
+    en: A function is not scheduled.
+- texto:
+    es: Solo el proceso entero
+    en: Only the whole process
+  porque:
+    es: Un hilo puede esperar y otro seguir.
+    en: One thread can wait while another goes on.
+pistas:
+- es: ¿Qué elige el planificador?
+  en: What does the scheduler choose?
+explicacion:
+  es: Ver [[hilo]].
+  en: See [[hilo]].

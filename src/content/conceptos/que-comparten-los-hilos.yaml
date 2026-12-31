@@ -1,0 +1,6 @@
+nombre: { es: "Qué comparten los hilos", en: "What threads share" }
+tipo: definicion
+definicion:
+  es: "Código, variables globales, memoria de `malloc`, archivos abiertos y PID. Son propios la pila, los registros y `errno`."
+  en: "Code, global variables, `malloc` memory, open files and PID. The stack, registers and `errno` are each one's own."
+relacionados: [hilo, dato-compartido]

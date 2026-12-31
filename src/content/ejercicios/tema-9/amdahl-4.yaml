@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion
+enunciado:
+  es: Se puede repartir el 80 % de un programa. ¿Qué aceleración se consigue con 8 procesadores? Con dos
+    decimales.
+  en: 80% of a program can be shared out. What speedup is achieved with 8 processors? With two decimals.
+casillas:
+- respuesta: 3.33
+pistas:
+- es: Usa la ley de Amdahl.
+  en: Use Amdahl's law.
+explicacion:
+  es: 1 / (0,2 + 0,8 / 8). Ver [[aceleracion]].
+  en: 1 / (0.2 + 0.8 / 8). See [[aceleracion]].

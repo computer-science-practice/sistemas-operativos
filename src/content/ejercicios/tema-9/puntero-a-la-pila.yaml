@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- resultado-de-un-hilo
+enunciado:
+  es: Una función de hilo hace `int r = 5; return &r;`. ¿Cuál es el problema?
+  en: A thread function does `int r = 5; return &r;`. What is the problem?
+opciones:
+- texto:
+    es: '`r` desaparece al acabar el hilo'
+    en: '`r` disappears when the thread ends'
+  correcta: true
+  porque:
+    es: Estaba en su pila.
+    en: It was on its stack.
+- texto:
+    es: '`return` no se puede usar en un hilo'
+    en: '`return` cannot be used in a thread'
+  porque:
+    es: Es la forma normal de acabar.
+    en: It is the normal way to end.
+- texto:
+    es: Falta `exit`
+    en: '`exit` is missing'
+  porque:
+    es: Acabaría el proceso.
+    en: It would end the process.
+- texto:
+    es: 5 no cabe en un `void *`
+    en: 5 does not fit in a `void *`
+  porque:
+    es: Se devuelve una dirección.
+    en: An address is returned.
+pistas:
+- es: ¿Dónde están las variables locales?
+  en: Where are local variables?
+explicacion:
+  es: Ver [[resultado-de-un-hilo]].
+  en: See [[resultado-de-un-hilo]].

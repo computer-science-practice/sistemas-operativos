@@ -1,0 +1,7 @@
+nombre: { es: "Aceleración y ley de Amdahl", en: "Speedup and Amdahl's law" }
+tipo: metodo
+definicion:
+  es: "Si se reparte una parte $p$ entre $n$: $1 / ((1 - p) + p / n)$. Nunca pasa de $1 / (1 - p)$."
+  en: "If a part $p$ is shared among $n$: $1 / ((1 - p) + p / n)$. It never goes past $1 / (1 - p)$."
+alias: { es: ["ley de Amdahl"], en: ["Amdahl's law"] }
+relacionados: [repartir-el-trabajo]

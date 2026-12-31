@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- pthread-join
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: hilo
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    printf(\"hilo\\n\");\n    exit(0);\n}\n\nint main(void) {\n    pthread_t\
+      \ h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"main\\n\"\
+      );\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    printf(\"hilo\\n\");\n    exit(0);\n}\n\nint main(void) {\n    pthread_t\
+      \ h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"main\\n\"\
+      );\n    return 0;\n}"
+pistas:
+- es: '`exit` no acaba solo el hilo.'
+  en: '`exit` does not end just the thread.'
+explicacion:
+  es: '`exit` acaba el proceso, también `main`, que estaba esperando. Ver [[pthread-join]].'
+  en: '`exit` ends the process, including `main`, which was waiting. See [[pthread-join]].'

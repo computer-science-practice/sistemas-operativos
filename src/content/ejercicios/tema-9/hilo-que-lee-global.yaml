@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dato-compartido
+- orden-de-los-hilos
+enunciado:
+  es: '`main` crea un hilo, pone `n = 5` y espera al hilo. El hilo escribe `n`, que empezaba en 0. ¿Qué
+    sale?'
+  en: '`main` creates a thread, sets `n = 5` and waits for the thread. The thread writes `n`, which started
+    at 0. What comes out?'
+opciones:
+- texto:
+    es: Siempre 0
+    en: Always 0
+  porque:
+    es: El hilo puede ir después.
+    en: The thread may go later.
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: Compila y se ejecuta.
+    en: It compiles and runs.
+- texto:
+    es: Siempre 5
+    en: Always 5
+  porque:
+    es: El hilo puede ir antes.
+    en: The thread may go first.
+- texto:
+    es: 0 o 5
+    en: 0 or 5
+  correcta: true
+  porque:
+    es: No se sabe si lee antes o después del cambio.
+    en: It is not known whether it reads before or after the change.
+pistas:
+- es: ¿Qué orden está fijado?
+  en: Which order is fixed?
+explicacion:
+  es: Ver [[dato-compartido]].
+  en: See [[dato-compartido]].

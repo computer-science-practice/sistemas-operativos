@@ -1,0 +1,6 @@
+nombre: { es: "Repartir un cálculo", en: "Splitting a calculation" }
+tipo: metodo
+definicion:
+  es: "Cada hilo hace un trozo y `main` junta los resultados. Con un procesador no se gana, salvo que haya esperas."
+  en: "Each thread does a piece and `main` puts the results together. With one processor nothing is gained, unless there are waits."
+relacionados: [aceleracion, cuantos-hilos]

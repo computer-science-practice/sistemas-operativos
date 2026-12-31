@@ -1,0 +1,7 @@
+nombre: { es: "Hilo", en: "Thread" }
+tipo: definicion
+definicion:
+  es: "Un camino de ejecución dentro de un proceso. El planificador reparte el procesador entre hilos."
+  en: "A path of execution inside a process. The scheduler shares the processor among threads."
+alias: { es: ["thread"], en: ["thread"] }
+relacionados: [que-comparten-los-hilos, proceso]

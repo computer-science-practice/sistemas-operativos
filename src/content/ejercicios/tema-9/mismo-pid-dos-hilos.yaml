@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- que-comparten-los-hilos
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1'
+figura:
+  codigo:
+    es: "pid_t p;\n\nvoid *f(void *arg) {\n    p = getpid();\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"\
+      %d\\n\", p == getpid());\n    return 0;\n}"
+    en: "pid_t p;\n\nvoid *f(void *arg) {\n    p = getpid();\n    return NULL;\n}\n\nint main(void) {\n\
+      \    pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"\
+      %d\\n\", p == getpid());\n    return 0;\n}"
+pistas:
+- es: ¿Cuántos procesos hay?
+  en: How many processes are there?
+explicacion:
+  es: Los dos hilos son del mismo proceso. Ver [[que-comparten-los-hilos]].
+  en: Both threads belong to the same process. See [[que-comparten-los-hilos]].

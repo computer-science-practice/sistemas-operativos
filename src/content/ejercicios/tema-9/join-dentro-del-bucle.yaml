@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- repartir-el-trabajo
+- pthread-join
+enunciado:
+  es: 'Un programa crea cada hilo y lo espera dentro del mismo bucle: `create`, `join`, `create`, `join`…
+    Hay 4 procesadores. ¿Qué pasa?'
+  en: 'A program creates each thread and waits for it inside the same loop: `create`, `join`, `create`,
+    `join`… There are 4 processors. What happens?'
+opciones:
+- texto:
+    es: Va 4 veces más deprisa
+    en: It goes 4 times faster
+  porque:
+    es: No hay dos hilos a la vez.
+    en: No two threads run at once.
+- texto:
+    es: El resultado sale mal
+    en: The result is wrong
+  porque:
+    es: Sale bien, pero lento.
+    en: It is right, but slow.
+- texto:
+    es: Tarda como con un solo hilo
+    en: It takes as long as with one thread
+  correcta: true
+  porque:
+    es: Nunca hay dos trabajando a la vez.
+    en: There are never two working at once.
+- texto:
+    es: Se queda parado para siempre
+    en: It stops for ever
+  porque:
+    es: Cada hilo acaba.
+    en: Each thread ends.
+pistas:
+- es: ¿Cuántos hilos hay en marcha a la vez?
+  en: How many threads are running at the same time?
+explicacion:
+  es: Ver [[repartir-el-trabajo]].
+  en: See [[repartir-el-trabajo]].

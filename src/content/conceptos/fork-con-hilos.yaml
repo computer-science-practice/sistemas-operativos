@@ -1,0 +1,6 @@
+nombre: { es: "fork y exec con hilos", en: "fork and exec with threads" }
+tipo: regla
+definicion:
+  es: "`fork` copia solo el hilo que la llama. `exec` acaba con todos y empieza el programa nuevo."
+  en: "`fork` copies only the thread that calls it. `exec` ends them all and starts the new program."
+relacionados: [fork, exec, hilo]

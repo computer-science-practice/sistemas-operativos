@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- errores-de-pthread
+enunciado:
+  es: ¿Qué devuelve `pthread_create` si va bien?
+  en: What does `pthread_create` return if it goes well?
+respuestas:
+  es:
+  - 0 | cero
+  en:
+  - 0 | zero
+pistas:
+- es: No es el identificador.
+  en: It is not the identifier.
+explicacion:
+  es: Ver [[errores-de-pthread]].
+  en: See [[errores-de-pthread]].

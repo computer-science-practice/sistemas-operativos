@@ -1,0 +1,313 @@
+---
+title: 'Topic 9. Threads'
+description: 'Several threads inside one process: what they share, how they are created in C and when they make a program faster.'
+sidebar:
+  label: '9. Threads'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Radio Marejada's broadcasting program does three things at once: it reads songs from the disk, mixes the voice and sends the sound. They could be three processes, but they work with the same data. That is what **threads** are for.
+
+The programs in this topic need `<pthread.h>`, as well as the usual headers, and are compiled with `gcc -pthread`.
+
+## What a thread is
+
+<Explica concepto="hilo">
+
+
+A **thread** is a path of execution inside a process. Until now each process had one, the one that starts at `main`. It can have more, and they all make progress at once.
+
+The scheduler shares the processor among **threads**. On two processors, two threads of the same process can run.
+
+
+</Explica>
+
+<Explica concepto="que-comparten-los-hilos">
+
+
+| Shared by all | Each thread's own |
+|---|---|
+| Code | Registers, with the program counter |
+| Global variables | Stack, with its local variables |
+| `malloc` memory | Identifier |
+| Open files | `errno` |
+| PID and current folder | |
+
+<Diagrama nombre="tema-9/memoria" />
+
+What is shared is both the advantage and the danger: passing data to another thread is writing it in a global variable, but both can touch it at once.
+
+
+</Explica>
+
+<Explica concepto="hilo-o-proceso">
+
+
+| | Threads | Processes |
+|---|---|---|
+| Creating one | Cheap | More expensive |
+| Passing data | Through memory, with no effort | With the kernel's help |
+| Going from one to another | The memory is the same: faster | The memory has to be switched |
+| If one fails | **The whole process ends** | The others go on |
+
+Threads, when they work closely together. Processes, when it is better to isolate them: a browser opens pages in different processes so that one that fails does not close the others.
+
+
+</Explica>
+
+## Threads in C
+
+<Explica concepto="pthread-create">
+
+
+`pthread_create` starts a thread, which runs a function:
+
+```c
+void *saluda(void *arg) {
+    printf("hola desde el hilo\n");
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    pthread_create(&h, NULL, saluda, NULL);
+    pthread_join(h, NULL);
+    printf("fin\n");
+    return 0;
+}
+```
+
+```text
+hola desde el hilo
+fin
+```
+
+Its four arguments are: where to keep the identifier, the options (`NULL` for the normal ones), the function and what the function receives.
+
+The function receives a `void *` and returns another: that way it works for any type of data.
+
+
+</Explica>
+
+<Explica concepto="errores-de-pthread">
+
+
+Thread functions **do not use `errno`**. They return 0 if they go well and, if not, the error number:
+
+```c
+int e = pthread_create(&h, NULL, saluda, NULL);
+if (e != 0) {
+    fprintf(stderr, "pthread_create: %s\n", strerror(e));
+    exit(1);
+}
+```
+
+It is not checked in the examples to keep them short. In a real program, it is.
+
+
+</Explica>
+
+<Explica concepto="pthread-join">
+
+
+`pthread_join(h, NULL)` waits for thread `h` to end. It is to threads what `waitpid` is to processes.
+
+If `main` returns without waiting, **the whole process ends**, with all its threads, whatever they are doing. The same happens if any thread calls `exit`.
+
+To end just one thread, return from its function or call `pthread_exit(NULL)`.
+
+
+</Explica>
+
+<Explica concepto="pasar-datos-a-un-hilo">
+
+
+The argument is a pointer. To give a piece of data to each thread, each needs **its own**:
+
+```c
+void *doble(void *arg) {
+    int *n = arg;
+    *n = *n * 2;
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h[3];
+    int dato[3] = {5, 6, 7};
+    for (int i = 0; i < 3; i++)
+        pthread_create(&h[i], NULL, doble, &dato[i]);
+    for (int i = 0; i < 3; i++)
+        pthread_join(h[i], NULL);
+    printf("%d %d %d\n", dato[0], dato[1], dato[2]);
+    return 0;
+}
+```
+
+```text
+10 12 14
+```
+
+The thread leaves the result in the same place, and `main` reads it **after** waiting for it.
+
+
+</Explica>
+
+<Explica concepto="error-del-bucle">
+
+
+This is the most typical mistake:
+
+```c
+for (int i = 0; i < 3; i++)
+    pthread_create(&h[i], NULL, escribe, &i);
+```
+
+All the threads receive the address of **the same** `i`. When a thread reads it, the loop may already have changed it. It may write 1, 2, 3 or 3, 3, 3 or any mixture. The solution is an array with one piece of data for each, as above.
+
+
+</Explica>
+
+<Explica concepto="resultado-de-un-hilo">
+
+
+The second argument of `pthread_join` picks up what the function returns:
+
+```c
+void *suma(void *arg) {
+    int *v = arg;
+    int *r = malloc(sizeof(int));
+    *r = v[0] + v[1];
+    return r;
+}
+
+int main(void) {
+    pthread_t h;
+    int v[2] = {30, 12};
+    int *r;
+    pthread_create(&h, NULL, suma, v);
+    pthread_join(h, (void **) &r);
+    printf("%d\n", *r);
+    free(r);
+    return 0;
+}
+```
+
+```text
+42
+```
+
+You cannot return the address of a local variable: its stack disappears when the thread ends. That is why `malloc` is used.
+
+
+</Explica>
+
+## At once
+
+<Explica concepto="orden-de-los-hilos">
+
+
+As with `fork`, you do not know which thread goes first. All that is certain:
+
+- inside a thread, instructions go in order;
+- what comes before `pthread_create` goes before the thread;
+- what comes after `pthread_join` goes after the thread.
+
+
+</Explica>
+
+<Explica concepto="dato-compartido">
+
+
+There is a single copy of global variables for all threads:
+
+```c
+int total = 0;
+
+void *suma_diez(void *arg) {
+    total = total + 10;
+    return NULL;
+}
+
+int main(void) {
+    pthread_t h;
+    pthread_create(&h, NULL, suma_diez, NULL);
+    pthread_join(h, NULL);
+    printf("%d\n", total);
+    return 0;
+}
+```
+
+```text
+10
+```
+
+With `fork` it would have written 0. If two threads change it **at once**, the result may come out wrong: that is the subject of the block "Coordinating processes". In this topic, each thread only writes to its own things or the previous one is waited for.
+
+
+</Explica>
+
+## When they are faster
+
+<Explica concepto="repartir-el-trabajo">
+
+
+A large calculation can be split: with 4 threads, each adds up a quarter of the array, and `main` puts the four results together. With 4 processors it takes close to a quarter of the time.
+
+With **one** processor nothing is gained in a calculation. Something is gained when there are waits: while one thread is blocked by the disk, another works.
+
+
+</Explica>
+
+<Explica concepto="aceleracion">
+
+
+**Speedup** is the time with one thread divided by the time with several. It almost never reaches the number of processors, because there is a part that cannot be shared out.
+
+If a part $p$ of the work can be shared among $n$ processors:
+
+$$\text{speedup} = \frac{1}{(1 - p) + \dfrac{p}{n}}$$
+
+This is **Amdahl's law**. **Example.** If 80% is shared among 4: 1 / (0.2 + 0.2) = 2.5 times faster, not 4. Even with infinite processors it would not go past 1 / 0.2 = 5.
+
+
+</Explica>
+
+<Explica concepto="cuantos-hilos">
+
+
+- If the threads **compute**, as many as there are processors. More do not speed things up: they only add context switches.
+- If they **wait** a lot (network, disk), it is good to have more.
+
+Creating and destroying threads all the time also costs. Many programs create a few at the start and keep giving them work: a **thread pool**.
+
+
+</Explica>
+
+<Explica concepto="bloqueo-de-un-hilo">
+
+
+If a thread makes a call that blocks, the others in the process go on. That is why a player can read from the disk without the buttons freezing: one thread looks after the screen and another reads.
+
+That is possible because the kernel **knows** about the threads and schedules them one by one. Linux, Windows and macOS do this.
+
+Some languages also create threads of their own, very light ones, which the kernel does not see. Going from one to another does not enter the kernel, but one must be kept from blocking the real thread they all run on.
+
+
+</Explica>
+
+<Explica concepto="fork-con-hilos">
+
+
+In a process with several threads, `fork` copies **only the thread that calls it**. The others do not exist in the child. The safe thing is for the child to call `exec` straight away, because everything is replaced.
+
+`exec` ends all the process's threads before starting the new program.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 9](../../ejercicios/tema-9/).

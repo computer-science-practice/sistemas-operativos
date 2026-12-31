@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- errores-de-pthread
+- cuantos-hilos
+enunciado:
+  es: Un programa crea 100.000 hilos sin mirar lo que devuelve `pthread_create`, y luego los espera a
+    todos. ¿Qué puede pasar?
+  en: A program creates 100,000 threads without checking what `pthread_create` returns, and then waits
+    for them all. What can happen?
+opciones:
+- texto:
+    es: Que el compilador lo impida
+    en: That the compiler prevents it
+  porque:
+    es: No lo sabe.
+    en: It does not know.
+- texto:
+    es: Que se conviertan en procesos
+    en: That they become processes
+  porque:
+    es: No ocurre.
+    en: That does not happen.
+- texto:
+    es: Que los hilos se turnen sin problema
+    en: That the threads take turns with no trouble
+  porque:
+    es: Hay un límite de hilos.
+    en: There is a limit on threads.
+- texto:
+    es: Que espere a hilos que no existen
+    en: That it waits for threads that do not exist
+  correcta: true
+  porque:
+    es: Al llegar al límite, `pthread_create` falla y el identificador no vale.
+    en: At the limit, `pthread_create` fails and the identifier is not valid.
+pistas:
+- es: Crear un hilo puede fallar.
+  en: Creating a thread can fail.
+explicacion:
+  es: Ver [[errores-de-pthread]].
+  en: See [[errores-de-pthread]].

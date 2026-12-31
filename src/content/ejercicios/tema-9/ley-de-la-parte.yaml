@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- aceleracion
+enunciado:
+  es: ¿Qué limita la aceleración, según la ley de Amdahl?
+  en: What limits the speedup, according to Amdahl's law?
+opciones:
+- texto:
+    es: El orden de los hilos
+    en: The order of the threads
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: El número de variables
+    en: The number of variables
+  porque:
+    es: No aparece en la ley.
+    en: It does not appear in the law.
+- texto:
+    es: El tamaño de la pila
+    en: The stack size
+  porque:
+    es: No influye.
+    en: It has no influence.
+- texto:
+    es: La parte que no se reparte
+    en: The part that is not shared
+  correcta: true
+  porque:
+    es: Tarda lo mismo con cualquier número de procesadores.
+    en: It takes the same with any number of processors.
+pistas:
+- es: Piensa en infinitos procesadores.
+  en: Think of infinite processors.
+explicacion:
+  es: Ver [[aceleracion]].
+  en: See [[aceleracion]].

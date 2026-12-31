@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- dato-compartido
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '8'
+figura:
+  codigo:
+    es: "int n = 1;\n\nvoid *f(void *arg) {\n    n = 8;\n    return NULL;\n}\n\nint main(void) {\n   \
+      \ pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"\
+      %d\\n\", n);\n    return 0;\n}"
+    en: "int n = 1;\n\nvoid *f(void *arg) {\n    n = 8;\n    return NULL;\n}\n\nint main(void) {\n   \
+      \ pthread_t h;\n    pthread_create(&h, NULL, f, NULL);\n    pthread_join(h, NULL);\n    printf(\"\
+      %d\\n\", n);\n    return 0;\n}"
+pistas:
+- es: Solo hay una `n`.
+  en: There is only one `n`.
+explicacion:
+  es: El hilo cambia la misma variable que lee `main`. Ver [[dato-compartido]].
+  en: The thread changes the same variable `main` reads. See [[dato-compartido]].

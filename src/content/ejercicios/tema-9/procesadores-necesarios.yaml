@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- aceleracion
+enunciado:
+  es: Se puede repartir el 90 % de un programa. ¿Cuántos procesadores hacen falta para que vaya 5 veces
+    más deprisa?
+  en: 90% of a program can be shared out. How many processors are needed for it to go 5 times faster?
+casillas:
+- respuesta: 9
+pistas:
+- es: 1/5 = 0,2 es el tiempo que queda; 0,1 no se reparte.
+  en: 1/5 = 0.2 is the time left; 0.1 is not shared.
+explicacion:
+  es: 0,1 + 0,9 / n = 0,2, así que n = 9. Ver [[aceleracion]].
+  en: 0.1 + 0.9 / n = 0.2, so n = 9. See [[aceleracion]].

@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- que-comparten-los-hilos
+- dato-compartido
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1 1
+
+  2 1'
+figura:
+  codigo:
+    es: "void *f(void *arg) {\n    static int a = 0;\n    int b = 0;\n    a++;\n    b++;\n    printf(\"\
+      %d %d\\n\", a, b);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h;\n    for (int i =\
+      \ 0; i < 2; i++) {\n        pthread_create(&h, NULL, f, NULL);\n        pthread_join(h, NULL);\n\
+      \    }\n    return 0;\n}"
+    en: "void *f(void *arg) {\n    static int a = 0;\n    int b = 0;\n    a++;\n    b++;\n    printf(\"\
+      %d %d\\n\", a, b);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t h;\n    for (int i =\
+      \ 0; i < 2; i++) {\n        pthread_create(&h, NULL, f, NULL);\n        pthread_join(h, NULL);\n\
+      \    }\n    return 0;\n}"
+pistas:
+- es: La `static` está con las globales; `b`, en la pila.
+  en: The `static` one is with the globals; `b`, on the stack.
+explicacion:
+  es: Hay una `a` para todos y una `b` para cada hilo. Ver [[que-comparten-los-hilos]].
+  en: There is one `a` for all and one `b` for each thread. See [[que-comparten-los-hilos]].

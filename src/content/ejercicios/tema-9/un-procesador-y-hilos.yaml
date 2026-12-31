@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- repartir-el-trabajo
+- bloqueo-de-un-hilo
+enunciado:
+  es: Con un solo procesador, ¿cuándo va más deprisa un programa con dos hilos?
+  en: With a single processor, when is a program with two threads faster?
+opciones:
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Con esperas, sí.
+    en: With waits, yes.
+- texto:
+    es: Cuando uno se bloquea a menudo
+    en: When one often blocks
+  correcta: true
+  porque:
+    es: El otro aprovecha ese rato.
+    en: The other makes use of that time.
+- texto:
+    es: Siempre
+    en: Always
+  porque:
+    es: Depende de si hay esperas.
+    en: It depends on whether there are waits.
+- texto:
+    es: Cuando los dos solo calculan
+    en: When both only compute
+  porque:
+    es: Se turnan, y no se gana nada.
+    en: They take turns, and nothing is gained.
+pistas:
+- es: ¿Qué hace el procesador mientras un hilo espera?
+  en: What does the processor do while a thread waits?
+explicacion:
+  es: Ver [[repartir-el-trabajo]].
+  en: See [[repartir-el-trabajo]].

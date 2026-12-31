@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-comparten-los-hilos
+enunciado:
+  es: Escribe 1 si lo comparten todos los hilos del proceso y 0 si cada uno tiene el suyo.
+  en: Write 1 if all the process's threads share it and 0 if each has its own.
+columnas:
+- es: Qué
+  en: What
+- es: ¿Compartido?
+  en: Shared?
+filas:
+- - es: Una variable global
+    en: A global variable
+  - ?1
+- - es: La pila
+    en: The stack
+  - ?0
+- - es: El contador de programa
+    en: The program counter
+  - ?0
+- - es: Los archivos abiertos
+    en: The open files
+  - ?1
+- - es: Lo que da `malloc`
+    en: What `malloc` gives
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Lo que hace falta para llevar un camino propio no se puede compartir.
+  en: What is needed to follow a path of one's own cannot be shared.
+explicacion:
+  es: Ver [[que-comparten-los-hilos]].
+  en: See [[que-comparten-los-hilos]].

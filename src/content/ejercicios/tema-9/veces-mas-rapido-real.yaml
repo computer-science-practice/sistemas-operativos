@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- aceleracion
+enunciado:
+  es: 'Un programa tarda 80 s con un hilo: 8 s no se reparten y el resto sí. Con 6 procesadores tarda
+    25 s de verdad. ¿Cuántos segundos se han ido en crear y coordinar los hilos?'
+  en: 'A program takes 80 s with one thread: 8 s are not shared and the rest is. With 6 processors it
+    really takes 25 s. How many seconds went on creating and coordinating the threads?'
+casillas:
+- respuesta: 5
+pistas:
+- es: Compara con lo que diría la ley de Amdahl.
+  en: Compare with what Amdahl's law would say.
+explicacion:
+  es: 8 + 72 / 6 = 20, y tarda 25. Ver [[aceleracion]].
+  en: 8 + 72 / 6 = 20, and it takes 25. See [[aceleracion]].

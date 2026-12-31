@@ -1,0 +1,27 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- resultado-de-un-hilo
+- pasar-datos-a-un-hilo
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '16'
+figura:
+  codigo:
+    es: "void *cuadrado(void *arg) {\n    int *r = malloc(sizeof(int));\n    *r = *(int *) arg * *(int\
+      \ *) arg;\n    return r;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    int a = 3, b = 5, *r1,\
+      \ *r2;\n    pthread_create(&h1, NULL, cuadrado, &a);\n    pthread_create(&h2, NULL, cuadrado, &b);\n\
+      \    pthread_join(h1, (void **) &r1);\n    pthread_join(h2, (void **) &r2);\n    printf(\"%d\\n\"\
+      , *r2 - *r1);\n    free(r1);\n    free(r2);\n    return 0;\n}"
+    en: "void *cuadrado(void *arg) {\n    int *r = malloc(sizeof(int));\n    *r = *(int *) arg * *(int\
+      \ *) arg;\n    return r;\n}\n\nint main(void) {\n    pthread_t h1, h2;\n    int a = 3, b = 5, *r1,\
+      \ *r2;\n    pthread_create(&h1, NULL, cuadrado, &a);\n    pthread_create(&h2, NULL, cuadrado, &b);\n\
+      \    pthread_join(h1, (void **) &r1);\n    pthread_join(h2, (void **) &r2);\n    printf(\"%d\\n\"\
+      , *r2 - *r1);\n    free(r1);\n    free(r2);\n    return 0;\n}"
+pistas:
+- es: Cada hilo devuelve su cuadrado.
+  en: Each thread returns its square.
+explicacion:
+  es: 25 − 9 = 16, acabe antes el que acabe. Ver [[resultado-de-un-hilo]].
+  en: 25 − 9 = 16, whichever ends first. See [[resultado-de-un-hilo]].

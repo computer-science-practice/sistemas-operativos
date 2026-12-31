@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- fork-con-hilos
+enunciado:
+  es: Un proceso con 3 hilos llama a `fork` desde uno de ellos. ¿Cuántos hilos tiene el hijo?
+  en: A process with 3 threads calls `fork` from one of them. How many threads does the child have?
+respuestas:
+  es:
+  - 1 | uno
+  en:
+  - 1 | one
+pistas:
+- es: Solo se copia el que llama.
+  en: Only the caller is copied.
+explicacion:
+  es: Ver [[fork-con-hilos]].
+  en: See [[fork-con-hilos]].

@@ -1,0 +1,28 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- orden-de-los-hilos
+- pthread-join
+enunciado:
+  es: ¿Cuántas salidas distintas puede dar este programa?
+  en: How many different outputs can this program give?
+figura:
+  codigo:
+    es: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    printf(\"C\\n\");\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    printf(\"D\\n\");\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h0, h1;\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_create(&h1,\
+      \ NULL, dos, NULL);\n    pthread_join(h0, NULL);\n    pthread_join(h1, NULL);\n    printf(\"E\\\
+      n\");\n    return 0;\n}"
+    en: "void *uno(void *arg) {\n    printf(\"A\\n\");\n    printf(\"B\\n\");\n    printf(\"C\\n\");\n\
+      \    return NULL;\n}\n\nvoid *dos(void *arg) {\n    printf(\"D\\n\");\n    return NULL;\n}\n\nint\
+      \ main(void) {\n    pthread_t h0, h1;\n    pthread_create(&h0, NULL, uno, NULL);\n    pthread_create(&h1,\
+      \ NULL, dos, NULL);\n    pthread_join(h0, NULL);\n    pthread_join(h1, NULL);\n    printf(\"E\\\
+      n\");\n    return 0;\n}"
+base: 10
+solucion: '4'
+pistas:
+- es: La D cabe antes, entre medias o después de A, B y C.
+  en: D fits before, between or after A, B and C.
+explicacion:
+  es: 'Son 4 sitios para la D: A B C D E, A B D C E, A D B C E, D A B C E. Ver [[orden-de-los-hilos]].'
+  en: 'There are 4 places for D: A B C D E, A B D C E, A D B C E, D A B C E. See [[orden-de-los-hilos]].'
