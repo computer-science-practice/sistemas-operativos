@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- multiprogramacion
+enunciado:
+  es: Un trabajo calcula 2 s, espera 6 s a la cinta y calcula otros 2 s. Está solo. ¿Qué porcentaje del
+    tiempo está ocupado el procesador?
+  en: A job computes for 2 s, waits 6 s for the tape and computes for another 2 s. It is alone. What percentage
+    of the time is the processor busy?
+casillas:
+- respuesta: 40
+pistas:
+- es: Divide el tiempo de cálculo entre el total.
+  en: Divide the computing time by the total.
+explicacion:
+  es: '4 s de 10 s: el 40 %. Ver [[multiprogramacion]].'
+  en: '4 s out of 10 s: 40%. See [[multiprogramacion]].'

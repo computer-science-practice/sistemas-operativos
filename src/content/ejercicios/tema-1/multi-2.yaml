@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- multiprogramacion
+enunciado:
+  es: 'Estos trabajos llegan a la vez a un solo procesador, y cada uno espera a su propio dispositivo.
+    A: calcula 1 s, espera 5 s, calcula 2 s. B: calcula 4 s, espera 2 s, calcula 1 s. El procesador solo
+    cambia cuando el trabajo espera o acaba, y atiende por orden de llegada. ¿En qué segundo acaba cada
+    uno?'
+  en: 'These jobs arrive at once at a single processor, and each waits for its own device. A: computes
+    1 s, waits 5 s, computes 2 s. B: computes 4 s, waits 2 s, computes 1 s. The processor only switches
+    when the job waits or finishes, and serves in order of arrival. At what second does each finish?'
+casillas:
+- nombre:
+    es: A
+    en: A
+  respuesta: 8
+- nombre:
+    es: B
+    en: B
+  respuesta: 9
+pistas:
+- es: Dibuja una línea de tiempo del procesador, y apunta cuándo acaba cada espera.
+  en: Draw a timeline of the processor, and note when each wait ends.
+explicacion:
+  es: 'Finales: A en 8, B en 9. Uno detrás de otro harían falta 15 s. Ver [[multiprogramacion]].'
+  en: 'Ends: A at 8, B at 9. One after another would need 15 s. See [[multiprogramacion]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- driver
+enunciado:
+  es: Cambias la tarjeta de sonido por otra de otra marca. ¿Qué pieza del sistema hace falta?
+  en: You replace the sound card with one of another brand. Which part of the system is needed?
+opciones:
+- texto:
+    es: Su driver
+    en: Its driver
+  correcta: true
+  porque:
+    es: Es quien sabe manejar ese modelo.
+    en: It knows how to handle that model.
+- texto:
+    es: Otro shell
+    en: Another shell
+  porque:
+    es: No habla con la tarjeta.
+    en: It does not talk to the card.
+- texto:
+    es: Otro reproductor
+    en: Another player
+  porque:
+    es: Los programas no cambian.
+    en: Programs do not change.
+- texto:
+    es: Otro cargador de arranque
+    en: Another boot loader
+  porque:
+    es: Solo trae el núcleo a la memoria.
+    en: It only brings the kernel into memory.
+pistas:
+- es: ¿Quién conoce los detalles de un aparato?
+  en: Who knows the details of a device?
+explicacion:
+  es: Ver [[driver]].
+  en: See [[driver]].

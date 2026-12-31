@@ -34,7 +34,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Getting to know the system
 
-1. What an operating system is and how it is organised
+1. [What an operating system is and how it is organised](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. User mode, kernel mode and system calls
 
 ### The terminal

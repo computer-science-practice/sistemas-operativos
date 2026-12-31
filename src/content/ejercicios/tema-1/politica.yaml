@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mecanismo-y-politica
+enunciado:
+  es: ¿Cuál de estas cosas es una política?
+  en: Which of these is a policy?
+opciones:
+- texto:
+    es: Poner en marcha otro programa
+    en: Starting another program
+  porque:
+    es: Falta decir cuál.
+    en: It does not say which one.
+- texto:
+    es: Guardar los registros de un programa
+    en: Saving a program's registers
+  porque:
+    es: Es un cómo.
+    en: It is a how.
+- texto:
+    es: Atender primero al programa más corto
+    en: Serving the shortest program first
+  correcta: true
+  porque:
+    es: Dice con qué criterio se elige.
+    en: It says by which criterion to choose.
+- texto:
+    es: Copiar un bloque del disco a la memoria
+    en: Copying a block from disk to memory
+  porque:
+    es: Es un mecanismo.
+    en: It is a mechanism.
+pistas:
+- es: ¿Cuál es un criterio?
+  en: Which one is a criterion?
+explicacion:
+  es: Ver [[mecanismo-y-politica]].
+  en: See [[mecanismo-y-politica]].

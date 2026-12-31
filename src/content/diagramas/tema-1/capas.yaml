@@ -1,0 +1,10 @@
+tipo: pila
+titulo: De arriba abajo|From top to bottom
+ancho: 330
+celdas:
+  - { texto: 'Programas: reproductor, navegador|Programs: player, browser', tono: 1 }
+  - { texto: 'Bibliotecas: la de C|Libraries: the C library', tono: 2 }
+  - { texto: 'Llamadas al sistema|System calls', tono: 3 }
+  - { texto: 'Núcleo|Kernel', tono: 4 }
+  - { texto: 'Hardware|Hardware', tono: 0 }
+descripcion: 'Capas de arriba abajo: programas, bibliotecas, llamadas al sistema, núcleo y hardware|Layers from top to bottom: programs, libraries, system calls, kernel and hardware'

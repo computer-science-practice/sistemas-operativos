@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- arranque
+enunciado:
+  es: ¿Por qué el firmware está en un chip de la placa y no en el disco?
+  en: Why is the firmware in a chip on the board and not on the disk?
+opciones:
+- texto:
+    es: Porque así lo pueden cambiar los programas
+    en: Because that way programs can change it
+  porque:
+    es: Interesa lo contrario.
+    en: The opposite is wanted.
+- texto:
+    es: Porque hace falta algo que sepa leer el disco
+    en: Because something that can read the disk is needed
+  correcta: true
+  porque:
+    es: Al encender, la RAM está vacía.
+    en: When switching on, RAM is empty.
+- texto:
+    es: Porque el firmware es el núcleo
+    en: Because the firmware is the kernel
+  porque:
+    es: Son programas distintos.
+    en: They are different programs.
+- texto:
+    es: Porque el disco es demasiado lento
+    en: Because the disk is too slow
+  porque:
+    es: No es cuestión de velocidad.
+    en: Speed is not the point.
+pistas:
+- es: ¿Quién leería el primer programa del disco?
+  en: Who would read the first program from the disk?
+explicacion:
+  es: Ver [[arranque]].
+  en: See [[arranque]].

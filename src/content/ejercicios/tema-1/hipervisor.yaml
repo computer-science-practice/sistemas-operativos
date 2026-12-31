@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- maquina-virtual
+enunciado:
+  es: ¿Cómo se llama el programa que reparte un ordenador entre varias máquinas virtuales?
+  en: What is the program that shares a computer among several virtual machines called?
+opciones:
+- texto:
+    es: Módulo
+    en: Module
+  porque:
+    es: Es un trozo de núcleo.
+    en: It is a piece of kernel.
+- texto:
+    es: Hipervisor
+    en: Hypervisor
+  correcta: true
+  porque:
+    es: Hace con los sistemas lo que un sistema hace con los programas.
+    en: It does for systems what a system does for programs.
+- texto:
+    es: Cargador
+    en: Loader
+  porque:
+    es: Lleva el núcleo a la memoria.
+    en: It brings the kernel into memory.
+- texto:
+    es: Demonio
+    en: Daemon
+  porque:
+    es: Es un programa en segundo plano.
+    en: It is a background program.
+pistas:
+- es: Está "por encima" de los sistemas.
+  en: It is "above" the systems.
+explicacion:
+  es: Ver [[maquina-virtual]].
+  en: See [[maquina-virtual]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nucleo
+enunciado:
+  es: ¿Qué es el núcleo?
+  en: What is the kernel?
+opciones:
+- texto:
+    es: La ventana donde se escriben órdenes
+    en: The window where commands are typed
+  porque:
+    es: Esa es la terminal.
+    en: That is the terminal.
+- texto:
+    es: El programa que instala otros
+    en: The program that installs others
+  porque:
+    es: Es un programa más de la distribución.
+    en: It is just another program in the distribution.
+- texto:
+    es: El chip que ejecuta las instrucciones
+    en: The chip that runs instructions
+  porque:
+    es: Ese es el procesador.
+    en: That is the processor.
+- texto:
+    es: La parte del sistema que maneja el hardware
+    en: The part of the system that handles the hardware
+  correcta: true
+  porque:
+    es: Está siempre en la memoria.
+    en: It is always in memory.
+pistas:
+- es: También se llama *kernel*.
+  en: It holds up everything else.
+explicacion:
+  es: Ver [[nucleo]].
+  en: See [[nucleo]].

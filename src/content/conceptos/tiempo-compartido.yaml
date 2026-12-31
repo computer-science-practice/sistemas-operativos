@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo compartido", en: "Time sharing" }
+tipo: definicion
+definicion:
+  es: "Cambiar de programa muchas veces por segundo, también cuando a uno se le acaba el turno, para que todos parezcan avanzar a la vez."
+  en: "Switching programs many times per second, also when a program's turn runs out, so that all seem to advance at once."
+relacionados: [multiprogramacion]

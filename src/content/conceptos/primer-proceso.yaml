@@ -1,0 +1,7 @@
+nombre: { es: "Primer proceso", en: "First process" }
+tipo: definicion
+definicion:
+  es: "El que crea el núcleo al arrancar. Tiene el número 1 y de él descienden los demás. En muchas distribuciones es systemd."
+  en: "The one the kernel creates at start-up. It has number 1 and the others descend from it. On many distributions it is systemd."
+alias: { es: ["init", "systemd"], en: ["init", "systemd"] }
+relacionados: [arranque, demonio]

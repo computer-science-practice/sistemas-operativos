@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- abstracciones-del-sistema
+enunciado:
+  es: Un programa se comporta como si tuviera el procesador para él solo. ¿Qué abstracción es?
+  en: A program behaves as if it had the processor to itself. Which abstraction is that?
+opciones:
+- texto:
+    es: El archivo
+    en: The file
+  porque:
+    es: Representa datos del disco.
+    en: It represents data on the disk.
+- texto:
+    es: El proceso
+    en: The process
+  correcta: true
+  porque:
+    es: Un programa en marcha.
+    en: A running program.
+- texto:
+    es: La biblioteca
+    en: The library
+  porque:
+    es: Son funciones ya escritas.
+    en: It is functions already written.
+- texto:
+    es: El módulo
+    en: The module
+  porque:
+    es: Es un trozo de núcleo.
+    en: It is a piece of kernel.
+pistas:
+- es: ¿Cómo se llama un programa en marcha?
+  en: What is a running program called?
+explicacion:
+  es: Ver [[abstracciones-del-sistema]].
+  en: See [[abstracciones-del-sistema]].

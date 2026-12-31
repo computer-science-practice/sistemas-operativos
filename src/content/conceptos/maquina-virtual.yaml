@@ -1,0 +1,7 @@
+nombre: { es: "Máquina virtual", en: "Virtual machine" }
+tipo: definicion
+definicion:
+  es: "La imitación de un ordenador entero, en la que se instala un sistema operativo con su propio núcleo. La gestiona un hipervisor."
+  en: "The imitation of a whole computer, in which an operating system with its own kernel is installed. A hypervisor manages it."
+alias: { es: ["hipervisor"], en: ["hypervisor"] }
+relacionados: [contenedor]

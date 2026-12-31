@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contenedor
+enunciado:
+  es: ¿Qué núcleo usa un contenedor?
+  en: Which kernel does a container use?
+opciones:
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Sus procesos hacen llamadas al sistema.
+    en: Its processes make system calls.
+- texto:
+    es: Uno propio
+    en: One of its own
+  porque:
+    es: Eso es una máquina virtual.
+    en: That is a virtual machine.
+- texto:
+    es: El del anfitrión
+    en: The host's
+  correcta: true
+  porque:
+    es: Es un grupo de procesos aislados.
+    en: It is a group of isolated processes.
+- texto:
+    es: El de Docker
+    en: Docker's
+  porque:
+    es: Docker es un programa, no un núcleo.
+    en: Docker is a program, not a kernel.
+pistas:
+- es: No imita un ordenador.
+  en: It does not imitate a computer.
+explicacion:
+  es: Ver [[contenedor]].
+  en: See [[contenedor]].

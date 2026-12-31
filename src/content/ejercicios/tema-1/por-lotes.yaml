@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- procesamiento-por-lotes
+enunciado:
+  es: En el procesamiento por lotes, ¿qué pasa cuando un trabajo espera a la cinta?
+  en: In batch processing, what happens while a job waits for the tape?
+opciones:
+- texto:
+    es: La persona escribe el dato
+    en: The person types the data
+  porque:
+    es: No hay nadie delante.
+    en: There is nobody in front.
+- texto:
+    es: El procesador no hace nada
+    en: The processor does nothing
+  correcta: true
+  porque:
+    es: No hay otro trabajo en marcha.
+    en: There is no other job running.
+- texto:
+    es: El trabajo se cancela
+    en: The job is cancelled
+  porque:
+    es: Sigue al acabar la cinta.
+    en: It goes on when the tape finishes.
+- texto:
+    es: Empieza el trabajo siguiente
+    en: The next job starts
+  porque:
+    es: Eso es multiprogramación.
+    en: That is multiprogramming.
+pistas:
+- es: Los trabajos van de uno en uno.
+  en: Jobs go one by one.
+explicacion:
+  es: Ver [[procesamiento-por-lotes]].
+  en: See [[procesamiento-por-lotes]].

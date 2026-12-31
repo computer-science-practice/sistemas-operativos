@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- driver
+- mecanismo-y-politica
+enunciado:
+  es: Un driver de disco recibe varias peticiones y decide atender antes las más antiguas. ¿Qué crítica
+    le harías?
+  en: A disk driver receives several requests and decides to serve the oldest first. What criticism would
+    you make?
+opciones:
+- texto:
+    es: Atender las más antiguas es siempre incorrecto
+    en: Serving the oldest is always wrong
+  porque:
+    es: Es un criterio posible.
+    en: It is a possible criterion.
+- texto:
+    es: Tendría que decidirlo el shell
+    en: The shell should decide it
+  porque:
+    es: El shell no reparte el disco.
+    en: The shell does not share out the disk.
+- texto:
+    es: Un driver no puede recibir varias peticiones
+    en: A driver cannot receive several requests
+  porque:
+    es: Es lo normal cuando hay varios programas.
+    en: That is normal with several programs.
+- texto:
+    es: Mezcla la política con el manejo del aparato
+    en: It mixes policy with handling the device
+  correcta: true
+  porque:
+    es: Para cambiar el criterio habría que tocar cada driver.
+    en: Changing the criterion would mean touching every driver.
+pistas:
+- es: ¿Dónde pondrías el criterio para usarlo con todos los discos?
+  en: Where would you put the criterion so as to use it with every disk?
+explicacion:
+  es: Ver [[mecanismo-y-politica]].
+  en: See [[mecanismo-y-politica]].

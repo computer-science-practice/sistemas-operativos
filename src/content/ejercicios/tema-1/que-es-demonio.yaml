@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- demonio
+enunciado:
+  es: ¿Qué es un demonio?
+  en: What is a daemon?
+opciones:
+- texto:
+    es: Un fallo del núcleo
+    en: A kernel failure
+  porque:
+    es: Es un programa normal.
+    en: It is a normal program.
+- texto:
+    es: Un virus
+    en: A virus
+  porque:
+    es: 'No es nada malo: presta un servicio.'
+    en: 'It is nothing bad: it provides a service.'
+- texto:
+    es: Un programa en segundo plano
+    en: A program in the background
+  correcta: true
+  porque:
+    es: No tiene ventana ni teclado.
+    en: It has no window or keyboard.
+- texto:
+    es: Un proceso sin terminar
+    en: An unfinished process
+  porque:
+    es: Está en marcha a propósito.
+    en: It is running on purpose.
+pistas:
+- es: '`sshd` es uno.'
+  en: '`sshd` is one.'
+explicacion:
+  es: Ver [[demonio]].
+  en: See [[demonio]].

@@ -1,0 +1,266 @@
+---
+title: 'Topic 1. What an operating system is and how it is organised'
+description: 'What an operating system is for, what parts it has, how it starts and how Linux, Windows and macOS differ.'
+sidebar:
+  label: '1. What an operating system is and how it is organised'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Radio Marejada broadcasts over the Internet from a single computer. While a song is playing, that computer downloads the next one, notes who is listening and lets Ana write an email. That is several programs for one processor, one memory and one disk. This topic explains who makes them agree.
+
+## What it is for
+
+<Explica concepto="sistema-operativo">
+
+
+An **operating system** is the program that sits between the other programs and the hardware. It has two jobs:
+
+- It **makes the computer easier** to use: a program asks "open the file `rock.txt`" without knowing what the disk is like.
+- It **shares out** the processor, the memory and the devices among the programs, and prevents some from damaging others.
+
+**Example.** The station's player and Ana's email want to write to the disk at the same time. Neither knows the other exists. The system receives both requests and serves them without mixing the data.
+
+
+</Explica>
+
+<Explica concepto="abstracciones-del-sistema">
+
+
+To make things easier, the system invents convenient objects on top of the real ones. They are its **abstractions**:
+
+| What is really there | What a program sees |
+|---|---|
+| Processor | **Process**: a running program, as if it had the processor to itself |
+| RAM | **Address space**: a memory of its own, always starting at the same place |
+| Disk | **File**: data with a name |
+
+Almost the whole subject is about these three.
+
+
+</Explica>
+
+<Explica concepto="mecanismo-y-politica">
+
+
+Sharing out raises two different questions:
+
+- The **mechanism** is the how: switching from one program to another.
+- The **policy** is the criterion: whose turn it is now.
+
+It is best to keep them apart. That way the criterion can change without redoing the rest.
+
+**Example.** A door with a card reader is a mechanism. The list of who may enter is the policy.
+
+
+</Explica>
+
+## The parts
+
+<Explica concepto="nucleo">
+
+
+The **kernel** is the part of the operating system that is always in memory and handles the hardware. It takes care of processes, memory, files, devices and the network.
+
+The rest are normal programs that come with it: the terminal, the ones that copy files, the desktop.
+
+
+</Explica>
+
+<Explica concepto="distribucion">
+
+
+Strictly speaking, Linux is only a kernel. What you install is a **distribution**: the Linux kernel, the basic commands (many from the GNU project), a program installer and, often, a desktop. Debian, Ubuntu and Fedora are distributions. Android also uses the Linux kernel, with other parts on top.
+
+
+</Explica>
+
+<Explica concepto="capas-del-sistema">
+
+
+A program hardly ever talks directly to the kernel. There are some layers, and each uses the one below:
+
+<Diagrama nombre="tema-1/capas" />
+
+**Libraries** are functions that are already written, like `printf`. **System calls** are the requests the kernel understands, like `write`. Topic 2 explains them.
+
+
+</Explica>
+
+<Explica concepto="shell">
+
+
+People also need a way to ask for things. The **shell** is the program that reads what you want and starts other programs. It can be text-based, like `bash` in a **terminal**, or graphical, like the desktop.
+
+The shell is not part of the kernel: it is just another program, and it can be replaced.
+
+
+</Explica>
+
+<Explica concepto="driver">
+
+
+Each device speaks in its own way. A **driver** is the part of the system that knows how to handle a particular model. The rest of the kernel asks it to "read this block" and the driver translates that into the orders of that disk.
+
+Thanks to this, changing the disk does not force you to change the programs.
+
+
+</Explica>
+
+<Explica concepto="demonio">
+
+
+Many tasks are done by programs that run in the background, with no window or keyboard: **daemons**, or services. One connects the network, another prints, another starts tasks at their time. On Linux their names usually end in `d`, like `sshd`.
+
+
+</Explica>
+
+## How a kernel is organised
+
+<Explica concepto="nucleo-monolitico">
+
+
+In a **monolithic** kernel, everything is in a single program: processes, memory, files, network and drivers. Its parts call each other like normal functions, and that is fast. The drawback is that a failure in one driver can stop the whole system.
+
+Linux is monolithic.
+
+
+</Explica>
+
+<Explica concepto="micronucleo">
+
+
+In a **microkernel**, the kernel does the minimum: sharing the processor, handling memory and passing messages between programs. Files, the network and drivers are separate programs.
+
+If one fails, it is started again and the others carry on. In return, each request needs several messages and several switches from one program to another, and that takes time.
+
+MINIX 3 and QNX are microkernels.
+
+
+</Explica>
+
+<Explica concepto="modulos-del-nucleo">
+
+
+A **module** is a piece of kernel that is loaded and removed while the system is running. Linux uses them for drivers: it only loads those for the devices that are there.
+
+A loaded module is part of the kernel, with all its power. That is why Linux is still monolithic even though it has modules.
+
+
+</Explica>
+
+<Explica concepto="nucleo-hibrido">
+
+
+Windows and macOS are usually called **hybrid**. They were born with ideas from microkernels, but almost everything runs inside the kernel to go faster.
+
+| | Monolithic | Microkernel |
+|---|---|---|
+| Where a driver is | Inside the kernel | In a separate program |
+| If a driver fails | Everything may go down | It is started again |
+| Cost of a request | One call | Several messages |
+| Example | Linux | QNX, MINIX 3 |
+
+
+</Explica>
+
+## From one task to many
+
+<Explica concepto="procesamiento-por-lotes">
+
+
+The first systems worked in **batches**: jobs were collected and run one after another, with nobody in front. While a job waited for the tape, the processor did nothing.
+
+
+</Explica>
+
+<Explica concepto="multiprogramacion">
+
+
+**Multiprogramming** fixed that. Several programs are kept in memory and, when one waits for a device, the processor moves on to another.
+
+**Example.** A job computes for 2 s, waits 6 s for the tape and computes for another 2 s: it takes 10 s and uses the processor for 4. Running two equal jobs one after the other takes 20 s. With multiprogramming, the second computes while the first waits, and both finish in 12 s.
+
+
+</Explica>
+
+<Explica concepto="tiempo-compartido">
+
+
+**Time sharing** goes one step further: the system switches programs many times per second, even if none is waiting. With a single processor core they do not run at the same time, but it looks as if they do, and you can type while music plays.
+
+The difference is the reason for the switch. In multiprogramming, the program waits; in time sharing, its turn may also run out.
+
+
+</Explica>
+
+<Explica concepto="sistemas-para-cada-uso">
+
+
+Not all systems aim for the same thing:
+
+- On a **personal computer**, what matters is a quick response.
+- On a **server**, serving many people.
+- On a **phone**, using little battery.
+- On a **real-time** system, like the one in a car airbag, always meeting a deadline. Being late is failing.
+
+
+</Explica>
+
+## Starting up
+
+<Explica concepto="arranque">
+
+
+When you switch on, RAM is empty and there is no operating system. You get to it in steps:
+
+1. The processor runs the **firmware** (UEFI, or BIOS on old ones), which is in a chip on the board and checks the hardware.
+2. The firmware looks on the disk for the **boot loader** and runs it. On Linux it is usually GRUB.
+3. The loader brings the **kernel** into memory and hands control to it.
+4. The kernel prepares memory and the drivers and creates the **first process**.
+5. That process starts the services and the login screen.
+
+
+</Explica>
+
+<Explica concepto="primer-proceso">
+
+
+The **first process** has number 1 and is called `init`. On most distributions today it is `systemd`. All other programs descend from it, and it keeps running until you switch off.
+
+
+</Explica>
+
+## A computer inside another
+
+<Explica concepto="maquina-virtual">
+
+
+A **virtual machine** imitates a whole computer, with its processor, its memory and its disk. A complete operating system is installed inside, with its own kernel. The program that shares the real computer among the virtual machines is the **hypervisor**.
+
+That way you can try Linux without removing Windows, or keep the servers of several customers apart.
+
+
+</Explica>
+
+<Explica concepto="contenedor">
+
+
+A **container**, like Docker's, does not imitate a computer. It is a group of isolated processes: they have their own files and network, but use **the same kernel** as the others.
+
+| | Virtual machine | Container |
+|---|---|---|
+| Kernel | Its own | The host's |
+| Start-up | Like a computer | Like a program |
+| Isolation | Greater | Lesser |
+
+A Linux container needs a Linux kernel. That is why Docker, on Windows and Mac, starts a small virtual machine with Linux and puts the containers in it.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 1](../../ejercicios/tema-1/). If you hesitate between kernel, shell and library, ask yourself which layer each one is in.

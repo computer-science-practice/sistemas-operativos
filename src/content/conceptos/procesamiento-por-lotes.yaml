@@ -1,0 +1,7 @@
+nombre: { es: "Procesamiento por lotes", en: "Batch processing" }
+tipo: definicion
+definicion:
+  es: "Los trabajos se juntan y se ejecutan uno detrás de otro, sin nadie delante."
+  en: "Jobs are collected and run one after another, with nobody in front."
+alias: { es: ["por lotes"], en: ["batch"] }
+relacionados: [multiprogramacion]

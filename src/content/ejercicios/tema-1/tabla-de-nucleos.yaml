@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- nucleo-monolitico
+- micronucleo
+enunciado:
+  es: Completa la tabla con 1 (sí) o 0 (no).
+  en: Complete the table with 1 (yes) or 0 (no).
+columnas:
+- es: Parte
+  en: Part
+- es: ¿Dentro de un monolítico?
+  en: Inside a monolithic one?
+- es: ¿Dentro de un micronúcleo?
+  en: Inside a microkernel?
+filas:
+- - es: Reparto del procesador
+    en: Processor sharing
+  - ?1
+  - ?1
+- - es: Driver del disco
+    en: Disk driver
+  - ?1
+  - ?0
+- - es: Archivos
+    en: Files
+  - ?1
+  - ?0
+- - Shell
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: El micronúcleo hace lo mínimo, y el shell nunca es parte del núcleo.
+  en: The microkernel does the minimum, and the shell is never part of the kernel.
+explicacion:
+  es: Dentro del micronúcleo solo quedan el reparto del procesador, la memoria y los mensajes. Ver [[micronucleo]].
+  en: Only processor sharing, memory and messages stay inside the microkernel. See [[micronucleo]].

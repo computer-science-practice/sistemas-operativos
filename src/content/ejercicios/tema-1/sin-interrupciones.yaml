@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tiempo-compartido
+enunciado:
+  es: Un sistema antiguo solo cambia de programa cuando el que está en marcha lo pide. Uno entra en un
+    bucle infinito. ¿Qué pasa?
+  en: An old system only switches programs when the running one asks for it. One enters an infinite loop.
+    What happens?
+opciones:
+- texto:
+    es: Los demás no vuelven a ejecutarse
+    en: The others never run again
+  correcta: true
+  porque:
+    es: Nadie le quita el procesador.
+    en: Nobody takes the processor away from it.
+- texto:
+    es: El programa se cierra solo
+    en: The program closes by itself
+  porque:
+    es: Un bucle infinito no es un error para el procesador.
+    en: An infinite loop is not an error for the processor.
+- texto:
+    es: Se ejecuta más despacio, pero todos avanzan
+    en: It runs more slowly, but all advance
+  porque:
+    es: Los demás no tienen turno.
+    en: The others get no turn.
+- texto:
+    es: El sistema le quita el turno a los pocos milisegundos
+    en: The system takes its turn away after a few milliseconds
+  porque:
+    es: Eso es el tiempo compartido.
+    en: That is time sharing.
+pistas:
+- es: ¿Quién decide el cambio en ese sistema?
+  en: Who decides the switch on that system?
+explicacion:
+  es: En el tiempo compartido, una interrupción del reloj devuelve el control al núcleo. Ver [[tiempo-compartido]].
+  en: With time sharing, a clock interrupt gives control back to the kernel. See [[tiempo-compartido]].

@@ -1,0 +1,6 @@
+nombre: { es: "Multiprogramación", en: "Multiprogramming" }
+tipo: definicion
+definicion:
+  es: "Tener varios programas en la memoria y pasar el procesador a otro cuando uno espera a un dispositivo."
+  en: "Keeping several programs in memory and giving the processor to another when one waits for a device."
+relacionados: [procesamiento-por-lotes, tiempo-compartido]

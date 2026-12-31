@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sistema-operativo
+enunciado:
+  es: ¿Qué hace un sistema operativo?
+  en: What does an operating system do?
+opciones:
+- texto:
+    es: Traduce los programas en C a código máquina
+    en: It translates C programs into machine code
+  porque:
+    es: Eso lo hace un compilador.
+    en: A compiler does that.
+- texto:
+    es: Sustituye a la memoria RAM
+    en: It replaces RAM
+  porque:
+    es: La maneja, no la sustituye.
+    en: It handles it, it does not replace it.
+- texto:
+    es: Facilita el uso del hardware y lo reparte
+    en: It makes the hardware easier to use and shares it out
+  correcta: true
+  porque:
+    es: Son sus dos trabajos.
+    en: Those are its two jobs.
+- texto:
+    es: Aumenta la frecuencia del procesador
+    en: It raises the processor's frequency
+  porque:
+    es: No cambia el hardware.
+    en: It does not change the hardware.
+pistas:
+- es: Piensa en dos programas que quieren el disco a la vez.
+  en: Think of two programs that want the disk at the same time.
+explicacion:
+  es: Ver [[sistema-operativo]].
+  en: See [[sistema-operativo]].

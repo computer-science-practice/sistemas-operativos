@@ -1,0 +1,15 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Sistemas Operativos.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además de los de tipo test, en muchos escribes tú la respuesta: una
+orden de la terminal, que se ejecuta en la página; lo que muestra un programa; un número, o las casillas de una tabla. Se corrigen al momento. En los de
+escribir una orden vale cualquiera que dé el resultado que se pide, y "Probar" la ejecuta antes de comprobarla.
+
+## Conocer el sistema
+
+1. [Qué es un sistema operativo y cómo se organiza](tema-1/) · [examen](tema-1/examen/)

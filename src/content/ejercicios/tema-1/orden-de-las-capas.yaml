@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- capas-del-sistema
+enunciado:
+  es: Ordena las capas, de la más cercana a la persona a la más lejana.
+  en: Put the layers in order, from the closest to the person to the furthest.
+pasos:
+- es: Un reproductor de música
+  en: A music player
+- es: La biblioteca de C
+  en: The C library
+- es: Las llamadas al sistema
+  en: System calls
+- es: El núcleo
+  en: The kernel
+- es: El disco
+  en: The disk
+pistas:
+- es: El reproductor usa `fopen`.
+  en: The player uses `fopen`.
+explicacion:
+  es: Cada una usa la de abajo. Ver [[capas-del-sistema]].
+  en: Each uses the one below. See [[capas-del-sistema]].

@@ -1,0 +1,7 @@
+nombre: { es: "Arranque", en: "Start-up" }
+tipo: metodo
+definicion:
+  es: "Firmware, cargador de arranque, núcleo, primer proceso y servicios, en ese orden."
+  en: "Firmware, boot loader, kernel, first process and services, in that order."
+alias: { es: ["cargador de arranque", "firmware"], en: ["boot loader", "firmware"] }
+relacionados: [primer-proceso, nucleo]

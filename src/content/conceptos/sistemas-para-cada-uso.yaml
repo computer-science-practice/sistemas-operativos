@@ -1,0 +1,7 @@
+nombre: { es: "Sistemas para cada uso", en: "Systems for each use" }
+tipo: definicion
+definicion:
+  es: "Cada tipo de sistema busca algo distinto: responder pronto, atender a muchos, gastar poca batería o, en tiempo real, cumplir siempre un plazo."
+  en: "Each type of system aims for something different: responding quickly, serving many, using little battery or, in real time, always meeting a deadline."
+alias: { es: ["tiempo real"], en: ["real time"] }
+relacionados: [tiempo-compartido]

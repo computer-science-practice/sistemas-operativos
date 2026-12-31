@@ -1,0 +1,9 @@
+nombre: { es: "Mecanismo y política", en: "Mechanism and policy" }
+tipo: definicion
+definicion:
+  es: "El mecanismo es cómo se hace algo; la política, con qué criterio se decide."
+  en: "The mechanism is how something is done; the policy, the criterion used to decide."
+ejemplo:
+  es: "Cambiar de programa es un mecanismo; elegir a cuál le toca, una política."
+  en: "Switching programs is a mechanism; choosing whose turn it is, a policy."
+relacionados: [sistema-operativo]

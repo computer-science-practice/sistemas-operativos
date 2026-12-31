@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- nucleo-monolitico
+- micronucleo
+enunciado:
+  es: Falla el driver de la red. ¿Qué diferencia hay entre los dos tipos de núcleo?
+  en: The network driver fails. What is the difference between the two types of kernel?
+opciones:
+- texto:
+    es: 'En ninguno pasa nada: los drivers no pueden fallar'
+    en: 'Nothing in either: drivers cannot fail'
+  porque:
+    es: Son programas, y tienen fallos.
+    en: They are programs, and have bugs.
+- texto:
+    es: En el micronúcleo puede caer todo; en el monolítico se vuelve a arrancar el driver
+    en: In the microkernel everything may go down; in the monolithic one the driver is restarted
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: En los dos cae siempre el sistema entero
+    en: In both the whole system always goes down
+  porque:
+    es: En el micronúcleo el fallo queda aislado.
+    en: In the microkernel the failure stays isolated.
+- texto:
+    es: En el monolítico puede caer todo; en el micronúcleo se vuelve a arrancar el driver
+    en: In the monolithic one everything may go down; in the microkernel the driver is restarted
+  correcta: true
+  porque:
+    es: En uno es parte del núcleo y en el otro, un programa.
+    en: In one it is part of the kernel and in the other, a program.
+pistas:
+- es: ¿Dónde está el driver en cada uno?
+  en: Where is the driver in each?
+explicacion:
+  es: Ver [[micronucleo]].
+  en: See [[micronucleo]].

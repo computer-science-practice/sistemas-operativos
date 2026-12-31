@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- nucleo
+- shell
+enunciado:
+  es: ¿Cuál de estos programas no forma parte del núcleo de Linux?
+  en: Which of these is not part of the Linux kernel?
+opciones:
+- texto:
+    es: El driver del disco
+    en: The disk driver
+  porque:
+    es: Está dentro del núcleo.
+    en: It is inside the kernel.
+- texto:
+    es: El sistema de archivos
+    en: The file system
+  porque:
+    es: En un monolítico, está dentro.
+    en: In a monolithic one, it is inside.
+- texto:
+    es: '`bash`'
+    en: '`bash`'
+  correcta: true
+  porque:
+    es: Es un programa normal.
+    en: It is a normal program.
+- texto:
+    es: El reparto del procesador
+    en: Processor sharing
+  porque:
+    es: Lo hace el núcleo.
+    en: The kernel does it.
+pistas:
+- es: ¿Cuál puedes desinstalar y cambiar por otro igual?
+  en: Which one can you uninstall and replace with a similar one?
+explicacion:
+  es: Ver [[shell]].
+  en: See [[shell]].

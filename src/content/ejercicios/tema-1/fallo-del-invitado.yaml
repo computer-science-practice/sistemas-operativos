@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- maquina-virtual
+- contenedor
+enunciado:
+  es: Falla el núcleo de una de las dos máquinas virtuales de un servidor. ¿Qué pasa con la otra y con
+    los contenedores del anfitrión?
+  en: The kernel of one of a server's two virtual machines crashes. What happens to the other one and
+    to the host's containers?
+opciones:
+- texto:
+    es: 'Siguen: era un núcleo solo de esa máquina'
+    en: 'They carry on: that kernel belonged only to that machine'
+  correcta: true
+  porque:
+    es: Para el anfitrión es un programa que ha fallado.
+    en: To the host it is a program that has failed.
+- texto:
+    es: Cae todo
+    en: Everything goes down
+  porque:
+    es: Solo caería si fallara el del anfitrión.
+    en: Only if the host's failed.
+- texto:
+    es: Cae la otra máquina, pero no los contenedores
+    en: The other machine goes down, but not the containers
+  porque:
+    es: Cada máquina tiene su núcleo.
+    en: Each machine has its kernel.
+- texto:
+    es: Caen los contenedores, pero no la otra máquina
+    en: The containers go down, but not the other machine
+  porque:
+    es: Usan el núcleo del anfitrión, que está bien.
+    en: They use the host's kernel, which is fine.
+pistas:
+- es: Cuenta los núcleos que hay en marcha.
+  en: Count the running kernels.
+explicacion:
+  es: Ver [[maquina-virtual]].
+  en: See [[maquina-virtual]].

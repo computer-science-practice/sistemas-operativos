@@ -1,0 +1,50 @@
+---
+title: Temario
+description: Temario de Sistemas Operativos, tema a tema.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Explicación completa de cada tema de la asignatura.
+
+## Conocer el sistema
+
+1. [Qué es un sistema operativo y cómo se organiza](tema-1/)
+2. Modo usuario, modo núcleo y llamadas al sistema
+
+## La terminal
+
+3. Órdenes, archivos y permisos
+4. Redirecciones, tuberías y filtros
+5. Guiones de shell
+
+## Procesos
+
+6. Qué es un proceso y sus estados
+7. Crear procesos: fork, exec y wait
+8. Repartir el procesador: la planificación
+9. Hilos
+10. Señales
+
+## Memoria
+
+11. La memoria de un proceso
+12. Paginación
+13. Memoria virtual: fallos de página y reemplazo
+
+## Archivos y dispositivos
+
+14. Entrada y salida
+15. Usar archivos desde C
+16. Directorios, enlaces y protección
+17. Cómo se guarda un archivo en el disco
+18. Tuberías desde C
+
+## Coordinar procesos
+
+19. Condiciones de carrera y exclusión mutua
+20. Semáforos
+21. Mutex, variables de condición y problemas clásicos
+22. Interbloqueos
+23. Memoria compartida y mensajes

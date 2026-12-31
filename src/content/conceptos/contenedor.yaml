@@ -1,0 +1,12 @@
+nombre: { es: "Contenedor", en: "Container" }
+tipo: definicion
+definicion:
+  es: "Un grupo de procesos aislados, con sus archivos y su red, que usan el núcleo del anfitrión."
+  en: "A group of isolated processes, with their own files and network, that use the host's kernel."
+ejemplo:
+  es: "Los de Docker."
+  en: "Docker's."
+relacionados: [maquina-virtual]
+errores:
+  - es: "Pensar que cada contenedor lleva su propio núcleo."
+    en: "Thinking that each container carries its own kernel."

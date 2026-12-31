@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- micronucleo
+enunciado:
+  es: ¿Por qué leer un archivo suele costar más en un micronúcleo?
+  en: Why does reading a file usually cost more on a microkernel?
+opciones:
+- texto:
+    es: Porque el núcleo ocupa más memoria
+    en: Because the kernel takes more memory
+  porque:
+    es: Ocupa menos.
+    en: It takes less.
+- texto:
+    es: Porque el disco es más lento
+    en: Because the disk is slower
+  porque:
+    es: El disco es el mismo.
+    en: The disk is the same.
+- texto:
+    es: Porque no usa drivers
+    en: Because it does not use drivers
+  porque:
+    es: Los usa, como programas aparte.
+    en: It does, as separate programs.
+- texto:
+    es: Porque la petición pasa por varios programas
+    en: Because the request goes through several programs
+  correcta: true
+  porque:
+    es: Cada paso es un mensaje y un cambio de programa.
+    en: Each step is a message and a program switch.
+pistas:
+- es: Cuenta cuántas veces se cambia de programa.
+  en: Count how many times the program switches.
+explicacion:
+  es: Ver [[micronucleo]].
+  en: See [[micronucleo]].

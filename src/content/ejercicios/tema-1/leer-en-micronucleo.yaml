@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- micronucleo
+enunciado:
+  es: En un micronúcleo, un programa pide leer un archivo. Ordena lo que ocurre.
+  en: On a microkernel, a program asks to read a file. Put what happens in order.
+pasos:
+- es: El programa envía un mensaje al servidor de archivos
+  en: The program sends a message to the file server
+- es: El servidor de archivos averigua en qué bloque está
+  en: The file server finds out which block it is in
+- es: El servidor de archivos pide el bloque al driver del disco
+  en: The file server asks the disk driver for the block
+- es: El driver lee el bloque
+  en: The driver reads the block
+- es: Los datos vuelven al programa
+  en: The data goes back to the program
+pistas:
+- es: El driver no sabe de archivos, solo de bloques.
+  en: The driver knows nothing about files, only blocks.
+explicacion:
+  es: Cada paso entre programas es un mensaje que lleva el núcleo. Ver [[micronucleo]].
+  en: Each step between programs is a message carried by the kernel. See [[micronucleo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nucleo-monolitico
+enunciado:
+  es: ¿Dónde están los drivers en un núcleo monolítico?
+  en: Where are the drivers in a monolithic kernel?
+opciones:
+- texto:
+    es: En la biblioteca de C
+    en: In the C library
+  porque:
+    es: Ahí hay funciones para los programas.
+    en: It has functions for programs.
+- texto:
+    es: En programas aparte
+    en: In separate programs
+  porque:
+    es: Eso es un micronúcleo.
+    en: That is a microkernel.
+- texto:
+    es: En el firmware
+    en: In the firmware
+  porque:
+    es: Solo se usa para arrancar.
+    en: It is only used to start up.
+- texto:
+    es: Dentro del núcleo
+    en: Inside the kernel
+  correcta: true
+  porque:
+    es: Todo está en un solo programa.
+    en: Everything is in one program.
+pistas:
+- es: '*Mono* quiere decir "uno solo".'
+  en: Mono means "a single one".
+explicacion:
+  es: Ver [[nucleo-monolitico]].
+  en: See [[nucleo-monolitico]].

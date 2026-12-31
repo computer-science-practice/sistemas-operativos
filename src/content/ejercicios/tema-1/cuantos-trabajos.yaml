@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- multiprogramacion
+enunciado:
+  es: Cada trabajo calcula un 20 % del tiempo y espera el resto. Las esperas se reparten de la mejor forma
+    posible y hay memoria de sobra. ¿Cuántos trabajos hacen falta, como mínimo, para poder ocupar el procesador
+    del todo?
+  en: Each job computes 20% of the time and waits the rest. The waits are spread in the best possible
+    way and there is plenty of memory. How many jobs are needed, at least, to be able to keep the processor
+    fully busy?
+respuestas:
+  es:
+  - 5 | cinco
+  en:
+  - 5 | five
+pistas:
+- es: ¿Cuántas veces cabe el 20 % en el 100 %?
+  en: How many times does 20% fit in 100%?
+explicacion:
+  es: 'Cinco: 5 · 20 % = 100 %. En la práctica hacen falta más, porque a veces esperan todos a la vez.
+    Ver [[multiprogramacion]].'
+  en: 'Five: 5 · 20% = 100%. In practice more are needed, because sometimes they all wait at once. See
+    [[multiprogramacion]].'

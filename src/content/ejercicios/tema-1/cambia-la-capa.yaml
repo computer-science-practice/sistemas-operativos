@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capas-del-sistema
+- driver
+enunciado:
+  es: Se cambia el disco de la emisora por un SSD. ¿Qué capas hay que cambiar para que el reproductor
+    funcione?
+  en: The station's disk is replaced by an SSD. Which layers have to change for the player to work?
+opciones:
+- texto:
+    es: Todas
+    en: All of them
+  porque:
+    es: Para evitar eso están las capas.
+    en: Layers exist to avoid that.
+- texto:
+    es: Las llamadas al sistema
+    en: The system calls
+  porque:
+    es: '`read` es la misma para todos los discos.'
+    en: '`read` is the same for all disks.'
+- texto:
+    es: Solo el driver, dentro del núcleo
+    en: Only the driver, inside the kernel
+  correcta: true
+  porque:
+    es: Lo de encima pide archivos, no bloques de un modelo.
+    en: What is above asks for files, not a model's blocks.
+- texto:
+    es: El reproductor y la biblioteca
+    en: The player and the library
+  porque:
+    es: No saben qué disco hay.
+    en: They do not know which disk there is.
+pistas:
+- es: ¿Quién conoce el modelo del disco?
+  en: Who knows the disk's model?
+explicacion:
+  es: Ver [[capas-del-sistema]].
+  en: See [[capas-del-sistema]].

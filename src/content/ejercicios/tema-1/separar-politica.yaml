@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mecanismo-y-politica
+enunciado:
+  es: Un sistema separa bien el mecanismo y la política al repartir el procesador. ¿Qué se gana?
+  en: A system separates mechanism and policy well when sharing the processor. What is gained?
+opciones:
+- texto:
+    es: Cambiar el criterio sin tocar el resto
+    en: Changing the criterion without touching the rest
+  correcta: true
+  porque:
+    es: Basta con cambiar la función que elige.
+    en: Only the function that chooses changes.
+- texto:
+    es: Que no haga falta núcleo
+    en: No kernel being needed
+  porque:
+    es: El mecanismo sigue dentro.
+    en: The mechanism is still inside.
+- texto:
+    es: Que cada programa elija su turno
+    en: Each program choosing its turn
+  porque:
+    es: Lo elige el sistema.
+    en: The system chooses.
+- texto:
+    es: Que todos los programas acaben antes
+    en: All programs finishing sooner
+  porque:
+    es: Separar no acelera nada por sí solo.
+    en: Separating does not speed anything up by itself.
+pistas:
+- es: ¿Qué parte cambia si hoy se quiere otro orden?
+  en: Which part changes if another order is wanted today?
+explicacion:
+  es: Ver [[mecanismo-y-politica]].
+  en: See [[mecanismo-y-politica]].

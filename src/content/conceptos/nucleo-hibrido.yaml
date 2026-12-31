@@ -1,0 +1,9 @@
+nombre: { es: "Núcleo híbrido", en: "Hybrid kernel" }
+tipo: definicion
+definicion:
+  es: "Un núcleo con ideas de micronúcleo en el que casi todo se ejecuta dentro del núcleo para ir más rápido."
+  en: "A kernel with microkernel ideas where almost everything runs inside the kernel to go faster."
+ejemplo:
+  es: "Los de Windows y macOS."
+  en: "Those of Windows and macOS."
+relacionados: [nucleo-monolitico, micronucleo]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tiempo-compartido
+enunciado:
+  es: En un procesador de un solo núcleo hay música sonando mientras escribes. ¿Qué ocurre de verdad?
+  en: On a single-core processor, music plays while you type. What really happens?
+opciones:
+- texto:
+    es: Se ejecutan los dos en el mismo instante
+    en: Both run at the same instant
+  porque:
+    es: Harían falta dos núcleos.
+    en: Two cores would be needed.
+- texto:
+    es: Los programas se turnan muy deprisa
+    en: The programs take turns very quickly
+  correcta: true
+  porque:
+    es: En cada instante se ejecuta uno.
+    en: Only one runs at each instant.
+- texto:
+    es: El editor está parado hasta que acabe la canción
+    en: The editor is stopped until the song ends
+  porque:
+    es: Entonces no podrías escribir.
+    en: Then you could not type.
+- texto:
+    es: La música suena sin programa
+    en: The music plays without a program
+  porque:
+    es: Alguien tiene que ir dando el sonido.
+    en: Something has to keep feeding the sound.
+pistas:
+- es: ¿Cuántas instrucciones a la vez?
+  en: How many programs at once?
+explicacion:
+  es: Ver [[tiempo-compartido]].
+  en: See [[tiempo-compartido]].

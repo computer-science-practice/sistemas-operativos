@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- contenedor
+- maquina-virtual
+enunciado:
+  es: Un servidor tiene tres contenedores y dos máquinas virtuales. Un programa de un contenedor consigue
+    que falle el núcleo que usa. ¿Qué cae?
+  en: A server has three containers and two virtual machines. A program in a container manages to crash
+    the kernel it uses. What goes down?
+opciones:
+- texto:
+    es: 'Todo: ese núcleo es el del anfitrión'
+    en: 'Everything: that kernel is the host''s'
+  correcta: true
+  porque:
+    es: Las máquinas virtuales también funcionan encima de él.
+    en: The virtual machines also run on top of it.
+- texto:
+    es: 'Nada: los contenedores están aislados'
+    en: 'Nothing: containers are isolated'
+  porque:
+    es: Aislados entre sí, no del núcleo.
+    en: Isolated from each other, not from the kernel.
+- texto:
+    es: Los tres contenedores, y las máquinas virtuales siguen
+    en: The three containers, and the virtual machines carry on
+  porque:
+    es: Sin el anfitrión no hay quien las ejecute.
+    en: Without the host there is nobody to run them.
+- texto:
+    es: Solo ese contenedor
+    en: Only that container
+  porque:
+    es: No tiene un núcleo propio.
+    en: It has no kernel of its own.
+pistas:
+- es: ¿De quién es el núcleo que usa?
+  en: Whose kernel does it use?
+explicacion:
+  es: Ver [[contenedor]].
+  en: See [[contenedor]].

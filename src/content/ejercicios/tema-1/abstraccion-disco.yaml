@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- abstracciones-del-sistema
+enunciado:
+  es: ¿Con qué abstracción presenta el sistema los datos de un disco?
+  en: With which abstraction does the system present the data on a disk?
+opciones:
+- texto:
+    es: El archivo
+    en: The file
+  correcta: true
+  porque:
+    es: Datos con un nombre.
+    en: Data with a name.
+- texto:
+    es: El proceso
+    en: The process
+  porque:
+    es: Es la del procesador.
+    en: That is the processor's.
+- texto:
+    es: El espacio de direcciones
+    en: The address space
+  porque:
+    es: Es la de la memoria.
+    en: That is memory's.
+- texto:
+    es: El driver
+    en: The driver
+  porque:
+    es: No es una abstracción para los programas.
+    en: It is not an abstraction for programs.
+pistas:
+- es: ¿Qué abres con un editor?
+  en: What do you open with an editor?
+explicacion:
+  es: Ver [[abstracciones-del-sistema]].
+  en: See [[abstracciones-del-sistema]].

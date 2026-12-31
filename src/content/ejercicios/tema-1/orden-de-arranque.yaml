@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- arranque
+enunciado:
+  es: Ordena los pasos del arranque de Linux.
+  en: Put the steps of starting Linux in order.
+pasos:
+- es: Se ejecuta el firmware
+  en: The firmware runs
+- es: Se ejecuta el cargador de arranque
+  en: The boot loader runs
+- es: El núcleo prepara la memoria y los drivers
+  en: The kernel prepares memory and drivers
+- es: Se crea el primer proceso
+  en: The first process is created
+- es: Se ponen en marcha los servicios
+  en: The services start
+pistas:
+- es: Primero, lo que está en un chip de la placa.
+  en: First, what is in a chip on the board.
+explicacion:
+  es: Cada paso pone en marcha el siguiente. Ver [[arranque]].
+  en: Each step starts the next one. See [[arranque]].

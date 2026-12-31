@@ -1,0 +1,10 @@
+nombre: { es: "Módulo del núcleo", en: "Kernel module" }
+tipo: definicion
+definicion:
+  es: "Un trozo de núcleo que se carga y se quita con el sistema en marcha. Una vez cargado, es parte del núcleo."
+  en: "A piece of kernel that is loaded and removed while the system is running. Once loaded, it is part of the kernel."
+alias: { es: ["módulo"], en: ["module"] }
+relacionados: [nucleo-monolitico, driver]
+errores:
+  - es: "Creer que un módulo que falla no afecta al sistema: está dentro del núcleo."
+    en: "Believing that a failing module does not affect the system: it is inside the kernel."

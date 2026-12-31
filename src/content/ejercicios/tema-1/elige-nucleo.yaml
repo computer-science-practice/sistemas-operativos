@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- micronucleo
+- sistemas-para-cada-uso
+enunciado:
+  es: Para un aparato médico, que un driver falle sin arrastrar al resto importa más que la velocidad.
+    ¿Qué núcleo encaja mejor?
+  en: For a medical device, a driver failing without dragging down the rest matters more than speed. Which
+    kernel fits best?
+opciones:
+- texto:
+    es: 'Ninguno: mejor un contenedor'
+    en: 'None: a container is better'
+  porque:
+    es: Un contenedor usa el núcleo del anfitrión.
+    en: A container uses the host's kernel.
+- texto:
+    es: Un micronúcleo
+    en: A microkernel
+  correcta: true
+  porque:
+    es: Aísla los fallos a cambio de más mensajes.
+    en: It isolates failures in exchange for more messages.
+- texto:
+    es: Un monolítico, porque es más rápido
+    en: A monolithic one, because it is faster
+  porque:
+    es: La velocidad no es lo que se pide.
+    en: Speed is not what is asked for.
+- texto:
+    es: Un monolítico con módulos, que aíslan
+    en: A monolithic one with modules, which isolate
+  porque:
+    es: Los módulos no aíslan los fallos.
+    en: Modules do not isolate failures.
+pistas:
+- es: ¿En cuál un driver es un programa aparte?
+  en: In which one is a driver a separate program?
+explicacion:
+  es: Ver [[micronucleo]].
+  en: See [[micronucleo]].

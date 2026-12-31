@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modulos-del-nucleo
+enunciado:
+  es: ¿Qué ventaja tienen los módulos frente a meter todos los drivers en el núcleo al compilarlo?
+  en: What advantage do modules have over building every driver into the kernel?
+opciones:
+- texto:
+    es: Los programas van más rápido
+    en: Programs run faster
+  porque:
+    es: La velocidad es la misma.
+    en: The speed is the same.
+- texto:
+    es: Se carga solo lo que hace falta
+    en: Only what is needed is loaded
+  correcta: true
+  porque:
+    es: El núcleo ocupa menos, y se añade un aparato sin reiniciar.
+    en: The kernel takes less space, and a device can be added without restarting.
+- texto:
+    es: Los puede escribir cualquier usuario del sistema
+    en: Any user of the system can load them
+  porque:
+    es: Cargarlos pide permisos de administrador.
+    en: Loading them requires administrator privileges.
+- texto:
+    es: Un fallo queda aislado
+    en: A failure stays isolated
+  porque:
+    es: 'No: un módulo está dentro del núcleo.'
+    en: 'No: a module is inside the kernel.'
+pistas:
+- es: Piensa en cuántos aparatos distintos existen.
+  en: Think how many different devices exist.
+explicacion:
+  es: Ver [[modulos-del-nucleo]].
+  en: See [[modulos-del-nucleo]].

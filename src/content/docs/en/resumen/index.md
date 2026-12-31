@@ -1,0 +1,50 @@
+---
+title: Summary
+description: Operating Systems summaries for revision.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A condensed version of each topic, for revision.
+
+## Getting to know the system
+
+1. [What an operating system is and how it is organised](tema-1/)
+2. User mode, kernel mode and system calls
+
+## The terminal
+
+3. Commands, files and permissions
+4. Redirections, pipes and filters
+5. Shell scripts
+
+## Processes
+
+6. What a process is and its states
+7. Creating processes: fork, exec and wait
+8. Sharing the processor: scheduling
+9. Threads
+10. Signals
+
+## Memory
+
+11. The memory of a process
+12. Paging
+13. Virtual memory: page faults and replacement
+
+## Files and devices
+
+14. Input and output
+15. Using files from C
+16. Directories, links and protection
+17. How a file is stored on disk
+18. Pipes from C
+
+## Coordinating processes
+
+19. Race conditions and mutual exclusion
+20. Semaphores
+21. Mutexes, condition variables and classic problems
+22. Deadlocks
+23. Shared memory and messages

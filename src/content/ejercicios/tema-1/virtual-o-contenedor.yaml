@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- maquina-virtual
+- contenedor
+enunciado:
+  es: Quieres probar un sistema Windows dentro de un ordenador con Linux. ¿Qué usas?
+  en: You want to try a Windows system inside a computer running Linux. What do you use?
+opciones:
+- texto:
+    es: Un módulo
+    en: A module
+  porque:
+    es: Solo añade partes al núcleo.
+    en: It only adds parts to the kernel.
+- texto:
+    es: Una máquina virtual
+    en: A virtual machine
+  correcta: true
+  porque:
+    es: Lleva su propio núcleo.
+    en: It carries its own kernel.
+- texto:
+    es: Un contenedor
+    en: A container
+  porque:
+    es: Usaría el núcleo Linux.
+    en: It would use the Linux kernel.
+- texto:
+    es: Un demonio
+    en: A daemon
+  porque:
+    es: Es un programa en segundo plano.
+    en: It is a program in the background.
+pistas:
+- es: ¿Hace falta otro núcleo?
+  en: Is another kernel needed?
+explicacion:
+  es: Ver [[maquina-virtual]].
+  en: See [[maquina-virtual]].

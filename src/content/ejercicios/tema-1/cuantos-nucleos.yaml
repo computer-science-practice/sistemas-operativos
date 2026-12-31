@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- contenedor
+- maquina-virtual
+enunciado:
+  es: Un servidor con Linux ejecuta 6 contenedores y 3 máquinas virtuales. Dentro de una de las máquinas
+    hay otros 4 contenedores. ¿Cuántos núcleos de sistema operativo hay en marcha?
+  en: A Linux server runs 6 containers and 3 virtual machines. Inside one of the machines there are another
+    4 containers. How many operating system kernels are running?
+casillas:
+- respuesta: 4
+pistas:
+- es: Los contenedores no añaden ninguno.
+  en: Containers add none.
+explicacion:
+  es: 'El del anfitrión y uno por máquina virtual: 1 + 3 = 4. Ver [[contenedor]].'
+  en: 'The host''s and one per virtual machine: 1 + 3 = 4. See [[contenedor]].'

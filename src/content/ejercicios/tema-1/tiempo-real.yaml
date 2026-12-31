@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- sistemas-para-cada-uso
+enunciado:
+  es: ¿Qué exige un sistema de tiempo real?
+  en: What does a real-time system require?
+opciones:
+- texto:
+    es: Mostrar la hora exacta
+    en: Showing the exact time
+  porque:
+    es: No va de relojes en pantalla.
+    en: It is not about clocks on screen.
+- texto:
+    es: Atender a muchas personas
+    en: Serving many people
+  porque:
+    es: Eso lo busca un servidor.
+    en: A server aims for that.
+- texto:
+    es: Ser el más rápido de media
+    en: Being the fastest on average
+  porque:
+    es: La media no vale si un caso llega tarde.
+    en: The average is no use if one case is late.
+- texto:
+    es: Cumplir siempre los plazos
+    en: Always meeting the deadlines
+  correcta: true
+  porque:
+    es: Llegar tarde es un fallo.
+    en: Being late is a failure.
+pistas:
+- es: Piensa en el airbag.
+  en: Think of the airbag.
+explicacion:
+  es: Ver [[sistemas-para-cada-uso]].
+  en: See [[sistemas-para-cada-uso]].

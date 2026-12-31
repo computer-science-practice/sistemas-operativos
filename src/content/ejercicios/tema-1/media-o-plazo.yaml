@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sistemas-para-cada-uso
+enunciado:
+  es: El sistema A tarda en frenar 2 ms de media, y alguna vez 40. El B tarda siempre 9 ms. El plazo es
+    de 10 ms. ¿Cuál sirve para un sistema de tiempo real?
+  en: System A takes 2 ms to brake on average, and occasionally 40. System B always takes 9 ms. The deadline
+    is 10 ms. Which one is suitable for a real-time system?
+opciones:
+- texto:
+    es: Los dos
+    en: Both
+  porque:
+    es: A no cumple siempre.
+    en: A does not always meet it.
+- texto:
+    es: El A
+    en: A
+  porque:
+    es: Las veces que tarda 40 ms son fallos.
+    en: The times it takes 40 ms are failures.
+- texto:
+    es: Ninguno
+    en: Neither
+  porque:
+    es: 9 ms es menos que 10.
+    en: 9 ms is less than 10.
+- texto:
+    es: El B
+    en: B
+  correcta: true
+  porque:
+    es: Nunca pasa del plazo.
+    en: It never exceeds the deadline.
+pistas:
+- es: Mira el peor caso, no la media.
+  en: Look at the worst case, not the average.
+explicacion:
+  es: Ver [[sistemas-para-cada-uso]].
+  en: See [[sistemas-para-cada-uso]].

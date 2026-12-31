@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- nucleo-hibrido
+- micronucleo
+enunciado:
+  es: ¿Por qué los núcleos híbridos meten dentro del núcleo partes que un micronúcleo dejaría fuera?
+  en: Why do hybrid kernels put inside the kernel parts that a microkernel would leave outside?
+opciones:
+- texto:
+    es: Para ocupar menos memoria
+    en: To take less memory
+  porque:
+    es: Un núcleo mayor ocupa más.
+    en: A bigger kernel takes more.
+- texto:
+    es: Para que un fallo quede aislado
+    en: So that a failure stays isolated
+  porque:
+    es: Meterlas dentro quita ese aislamiento.
+    en: Putting them inside removes that isolation.
+- texto:
+    es: Para no necesitar drivers
+    en: To need no drivers
+  porque:
+    es: Los siguen necesitando.
+    en: They still need them.
+- texto:
+    es: Para ahorrarse mensajes e ir más rápido
+    en: To save messages and go faster
+  correcta: true
+  porque:
+    es: Una llamada dentro del núcleo cuesta menos.
+    en: A call inside the kernel costs less.
+pistas:
+- es: ¿Qué inconveniente tiene un micronúcleo?
+  en: What drawback does a microkernel have?
+explicacion:
+  es: Ver [[nucleo-hibrido]].
+  en: See [[nucleo-hibrido]].

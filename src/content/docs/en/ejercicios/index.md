@@ -1,0 +1,15 @@
+---
+title: Exercises
+description: Interactive exercises for Operating Systems.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Besides multiple choice, in many you write the answer yourself: a
+terminal command, which runs on the page; what a program shows; a number, or the cells of a table. They are checked instantly. When you write a
+command, any one that gives the requested result is accepted, and "Try it" runs it before checking.
+
+## Getting to know the system
+
+1. [What an operating system is and how it is organised](tema-1/) · [exam](tema-1/examen/)

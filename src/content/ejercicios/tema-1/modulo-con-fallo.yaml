@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modulos-del-nucleo
+enunciado:
+  es: Se carga en Linux un módulo con un error que escribe donde no debe. ¿Qué puede pasar?
+  en: A module with a bug that writes where it should not is loaded into Linux. What can happen?
+opciones:
+- texto:
+    es: Se cierra el programa que lo usaba, y nada más
+    en: The program using it closes, and nothing else
+  porque:
+    es: El daño puede estar en otra parte del núcleo.
+    en: The damage may be in another part of the kernel.
+- texto:
+    es: Solo se cierra el módulo
+    en: Only the module closes
+  porque:
+    es: No está aislado del resto.
+    en: It is not isolated from the rest.
+- texto:
+    es: Puede fallar el sistema entero
+    en: The whole system can fail
+  correcta: true
+  porque:
+    es: El módulo es parte del núcleo.
+    en: The module is part of the kernel.
+- texto:
+    es: 'Nada: los módulos no escriben en la memoria'
+    en: 'Nothing: modules do not write to memory'
+  porque:
+    es: Pueden escribir en toda la del núcleo.
+    en: They can write to all the kernel's memory.
+pistas:
+- es: ¿Con qué permisos se ejecuta?
+  en: With what privileges does it run?
+explicacion:
+  es: Ver [[modulos-del-nucleo]].
+  en: See [[modulos-del-nucleo]].

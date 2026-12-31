@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nucleo-monolitico
+- capas-del-sistema
+enunciado:
+  es: En Linux, ¿cuáles de estos fallos pueden parar el ordenador entero? Marca todos.
+  en: On Linux, which of these failures can stop the whole computer? Mark all.
+opciones:
+- texto:
+    es: Un módulo que escribe en la memoria del núcleo
+    en: A module that writes to kernel memory
+  correcta: true
+  porque:
+    es: También es parte del núcleo.
+    en: It is part of the kernel too.
+- texto:
+    es: Una división entre 0 en la biblioteca de C
+    en: A division by 0 in the C library
+  porque:
+    es: Se ejecuta dentro del programa que la llama.
+    en: It runs inside the program that calls it.
+- texto:
+    es: Un puntero equivocado en el reproductor
+    en: A wrong pointer in the player
+  porque:
+    es: El núcleo cierra solo ese programa.
+    en: The kernel closes only that program.
+- texto:
+    es: Un puntero equivocado en el driver de vídeo
+    en: A wrong pointer in the video driver
+  correcta: true
+  porque:
+    es: Está dentro del núcleo.
+    en: It is inside the kernel.
+pistas:
+- es: ¿Qué se ejecuta como parte del núcleo?
+  en: What runs as part of the kernel?
+explicacion:
+  es: Ver [[nucleo-monolitico]].
+  en: See [[nucleo-monolitico]].

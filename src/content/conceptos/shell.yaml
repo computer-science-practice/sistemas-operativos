@@ -1,0 +1,10 @@
+nombre: { es: "Shell", en: "Shell" }
+tipo: definicion
+definicion:
+  es: "El programa que lee lo que pide la persona y pone en marcha otros programas. Puede ser de texto, como bash, o gráfico."
+  en: "The program that reads what a person asks for and starts other programs. It can be text-based, like bash, or graphical."
+alias: { es: ["intérprete de órdenes"], en: ["command interpreter"] }
+relacionados: [nucleo, capas-del-sistema]
+errores:
+  - es: "Confundirlo con el núcleo: el shell es un programa que se puede cambiar por otro."
+    en: "Confusing it with the kernel: the shell is a program that can be replaced by another."

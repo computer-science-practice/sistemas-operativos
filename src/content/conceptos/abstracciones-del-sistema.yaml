@@ -1,0 +1,7 @@
+nombre: { es: "Abstracciones del sistema", en: "System abstractions" }
+tipo: definicion
+definicion:
+  es: "Los objetos cómodos que el sistema pone encima del hardware: el proceso (procesador), el espacio de direcciones (memoria) y el archivo (disco)."
+  en: "The convenient objects the system puts on top of the hardware: the process (processor), the address space (memory) and the file (disk)."
+alias: { es: ["abstracción"], en: ["abstraction"] }
+relacionados: [sistema-operativo]

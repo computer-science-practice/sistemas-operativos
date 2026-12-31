@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- contenedor
+- maquina-virtual
+enunciado:
+  es: ¿Por qué Docker pone en marcha una máquina virtual cuando se usa en un Mac?
+  en: Why does Docker start a virtual machine when used on a Mac?
+opciones:
+- texto:
+    es: Los Mac no tienen núcleo
+    en: Macs have no kernel
+  porque:
+    es: Todos los sistemas tienen uno.
+    en: Every system has one.
+- texto:
+    es: Hace falta un núcleo Linux
+    en: A Linux kernel is needed
+  correcta: true
+  porque:
+    es: El de macOS es otro.
+    en: The macOS one is different.
+- texto:
+    es: Así los contenedores van más rápido
+    en: That way containers run faster
+  porque:
+    es: Añade trabajo, no lo quita.
+    en: It adds work rather than removing it.
+- texto:
+    es: Cada contenedor es una máquina virtual
+    en: Each container is a virtual machine
+  porque:
+    es: Hay una para todos.
+    en: There is one for all of them.
+pistas:
+- es: Un contenedor no lleva núcleo.
+  en: A container carries no kernel.
+explicacion:
+  es: Ver [[contenedor]].
+  en: See [[contenedor]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- mecanismo-y-politica
+enunciado:
+  es: ¿Cuáles de estas son mecanismos, y no políticas? Marca todas.
+  en: Which of these are mechanisms, not policies? Mark all.
+opciones:
+- texto:
+    es: Quitar de la memoria lo que hace más tiempo que no se usa
+    en: Removing from memory what has gone unused longest
+  porque:
+    es: Es un criterio.
+    en: It is a criterion.
+- texto:
+    es: Marcar una página como solo de lectura
+    en: Marking a page as read-only
+  correcta: true
+  porque:
+    es: Es un cómo; falta decir a qué páginas.
+    en: It is a how; which pages is not said.
+- texto:
+    es: Dar más turnos a los programas que responden a la persona
+    en: Giving more turns to programs that respond to the person
+  porque:
+    es: Es un criterio.
+    en: It is a criterion.
+- texto:
+    es: Interrumpir un programa cada 4 ms
+    en: Interrupting a program every 4 ms
+  correcta: true
+  porque:
+    es: Es la forma de recuperar el procesador.
+    en: It is the way to get the processor back.
+pistas:
+- es: Un mecanismo no dice a quién ni cuándo.
+  en: A mechanism does not say who or when.
+explicacion:
+  es: Ver [[mecanismo-y-politica]].
+  en: See [[mecanismo-y-politica]].

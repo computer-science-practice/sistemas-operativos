@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- shell
+- nucleo
+enunciado:
+  es: Se cierra por un fallo el shell de una terminal. ¿Qué le pasa al reproductor que ya sonaba en otra
+    ventana?
+  en: The shell in a terminal closes because of a failure. What happens to the player already playing
+    in another window?
+opciones:
+- texto:
+    es: El ordenador se reinicia
+    en: The computer restarts
+  porque:
+    es: Eso pasaría si cayera el núcleo.
+    en: That would happen if the kernel went down.
+- texto:
+    es: Se para hasta abrir otro shell
+    en: It stops until another shell is opened
+  porque:
+    es: No lo necesita para funcionar.
+    en: It does not need it to work.
+- texto:
+    es: Sigue sonando
+    en: It keeps playing
+  correcta: true
+  porque:
+    es: El shell es un programa más.
+    en: The shell is just another program.
+- texto:
+    es: Se para, porque no hay núcleo
+    en: It stops, because there is no kernel
+  porque:
+    es: El núcleo sigue en marcha.
+    en: The kernel keeps running.
+pistas:
+- es: ¿Quién da el procesador al reproductor?
+  en: Who gives the player the processor?
+explicacion:
+  es: Ver [[shell]].
+  en: See [[shell]].

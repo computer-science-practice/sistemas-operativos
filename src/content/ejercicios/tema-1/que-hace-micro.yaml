@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- micronucleo
+enunciado:
+  es: ¿Qué deja fuera del núcleo un micronúcleo?
+  en: What does a microkernel leave outside the kernel?
+opciones:
+- texto:
+    es: El paso de mensajes
+    en: Message passing
+  porque:
+    es: Es lo que une a los programas.
+    en: It is what joins the programs.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: Eso es un monolítico.
+    en: That is a monolithic one.
+- texto:
+    es: Los drivers y los archivos
+    en: Drivers and files
+  correcta: true
+  porque:
+    es: Son programas aparte.
+    en: They are separate programs.
+- texto:
+    es: El reparto del procesador
+    en: Sharing the processor
+  porque:
+    es: Es de lo poco que queda dentro.
+    en: It is one of the few things left inside.
+pistas:
+- es: Dentro queda lo mínimo.
+  en: The minimum stays inside.
+explicacion:
+  es: Ver [[micronucleo]].
+  en: See [[micronucleo]].

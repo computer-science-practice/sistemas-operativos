@@ -1,0 +1,10 @@
+nombre: { es: "Núcleo", en: "Kernel" }
+tipo: definicion
+definicion:
+  es: "La parte del sistema operativo que está siempre en la memoria y maneja el hardware: procesos, memoria, archivos, dispositivos y red."
+  en: "The part of the operating system that is always in memory and handles the hardware: processes, memory, files, devices and the network."
+alias: { es: ["kernel"], en: ["kernel"] }
+relacionados: [shell, driver, nucleo-monolitico, micronucleo]
+errores:
+  - es: "Pensar que la terminal o el escritorio son parte del núcleo: son programas normales."
+    en: "Thinking that the terminal or the desktop are part of the kernel: they are normal programs."

@@ -1,0 +1,9 @@
+nombre: { es: "Micronúcleo", en: "Microkernel" }
+tipo: definicion
+definicion:
+  es: "Un núcleo que hace lo mínimo (repartir el procesador, manejar la memoria y pasar mensajes) y deja lo demás a programas aparte."
+  en: "A kernel that does the minimum (sharing the processor, handling memory and passing messages) and leaves the rest to separate programs."
+ejemplo:
+  es: "MINIX 3, QNX."
+  en: "MINIX 3, QNX."
+relacionados: [nucleo-monolitico, nucleo-hibrido]

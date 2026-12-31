@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- shell
+enunciado:
+  es: ¿Qué hace un shell?
+  en: What does a shell do?
+opciones:
+- texto:
+    es: Decide qué proceso usa el procesador
+    en: It decides which process uses the processor
+  porque:
+    es: Lo decide el núcleo.
+    en: The kernel decides that.
+- texto:
+    es: Comprueba el hardware al encender
+    en: It checks the hardware when switching on
+  porque:
+    es: Eso es el firmware.
+    en: That is the firmware.
+- texto:
+    es: Lee lo que pides y pone en marcha programas
+    en: It reads what you ask for and starts programs
+  correcta: true
+  porque:
+    es: '`bash` es uno.'
+    en: '`bash` is one.'
+- texto:
+    es: Maneja los registros del disco
+    en: It handles the disk's registers
+  porque:
+    es: Eso es un driver.
+    en: That is a driver.
+pistas:
+- es: Es lo que usas desde una terminal.
+  en: It is what you use from a terminal.
+explicacion:
+  es: Ver [[shell]].
+  en: See [[shell]].

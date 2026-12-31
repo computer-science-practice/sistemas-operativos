@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primer-proceso
+enunciado:
+  es: ¿Quién crea el primer proceso?
+  en: Who creates the first process?
+opciones:
+- texto:
+    es: La persona, al entrar
+    en: The person, on logging in
+  porque:
+    es: Para entonces ya está en marcha.
+    en: By then it is already running.
+- texto:
+    es: El shell
+    en: The shell
+  porque:
+    es: Llega mucho después.
+    en: It comes much later.
+- texto:
+    es: El núcleo
+    en: The kernel
+  correcta: true
+  porque:
+    es: Lo hace al acabar de prepararse.
+    en: It does so once it is ready.
+- texto:
+    es: El firmware
+    en: The firmware
+  porque:
+    es: Solo pone en marcha el cargador.
+    en: It only starts the loader.
+pistas:
+- es: ¿Quién maneja los procesos?
+  en: Who handles processes?
+explicacion:
+  es: Ver [[primer-proceso]].
+  en: See [[primer-proceso]].

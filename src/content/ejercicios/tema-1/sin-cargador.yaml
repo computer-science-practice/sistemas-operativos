@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- arranque
+enunciado:
+  es: Se borra por error el cargador de arranque del disco, y nada más. ¿Hasta dónde llega el ordenador
+    al encenderlo?
+  en: The boot loader is deleted from the disk by mistake, and nothing else. How far does the computer
+    get when switched on?
+opciones:
+- texto:
+    es: Arranca normal, más despacio
+    en: It starts normally, more slowly
+  porque:
+    es: Falta un paso imprescindible.
+    en: An essential step is missing.
+- texto:
+    es: No llega ni al firmware
+    en: It does not even reach the firmware
+  porque:
+    es: El firmware está en un chip, no en el disco.
+    en: The firmware is in a chip, not on the disk.
+- texto:
+    es: Se queda en el firmware
+    en: It stays in the firmware
+  correcta: true
+  porque:
+    es: No encuentra a quién ceder el control.
+    en: It finds nobody to hand control to.
+- texto:
+    es: Llega al núcleo, pero sin servicios
+    en: It reaches the kernel, but without services
+  porque:
+    es: El núcleo lo trae el cargador.
+    en: The loader brings the kernel.
+pistas:
+- es: ¿Quién lo busca?
+  en: Who looks for it?
+explicacion:
+  es: Ver [[arranque]].
+  en: See [[arranque]].

@@ -1,0 +1,10 @@
+nombre: { es: "Demonio", en: "Daemon" }
+tipo: definicion
+definicion:
+  es: "Un programa que funciona en segundo plano, sin ventana ni teclado, y presta un servicio."
+  en: "A program that runs in the background, with no window or keyboard, and provides a service."
+ejemplo:
+  es: "`sshd`, que atiende conexiones a distancia."
+  en: "`sshd`, which serves remote connections."
+alias: { es: ["servicio"], en: ["service"] }
+relacionados: [primer-proceso]

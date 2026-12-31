@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- distribucion
+- nucleo
+enunciado:
+  es: Un programa hecho para Debian no funciona tal cual en Android, aunque los dos usan el núcleo Linux.
+    ¿Por qué?
+  en: A program made for Debian does not run as is on Android, although both use the Linux kernel. Why?
+opciones:
+- texto:
+    es: Porque Debian no usa núcleo
+    en: Because Debian uses no kernel
+  porque:
+    es: Sin núcleo no hay sistema.
+    en: Without a kernel there is no system.
+- texto:
+    es: Le faltan las bibliotecas y piezas que espera
+    en: The libraries and parts it expects are missing
+  correcta: true
+  porque:
+    es: El núcleo es solo una de las capas.
+    en: The kernel is only one of the layers.
+- texto:
+    es: Porque Android no tiene llamadas al sistema
+    en: Because Android has no system calls
+  porque:
+    es: 'Las tiene: su núcleo es Linux.'
+    en: 'It does: its kernel is Linux.'
+- texto:
+    es: Porque Android es un micronúcleo
+    en: Because Android is a microkernel
+  porque:
+    es: Usa el núcleo Linux, monolítico.
+    en: It uses the Linux kernel, monolithic.
+pistas:
+- es: Mira qué hay entre un programa y el núcleo.
+  en: Look at what is between a program and the kernel.
+explicacion:
+  es: Ver [[distribucion]].
+  en: See [[distribucion]].

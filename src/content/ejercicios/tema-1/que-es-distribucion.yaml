@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- distribucion
+enunciado:
+  es: ¿Cuál de estas es una distribución de Linux?
+  en: Which of these is a Linux distribution?
+opciones:
+- texto:
+    es: GRUB
+    en: GRUB
+  porque:
+    es: Es un cargador de arranque.
+    en: It is a boot loader.
+- texto:
+    es: bash
+    en: bash
+  porque:
+    es: Es un *shell*.
+    en: It is a shell.
+- texto:
+    es: Debian
+    en: Debian
+  correcta: true
+  porque:
+    es: Lleva el núcleo Linux y lo demás.
+    en: It carries the Linux kernel and the rest.
+- texto:
+    es: MINIX 3
+    en: MINIX 3
+  porque:
+    es: Es otro sistema, con un micronúcleo.
+    en: It is another system, with a microkernel.
+pistas:
+- es: Se instala entera.
+  en: You install it whole.
+explicacion:
+  es: Ver [[distribucion]].
+  en: See [[distribucion]].

@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- multiprogramacion
+enunciado:
+  es: Dos trabajos llegan a la vez. Cada uno calcula 2 s, espera 6 s a su dispositivo y calcula otros
+    2 s. Con multiprogramación acaban los dos en 12 s. ¿Qué porcentaje de esos 12 s está ocupado el procesador?
+    Con dos decimales.
+  en: Two jobs arrive at once. Each computes for 2 s, waits 6 s for its device and computes for another
+    2 s. With multiprogramming both finish in 12 s. What percentage of those 12 s is the processor busy?
+    To two decimal places.
+casillas:
+- respuesta: 66.66666667
+pistas:
+- es: Suma el cálculo de los dos.
+  en: Add up the computing of both.
+explicacion:
+  es: '8 s de 12 s: el 66,67 %. Con uno solo era el 40 %. Ver [[multiprogramacion]].'
+  en: '8 s out of 12 s: 66.67%. With only one it was 40%. See [[multiprogramacion]].'

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- primer-proceso
+enunciado:
+  es: ¿Qué número tiene el primer proceso en Linux?
+  en: What number does the first process have on Linux?
+respuestas:
+  es:
+  - 1 | uno | el 1
+  en:
+  - 1 | one
+pistas:
+- es: Se llama `init`.
+  en: It is called `init`.
+explicacion:
+  es: Es el 1, y de él descienden los demás. Ver [[primer-proceso]].
+  en: It is number 1, and the others descend from it. See [[primer-proceso]].

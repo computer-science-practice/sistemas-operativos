@@ -1,0 +1,9 @@
+nombre: { es: "Núcleo monolítico", en: "Monolithic kernel" }
+tipo: definicion
+definicion:
+  es: "Un núcleo con todas sus partes, incluidos los drivers, en un solo programa. Es rápido, pero un fallo en un driver puede parar el sistema."
+  en: "A kernel with all its parts, drivers included, in a single program. It is fast, but a failure in a driver can stop the system."
+ejemplo:
+  es: "Linux."
+  en: "Linux."
+relacionados: [micronucleo, modulos-del-nucleo, nucleo-hibrido]

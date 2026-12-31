@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- multiprogramacion
+- tiempo-compartido
+enunciado:
+  es: Un programa lleva un rato calculando sin parar y el sistema pasa a otro. ¿Qué técnica lo permite?
+  en: A program has been computing non-stop for a while and the system moves on to another. Which technique
+    allows it?
+opciones:
+- texto:
+    es: El tiempo compartido
+    en: Time sharing
+  correcta: true
+  porque:
+    es: Se le ha acabado el turno.
+    en: Its turn has run out.
+- texto:
+    es: La virtualización
+    en: Virtualisation
+  porque:
+    es: Imita ordenadores enteros.
+    en: It imitates whole computers.
+- texto:
+    es: El procesamiento por lotes
+    en: Batch processing
+  porque:
+    es: Lo dejaría acabar.
+    en: It would let it finish.
+- texto:
+    es: La multiprogramación sin más
+    en: Multiprogramming alone
+  porque:
+    es: Solo cambiaría si esperase a un dispositivo.
+    en: It would only switch if it waited for a device.
+pistas:
+- es: ¿Está esperando a algo?
+  en: Is it waiting for anything?
+explicacion:
+  es: Ver [[tiempo-compartido]].
+  en: See [[tiempo-compartido]].

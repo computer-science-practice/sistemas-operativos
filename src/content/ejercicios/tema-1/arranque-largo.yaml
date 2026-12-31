@@ -1,0 +1,30 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- arranque
+- primer-proceso
+enunciado:
+  es: Ordena lo que ocurre desde que se enciende el ordenador de la emisora hasta que Ana escribe su primera
+    orden.
+  en: Put in order what happens from switching on the station's computer until Ana types her first command.
+pasos:
+- es: El firmware busca el cargador en el disco
+  en: The firmware looks for the loader on the disk
+- es: GRUB lleva el núcleo a la memoria
+  en: GRUB brings the kernel into memory
+- es: El núcleo carga los drivers
+  en: The kernel loads the drivers
+- es: Se crea el proceso número 1
+  en: Process number 1 is created
+- es: '`systemd` pone en marcha los demonios'
+  en: '`systemd` starts the daemons'
+- es: Ana entra con su contraseña
+  en: Ana logs in with her password
+- es: Se pone en marcha `bash`
+  en: '`bash` starts'
+pistas:
+- es: El *shell* es lo último, y los demonios no necesitan que entre nadie.
+  en: The shell comes last, and daemons do not need anyone to log in.
+explicacion:
+  es: Ver [[arranque]].
+  en: See [[arranque]].

@@ -1,0 +1,9 @@
+nombre: { es: "Sistema operativo", en: "Operating system" }
+tipo: definicion
+definicion:
+  es: "El programa que está entre los demás programas y el hardware: facilita el uso del ordenador y reparte sus recursos."
+  en: "The program between the other programs and the hardware: it makes the computer easier to use and shares out its resources."
+ejemplo:
+  es: "Linux, Windows, macOS, Android."
+  en: "Linux, Windows, macOS, Android."
+relacionados: [nucleo, abstracciones-del-sistema]

@@ -1,0 +1,9 @@
+nombre: { es: "Distribución de Linux", en: "Linux distribution" }
+tipo: definicion
+definicion:
+  es: "El núcleo Linux junto con las órdenes básicas, un instalador de programas y, a menudo, un escritorio."
+  en: "The Linux kernel together with the basic commands, a program installer and, often, a desktop."
+ejemplo:
+  es: "Debian, Ubuntu, Fedora."
+  en: "Debian, Ubuntu, Fedora."
+relacionados: [nucleo]

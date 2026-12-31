@@ -1,0 +1,6 @@
+nombre: { es: "Capas del sistema", en: "System layers" }
+tipo: definicion
+definicion:
+  es: "De arriba abajo: programas, bibliotecas, llamadas al sistema, núcleo y hardware. Cada una usa la de abajo."
+  en: "From top to bottom: programs, libraries, system calls, kernel and hardware. Each uses the one below."
+relacionados: [nucleo, shell]

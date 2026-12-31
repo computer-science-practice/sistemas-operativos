@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- shell
+- capas-del-sistema
+enunciado:
+  es: ¿Cuáles de estas afirmaciones son ciertas? Marca todas.
+  en: Which of these statements are true? Mark all.
+opciones:
+- texto:
+    es: Sin shell, ningún programa puede funcionar
+    en: Without a shell, no program can work
+  porque:
+    es: Los demonios, por ejemplo, no lo necesitan.
+    en: Daemons, for example, do not need it.
+- texto:
+    es: Puede haber varios shells distintos en marcha a la vez
+    en: Several different shells can be running at once
+  correcta: true
+  porque:
+    es: Son programas normales.
+    en: They are normal programs.
+- texto:
+    es: El shell se ejecuta dentro del núcleo
+    en: The shell runs inside the kernel
+  porque:
+    es: Es un programa como los demás.
+    en: It is a program like any other.
+- texto:
+    es: El shell pide al núcleo que ponga en marcha los programas
+    en: The shell asks the kernel to start programs
+  correcta: true
+  porque:
+    es: Lo hace con llamadas al sistema.
+    en: It does so with system calls.
+pistas:
+- es: Trátalo como a cualquier otro programa.
+  en: Treat it like any other program.
+explicacion:
+  es: Ver [[shell]].
+  en: See [[shell]].

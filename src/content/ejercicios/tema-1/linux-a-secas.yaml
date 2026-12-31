@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- distribucion
+enunciado:
+  es: En rigor, ¿qué es Linux?
+  en: Strictly speaking, what is Linux?
+opciones:
+- texto:
+    es: Un escritorio
+    en: A desktop
+  porque:
+    es: Hay varios, y ninguno es Linux.
+    en: There are several, and none is Linux.
+- texto:
+    es: Un lenguaje
+    en: A language
+  porque:
+    es: Está escrito en C sobre todo.
+    en: It is written mostly in C.
+- texto:
+    es: Un núcleo
+    en: A kernel
+  correcta: true
+  porque:
+    es: Lo demás lo añade la distribución.
+    en: The distribution adds the rest.
+- texto:
+    es: Una terminal
+    en: A terminal
+  porque:
+    es: Es un programa que usa el núcleo.
+    en: It is a program that uses the kernel.
+pistas:
+- es: Android lo usa, con otras piezas encima.
+  en: Android uses it, with other parts on top.
+explicacion:
+  es: Ver [[distribucion]].
+  en: See [[distribucion]].

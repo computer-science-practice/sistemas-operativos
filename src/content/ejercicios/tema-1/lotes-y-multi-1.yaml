@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- multiprogramacion
+- procesamiento-por-lotes
+enunciado:
+  es: Dos trabajos iguales calculan 3 s, esperan 5 s a su dispositivo y calculan 1 s más. Hay un solo
+    procesador. ¿Cuántos segundos hacen falta para acabar los dos?
+  en: Two equal jobs compute for 3 s, wait 5 s for their device and compute for 1 s more. There is a single
+    processor. How many seconds are needed to finish both?
+casillas:
+- nombre:
+    es: Uno detrás de otro
+    en: One after another
+  respuesta: 18
+- nombre:
+    es: Con multiprogramación
+    en: With multiprogramming
+  respuesta: 12
+pistas:
+- es: El segundo empieza cuando el primero espera, en el segundo 3.
+  en: The second starts when the first waits, at second 3.
+explicacion:
+  es: Seguidos, 9 + 9 = 18. Con multiprogramación, el segundo calcula de 3 a 6, espera hasta 11 y acaba
+    en 12. Ver [[multiprogramacion]].
+  en: In sequence, 9 + 9 = 18. With multiprogramming, the second computes from 3 to 6, waits until 11
+    and finishes at 12. See [[multiprogramacion]].

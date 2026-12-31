@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- micronucleo
+enunciado:
+  es: Leer un bloque lleva 100 µs de disco. En un monolítico se añaden 2 µs de llamada. En un micronúcleo
+    se añaden 8 mensajes de 3 µs. ¿Cuántos microsegundos más tarda el micronúcleo?
+  en: Reading a block takes 100 µs of disk. A monolithic kernel adds 2 µs of call. A microkernel adds
+    8 messages of 3 µs. How many more microseconds does the microkernel take?
+respuestas:
+  es:
+  - 22 | 22 µs
+  en:
+  - 22 | 22 µs
+pistas:
+- es: El disco tarda lo mismo en los dos.
+  en: The disk takes the same in both.
+explicacion:
+  es: '8 · 3 − 2 = 22 µs: 124 frente a 102. Ver [[micronucleo]].'
+  en: '8 · 3 − 2 = 22 µs: 124 versus 102. See [[micronucleo]].'

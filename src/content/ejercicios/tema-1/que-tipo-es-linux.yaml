@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nucleo-monolitico
+- modulos-del-nucleo
+enunciado:
+  es: ¿Qué tipo de núcleo es Linux?
+  en: What type of kernel is Linux?
+opciones:
+- texto:
+    es: Híbrido, como Windows
+    en: Hybrid, like Windows
+  porque:
+    es: No nació con esas ideas.
+    en: It was not born with those ideas.
+- texto:
+    es: Monolítico, con módulos
+    en: Monolithic, with modules
+  correcta: true
+  porque:
+    es: Lo cargado es parte del núcleo.
+    en: What is loaded is part of the kernel.
+- texto:
+    es: 'Ninguno: es un *shell*'
+    en: 'None: it is a shell'
+  porque:
+    es: Es justo un núcleo.
+    en: It is precisely a kernel.
+- texto:
+    es: Micronúcleo
+    en: Microkernel
+  porque:
+    es: Sus drivers no son programas aparte.
+    en: Its drivers are not separate programs.
+pistas:
+- es: Sus partes se llaman unas a otras como funciones.
+  en: Its parts call each other like functions.
+explicacion:
+  es: Ver [[nucleo-monolitico]].
+  en: See [[nucleo-monolitico]].

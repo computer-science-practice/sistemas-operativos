@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- demonio
+- nucleo
+enunciado:
+  es: En el servidor de la emisora se cierra por un error `sshd`. ¿Qué deja de funcionar?
+  en: On the station's server, `sshd` closes because of an error. What stops working?
+opciones:
+- texto:
+    es: La lectura del disco
+    en: Reading the disk
+  porque:
+    es: No depende de `sshd`.
+    en: It does not depend on `sshd`.
+- texto:
+    es: Todos los demás demonios
+    en: All the other daemons
+  porque:
+    es: Son procesos distintos.
+    en: They are different processes.
+- texto:
+    es: Entrar desde otro ordenador
+    en: Logging in from another computer
+  correcta: true
+  porque:
+    es: Es el servicio que da ese demonio.
+    en: That is the service this daemon provides.
+- texto:
+    es: El reparto del procesador
+    en: Processor sharing
+  porque:
+    es: Lo hace el núcleo, que sigue.
+    en: The kernel does it, and it carries on.
+pistas:
+- es: Un demonio, un servicio.
+  en: One daemon, one service.
+explicacion:
+  es: Ver [[demonio]].
+  en: See [[demonio]].

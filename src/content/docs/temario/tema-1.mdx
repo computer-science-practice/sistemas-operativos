@@ -1,0 +1,266 @@
+---
+title: 'Tema 1. Qué es un sistema operativo y cómo se organiza'
+description: 'Para qué sirve un sistema operativo, qué piezas tiene, cómo arranca y en qué se diferencian Linux, Windows y macOS.'
+sidebar:
+  label: '1. Qué es un sistema operativo y cómo se organiza'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Radio Marejada emite por Internet desde un solo ordenador. Mientras suena una canción, ese ordenador descarga la siguiente, apunta quién escucha y deja que Ana escriba un correo. Son varios programas para un procesador, una memoria y un disco. Este tema explica quién los pone de acuerdo.
+
+## Para qué sirve
+
+<Explica concepto="sistema-operativo">
+
+
+Un **sistema operativo** es el programa que está entre los demás programas y el hardware. Hace dos trabajos:
+
+- **Facilita** el uso del ordenador: un programa pide "abre el archivo `rock.txt`" sin saber cómo es el disco.
+- **Reparte** el procesador, la memoria y los dispositivos entre los programas, y evita que unos estropeen a otros.
+
+**Ejemplo.** El reproductor de la emisora y el correo de Ana quieren escribir en el disco a la vez. Ninguno sabe que el otro existe. El sistema recibe las dos peticiones y las atiende sin mezclar los datos.
+
+
+</Explica>
+
+<Explica concepto="abstracciones-del-sistema">
+
+
+Para facilitar las cosas, el sistema inventa objetos cómodos encima de los reales. Son sus **abstracciones**:
+
+| Lo que hay de verdad | Lo que ve un programa |
+|---|---|
+| Procesador | **Proceso**: un programa en marcha, como si tuviera el procesador para él solo |
+| Memoria RAM | **Espacio de direcciones**: una memoria propia, que empieza donde siempre |
+| Disco | **Archivo**: datos con un nombre |
+
+Casi toda la asignatura trata de estas tres.
+
+
+</Explica>
+
+<Explica concepto="mecanismo-y-politica">
+
+
+Al repartir hay dos preguntas distintas:
+
+- El **mecanismo** es el cómo: cambiar de un programa a otro.
+- La **política** es el criterio: a cuál le toca ahora.
+
+Conviene separarlas. Así se puede cambiar el criterio sin rehacer el resto.
+
+**Ejemplo.** Una puerta con tarjeta es un mecanismo. La lista de quién puede entrar es la política.
+
+
+</Explica>
+
+## Las piezas
+
+<Explica concepto="nucleo">
+
+
+El **núcleo** (*kernel*) es la parte del sistema operativo que está siempre en la memoria y maneja el hardware. Se encarga de los procesos, la memoria, los archivos, los dispositivos y la red.
+
+Lo demás son programas normales que vienen con él: la terminal, los que copian archivos, el escritorio.
+
+
+</Explica>
+
+<Explica concepto="distribucion">
+
+
+Linux es, en rigor, solo un núcleo. Lo que se instala es una **distribución**: el núcleo Linux, las órdenes básicas (muchas, del proyecto GNU), un instalador de programas y, a menudo, un escritorio. Debian, Ubuntu y Fedora son distribuciones. Android también usa el núcleo Linux, con otras piezas encima.
+
+
+</Explica>
+
+<Explica concepto="capas-del-sistema">
+
+
+Un programa casi nunca habla directamente con el núcleo. Hay unas capas, y cada una usa la de abajo:
+
+<Diagrama nombre="tema-1/capas" />
+
+Las **bibliotecas** son funciones ya escritas, como `printf`. Las **llamadas al sistema** son las peticiones que entiende el núcleo, como `write`. El tema 2 las explica.
+
+
+</Explica>
+
+<Explica concepto="shell">
+
+
+La persona también necesita una forma de pedir cosas. El ***shell*** es el programa que lee lo que quieres y pone en marcha otros programas. Puede ser de texto, como `bash` en una **terminal**, o gráfico, como el escritorio.
+
+El *shell* no es parte del núcleo: es un programa más, y se puede cambiar por otro.
+
+
+</Explica>
+
+<Explica concepto="driver">
+
+
+Cada dispositivo habla a su manera. Un **driver** (controlador, en muchos libros) es la parte del sistema que sabe manejar un modelo concreto. El resto del núcleo le pide "lee este bloque" y el driver lo traduce a las órdenes de ese disco.
+
+Gracias a eso, cambiar de disco no obliga a cambiar los programas.
+
+
+</Explica>
+
+<Explica concepto="demonio">
+
+
+Muchas tareas las hacen programas que funcionan en segundo plano, sin ventana ni teclado: los **demonios** (*daemons*) o servicios. Uno conecta la red, otro imprime, otro pone en marcha tareas a su hora. En Linux sus nombres suelen acabar en `d`, como `sshd`.
+
+
+</Explica>
+
+## Cómo se organiza un núcleo
+
+<Explica concepto="nucleo-monolitico">
+
+
+En un núcleo **monolítico**, todo está en un solo programa: procesos, memoria, archivos, red y drivers. Sus partes se llaman unas a otras como funciones normales, y eso es rápido. El inconveniente es que un fallo en un driver puede parar el sistema entero.
+
+Linux es monolítico.
+
+
+</Explica>
+
+<Explica concepto="micronucleo">
+
+
+En un **micronúcleo**, el núcleo hace lo mínimo: repartir el procesador, manejar la memoria y pasar mensajes entre programas. Los archivos, la red y los drivers son programas aparte.
+
+Si falla uno, se vuelve a arrancar y los demás siguen. A cambio, cada petición necesita varios mensajes y varios cambios de un programa a otro, y eso cuesta tiempo.
+
+MINIX 3 y QNX son micronúcleos.
+
+
+</Explica>
+
+<Explica concepto="modulos-del-nucleo">
+
+
+Un **módulo** es un trozo de núcleo que se carga y se quita con el sistema en marcha. Linux los usa para los drivers: solo carga los de los aparatos que hay.
+
+Un módulo cargado es parte del núcleo, con todo su poder. Por eso Linux sigue siendo monolítico aunque tenga módulos.
+
+
+</Explica>
+
+<Explica concepto="nucleo-hibrido">
+
+
+Windows y macOS se suelen llamar **híbridos**. Nacieron con ideas de los micronúcleos, pero casi todo se ejecuta dentro del núcleo para ir más rápido.
+
+| | Monolítico | Micronúcleo |
+|---|---|---|
+| Dónde está un driver | Dentro del núcleo | En un programa aparte |
+| Si falla un driver | Puede caer todo | Se vuelve a arrancar |
+| Coste de una petición | Una llamada | Varios mensajes |
+| Ejemplo | Linux | QNX, MINIX 3 |
+
+
+</Explica>
+
+## De una tarea a muchas
+
+<Explica concepto="procesamiento-por-lotes">
+
+
+Los primeros sistemas trabajaban **por lotes**: se juntaban los trabajos y se ejecutaban uno detrás de otro, sin nadie delante. Mientras un trabajo esperaba a la cinta, el procesador no hacía nada.
+
+
+</Explica>
+
+<Explica concepto="multiprogramacion">
+
+
+La **multiprogramación** arregló eso. Se tienen varios programas en la memoria y, cuando uno espera a un dispositivo, el procesador pasa a otro.
+
+**Ejemplo.** Un trabajo calcula 2 s, espera 6 s a la cinta y calcula otros 2 s: tarda 10 s y usa el procesador 4. Ejecutar dos trabajos iguales uno detrás de otro lleva 20 s. Con multiprogramación, el segundo calcula mientras el primero espera, y los dos acaban en 12 s.
+
+
+</Explica>
+
+<Explica concepto="tiempo-compartido">
+
+
+El **tiempo compartido** va un paso más allá: el sistema cambia de programa muchas veces por segundo, aunque ninguno esté esperando. Con un solo núcleo de procesador no se ejecutan a la vez, pero lo parece, y se puede escribir mientras suena la música.
+
+La diferencia está en el motivo del cambio. En la multiprogramación, el programa espera; en el tiempo compartido, además, se le acaba el turno.
+
+
+</Explica>
+
+<Explica concepto="sistemas-para-cada-uso">
+
+
+No todos los sistemas buscan lo mismo:
+
+- En un **ordenador personal** importa que responda pronto.
+- En un **servidor**, atender a muchos.
+- En un **móvil**, gastar poca batería.
+- En un sistema de **tiempo real**, como el del airbag de un coche, cumplir un plazo siempre. Llegar tarde es fallar.
+
+
+</Explica>
+
+## Arrancar
+
+<Explica concepto="arranque">
+
+
+Al encender, la memoria RAM está vacía y no hay sistema operativo. Se llega a él por pasos:
+
+1. El procesador ejecuta el **firmware** (UEFI, o BIOS en los antiguos), que está en un chip de la placa y comprueba el hardware.
+2. El firmware busca en el disco el **cargador de arranque** y lo ejecuta. En Linux suele ser GRUB.
+3. El cargador lleva el **núcleo** a la memoria y le cede el control.
+4. El núcleo prepara la memoria y los drivers y crea el **primer proceso**.
+5. Ese proceso pone en marcha los servicios y la pantalla para entrar.
+
+
+</Explica>
+
+<Explica concepto="primer-proceso">
+
+
+El **primer proceso** tiene el número 1 y se llama `init`. En la mayoría de las distribuciones de hoy es `systemd`. De él descienden todos los demás programas, y sigue en marcha hasta apagar.
+
+
+</Explica>
+
+## Un ordenador dentro de otro
+
+<Explica concepto="maquina-virtual">
+
+
+Una **máquina virtual** imita un ordenador entero, con su procesador, su memoria y su disco. Dentro se instala un sistema operativo completo, con su propio núcleo. El programa que reparte el ordenador real entre las máquinas virtuales es el **hipervisor**.
+
+Así se prueba Linux sin quitar Windows, o se separan los servidores de varios clientes.
+
+
+</Explica>
+
+<Explica concepto="contenedor">
+
+
+Un **contenedor**, como los de Docker, no imita un ordenador. Es un grupo de procesos aislados: tienen sus archivos y su red, pero usan **el mismo núcleo** que los demás.
+
+| | Máquina virtual | Contenedor |
+|---|---|---|
+| Núcleo | El suyo | El del anfitrión |
+| Arranque | Como un ordenador | Como un programa |
+| Aislamiento | Mayor | Menor |
+
+Un contenedor de Linux necesita un núcleo Linux. Por eso Docker, en Windows y en Mac, pone en marcha una máquina virtual pequeña con Linux y mete en ella los contenedores.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 1](../../ejercicios/tema-1/). Si dudas entre núcleo, *shell* y biblioteca, pregúntate en qué capa está cada uno.

@@ -1,0 +1,7 @@
+nombre: { es: "Driver", en: "Driver" }
+tipo: definicion
+definicion:
+  es: "La parte del sistema que sabe manejar un dispositivo concreto."
+  en: "The part of the system that knows how to handle a particular device."
+alias: { es: ["controlador de dispositivo"], en: ["device driver"] }
+relacionados: [nucleo, modulos-del-nucleo]
