@@ -1,0 +1,7 @@
+nombre: { es: "Guion de shell", en: "Shell script" }
+tipo: definicion
+definicion:
+  es: "Un archivo de texto con órdenes. Su primera línea, `#!/bin/bash`, dice qué programa lo lee."
+  en: "A text file with commands. Its first line, `#!/bin/bash`, says which program reads it."
+alias: { es: ["script", "guion"], en: ["script"] }
+relacionados: [argumentos-de-un-guion, chmod]

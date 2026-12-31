@@ -1,0 +1,6 @@
+nombre: { es: "Función del shell", en: "Shell function" }
+tipo: definicion
+definicion:
+  es: "Un grupo de órdenes con nombre. Da su resultado escribiéndolo; `return` solo da un estado de salida."
+  en: "A named group of commands. It gives its result by writing it; `return` only gives an exit status."
+relacionados: [sustitucion-de-ordenes, estado-de-salida]

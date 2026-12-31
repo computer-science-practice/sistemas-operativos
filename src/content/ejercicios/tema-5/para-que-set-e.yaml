@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guion-que-se-para
+enunciado:
+  es: ¿Qué hace `set -e` al principio de un guion?
+  en: What does `set -e` do at the start of a script?
+opciones:
+- texto:
+    es: Repite las que fallan
+    en: It repeats those that fail
+  porque:
+    es: No repite nada.
+    en: It repeats nothing.
+- texto:
+    es: Oculta los errores
+    en: It hides the errors
+  porque:
+    es: Se siguen viendo.
+    en: They are still seen.
+- texto:
+    es: Muestra cada orden
+    en: It shows each command
+  porque:
+    es: Eso es `set -x`.
+    en: That is `set -x`.
+- texto:
+    es: Lo para si una orden falla
+    en: It stops it if a command fails
+  correcta: true
+  porque:
+    es: Sin eso, el guion sigue.
+    en: Without it, the script goes on.
+pistas:
+- es: La e es de error.
+  en: The e is for error.
+explicacion:
+  es: Ver [[guion-que-se-para]].
+  en: See [[guion-que-se-para]].

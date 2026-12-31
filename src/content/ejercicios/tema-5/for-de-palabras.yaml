@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- for
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '3'
+figura:
+  codigo:
+    es: "for d in lunes martes jueves; do\n    echo \"$d\"\ndone | wc -l"
+    en: "for d in lunes martes jueves; do\n    echo \"$d\"\ndone | wc -l"
+pistas:
+- es: Cada vuelta escribe una línea.
+  en: Each pass writes one line.
+explicacion:
+  es: Hay tres palabras en la lista. Ver [[for]].
+  en: There are three words in the list. See [[for]].

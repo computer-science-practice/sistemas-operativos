@@ -1,0 +1,9 @@
+nombre: { es: "Comparar textos o números", en: "Comparing texts or numbers" }
+tipo: regla
+definicion:
+  es: "En `[ ]`, `=` y `!=` son para textos; `-eq`, `-ne`, `-lt`, `-le`, `-gt` y `-ge`, para números."
+  en: "In `[ ]`, `=` and `!=` are for texts; `-eq`, `-ne`, `-lt`, `-le`, `-gt` and `-ge`, for numbers."
+relacionados: [test]
+errores:
+  - es: "Escribir `[ 9 > 10 ]`: es una redirección."
+    en: "Writing `[ 9 > 10 ]`: it is a redirection."

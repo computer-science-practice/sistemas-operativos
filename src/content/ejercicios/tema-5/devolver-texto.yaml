@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-del-shell
+enunciado:
+  es: ¿Cómo da un texto como resultado una función del shell?
+  en: How does a shell function give a text as its result?
+opciones:
+- texto:
+    es: Con `exit "texto"`
+    en: With `exit "text"`
+  porque:
+    es: Acabaría el guion entero.
+    en: It would end the whole script.
+- texto:
+    es: Lo escribe con `echo`
+    en: It writes it with `echo`
+  correcta: true
+  porque:
+    es: Y quien la llama lo recoge con `$( )`.
+    en: And the caller picks it up with `$( )`.
+- texto:
+    es: Con `return "texto"`
+    en: With `return "text"`
+  porque:
+    es: '`return` solo admite números de 0 a 255.'
+    en: '`return` only accepts numbers from 0 to 255.'
+- texto:
+    es: No puede
+    en: It cannot
+  porque:
+    es: Puede, escribiéndolo.
+    en: It can, by writing it.
+pistas:
+- es: Igual que cualquier otra orden.
+  en: Like any other command.
+explicacion:
+  es: Ver [[funcion-del-shell]].
+  en: See [[funcion-del-shell]].

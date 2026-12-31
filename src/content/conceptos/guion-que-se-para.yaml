@@ -1,0 +1,6 @@
+nombre: { es: "Parar al primer fallo", en: "Stopping at the first failure" }
+tipo: metodo
+definicion:
+  es: "`set -e` para el guion si una orden falla y `set -u`, si se usa una variable que no existe."
+  en: "`set -e` stops the script if a command fails and `set -u`, if a variable that does not exist is used."
+relacionados: [estado-de-salida, guion]

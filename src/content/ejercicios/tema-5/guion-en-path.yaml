@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variable-de-entorno
+- guion
+enunciado:
+  es: Ana escribe `saluda.sh` en la carpeta donde está el guion, y sale "command not found". ¿Qué dos
+    cosas lo arreglan? Marca todas.
+  en: Ana types `saluda.sh` in the folder where the script is, and gets "command not found". Which two
+    things fix it? Mark all.
+opciones:
+- texto:
+    es: Añadir esa carpeta a `PATH`
+    en: Adding that folder to `PATH`
+  correcta: true
+  porque:
+    es: El shell la mirará.
+    en: The shell will look there.
+- texto:
+    es: Ejecutar `export saluda.sh`
+    en: Running `export saluda.sh`
+  porque:
+    es: '`export` es para variables.'
+    en: '`export` is for variables.'
+- texto:
+    es: Escribir `./saluda.sh`
+    en: Typing `./saluda.sh`
+  correcta: true
+  porque:
+    es: Con una ruta, no se busca.
+    en: With a path, no search is made.
+- texto:
+    es: Ejecutar `chmod +x saluda.sh`
+    en: Running `chmod +x saluda.sh`
+  porque:
+    es: El permiso daría otro mensaje.
+    en: The permission would give another message.
+pistas:
+- es: ¿Dónde busca el shell las órdenes?
+  en: Where does the shell look for commands?
+explicacion:
+  es: Ver [[variable-de-entorno]].
+  en: See [[variable-de-entorno]].

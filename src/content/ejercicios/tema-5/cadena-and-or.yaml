@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- y-si-va-bien
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 'B
+
+  C
+
+  E'
+figura:
+  codigo:
+    es: 'false && echo A || echo B
+
+      true && false || echo C
+
+      true || echo D && echo E'
+    en: 'false && echo A || echo B
+
+      true && false || echo C
+
+      true || echo D && echo E'
+pistas:
+- es: Van de izquierda a derecha, las dos con la misma fuerza.
+  en: They go from left to right, both with the same strength.
+explicacion:
+  es: 'La tercera: `true` va bien, se salta D, y como lo último fue bien, escribe E. Ver [[y-si-va-bien]].'
+  en: 'The third: `true` goes well, D is skipped, and as the last thing went well, it writes E. See [[y-si-va-bien]].'

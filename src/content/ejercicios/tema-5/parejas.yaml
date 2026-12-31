@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- for
+- cuentas-en-el-shell
+enunciado:
+  es: 'Escribe el guion `triangulo.sh`. Recibe un número n y muestra un triángulo de n líneas: la primera
+    con un `*`, la segunda con dos… Sin espacios. Se prueba, entre otras, con `./triangulo.sh 3`, `./triangulo.sh
+    1`.'
+  en: 'Write the script `triangulo.sh`. It receives a number n and shows a triangle of n lines: the first
+    with one `*`, the second with two… No spaces. It is tested, among others, with `./triangulo.sh 3`,
+    `./triangulo.sh 1`.'
+guion: triangulo.sh
+pruebas:
+- ./triangulo.sh 3
+- ./triangulo.sh 1
+- ./triangulo.sh 5
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nl=\ni=0\nwhile [ $i -lt \"$1\" ]; do\n    l=\"$l*\"\n    echo \"$l\"\n    i=$((i\
+  \ + 1))\ndone"
+pistas:
+- es: Añade un asterisco a una variable en cada vuelta. Sin comillas, el shell lo cambiaría por los archivos.
+  en: Add an asterisk to a variable on each pass. Without quotes, the shell would replace it with the
+    files.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

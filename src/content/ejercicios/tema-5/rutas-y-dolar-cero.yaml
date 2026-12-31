@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- argumentos-de-un-guion
+enunciado:
+  es: Se ejecuta `./copia.sh "mi lista.txt" extra`. ¿Cuánto vale `$#`?
+  en: '`./copia.sh "mi lista.txt" extra` is run. What is `$#`?'
+respuestas:
+  es:
+  - 2 | dos
+  en:
+  - 2 | two
+pistas:
+- es: El nombre del guion no cuenta.
+  en: The script's name does not count.
+explicacion:
+  es: Ver [[argumentos-de-un-guion]].
+  en: See [[argumentos-de-un-guion]].

@@ -1,0 +1,19 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- while
+- cuentas-en-el-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 13 21
+figura:
+  codigo:
+    es: "a=1\nb=1\nwhile [ $b -lt 20 ]; do\n    c=$((a + b))\n    a=$b\n    b=$c\ndone\necho $a $b"
+    en: "a=1\nb=1\nwhile [ $b -lt 20 ]; do\n    c=$((a + b))\n    a=$b\n    b=$c\ndone\necho $a $b"
+pistas:
+- es: Apunta `a` y `b` en cada vuelta.
+  en: Write down `a` and `b` on each pass.
+explicacion:
+  es: Pasa por 1 2, 2 3, 3 5, 5 8, 8 13 y 13 21. Ver [[while]].
+  en: It goes through 1 2, 2 3, 3 5, 5 8, 8 13 and 13 21. See [[while]].

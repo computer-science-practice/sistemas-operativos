@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- argumentos-de-un-guion
+enunciado:
+  es: Escribe el guion `al-reves.sh`. Recibe dos argumentos y los muestra en orden contrario, separados
+    por un espacio. Se prueba, entre otras, con `./al-reves.sh uno dos`, `./al-reves.sh mar sol`.
+  en: Write the script `al-reves.sh`. It receives two arguments and shows them in reverse order, separated
+    by a space. It is tested, among others, with `./al-reves.sh uno dos`, `./al-reves.sh mar sol`.
+guion: al-reves.sh
+pruebas:
+- ./al-reves.sh uno dos
+- ./al-reves.sh mar sol
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  echo "$2 $1"'
+pistas:
+- es: Primero el segundo.
+  en: First the second one.
+explicacion:
+  es: Ver [[argumentos-de-un-guion]].
+  en: See [[argumentos-de-un-guion]].

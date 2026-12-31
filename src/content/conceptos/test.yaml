@@ -1,0 +1,7 @@
+nombre: { es: "La orden `[ ]`", en: "The `[ ]` command" }
+tipo: definicion
+definicion:
+  es: "Comprueba textos, números o archivos y acaba con 0 o con 1. Necesita espacios por dentro."
+  en: "It checks texts, numbers or files and ends with 0 or 1. It needs spaces inside."
+alias: { es: ["test"], en: ["test"] }
+relacionados: [if, texto-o-numero]

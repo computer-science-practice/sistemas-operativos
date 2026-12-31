@@ -1,0 +1,6 @@
+nombre: { es: "Argumentos de un guion", en: "Script arguments" }
+tipo: definicion
+definicion:
+  es: "`$1`, `$2`… son lo que se escribe detrás del nombre; `$#`, cuántos hay; `\"$@\"`, todos; `$0`, el nombre."
+  en: "`$1`, `$2`… are what is typed after the name; `$#`, how many; `\"$@\"`, all of them; `$0`, the name."
+relacionados: [guion, for]

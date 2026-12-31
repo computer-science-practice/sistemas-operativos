@@ -1,0 +1,6 @@
+nombre: { es: "if en el shell", en: "if in the shell" }
+tipo: definicion
+definicion:
+  es: "Ejecuta una orden y entra si acaba con 0. Se cierra con `fi`."
+  en: "It runs a command and goes in if it ends with 0. It is closed with `fi`."
+relacionados: [test, estado-de-salida]

@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- test
+- texto-o-numero
+enunciado:
+  es: Escribe la opción de `[ ]` que comprueba cada cosa.
+  en: Write the option of `[ ]` that checks each thing.
+columnas:
+- es: Qué comprueba
+  en: What it checks
+- es: Opción
+  en: Option
+filas:
+- - es: Es una carpeta
+    en: It is a folder
+  - ?-d
+- - es: El número es menor
+    en: The number is less
+  - ?-lt
+- - es: El texto está vacío
+    en: The text is empty
+  - ?-z
+- - es: Los números son distintos
+    en: The numbers are different
+  - ?-ne
+- - es: Se puede ejecutar
+    en: It can be executed
+  - ?-x
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '*Directory*, *less than*, *zero*, *not equal*, *execute*.'
+  en: Directory, less than, zero, not equal, execute.
+explicacion:
+  es: Ver [[test]].
+  en: See [[test]].

@@ -1,0 +1,9 @@
+nombre: { es: "Variable del shell", en: "Shell variable" }
+tipo: definicion
+definicion:
+  es: "Se crea con `nombre=valor`, sin espacios, y se lee con `$nombre` o `${nombre}`. Si no existe, es texto vacío."
+  en: "It is created with `name=value`, no spaces, and read with `$name` or `${name}`. If it does not exist, it is empty text."
+relacionados: [comillas-y-variables, variable-de-entorno]
+errores:
+  - es: "Poner espacios alrededor del `=`."
+    en: "Putting spaces around the `=`."

@@ -1,0 +1,9 @@
+nombre: { es: "Sustitución de órdenes", en: "Command substitution" }
+tipo: definicion
+definicion:
+  es: "`$(orden)` se cambia por lo que esa orden escribe."
+  en: "`$(command)` is replaced by what that command writes."
+ejemplo:
+  es: "`n=$(ls | wc -l)`"
+  en: "`n=$(ls | wc -l)`"
+relacionados: [variable-del-shell, cuentas-en-el-shell]

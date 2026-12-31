@@ -1,0 +1,14 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- for
+enunciado:
+  es: Con un bucle `for`, muestra los números del 1 al 5, uno por línea.
+  en: With a `for` loop, show the numbers from 1 to 5, one per line.
+solucion: for i in {1..5}; do echo $i; done
+pistas:
+- es: Entre llaves y con dos puntos.
+  en: In braces and with two dots.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

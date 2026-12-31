@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estado-de-salida
+enunciado:
+  es: ¿En qué variable está el estado de salida de la última orden?
+  en: Which variable holds the last command's exit status?
+opciones:
+- texto:
+    es: '`$0`'
+    en: '`$0`'
+  porque:
+    es: Es el nombre del guion.
+    en: That is the script's name.
+- texto:
+    es: '`$?`'
+    en: '`$?`'
+  correcta: true
+  porque:
+    es: Cambia con cada orden.
+    en: It changes with every command.
+- texto:
+    es: '`$1`'
+    en: '`$1`'
+  porque:
+    es: Es el primer argumento.
+    en: That is the first argument.
+- texto:
+    es: '`$#`'
+    en: '`$#`'
+  porque:
+    es: Son los argumentos que hay.
+    en: That is how many arguments there are.
+pistas:
+- es: Un dólar y un signo de pregunta.
+  en: A dollar and a question mark.
+explicacion:
+  es: Ver [[estado-de-salida]].
+  en: See [[estado-de-salida]].

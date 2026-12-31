@@ -1,0 +1,36 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- bucle-tras-una-tuberia
+- leer-linea-a-linea
+enunciado:
+  es: Escribe el guion `duracion-total.sh`. Recibe un archivo con líneas `grupo;título;segundos` y un
+    grupo, y muestra la suma de segundos de ese grupo. Si no está, 0. Se prueba, entre otras, con `./duracion-total.sh
+    lista.txt Faro`, `./duracion-total.sh lista.txt Norte`.
+  en: Write the script `duracion-total.sh`. It receives a file with lines `band;title;seconds` and a band,
+    and shows the sum of seconds for that band. If it is not there, 0. It is tested, among others, with
+    `./duracion-total.sh lista.txt Faro`, `./duracion-total.sh lista.txt Norte`.
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    El Faro;Otra;1
+
+    '
+guion: duracion-total.sh
+pruebas:
+- ./duracion-total.sh lista.txt Faro
+- ./duracion-total.sh lista.txt Norte
+- ./duracion-total.sh lista.txt Nadie
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\ntotal=0\nwhile IFS=';' read -r g t s; do\n    if [ \"$g\" = \"$2\" ]; then\n \
+  \       total=$((total + s))\n    fi\ndone < \"$1\"\necho $total"
+pistas:
+- es: Con `grep … | while`, la suma se perdería.
+  en: With `grep … | while`, the sum would be lost.
+explicacion:
+  es: Ver [[bucle-tras-una-tuberia]].
+  en: See [[bucle-tras-una-tuberia]].

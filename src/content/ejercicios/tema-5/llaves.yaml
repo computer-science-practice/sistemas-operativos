@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- variable-del-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: lunes_2.log .log
+figura:
+  codigo:
+    es: 'dia=lunes
+
+      echo "${dia}_2.log $dia_2.log"'
+    en: 'dia=lunes
+
+      echo "${dia}_2.log $dia_2.log"'
+pistas:
+- es: ¿Qué nombre tiene la segunda variable?
+  en: What name does the second variable have?
+explicacion:
+  es: 'La segunda se llama `dia_2`, que no existe: no escribe nada. Ver [[variable-del-shell]].'
+  en: 'The second is called `dia_2`, which does not exist: it writes nothing. See [[variable-del-shell]].'

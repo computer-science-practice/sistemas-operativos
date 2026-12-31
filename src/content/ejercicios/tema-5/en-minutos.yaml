@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: media
+conceptos:
+- funcion-del-shell
+- cuentas-en-el-shell
+enunciado:
+  es: Escribe el guion `en-minutos.sh`. Recibe unos segundos y muestra minutos y segundos como `4:05`,
+    con dos cifras en los segundos. Se prueba, entre otras, con `./en-minutos.sh 245`, `./en-minutos.sh
+    198`.
+  en: Write the script `en-minutos.sh`. It receives some seconds and shows minutes and seconds as `4:05`,
+    with two digits in the seconds. It is tested, among others, with `./en-minutos.sh 245`, `./en-minutos.sh
+    198`.
+guion: en-minutos.sh
+pruebas:
+- ./en-minutos.sh 245
+- ./en-minutos.sh 198
+- ./en-minutos.sh 59
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  printf "%d:%02d\n" $(($1 / 60)) $(($1 % 60))'
+pistas:
+- es: '`printf` puede poner los ceros.'
+  en: '`printf` can add the zeros.'
+explicacion:
+  es: Ver [[funcion-del-shell]].
+  en: See [[funcion-del-shell]].

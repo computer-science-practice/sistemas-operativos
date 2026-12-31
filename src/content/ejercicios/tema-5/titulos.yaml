@@ -1,0 +1,37 @@
+tipo: orden
+dificultad: media
+conceptos:
+- leer-linea-a-linea
+enunciado:
+  es: Escribe el guion `titulos.sh`. Recibe un archivo con líneas `grupo;título;segundos` y muestra cada
+    una como `título (grupo)`. Hazlo con `read`. Se prueba, entre otras, con `./titulos.sh lista.txt`,
+    `./titulos.sh otra.txt`.
+  en: Write the script `titulos.sh`. It receives a file with lines `band;title;seconds` and shows each
+    as `title (band)`. Do it with `read`. It is tested, among others, with `./titulos.sh lista.txt`, `./titulos.sh
+    otra.txt`.
+archivos:
+  lista.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    '
+  otra.txt: 'A;B C;3
+
+    '
+guion: titulos.sh
+pruebas:
+- ./titulos.sh lista.txt
+- ./titulos.sh otra.txt
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nwhile IFS=';' read -r grupo titulo segundos; do\n    echo \"$titulo ($grupo)\"\
+  \ndone < \"$1\""
+con:
+- read
+pistas:
+- es: '`IFS` dice qué separa.'
+  en: '`IFS` says what separates.'
+explicacion:
+  es: Ver [[leer-linea-a-linea]].
+  en: See [[leer-linea-a-linea]].

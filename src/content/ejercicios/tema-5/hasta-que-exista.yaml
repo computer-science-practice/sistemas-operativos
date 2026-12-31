@@ -1,0 +1,26 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- case
+- argumentos-de-un-guion
+enunciado:
+  es: 'Escribe el guion `tipos.sh`. Recibe archivos y cuenta los de cada tipo por su extensión: muestra
+    `musica: N` (los que acaban en `.mp3` o `.ogg`) y, en otra línea, `otros: N`. Se prueba, entre otras,
+    con `./tipos.sh a.mp3 b.ogg c.txt`, `./tipos.sh "mi mp3" x.mp3.bak`.'
+  en: 'Write the script `tipos.sh`. It receives files and counts those of each type by extension: it shows
+    `musica: N` (those ending in `.mp3` or `.ogg`) and, on another line, `otros: N`. It is tested, among
+    others, with `./tipos.sh a.mp3 b.ogg c.txt`, `./tipos.sh "mi mp3" x.mp3.bak`.'
+guion: tipos.sh
+pruebas:
+- ./tipos.sh a.mp3 b.ogg c.txt
+- ./tipos.sh "mi mp3" x.mp3.bak
+- ./tipos.sh
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nm=0\no=0\nfor f in \"$@\"; do\n    case \"$f\" in\n        *.mp3 | *.ogg) m=$((m\
+  \ + 1)) ;;\n        *) o=$((o + 1)) ;;\n    esac\ndone\necho \"musica: $m\"\necho \"otros: $o\""
+pistas:
+- es: Un `case` puede tener dos patrones separados por `|`.
+  en: A `case` can have two patterns separated by `|`.
+explicacion:
+  es: Ver [[case]].
+  en: See [[case]].

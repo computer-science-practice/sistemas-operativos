@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- comillas-y-variables
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '$x
+
+  7'
+figura:
+  codigo:
+    es: 'x=7
+
+      echo ''$x''
+
+      echo "$x"'
+    en: 'x=7
+
+      echo ''$x''
+
+      echo "$x"'
+pistas:
+- es: Las simples no cambian nada.
+  en: Single quotes replace nothing.
+explicacion:
+  es: Solo las dobles cambian la variable. Ver [[comillas-y-variables]].
+  en: Only double quotes replace the variable. See [[comillas-y-variables]].

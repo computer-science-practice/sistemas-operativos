@@ -1,0 +1,38 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- funcion-del-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '2'
+figura:
+  codigo:
+    es: 'x=1
+
+      cambia() { x=2; }
+
+      prueba() { local x=3; }
+
+      cambia
+
+      prueba
+
+      echo $x'
+    en: 'x=1
+
+      cambia() { x=2; }
+
+      prueba() { local x=3; }
+
+      cambia
+
+      prueba
+
+      echo $x'
+pistas:
+- es: Solo una de las dos toca la `x` de fuera.
+  en: Only one of the two touches the outer `x`.
+explicacion:
+  es: '`cambia` usa la variable del guion; `prueba`, una suya. Ver [[funcion-del-shell]].'
+  en: '`cambia` uses the script''s variable; `prueba`, its own. See [[funcion-del-shell]].'

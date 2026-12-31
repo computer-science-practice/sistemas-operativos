@@ -1,0 +1,38 @@
+tipo: orden
+dificultad: media
+conceptos:
+- sustitucion-de-ordenes
+- if
+enunciado:
+  es: Escribe el guion `contar-errores.sh`. Recibe un registro. Si tiene líneas con `ERROR`, muestra `N
+    errores`, con su número; si no, `limpio`. Se prueba, entre otras, con `./contar-errores.sh a.log`,
+    `./contar-errores.sh b.log`.
+  en: Write the script `contar-errores.sh`. It receives a log. If it has lines with `ERROR`, it shows
+    `N errores`, with their number; if not, `limpio`. It is tested, among others, with `./contar-errores.sh
+    a.log`, `./contar-errores.sh b.log`.
+archivos:
+  a.log: 'INFO arranca
+
+    ERROR red caida
+
+    INFO red bien
+
+    ERROR disco lleno
+
+    '
+  b.log: 'INFO nada
+
+    '
+guion: contar-errores.sh
+pruebas:
+- ./contar-errores.sh a.log
+- ./contar-errores.sh b.log
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nn=$(grep -c ERROR \"$1\")\nif [ \"$n\" -gt 0 ]; then\n    echo \"$n errores\"\n\
+  else\n    echo limpio\nfi"
+pistas:
+- es: Guarda la cuenta en una variable.
+  en: Keep the count in a variable.
+explicacion:
+  es: Ver [[sustitucion-de-ordenes]].
+  en: See [[sustitucion-de-ordenes]].

@@ -1,0 +1,25 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- test
+- for
+enunciado:
+  es: Borra los archivos de esta carpeta que están vacíos. No hay subcarpetas. `[ -s f ]` es cierto si
+    `f` existe y **no** está vacío.
+  en: Delete the files in this folder that are empty. There are no subfolders. `[ -s f ]` is true if `f`
+    exists and is **not** empty.
+archivos:
+  a.txt: ''
+  b.txt: 'x
+
+    '
+  c.log: ''
+otros:
+- mi nota.txt: ''
+solucion: for f in *; do [ -s "$f" ] || rm "$f"; done
+pistas:
+- es: Borra si la comprobación falla.
+  en: Delete if the check fails.
+explicacion:
+  es: Ver [[test]].
+  en: See [[test]].

@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- sustitucion-de-ordenes
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 5 y 10
+figura:
+  codigo:
+    es: 'a=5
+
+      b=$((a * 2))
+
+      echo "$a y $b"'
+    en: 'a=5
+
+      b=$((a * 2))
+
+      echo "$a y $b"'
+pistas:
+- es: Haz la cuenta y cambia cada variable.
+  en: Do the sum and replace each variable.
+explicacion:
+  es: '`b` vale 10. Ver [[sustitucion-de-ordenes]].'
+  en: '`b` is 10. See [[sustitucion-de-ordenes]].'

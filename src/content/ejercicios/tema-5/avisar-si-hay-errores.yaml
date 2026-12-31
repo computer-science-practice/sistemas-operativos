@@ -1,0 +1,31 @@
+tipo: orden
+dificultad: media
+conceptos:
+- if
+- estado-de-salida
+enunciado:
+  es: Muestra `revisar` si `radio.log` contiene `ERROR`, y nada si no. Las líneas del registro no tienen
+    que verse.
+  en: Show `revisar` if `radio.log` contains `ERROR`, and nothing if not. The lines of the log must not
+    be seen.
+archivos:
+  radio.log: 'INFO arranca
+
+    ERROR red caida
+
+    INFO red bien
+
+    ERROR disco lleno
+
+    '
+otros:
+- radio.log: 'INFO bien
+
+    '
+solucion: if grep -q ERROR radio.log; then echo revisar; fi
+pistas:
+- es: '`grep` ya dice si ha encontrado algo.'
+  en: '`grep` already says whether it found something.'
+explicacion:
+  es: Ver [[if]].
+  en: See [[if]].

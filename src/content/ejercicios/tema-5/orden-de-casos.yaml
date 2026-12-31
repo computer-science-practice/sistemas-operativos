@@ -1,0 +1,24 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- case
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '2
+
+  3
+
+  1'
+figura:
+  codigo:
+    es: "for f in radio.log.bak bak notas.log; do\n    case \"$f\" in\n        *.log) echo 1 ;;\n    \
+      \    *.*) echo 2 ;;\n        *) echo 3 ;;\n    esac\ndone"
+    en: "for f in radio.log.bak bak notas.log; do\n    case \"$f\" in\n        *.log) echo 1 ;;\n    \
+      \    *.*) echo 2 ;;\n        *) echo 3 ;;\n    esac\ndone"
+pistas:
+- es: El comodín tiene que cumplirlo el nombre entero.
+  en: The whole name has to match the wildcard.
+explicacion:
+  es: '`radio.log.bak` no acaba en `.log`, pero tiene un punto; `bak` no tiene. Ver [[case]].'
+  en: '`radio.log.bak` does not end in `.log`, but it has a dot; `bak` has none. See [[case]].'

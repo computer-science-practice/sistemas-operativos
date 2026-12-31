@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- variable-de-entorno
+enunciado:
+  es: ¿Qué consigue `export ciudad`?
+  en: What does `export ciudad` achieve?
+opciones:
+- texto:
+    es: Que dure después de apagar
+    en: It lasts after switching off
+  porque:
+    es: Se pierde al cerrar la terminal.
+    en: It is lost when the terminal is closed.
+- texto:
+    es: Que no se pueda cambiar
+    en: It cannot be changed
+  porque:
+    es: Se puede cambiar.
+    en: It can be changed.
+- texto:
+    es: Que la reciban los programas
+    en: Programs receive it
+  correcta: true
+  porque:
+    es: Reciben una copia.
+    en: They receive a copy.
+- texto:
+    es: Que la vean todas las terminales
+    en: All terminals see it
+  porque:
+    es: Solo los programas que salen de esta.
+    en: Only the programs started from this one.
+pistas:
+- es: '*Exportar* es sacar fuera.'
+  en: To export is to take outside.
+explicacion:
+  es: Ver [[variable-de-entorno]].
+  en: See [[variable-de-entorno]].

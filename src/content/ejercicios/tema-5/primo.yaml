@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- while
+- funcion-del-shell
+enunciado:
+  es: Escribe el guion `primo.sh`. Recibe un entero mayor que 1. Acaba con estado 0 si es primo y con
+    1 si no. No muestra nada. Se prueba, entre otras, con `./primo.sh 7 && echo si || echo no`, `./primo.sh
+    9 && echo si || echo no`.
+  en: Write the script `primo.sh`. It receives a whole number greater than 1. It ends with status 0 if
+    it is prime and with 1 if not. It shows nothing. It is tested, among others, with `./primo.sh 7 &&
+    echo si || echo no`, `./primo.sh 9 && echo si || echo no`.
+guion: primo.sh
+pruebas:
+- ./primo.sh 7 && echo si || echo no
+- ./primo.sh 9 && echo si || echo no
+- ./primo.sh 2 && echo si || echo no
+- ./primo.sh 91 && echo si || echo no
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nd=2\nwhile [ $((d * d)) -le \"$1\" ]; do\n    if [ $(($1 % d)) -eq 0 ]; then\n\
+  \        exit 1\n    fi\n    d=$((d + 1))\ndone\nexit 0"
+pistas:
+- es: Prueba divisores mientras su cuadrado no se pase.
+  en: Try divisors while their square does not go over.
+explicacion:
+  es: Ver [[while]].
+  en: See [[while]].

@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- argumentos-de-un-guion
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: dos tres-uno-3
+figura:
+  codigo:
+    es: 'f() { echo "$2-$1-$#"; }
+
+      f uno "dos tres" cuatro'
+    en: 'f() { echo "$2-$1-$#"; }
+
+      f uno "dos tres" cuatro'
+pistas:
+- es: Las comillas hacen un solo argumento.
+  en: The quotes make a single argument.
+explicacion:
+  es: '`$2` es `dos tres` y hay tres argumentos. Ver [[argumentos-de-un-guion]].'
+  en: '`$2` is `dos tres` and there are three arguments. See [[argumentos-de-un-guion]].'

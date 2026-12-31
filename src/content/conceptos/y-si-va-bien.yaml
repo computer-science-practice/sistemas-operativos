@@ -1,0 +1,6 @@
+nombre: { es: "`&&` y `||`", en: "`&&` and `||`" }
+tipo: definicion
+definicion:
+  es: "`a && b` ejecuta `b` si `a` va bien; `a || b`, si falla."
+  en: "`a && b` runs `b` if `a` goes well; `a || b`, if it fails."
+relacionados: [estado-de-salida, if]

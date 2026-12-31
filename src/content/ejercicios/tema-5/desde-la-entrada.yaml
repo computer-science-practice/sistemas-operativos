@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- leer-linea-a-linea
+- filtro
+enunciado:
+  es: 'Escribe el guion `numera.sh`. Es un filtro: lee líneas de la **entrada estándar** y las muestra
+    con su número delante, como `1: hola`. Conserva los espacios del principio de cada línea (con `IFS=`
+    delante de `read`). Se prueba, entre otras, con `./numera.sh < a.txt`, `cat a.txt | ./numera.sh`.'
+  en: 'Write the script `numera.sh`. It is a filter: it reads lines from **standard input** and shows
+    them with their number in front, like `1: hola`. It keeps the spaces at the start of each line (with
+    `IFS=` before `read`). It is tested, among others, with `./numera.sh < a.txt`, `cat a.txt | ./numera.sh`.'
+archivos:
+  a.txt: "hola\n  dos  espacios\nfin\n"
+guion: numera.sh
+pruebas:
+- ./numera.sh < a.txt
+- cat a.txt | ./numera.sh
+- echo "  x" | ./numera.sh
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nn=0\nwhile IFS= read -r l; do\n    n=$((n + 1))\n    echo \"$n: $l\"\ndone"
+pistas:
+- es: No hace falta decirle de qué archivo lee.
+  en: There is no need to say which file it reads.
+explicacion:
+  es: Ver [[leer-linea-a-linea]].
+  en: See [[leer-linea-a-linea]].

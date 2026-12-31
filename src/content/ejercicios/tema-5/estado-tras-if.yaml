@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- estado-de-salida
+enunciado:
+  es: '`notas.txt` tiene una línea, `sol`. ¿Qué se ve en la pantalla?'
+  en: '`notas.txt` has one line, `sol`. What do you see on the screen?'
+salida: '1
+
+  0'
+figura:
+  codigo:
+    es: 'grep -q mar notas.txt
+
+      echo $?
+
+      echo $?'
+    en: 'grep -q mar notas.txt
+
+      echo $?
+
+      echo $?'
+pistas:
+- es: El segundo `$?` es el de otra orden.
+  en: The second `$?` belongs to another command.
+explicacion:
+  es: '`mar` no está: 1. Después, `$?` es el del primer `echo`, que ha ido bien. Ver [[estado-de-salida]].'
+  en: '`mar` is not there: 1. Then `$?` is that of the first `echo`, which went well. See [[estado-de-salida]].'

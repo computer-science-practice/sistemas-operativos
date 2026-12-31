@@ -1,0 +1,6 @@
+nombre: { es: "Variables entre comillas", en: "Variables in quotes" }
+tipo: regla
+definicion:
+  es: "`\"$x\"` es un solo argumento; `$x` se parte por los espacios; `'$x'` no se cambia."
+  en: "`\"$x\"` is a single argument; `$x` is split on spaces; `'$x'` is not replaced."
+relacionados: [variable-del-shell, comillas-en-la-terminal]

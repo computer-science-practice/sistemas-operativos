@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- funcion-del-shell
+- estado-de-salida
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 10 3
+figura:
+  codigo:
+    es: 'doble() { echo $(($1 * 2)); return 3; }
+
+      x=$(doble 5)
+
+      e=$?
+
+      echo "$x $e"'
+    en: 'doble() { echo $(($1 * 2)); return 3; }
+
+      x=$(doble 5)
+
+      e=$?
+
+      echo "$x $e"'
+pistas:
+- es: '`$( )` recoge lo escrito, y el estado queda en `$?`.'
+  en: '`$( )` picks up what is written, and the status stays in `$?`.'
+explicacion:
+  es: Se escribe 10 y se devuelve el estado 3. Ver [[funcion-del-shell]].
+  en: 10 is written and status 3 is returned. See [[funcion-del-shell]].

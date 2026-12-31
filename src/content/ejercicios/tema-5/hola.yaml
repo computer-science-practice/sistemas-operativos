@@ -1,0 +1,24 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- guion
+- argumentos-de-un-guion
+enunciado:
+  es: Escribe el guion `hola.sh`. Muestra `Buenos dias, ` y el nombre que se le da como argumento. Se
+    prueba, entre otras, con `./hola.sh Ana`, `./hola.sh "Leo Rey"`.
+  en: Write the script `hola.sh`. It shows `Buenos dias, ` and the name given as an argument. It is tested,
+    among others, with `./hola.sh Ana`, `./hola.sh "Leo Rey"`.
+guion: hola.sh
+pruebas:
+- ./hola.sh Ana
+- ./hola.sh "Leo Rey"
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  echo "Buenos dias, $1"'
+pistas:
+- es: El primer argumento es `$1`.
+  en: The first argument is `$1`.
+explicacion:
+  es: Ver [[guion]].
+  en: See [[guion]].

@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- guion
+- wc
+enunciado:
+  es: Escribe el guion `lineas.sh`. Muestra solo el número de líneas del archivo que se le da. Se prueba,
+    entre otras, con `./lineas.sh notas.txt`, `./lineas.sh "mis cosas.txt"`.
+  en: Write the script `lineas.sh`. It shows only the number of lines of the file it is given. It is tested,
+    among others, with `./lineas.sh notas.txt`, `./lineas.sh "mis cosas.txt"`.
+archivos:
+  notas.txt: 'a
+
+    b
+
+    '
+  mis cosas.txt: 'x
+
+    '
+guion: lineas.sh
+pruebas:
+- ./lineas.sh notas.txt
+- ./lineas.sh "mis cosas.txt"
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  wc -l < "$1"'
+pistas:
+- es: Es una orden del tema anterior con `$1`.
+  en: It is a command from the previous topic with `$1`.
+explicacion:
+  es: Con comillas funciona también con espacios en el nombre. Ver [[guion]].
+  en: With quotes it also works with spaces in the name. See [[guion]].

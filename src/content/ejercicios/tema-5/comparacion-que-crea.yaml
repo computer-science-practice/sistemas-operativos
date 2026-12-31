@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- texto-o-numero
+enunciado:
+  es: Después de `[ 9 > 10 ]` aparece un archivo llamado `10`. ¿Por qué?
+  en: After `[ 9 > 10 ]` a file called `10` appears. Why?
+opciones:
+- texto:
+    es: '`>` es una redirección'
+    en: '`>` is a redirection'
+  correcta: true
+  porque:
+    es: La salida de `[ 9 ]` va al archivo `10`.
+    en: The output of `[ 9 ]` goes to the file `10`.
+- texto:
+    es: Hacen falta comillas en los números
+    en: The numbers need quotes
+  porque:
+    es: Con comillas pasaría lo mismo.
+    en: With quotes the same would happen.
+- texto:
+    es: 9 es menor que 10
+    en: 9 is less than 10
+  porque:
+    es: No ha comparado nada.
+    en: It has compared nothing.
+- texto:
+    es: '`[` guarda su resultado'
+    en: '`[` saves its result'
+  porque:
+    es: Su resultado es el estado de salida.
+    en: Its result is the exit status.
+pistas:
+- es: ¿Quién lee primero el signo?
+  en: Who reads the sign first?
+explicacion:
+  es: Para números, `-gt`. Ver [[texto-o-numero]].
+  en: For numbers, `-gt`. See [[texto-o-numero]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comillas-y-variables
+enunciado:
+  es: '`rm $f` borra `mis` y `notas.txt`, pero no `mis notas.txt`. ¿Cómo se arregla?'
+  en: '`rm $f` deletes `mis` and `notas.txt`, but not `mis notas.txt`. How is it fixed?'
+opciones:
+- texto:
+    es: '`rm ''$f''`'
+    en: '`rm ''$f''`'
+  porque:
+    es: Buscaría un archivo llamado `$f`.
+    en: It would look for a file called `$f`.
+- texto:
+    es: '`rm ${f}`'
+    en: '`rm ${f}`'
+  porque:
+    es: Las llaves no evitan que se parta.
+    en: Braces do not stop it being split.
+- texto:
+    es: '`rm "$f"`'
+    en: '`rm "$f"`'
+  correcta: true
+  porque:
+    es: El valor queda como un solo argumento.
+    en: The value stays a single argument.
+- texto:
+    es: '`rm $(f)`'
+    en: '`rm $(f)`'
+  porque:
+    es: Eso ejecuta una orden llamada `f`.
+    en: That runs a command called `f`.
+pistas:
+- es: Hay que evitar que se parta por los espacios.
+  en: It must not be split on spaces.
+explicacion:
+  es: Ver [[comillas-y-variables]].
+  en: See [[comillas-y-variables]].

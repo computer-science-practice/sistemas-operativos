@@ -1,0 +1,26 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- for
+- test
+enunciado:
+  es: Escribe el guion `la-mayor.sh`. Muestra el mayor de sus argumentos, que son enteros y hay al menos
+    uno. Pueden ser todos negativos. Se prueba, entre otras, con `./la-mayor.sh 3 12 7`, `./la-mayor.sh
+    -5 -2 -9`.
+  en: Write the script `la-mayor.sh`. It shows the largest of its arguments, which are whole numbers and
+    there is at least one. They may all be negative. It is tested, among others, with `./la-mayor.sh 3
+    12 7`, `./la-mayor.sh -5 -2 -9`.
+guion: la-mayor.sh
+pruebas:
+- ./la-mayor.sh 3 12 7
+- ./la-mayor.sh -5 -2 -9
+- ./la-mayor.sh 4
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nm=$1\nfor n in \"$@\"; do\n    if [ \"$n\" -gt \"$m\" ]; then\n        m=$n\n\
+  \    fi\ndone\necho \"$m\""
+pistas:
+- es: Empieza con el primero, no con 0.
+  en: Start with the first, not with 0.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

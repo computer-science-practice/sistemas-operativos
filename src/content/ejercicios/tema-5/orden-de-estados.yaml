@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- y-si-va-bien
+- exit
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 'uno 3
+
+  dos 0
+
+  tres 0'
+figura:
+  codigo:
+    es: 'bash -c "exit 3" || echo "uno $?"
+
+      bash -c "exit 0" && echo "dos $?"
+
+      bash -c "exit 256"; echo "tres $?"'
+    en: 'bash -c "exit 3" || echo "uno $?"
+
+      bash -c "exit 0" && echo "dos $?"
+
+      bash -c "exit 256"; echo "tres $?"'
+pistas:
+- es: El estado cabe en un byte.
+  en: The status fits in one byte.
+explicacion:
+  es: '256 no cabe: queda 256 − 256 = 0. Ver [[y-si-va-bien]].'
+  en: '256 does not fit: 256 − 256 = 0 remains. See [[y-si-va-bien]].'

@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- cuentas-en-el-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 3 2
+figura:
+  codigo:
+    es: echo $((17 / 5)) $((17 % 5))
+    en: echo $((17 / 5)) $((17 % 5))
+pistas:
+- es: El cociente y el resto.
+  en: The quotient and the remainder.
+explicacion:
+  es: 17 = 5 · 3 + 2. Ver [[cuentas-en-el-shell]].
+  en: 17 = 5 · 3 + 2. See [[cuentas-en-el-shell]].

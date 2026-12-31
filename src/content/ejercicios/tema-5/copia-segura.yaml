@@ -1,0 +1,43 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- exit
+- y-si-va-bien
+enunciado:
+  es: Escribe el guion `copia-segura.sh`. Recibe un archivo. Si no existe, acaba con estado 1 sin mostrar
+    nada. Si existe pero ya hay una copia `.bak`, no la toca y acaba con 2. Si no, crea la copia `nombre.bak`
+    y acaba con 0. Se prueba, entre otras, con `./copia-segura.sh a.txt; echo $?`, `./copia-segura.sh
+    b.txt; echo $?; cat b.txt.bak`.
+  en: Write the script `copia-segura.sh`. It receives a file. If it does not exist, it ends with status
+    1 and shows nothing. If it exists but there is already a `.bak` copy, it leaves it alone and ends
+    with 2. Otherwise, it creates the copy `name.bak` and ends with 0. It is tested, among others, with
+    `./copia-segura.sh a.txt; echo $?`, `./copia-segura.sh b.txt; echo $?; cat b.txt.bak`.
+archivos:
+  a.txt: '1
+
+    '
+  b.txt: 'nuevo
+
+    '
+  b.txt.bak: 'viejo
+
+    '
+guion: copia-segura.sh
+pruebas:
+- ./copia-segura.sh a.txt; echo $?
+- ./copia-segura.sh b.txt; echo $?; cat b.txt.bak
+- ./copia-segura.sh z.txt; echo $?
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  [ -f "$1" ] || exit 1
+
+  [ -e "$1.bak" ] && exit 2
+
+  cp "$1" "$1.bak"'
+pistas:
+- es: Son dos comprobaciones y una copia, en ese orden.
+  en: Two checks and a copy, in that order.
+explicacion:
+  es: Ver [[exit]].
+  en: See [[exit]].

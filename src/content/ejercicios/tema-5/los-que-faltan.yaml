@@ -1,0 +1,30 @@
+tipo: orden
+dificultad: media
+conceptos:
+- for
+- argumentos-de-un-guion
+enunciado:
+  es: 'Escribe el guion `los-que-faltan.sh`. Recibe nombres de archivo. Por cada uno que **no** exista
+    muestra `falta: ` y el nombre. Se prueba, entre otras, con `./los-que-faltan.sh a.txt b.txt`, `./los-que-faltan.sh
+    "mi lista.txt" a.txt`.'
+  en: 'Write the script `los-que-faltan.sh`. It receives file names. For each one that does **not** exist
+    it shows `falta: ` and the name. It is tested, among others, with `./los-que-faltan.sh a.txt b.txt`,
+    `./los-que-faltan.sh "mi lista.txt" a.txt`.'
+archivos:
+  a.txt: 'x
+
+    '
+guion: los-que-faltan.sh
+pruebas:
+- ./los-que-faltan.sh a.txt b.txt
+- ./los-que-faltan.sh "mi lista.txt" a.txt
+- ./los-que-faltan.sh
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nfor f in \"$@\"; do\n    if [ ! -e \"$f\" ]; then\n        echo \"falta: $f\"\n\
+  \    fi\ndone"
+pistas:
+- es: Recorre `"$@"`, con comillas.
+  en: Go through `"$@"`, with quotes.
+explicacion:
+  es: Sin comillas, `mi lista.txt` serían dos nombres. Ver [[for]].
+  en: Without quotes, `mi lista.txt` would be two names. See [[for]].

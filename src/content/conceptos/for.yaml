@@ -1,0 +1,6 @@
+nombre: { es: "for en el shell", en: "for in the shell" }
+tipo: definicion
+definicion:
+  es: "Repite unas órdenes con cada valor de una lista: palabras, `*.log`, `\"$@\"` o `{1..5}`."
+  en: "It repeats some commands with each value in a list: words, `*.log`, `\"$@\"` or `{1..5}`."
+relacionados: [while, comodines]

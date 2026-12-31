@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guion
+enunciado:
+  es: ¿Para qué sirve la línea `#!/bin/bash`?
+  en: What is the line `#!/bin/bash` for?
+opciones:
+- texto:
+    es: Hace que vaya más rápido
+    en: It makes it faster
+  porque:
+    es: No cambia la velocidad.
+    en: It does not change the speed.
+- texto:
+    es: Dice qué programa lee el guion
+    en: It says which program reads the script
+  correcta: true
+  porque:
+    es: El núcleo la mira al ejecutarlo.
+    en: The kernel looks at it when running it.
+- texto:
+    es: Es un comentario sin efecto
+    en: It is a comment with no effect
+  porque:
+    es: Lo sería en cualquier otra línea.
+    en: It would be on any other line.
+- texto:
+    es: Da permiso de ejecución
+    en: It gives execute permission
+  porque:
+    es: Eso lo hace `chmod`.
+    en: '`chmod` does that.'
+pistas:
+- es: Es la ruta de un programa.
+  en: It is the path of a program.
+explicacion:
+  es: Ver [[guion]].
+  en: See [[guion]].

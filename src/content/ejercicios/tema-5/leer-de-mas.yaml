@@ -1,0 +1,18 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- leer-linea-a-linea
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: alta en el puerto
+figura:
+  codigo:
+    es: echo "Marea alta en el puerto" | while read -r a b; do echo "$b"; done
+    en: echo "Marea alta en el puerto" | while read -r a b; do echo "$b"; done
+pistas:
+- es: Hay más palabras que variables.
+  en: There are more words than variables.
+explicacion:
+  es: La última variable se queda con todo lo que sobra. Ver [[leer-linea-a-linea]].
+  en: The last variable keeps everything left over. See [[leer-linea-a-linea]].

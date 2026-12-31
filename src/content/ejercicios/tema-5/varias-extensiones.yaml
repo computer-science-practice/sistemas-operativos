@@ -1,0 +1,35 @@
+tipo: orden
+dificultad: media
+conceptos:
+- for
+- sustitucion-de-ordenes
+enunciado:
+  es: 'Por cada `.txt` de esta carpeta, muestra su nombre, un espacio y cuántas líneas tiene: `a.txt 2`.'
+  en: 'For each `.txt` in this folder, show its name, a space and how many lines it has: `a.txt 2`.'
+archivos:
+  a.txt: '1
+
+    2
+
+    '
+  b.txt: '1
+
+    '
+  c.log: 'x
+
+    '
+otros:
+- mi lista.txt: '1
+
+    2
+
+    3
+
+    '
+solucion: for f in *.txt; do echo "$f $(wc -l < "$f")"; done
+pistas:
+- es: '`wc -l < "$f"` da solo el número.'
+  en: '`wc -l < "$f"` gives only the number.'
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

@@ -1,0 +1,9 @@
+nombre: { es: "Variable de entorno", en: "Environment variable" }
+tipo: definicion
+definicion:
+  es: "Una variable marcada con `export`: los programas que se ejecutan reciben una copia."
+  en: "A variable marked with `export`: the programs that are run receive a copy."
+ejemplo:
+  es: "`HOME`, `USER`, `PATH`"
+  en: "`HOME`, `USER`, `PATH`"
+relacionados: [variable-del-shell]

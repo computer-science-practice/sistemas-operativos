@@ -1,0 +1,6 @@
+nombre: { es: "exit", en: "exit" }
+tipo: definicion
+definicion:
+  es: "Acaba el guion con un estado de salida: `exit 1`."
+  en: "It ends the script with an exit status: `exit 1`."
+relacionados: [estado-de-salida]

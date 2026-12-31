@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- variable-de-entorno
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '2
+
+  1'
+figura:
+  codigo:
+    es: 'export v=1
+
+      bash -c ''v=2; echo $v''
+
+      echo $v'
+    en: 'export v=1
+
+      bash -c ''v=2; echo $v''
+
+      echo $v'
+pistas:
+- es: El programa recibe una copia.
+  en: The program receives a copy.
+explicacion:
+  es: El segundo `bash` cambia su copia; la de aquí sigue igual. Ver [[variable-de-entorno]].
+  en: The second `bash` changes its copy; the one here stays the same. See [[variable-de-entorno]].

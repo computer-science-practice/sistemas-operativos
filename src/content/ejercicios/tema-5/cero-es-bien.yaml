@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- estado-de-salida
+enunciado:
+  es: ¿Con qué estado de salida acaba una orden que ha ido bien?
+  en: With which exit status does a command that went well end?
+respuestas:
+  es:
+  - 0 | cero
+  en:
+  - 0 | zero
+pistas:
+- es: Al revés de lo que parece en C con las condiciones.
+  en: The opposite of what it looks like with conditions in C.
+explicacion:
+  es: Ver [[estado-de-salida]].
+  en: See [[estado-de-salida]].

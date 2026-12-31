@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- if
+- estado-de-salida
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '4
+
+  10'
+figura:
+  codigo:
+    es: "par() { return $(($1 % 2)); }\nfor n in 4 7 10; do\n    if par $n; then echo \"$n\"; fi\ndone"
+    en: "par() { return $(($1 % 2)); }\nfor n in 4 7 10; do\n    if par $n; then echo \"$n\"; fi\ndone"
+pistas:
+- es: El `if` entra con estado 0.
+  en: The `if` goes in with status 0.
+explicacion:
+  es: El resto de dividir un par entre 2 es 0, que para el shell es "bien". Ver [[if]].
+  en: The remainder of an even number divided by 2 is 0, which to the shell means "well". See [[if]].

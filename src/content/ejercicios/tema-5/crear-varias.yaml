@@ -1,0 +1,14 @@
+tipo: orden
+dificultad: media
+conceptos:
+- for
+enunciado:
+  es: Crea las carpetas `dia-1` a `dia-7`, vacías.
+  en: Create the folders `dia-1` to `dia-7`, empty.
+solucion: mkdir dia-{1..7}
+pistas:
+- es: Las llaves también valen sin bucle.
+  en: Braces also work without a loop.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

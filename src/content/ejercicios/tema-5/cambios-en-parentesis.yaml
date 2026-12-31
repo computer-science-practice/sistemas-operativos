@@ -1,0 +1,43 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- bucle-tras-una-tuberia
+- variable-del-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '2
+
+  3
+
+  3'
+figura:
+  codigo:
+    es: 'x=1
+
+      (x=2; echo $x)
+
+      { x=3; }
+
+      echo $x
+
+      echo 9 | read -r x
+
+      echo $x'
+    en: 'x=1
+
+      (x=2; echo $x)
+
+      { x=3; }
+
+      echo $x
+
+      echo 9 | read -r x
+
+      echo $x'
+pistas:
+- es: Los paréntesis y la tubería abren otro proceso; las llaves, no.
+  en: Brackets and the pipe open another process; braces do not.
+explicacion:
+  es: '`( )` cambia una copia; `{ }`, la de aquí; y el `read` de la tubería, otra copia. Ver [[bucle-tras-una-tuberia]].'
+  en: '`( )` changes a copy; `{ }`, the one here; and the `read` in the pipe, another copy. See [[bucle-tras-una-tuberia]].'

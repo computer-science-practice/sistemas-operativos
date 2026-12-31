@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- cuentas-en-el-shell
+enunciado:
+  es: Escribe el guion `suma.sh`. Muestra la suma de sus dos argumentos, que son enteros. Se prueba, entre
+    otras, con `./suma.sh 3 4`, `./suma.sh 10 -2`.
+  en: Write the script `suma.sh`. It shows the sum of its two arguments, which are whole numbers. It is
+    tested, among others, with `./suma.sh 3 4`, `./suma.sh 10 -2`.
+guion: suma.sh
+pruebas:
+- ./suma.sh 3 4
+- ./suma.sh 10 -2
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  echo $(($1 + $2))'
+pistas:
+- es: Las cuentas van entre dos paréntesis dobles.
+  en: Sums go between double brackets.
+explicacion:
+  es: Ver [[cuentas-en-el-shell]].
+  en: See [[cuentas-en-el-shell]].

@@ -17,7 +17,7 @@ Explicación completa de cada tema de la asignatura.
 
 3. [Órdenes, archivos y permisos](tema-3/)
 4. [Redirecciones, tuberías y filtros](tema-4/)
-5. Guiones de shell
+5. [Guiones de shell](tema-5/)
 
 ## Procesos
 

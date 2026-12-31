@@ -1,0 +1,25 @@
+tipo: orden
+dificultad: media
+conceptos:
+- while
+- argumentos-de-un-guion
+enunciado:
+  es: Escribe el guion `repite.sh`. Recibe un texto y un número, y muestra el texto tantas veces como
+    diga el número, una por línea. Se prueba, entre otras, con `./repite.sh hola 3`, `./repite.sh "a  b"
+    2`.
+  en: Write the script `repite.sh`. It receives a text and a number, and shows the text as many times
+    as the number says, one per line. It is tested, among others, with `./repite.sh hola 3`, `./repite.sh
+    "a  b" 2`.
+guion: repite.sh
+pruebas:
+- ./repite.sh hola 3
+- ./repite.sh "a  b" 2
+- ./repite.sh x 0
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\ni=0\nwhile [ \"$i\" -lt \"$2\" ]; do\n    echo \"$1\"\n    i=$((i + 1))\ndone"
+pistas:
+- es: Lleva la cuenta en una variable.
+  en: Keep count in a variable.
+explicacion:
+  es: Ver [[while]].
+  en: See [[while]].

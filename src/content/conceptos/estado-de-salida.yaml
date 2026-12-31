@@ -1,0 +1,7 @@
+nombre: { es: "Estado de salida", en: "Exit status" }
+tipo: definicion
+definicion:
+  es: "El número con el que acaba una orden: 0 si ha ido bien, otro si no. Está en `$?`."
+  en: "The number a command ends with: 0 if it went well, another if not. It is in `$?`."
+alias: { es: ["código de salida"], en: ["exit code"] }
+relacionados: [exit, if, y-si-va-bien]

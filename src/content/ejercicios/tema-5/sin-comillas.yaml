@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- comillas-y-variables
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '5
+
+  1'
+figura:
+  codigo:
+    es: 't="Marea alta en el puerto"
+
+      for p in $t; do echo "$p"; done | wc -l
+
+      for p in "$t"; do echo "$p"; done | wc -l'
+    en: 't="Marea alta en el puerto"
+
+      for p in $t; do echo "$p"; done | wc -l
+
+      for p in "$t"; do echo "$p"; done | wc -l'
+pistas:
+- es: Cuenta las vueltas de cada bucle.
+  en: Count the passes of each loop.
+explicacion:
+  es: Sin comillas se parte en cinco palabras; con comillas es una. Ver [[comillas-y-variables]].
+  en: Without quotes it is split into five words; with quotes it is one. See [[comillas-y-variables]].

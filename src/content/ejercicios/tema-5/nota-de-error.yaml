@@ -1,0 +1,27 @@
+tipo: orden
+dificultad: media
+conceptos:
+- exit
+- if
+enunciado:
+  es: 'Escribe el guion `nota-de-error.sh`. Si no recibe exactamente un argumento, muestra `Uso: falta
+    un nombre` en la **salida de errores** y acaba con estado 1. Si lo recibe, muestra `ok` y acaba con
+    0. Se prueba, entre otras, con `./nota-de-error.sh a`, `./nota-de-error.sh 2> /dev/null; echo $?`.'
+  en: 'Write the script `nota-de-error.sh`. If it does not receive exactly one argument, it shows `Uso:
+    falta un nombre` on **standard error** and ends with status 1. If it does, it shows `ok` and ends
+    with 0. It is tested, among others, with `./nota-de-error.sh a`, `./nota-de-error.sh 2> /dev/null;
+    echo $?`.'
+guion: nota-de-error.sh
+pruebas:
+- ./nota-de-error.sh a
+- ./nota-de-error.sh 2> /dev/null; echo $?
+- ./nota-de-error.sh a b 2> /dev/null; echo $?
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nif [ $# -ne 1 ]; then\n    echo \"Uso: falta un nombre\" >&2\n    exit 1\nfi\n\
+  echo ok"
+pistas:
+- es: La salida de errores es `>&2`.
+  en: Standard error is `>&2`.
+explicacion:
+  es: Ver [[exit]].
+  en: See [[exit]].

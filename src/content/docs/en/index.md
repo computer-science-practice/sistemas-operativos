@@ -41,7 +41,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 3. [Commands, files and permissions](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
 4. [Redirections, pipes and filters](temario/tema-4/) · [summary](resumen/tema-4/) · [exercises](ejercicios/tema-4/) · [exam](ejercicios/tema-4/examen/)
-5. Shell scripts
+5. [Shell scripts](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
 
 ### Processes
 

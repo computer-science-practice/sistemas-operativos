@@ -1,0 +1,32 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- comillas-y-variables
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '*.log
+
+  a.log b.log'
+figura:
+  codigo:
+    es: 'touch a.log b.log
+
+      x="*.log"
+
+      echo "$x"
+
+      echo $x'
+    en: 'touch a.log b.log
+
+      x="*.log"
+
+      echo "$x"
+
+      echo $x'
+pistas:
+- es: ¿Cuándo se cambia el comodín?
+  en: When is the wildcard replaced?
+explicacion:
+  es: Entre comillas se queda igual; sin ellas se cambia por los nombres. Ver [[comillas-y-variables]].
+  en: In quotes it stays as it is; without them it is replaced by the names. See [[comillas-y-variables]].

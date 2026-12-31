@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- variable-del-shell
+enunciado:
+  es: ¿Qué pasa con `grupo = Faro`?
+  en: What happens with `grupo = Faro`?
+opciones:
+- texto:
+    es: Compara los dos textos
+    en: It compares the two texts
+  porque:
+    es: Eso lo hace `[ ]`.
+    en: '`[ ]` does that.'
+- texto:
+    es: El shell busca una orden llamada `grupo`
+    en: The shell looks for a command called `grupo`
+  correcta: true
+  porque:
+    es: Y dice "command not found".
+    en: And it says "command not found".
+- texto:
+    es: '`grupo` vale `Faro`'
+    en: '`grupo` is `Faro`'
+  porque:
+    es: Eso sin espacios.
+    en: That is without spaces.
+- texto:
+    es: '`grupo` vale ` Faro`, con un espacio'
+    en: '`grupo` is ` Faro`, with a space'
+  porque:
+    es: No llega a crearse.
+    en: It is never created.
+pistas:
+- es: ¿Qué es la primera palabra de una línea?
+  en: What is the first word on a line?
+explicacion:
+  es: Ver [[variable-del-shell]].
+  en: See [[variable-del-shell]].

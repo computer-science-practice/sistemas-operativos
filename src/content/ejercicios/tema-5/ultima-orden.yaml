@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- exit
+- estado-de-salida
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 'hola
+
+  0
+
+  mal'
+figura:
+  codigo:
+    es: 'bash -c ''ls noexiste; echo hola'' 2> /dev/null
+
+      echo $?
+
+      bash -c ''echo hola; ls noexiste'' > /dev/null 2>&1; [ $? -ne 0 ] && echo mal'
+    en: 'bash -c ''ls noexiste; echo hola'' 2> /dev/null
+
+      echo $?
+
+      bash -c ''echo hola; ls noexiste'' > /dev/null 2>&1; [ $? -ne 0 ] && echo mal'
+pistas:
+- es: Sin `exit`, cuenta la última orden.
+  en: Without `exit`, the last command counts.
+explicacion:
+  es: El primero acaba con el estado de `echo`; el segundo, con el de `ls`. Ver [[exit]].
+  en: The first ends with the status of `echo`; the second, with that of `ls`. See [[exit]].

@@ -1,0 +1,24 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- argumentos-de-un-guion
+enunciado:
+  es: Escribe el guion `cuantos.sh`. Muestra solo cuántos argumentos ha recibido. Se prueba, entre otras,
+    con `./cuantos.sh a b c`, `./cuantos.sh`.
+  en: Write the script `cuantos.sh`. It shows only how many arguments it has received. It is tested, among
+    others, with `./cuantos.sh a b c`, `./cuantos.sh`.
+guion: cuantos.sh
+pruebas:
+- ./cuantos.sh a b c
+- ./cuantos.sh
+- ./cuantos.sh "a b"
+inicio: '#!/bin/bash'
+solucion: '#!/bin/bash
+
+  echo $#'
+pistas:
+- es: Es una de las variables con un signo.
+  en: It is one of the variables with a sign.
+explicacion:
+  es: Ver [[argumentos-de-un-guion]].
+  en: See [[argumentos-de-un-guion]].

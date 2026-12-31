@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- comillas-y-variables
+- test
+enunciado:
+  es: '`[ $x = si ]` da un error cuando `x` está vacía. ¿Por qué?'
+  en: '`[ $x = si ]` gives an error when `x` is empty. Why?'
+opciones:
+- texto:
+    es: '`[` recibe solo `=` y `si`'
+    en: '`[` receives only `=` and `si`'
+  correcta: true
+  porque:
+    es: Sin comillas, el texto vacío desaparece.
+    en: Without quotes, the empty text disappears.
+- texto:
+    es: Un texto vacío no se puede comparar
+    en: Empty text cannot be compared
+  porque:
+    es: Con comillas, se puede.
+    en: With quotes, it can.
+- texto:
+    es: '`=` es para números'
+    en: '`=` is for numbers'
+  porque:
+    es: Es para textos.
+    en: It is for texts.
+- texto:
+    es: '`x` no se ha exportado'
+    en: '`x` has not been exported'
+  porque:
+    es: '`[` lo cambia el shell antes.'
+    en: The shell replaces it beforehand.
+pistas:
+- es: Escribe la orden después de cambiar la variable.
+  en: Write the command after replacing the variable.
+explicacion:
+  es: Con `"$x"` recibe un argumento vacío. Ver [[comillas-y-variables]].
+  en: With `"$x"` it receives an empty argument. See [[comillas-y-variables]].

@@ -1,0 +1,6 @@
+nombre: { es: "case", en: "case" }
+tipo: definicion
+definicion:
+  es: "Compara un texto con varios comodines y ejecuta el primer caso que coincide."
+  en: "It compares a text with several wildcards and runs the first case that matches."
+relacionados: [if, comodines]

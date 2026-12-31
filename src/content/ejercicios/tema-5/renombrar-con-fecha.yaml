@@ -1,0 +1,37 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- for
+- sustitucion-de-ordenes
+enunciado:
+  es: 'Pon delante del nombre de cada `.log` de esta carpeta su número de líneas y un guion: `a.log`,
+    con 3 líneas, pasa a ser `3-a.log`.'
+  en: 'Put in front of the name of each `.log` in this folder its number of lines and a hyphen: `a.log`,
+    with 3 lines, becomes `3-a.log`.'
+archivos:
+  a.log: '1
+
+    2
+
+    3
+
+    '
+  b.log: '1
+
+    '
+  c.txt: 'x
+
+    '
+otros:
+- mi dia.log: '1
+
+    2
+
+    '
+solucion: for f in *.log; do mv "$f" "$(wc -l < "$f")-$f"; done
+pistas:
+- es: El número sale de `wc -l < "$f"`.
+  en: The number comes from `wc -l < "$f"`.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

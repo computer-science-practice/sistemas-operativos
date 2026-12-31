@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: media
+conceptos:
+- for
+- cuentas-en-el-shell
+enunciado:
+  es: Escribe el guion `sumar-todo.sh`. Muestra la suma de todos sus argumentos, sean los que sean. Sin
+    argumentos, 0. Se prueba, entre otras, con `./sumar-todo.sh 1 2 3 4`, `./sumar-todo.sh`.
+  en: Write the script `sumar-todo.sh`. It shows the sum of all its arguments, however many there are.
+    With no arguments, 0. It is tested, among others, with `./sumar-todo.sh 1 2 3 4`, `./sumar-todo.sh`.
+guion: sumar-todo.sh
+pruebas:
+- ./sumar-todo.sh 1 2 3 4
+- ./sumar-todo.sh
+- ./sumar-todo.sh 100 -1
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\ns=0\nfor n in \"$@\"; do\n    s=$((s + n))\ndone\necho $s"
+pistas:
+- es: Una variable que empieza en 0.
+  en: A variable that starts at 0.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

@@ -1,0 +1,484 @@
+---
+title: 'Topic 5. Shell scripts'
+description: 'Writing in a file the commands you repeat: variables, conditions, loops, functions and what to do when something fails.'
+sidebar:
+  label: '5. Shell scripts'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Every morning Ana repeats the same ten commands. She can write them in a file and run it: that is a **script**. The shell does not only run commands, it is also a language, with variables, conditions and loops.
+
+This topic uses `bash`, the most common one on Linux.
+
+## The first script
+
+<Explica concepto="guion">
+
+
+A **script** is a text file with commands. The first line, `#!/bin/bash`, says which program has to read it. Other lines starting with `#` are comments.
+
+```text
+$ cat saluda.sh
+#!/bin/bash
+# Saluda a quien se le diga
+echo "Hola, $1"
+$ ./saluda.sh Leo
+Hola, Leo
+$ bash saluda.sh Eva
+Hola, Eva
+```
+
+There are two ways to run it:
+
+- `./saluda.sh`: it needs execute permission (`chmod +x saluda.sh`).
+- `bash saluda.sh`: being able to read it is enough.
+
+
+</Explica>
+
+<Explica concepto="argumentos-de-un-guion">
+
+
+What you type after the name reaches the script in some variables:
+
+| Variable | What it is |
+|---|---|
+| `$0` | The name it was run with |
+| `$1`, `$2`… | The first argument, the second… |
+| `$#` | How many arguments there are |
+| `"$@"` | All of them, each one separately |
+
+```text
+$ ./datos.sh rock "marea alta"
+Me llamo ./datos.sh
+Argumentos: 2
+El primero: rock
+Todos: rock marea alta
+```
+
+The quotes in `"marea alta"` make it a single argument.
+
+
+</Explica>
+
+## Variables
+
+<Explica concepto="variable-del-shell">
+
+
+A variable is created with `name=value`, **with no spaces** around the `=`. To read it, put `$` in front:
+
+```text
+$ grupo=Faro
+$ echo "Suena $grupo"
+Suena Faro
+$ echo "Archivo ${grupo}_2.txt"
+Archivo Faro_2.txt
+```
+
+- With `grupo = Faro`, the shell looks for a command called `grupo` and fails.
+- The braces separate the name from what follows. `$grupo_2` would be another variable.
+- A variable that does not exist is empty text. It gives no error.
+
+
+</Explica>
+
+<Explica concepto="comillas-y-variables">
+
+
+| | Replaces variables | Splits on spaces |
+|---|---|---|
+| `"$x"` | Yes | No |
+| `'$x'` | No | No |
+| `$x` | Yes | **Yes** |
+
+```text
+$ f="mis notas.txt"
+$ echo hola > "$f"
+$ cat $f
+cat: mis: No such file or directory
+Llamar al puerto.
+Revisar la antena.
+Comprar cable.
+$ cat "$f"
+hola
+```
+
+Without quotes, `cat` receives two arguments, `mis` and `notas.txt`: it complains about the first and shows the second, which is another file. **Rule of thumb:** always write `"$variable"`, with double quotes.
+
+
+</Explica>
+
+<Explica concepto="sustitucion-de-ordenes">
+
+
+`$(command)` is replaced by what that command writes, without the newlines at the end:
+
+```text
+$ n=$(ls musica | wc -l)
+$ echo "Hay $n cosas en la carpeta"
+Hay 3 cosas en la carpeta
+```
+
+In old scripts you see it with backquotes, `` `command` ``. It does the same, but it is harder to read.
+
+
+</Explica>
+
+<Explica concepto="cuentas-en-el-shell">
+
+
+To the shell, everything is text. Sums are done inside `$(( ))`, only with **whole numbers**:
+
+```text
+$ s=305
+$ echo $s+1
+305+1
+$ echo $((s + 1))
+306
+$ echo $((s / 60)) minutos y $((s % 60)) segundos
+5 minutos y 5 segundos
+```
+
+Division drops the decimals.
+
+
+</Explica>
+
+<Explica concepto="variable-de-entorno">
+
+
+A variable only exists in its shell. With `export`, the programs run from it receive it too: it is an **environment variable**.
+
+```text
+$ ciudad=Puerto
+$ bash -c 'echo "[$ciudad]"'
+[]
+$ export ciudad
+$ bash -c 'echo "[$ciudad]"'
+[Puerto]
+```
+
+Some are already set: `HOME`, your folder; `USER`, your name; and `PATH`, the folders where commands are looked for.
+
+They receive it as a **copy**. A program cannot change the variables of whoever ran it.
+
+
+</Explica>
+
+## Knowing if something went well
+
+<Explica concepto="estado-de-salida">
+
+
+Every command ends with a number from 0 to 255, its **exit status**. **0 means it went well**; any other, that it did not. `$?` holds the last command's:
+
+```text
+$ grep -q ERROR registros/lunes.log
+$ echo $?
+0
+$ grep -q ERROR notas.txt
+$ echo $?
+1
+```
+
+`grep` ends with 0 if it finds something, with 1 if it finds nothing and with 2 if there is an error. The `-q` option makes it write nothing.
+
+There is a single 0 and many other numbers because there is one way to go well and many to fail.
+
+
+</Explica>
+
+<Explica concepto="y-si-va-bien">
+
+
+- `a && b`: runs `b` only if `a` **went well**.
+- `a || b`: runs `b` only if `a` **failed**.
+- `a ; b`: always runs `b`.
+
+```text
+$ mkdir copias && echo creada
+creada
+$ mkdir copias 2> /dev/null || echo "ya estaba"
+ya estaba
+```
+
+`cd copias && rm *.tmp` is safer than `cd copias; rm *.tmp`: if the folder does not exist, the second deletes in the wrong folder.
+
+
+</Explica>
+
+<Explica concepto="exit">
+
+
+`exit n` ends the script with exit status `n`. Without a number, it uses the last command's. A script that reaches the end also ends with that of its last command.
+
+Error messages are sent to standard error with `>&2`.
+
+```text
+$ cat copia.sh
+#!/bin/bash
+if [ $# -ne 1 ]; then
+    echo "Uso: $0 archivo" >&2
+    exit 1
+fi
+if [ ! -f "$1" ]; then
+    echo "No existe: $1" >&2
+    exit 2
+fi
+cp "$1" "$1.bak"
+$ ./copia.sh
+Uso: ./copia.sh archivo
+$ echo $?
+1
+$ ./copia.sh notas.txt
+$ echo $?
+0
+```
+
+
+</Explica>
+
+## Conditions
+
+<Explica concepto="if">
+
+
+`if` runs a command and looks at its **exit status**. If it is 0, it goes in:
+
+```bash
+if grep -q ERROR registros/lunes.log; then
+    echo "Hay errores"
+else
+    echo "Todo bien"
+fi
+```
+
+There is nothing special between `if` and `then`: it is a normal command. You can add `elif` for more cases, and it is closed with `fi`.
+
+
+</Explica>
+
+<Explica concepto="test">
+
+
+`[ ]` is a command that checks something and ends with 0 or 1. As it is a command, **the spaces are required**: `[ "$n" -eq 0 ]`.
+
+| Texts | Numbers | Files |
+|---|---|---|
+| `=` equal | `-eq` equal, `-ne` not equal | `-e` exists |
+| `!=` different | `-lt` less, `-le` less or equal | `-f` is a file |
+| `-z` empty | `-gt` greater, `-ge` greater or equal | `-d` is a folder |
+| `-n` not empty | | `-r`, `-w`, `-x` can be read, written, executed |
+
+`!` negates: `[ ! -f "$1" ]`.
+
+```text
+$ cat avisa.sh
+#!/bin/bash
+n=$(grep -c ERROR "$1")
+if [ "$n" -eq 0 ]; then
+    echo "$1: todo bien"
+elif [ "$n" -lt 2 ]; then
+    echo "$1: un error"
+else
+    echo "$1: $n errores"
+fi
+$ ./avisa.sh registros/lunes.log
+registros/lunes.log: 2 errores
+$ ./avisa.sh registros/martes.log
+registros/martes.log: un error
+$ ./avisa.sh notas.txt
+notas.txt: todo bien
+```
+
+
+</Explica>
+
+<Explica concepto="texto-o-numero">
+
+
+`=` compares texts and `-eq`, numbers. For `=`, `07` and `7` are different; for `-eq`, equal.
+
+`[ 9 > 10 ]` does not compare: `>` is a redirection, and it creates a file called `10`.
+
+```text
+$ [ 07 = 7 ] && echo iguales || echo distintos
+distintos
+$ [ 07 -eq 7 ] && echo iguales || echo distintos
+iguales
+```
+
+
+</Explica>
+
+<Explica concepto="case">
+
+
+`case` compares a text with several patterns, which are **wildcards**, and runs the first that matches. Each case ends with `;;`, and `*)` catches the rest.
+
+```text
+$ cat tipo.sh
+#!/bin/bash
+case "$1" in
+    *.log) echo "registro" ;;
+    *.txt | *.md) echo "texto" ;;
+    *) echo "otra cosa" ;;
+esac
+$ ./tipo.sh lunes.log
+registro
+$ ./tipo.sh foto.png
+otra cosa
+```
+
+
+</Explica>
+
+## Loops
+
+<Explica concepto="for">
+
+
+`for` gives a variable, one by one, the values in a list:
+
+```text
+$ cat repasa.sh
+#!/bin/bash
+for f in registros/*.log; do
+    echo "$f: $(wc -l < "$f") lineas"
+done
+$ ./repasa.sh
+registros/lunes.log: 5 lineas
+registros/martes.log: 3 lineas
+```
+
+The list can be words (`for d in lunes martes`), a wildcard (`*.log`), the arguments (`"$@"`) or numbers: `{1..5}` is replaced by `1 2 3 4 5`.
+
+To go through files you use a wildcard, not `$(ls)`: with `$(ls)`, a name with spaces is split into pieces.
+
+
+</Explica>
+
+<Explica concepto="while">
+
+
+`while` repeats as long as a command ends with 0:
+
+```text
+$ cat cuenta.sh
+#!/bin/bash
+n=3
+while [ "$n" -gt 0 ]; do
+    echo "$n"
+    n=$((n - 1))
+done
+echo "En el aire"
+$ ./cuenta.sh
+3
+2
+1
+En el aire
+```
+
+`break` leaves the loop and `continue` moves on to the next pass, as in C.
+
+
+</Explica>
+
+<Explica concepto="leer-linea-a-linea">
+
+
+`read` reads a line and shares it out among some variables. It ends with 1 when no lines are left, so it goes well with `while`:
+
+```text
+$ cat titulos.sh
+#!/bin/bash
+while IFS=';' read -r grupo titulo segundos; do
+    echo "$titulo, de $grupo"
+done < "$1"
+$ ./titulos.sh musica/rock.txt
+Marea alta, de Faro
+Salitre, de Norte
+Bruma, de Faro
+Marea baja, de Boya
+```
+
+- `IFS=';'` says what separates the pieces. If it is not given, spaces do.
+- `-r` prevents backslashes `\` from being changed.
+- `< "$1"`, after `done`, gives the file to the whole loop.
+
+
+</Explica>
+
+<Explica concepto="bucle-tras-una-tuberia">
+
+
+In `bash`, each command in a pipe runs in a separate process. What a loop changes there **is lost** when it ends:
+
+```text
+$ n=0
+$ cat notas.txt | while read -r l; do n=$((n + 1)); done
+$ echo $n
+0
+$ while read -r l; do n=$((n + 1)); done < notas.txt
+$ echo $n
+3
+```
+
+It is fixed with `< file` instead of the pipe.
+
+
+</Explica>
+
+## Functions
+
+<Explica concepto="funcion-del-shell">
+
+
+A **function** gives a name to a group of commands. It is used like any other command, and its arguments are also `$1`, `$2`…
+
+```text
+$ cat minutos.sh
+#!/bin/bash
+en_minutos() {
+    local s=$1
+    echo "$((s / 60)):$((s % 60))"
+}
+echo "Dura $(en_minutos 240)"
+echo "Dura $(en_minutos 198)"
+$ ./minutos.sh
+Dura 4:0
+Dura 3:18
+```
+
+- To give a result, it **writes** it, and the caller picks it up with `$( )`.
+- `return n` only gives an exit status, from 0 to 255.
+- Variables belong to the whole script, unless declared with `local`.
+
+The second result, `3:18`, is right, but 245 seconds would give `4:5`. `printf "%d:%02d\n" 4 5` writes `4:05`.
+
+
+</Explica>
+
+<Explica concepto="guion-que-se-para">
+
+
+A script **goes on** even if a command fails. With `set -e` it stops at the first failure, and with `set -u` it stops if a variable that does not exist is used. They go at the start:
+
+```bash
+#!/bin/bash
+set -eu
+cd "$1"
+rm -f *.tmp
+```
+
+Without `set -e`, if `cd` fails, `rm` deletes in the wrong folder. `set -e` does not stop for a command that is in an `if`, a `while` or before `&&` or `||`: there the failure is being looked at.
+
+
+</Explica>
+
+## Practice
+
+Do the [exercises for topic 5](../../ejercicios/tema-5/). You can try the ones about writing a command in the [terminal](../../terminal/) first.

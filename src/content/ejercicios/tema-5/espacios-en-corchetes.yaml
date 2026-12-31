@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- test
+enunciado:
+  es: ¿Por qué falla `["$n" -eq 0 ]`?
+  en: Why does `["$n" -eq 0 ]` fail?
+opciones:
+- texto:
+    es: Falta `then` al final
+    en: '`then` is missing at the end'
+  porque:
+    es: El fallo está antes.
+    en: The failure comes earlier.
+- texto:
+    es: '`-eq` es para textos'
+    en: '`-eq` is for texts'
+  porque:
+    es: Es para números.
+    en: It is for numbers.
+- texto:
+    es: Falta el espacio detrás de `[`
+    en: The space after `[` is missing
+  correcta: true
+  porque:
+    es: '`[` es una orden, y su nombre tiene que ir separado.'
+    en: '`[` is a command, and its name must stand apart.'
+- texto:
+    es: '`$n` no puede ir entre comillas'
+    en: '`$n` cannot be in quotes'
+  porque:
+    es: Es lo recomendado.
+    en: It is what is recommended.
+pistas:
+- es: '`[` es una orden como `ls`.'
+  en: '`[` is a command like `ls`.'
+explicacion:
+  es: Ver [[test]].
+  en: See [[test]].

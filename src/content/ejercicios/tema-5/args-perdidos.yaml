@@ -1,0 +1,31 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- argumentos-de-un-guion
+- comillas-y-variables
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '3
+
+  2
+
+  1'
+figura:
+  codigo:
+    es: 'cuenta() { echo $#; }
+
+      manda() { cuenta $@; cuenta "$@"; cuenta "$*"; }
+
+      manda "a b" c'
+    en: 'cuenta() { echo $#; }
+
+      manda() { cuenta $@; cuenta "$@"; cuenta "$*"; }
+
+      manda "a b" c'
+pistas:
+- es: '`"$*"` los une en un solo texto.'
+  en: '`"$*"` joins them into a single text.'
+explicacion:
+  es: '`$@` sin comillas se parte en 3; `"$@"` conserva los 2; `"$*"` es 1. Ver [[argumentos-de-un-guion]].'
+  en: '`$@` without quotes is split into 3; `"$@"` keeps the 2; `"$*"` is 1. See [[argumentos-de-un-guion]].'

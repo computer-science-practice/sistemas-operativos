@@ -1,0 +1,27 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- leer-linea-a-linea
+- while
+enunciado:
+  es: Ordena las líneas de este guion, que cuenta las canciones de más de 200 segundos.
+  en: Put in order the lines of this script, which counts the songs longer than 200 seconds.
+pasos:
+- es: '`#!/bin/bash`'
+  en: '`#!/bin/bash`'
+- es: '`n=0`'
+  en: '`n=0`'
+- es: '`while IFS='';'' read -r g t s; do`'
+  en: '`while IFS='';'' read -r g t s; do`'
+- es: '`if [ "$s" -gt 200 ]; then n=$((n + 1)); fi`'
+  en: '`if [ "$s" -gt 200 ]; then n=$((n + 1)); fi`'
+- es: '`done < lista.txt`'
+  en: '`done < lista.txt`'
+- es: '`echo "$n"`'
+  en: '`echo "$n"`'
+pistas:
+- es: La cuenta empieza antes del bucle y se enseña después.
+  en: The count starts before the loop and is shown after it.
+explicacion:
+  es: Ver [[leer-linea-a-linea]].
+  en: See [[leer-linea-a-linea]].

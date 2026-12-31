@@ -1,0 +1,24 @@
+tipo: orden
+dificultad: media
+conceptos:
+- while
+enunciado:
+  es: Escribe el guion `cuenta-atras.sh`. Muestra los números desde el que recibe hasta 1, uno por línea,
+    y después `Fuera`. Se prueba, entre otras, con `./cuenta-atras.sh 3`, `./cuenta-atras.sh 1`.
+  en: Write the script `cuenta-atras.sh`. It shows the numbers from the one it receives down to 1, one
+    per line, and then `Fuera`. It is tested, among others, with `./cuenta-atras.sh 3`, `./cuenta-atras.sh
+    1`.
+guion: cuenta-atras.sh
+pruebas:
+- ./cuenta-atras.sh 3
+- ./cuenta-atras.sh 1
+- ./cuenta-atras.sh 0
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nn=$1\nwhile [ \"$n\" -gt 0 ]; do\n    echo \"$n\"\n    n=$((n - 1))\ndone\necho\
+  \ Fuera"
+pistas:
+- es: No olvides restar en cada vuelta.
+  en: Do not forget to subtract on each pass.
+explicacion:
+  es: Ver [[while]].
+  en: See [[while]].

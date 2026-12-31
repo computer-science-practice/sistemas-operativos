@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variable-del-shell
+- guion-que-se-para
+enunciado:
+  es: Un guion tiene `rm -rf "$carpeta"/*` y `carpeta` no se ha definido. ¿Qué intenta borrar?
+  en: A script has `rm -rf "$carpeta"/*` and `carpeta` has not been set. What does it try to delete?
+opciones:
+- texto:
+    es: Todo lo que hay en la raíz
+    en: Everything in the root
+  correcta: true
+  porque:
+    es: Queda `rm -rf /*`.
+    en: It becomes `rm -rf /*`.
+- texto:
+    es: Nada, da un error
+    en: Nothing, it gives an error
+  porque:
+    es: Solo con `set -u`.
+    en: Only with `set -u`.
+- texto:
+    es: Una carpeta llamada `$carpeta`
+    en: A folder called `$carpeta`
+  porque:
+    es: Eso con comillas simples.
+    en: That is with single quotes.
+- texto:
+    es: La carpeta actual
+    en: The current folder
+  porque:
+    es: Haría falta que no hubiera barra.
+    en: There would have to be no slash.
+pistas:
+- es: Cambia la variable por un texto vacío.
+  en: Replace the variable with empty text.
+explicacion:
+  es: Con `set -u` el guion se habría parado. Ver [[variable-del-shell]].
+  en: With `set -u` the script would have stopped. See [[variable-del-shell]].

@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- if
+- estado-de-salida
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '2'
+figura:
+  codigo:
+    es: "n=0\nfor p in sol mar marea faro; do\n    if echo \"$p\" | grep -q mar; then n=$((n + 1)); fi\n\
+      done\necho $n"
+    en: "n=0\nfor p in sol mar marea faro; do\n    if echo \"$p\" | grep -q mar; then n=$((n + 1)); fi\n\
+      done\necho $n"
+pistas:
+- es: ¿En cuántas palabras está `mar`?
+  en: How many words contain `mar`?
+explicacion:
+  es: Está en `mar` y en `marea`. Ver [[if]].
+  en: It is in `mar` and in `marea`. See [[if]].

@@ -1,0 +1,484 @@
+---
+title: 'Tema 5. Guiones de shell'
+description: 'Escribir en un archivo las órdenes que se repiten: variables, condiciones, bucles, funciones y qué hacer cuando algo falla.'
+sidebar:
+  label: '5. Guiones de shell'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ana repite cada mañana las mismas diez órdenes. Las puede escribir en un archivo y ejecutarlo: es un **guion**. El *shell* no solo ejecuta órdenes, también es un lenguaje, con variables, condiciones y bucles.
+
+Este tema usa `bash`, el más habitual en Linux.
+
+## El primer guion
+
+<Explica concepto="guion">
+
+
+Un **guion** es un archivo de texto con órdenes. La primera línea, `#!/bin/bash`, dice qué programa lo tiene que leer. Las demás líneas que empiezan por `#` son comentarios.
+
+```text
+$ cat saluda.sh
+#!/bin/bash
+# Saluda a quien se le diga
+echo "Hola, $1"
+$ ./saluda.sh Leo
+Hola, Leo
+$ bash saluda.sh Eva
+Hola, Eva
+```
+
+Hay dos formas de ejecutarlo:
+
+- `./saluda.sh`: necesita el permiso de ejecución (`chmod +x saluda.sh`).
+- `bash saluda.sh`: basta con poder leerlo.
+
+
+</Explica>
+
+<Explica concepto="argumentos-de-un-guion">
+
+
+Lo que se escribe detrás del nombre llega al guion en unas variables:
+
+| Variable | Qué es |
+|---|---|
+| `$0` | El nombre con el que se ha ejecutado |
+| `$1`, `$2`… | El primer argumento, el segundo… |
+| `$#` | Cuántos argumentos hay |
+| `"$@"` | Todos, cada uno por separado |
+
+```text
+$ ./datos.sh rock "marea alta"
+Me llamo ./datos.sh
+Argumentos: 2
+El primero: rock
+Todos: rock marea alta
+```
+
+Las comillas de `"marea alta"` hacen que sea un solo argumento.
+
+
+</Explica>
+
+## Variables
+
+<Explica concepto="variable-del-shell">
+
+
+Una variable se crea con `nombre=valor`, **sin espacios** alrededor del `=`. Para leerla se pone `$` delante:
+
+```text
+$ grupo=Faro
+$ echo "Suena $grupo"
+Suena Faro
+$ echo "Archivo ${grupo}_2.txt"
+Archivo Faro_2.txt
+```
+
+- Con `grupo = Faro`, el *shell* busca una orden llamada `grupo` y falla.
+- Las llaves separan el nombre de lo que sigue. `$grupo_2` sería otra variable.
+- Una variable que no existe vale el texto vacío. No da error.
+
+
+</Explica>
+
+<Explica concepto="comillas-y-variables">
+
+
+| | Cambia las variables | Parte por los espacios |
+|---|---|---|
+| `"$x"` | Sí | No |
+| `'$x'` | No | No |
+| `$x` | Sí | **Sí** |
+
+```text
+$ f="mis notas.txt"
+$ echo hola > "$f"
+$ cat $f
+cat: mis: No such file or directory
+Llamar al puerto.
+Revisar la antena.
+Comprar cable.
+$ cat "$f"
+hola
+```
+
+Sin comillas, `cat` recibe dos argumentos, `mis` y `notas.txt`: se queja del primero y enseña el segundo, que es otro archivo. **Regla práctica:** escribe siempre `"$variable"`, con comillas dobles.
+
+
+</Explica>
+
+<Explica concepto="sustitucion-de-ordenes">
+
+
+`$(orden)` se cambia por lo que esa orden escribe, sin los saltos de línea del final:
+
+```text
+$ n=$(ls musica | wc -l)
+$ echo "Hay $n cosas en la carpeta"
+Hay 3 cosas en la carpeta
+```
+
+En guiones antiguos se ve con acentos graves, `` `orden` ``. Hace lo mismo, pero se lee peor.
+
+
+</Explica>
+
+<Explica concepto="cuentas-en-el-shell">
+
+
+Para el *shell*, todo es texto. Las cuentas se hacen dentro de `$(( ))`, solo con **números enteros**:
+
+```text
+$ s=305
+$ echo $s+1
+305+1
+$ echo $((s + 1))
+306
+$ echo $((s / 60)) minutos y $((s % 60)) segundos
+5 minutos y 5 segundos
+```
+
+La división quita los decimales.
+
+
+</Explica>
+
+<Explica concepto="variable-de-entorno">
+
+
+Una variable solo existe en su *shell*. Con `export`, la reciben también los programas que se ejecutan desde él: es una **variable de entorno**.
+
+```text
+$ ciudad=Puerto
+$ bash -c 'echo "[$ciudad]"'
+[]
+$ export ciudad
+$ bash -c 'echo "[$ciudad]"'
+[Puerto]
+```
+
+Algunas ya vienen hechas: `HOME`, tu carpeta; `USER`, tu nombre; y `PATH`, las carpetas donde se buscan las órdenes.
+
+Lo reciben como una **copia**. Un programa no puede cambiar las variables de quien lo ha ejecutado.
+
+
+</Explica>
+
+## Saber si algo ha ido bien
+
+<Explica concepto="estado-de-salida">
+
+
+Toda orden acaba con un número de 0 a 255, su **estado de salida**. **0 es que ha ido bien**; cualquier otro, que no. `$?` guarda el de la última orden:
+
+```text
+$ grep -q ERROR registros/lunes.log
+$ echo $?
+0
+$ grep -q ERROR notas.txt
+$ echo $?
+1
+```
+
+`grep` acaba con 0 si encuentra algo, con 1 si no encuentra nada y con 2 si hay un error. La opción `-q` hace que no escriba nada.
+
+Hay un solo 0 y muchos otros números porque hay una forma de ir bien y muchas de fallar.
+
+
+</Explica>
+
+<Explica concepto="y-si-va-bien">
+
+
+- `a && b`: ejecuta `b` solo si `a` **ha ido bien**.
+- `a || b`: ejecuta `b` solo si `a` **ha fallado**.
+- `a ; b`: ejecuta `b` siempre.
+
+```text
+$ mkdir copias && echo creada
+creada
+$ mkdir copias 2> /dev/null || echo "ya estaba"
+ya estaba
+```
+
+`cd copias && rm *.tmp` es más seguro que `cd copias; rm *.tmp`: si la carpeta no existe, el segundo borra en la carpeta equivocada.
+
+
+</Explica>
+
+<Explica concepto="exit">
+
+
+`exit n` acaba el guion con el estado de salida `n`. Sin número, usa el de la última orden. Un guion que llega al final también acaba con el de su última orden.
+
+Los mensajes de error se mandan a la salida de errores con `>&2`.
+
+```text
+$ cat copia.sh
+#!/bin/bash
+if [ $# -ne 1 ]; then
+    echo "Uso: $0 archivo" >&2
+    exit 1
+fi
+if [ ! -f "$1" ]; then
+    echo "No existe: $1" >&2
+    exit 2
+fi
+cp "$1" "$1.bak"
+$ ./copia.sh
+Uso: ./copia.sh archivo
+$ echo $?
+1
+$ ./copia.sh notas.txt
+$ echo $?
+0
+```
+
+
+</Explica>
+
+## Condiciones
+
+<Explica concepto="if">
+
+
+`if` ejecuta una orden y mira su **estado de salida**. Si es 0, entra:
+
+```bash
+if grep -q ERROR registros/lunes.log; then
+    echo "Hay errores"
+else
+    echo "Todo bien"
+fi
+```
+
+No hay nada especial entre `if` y `then`: es una orden normal. Se puede añadir `elif` para más casos, y se cierra con `fi`.
+
+
+</Explica>
+
+<Explica concepto="test">
+
+
+`[ ]` es una orden que comprueba algo y acaba con 0 o con 1. Como es una orden, **los espacios son obligatorios**: `[ "$n" -eq 0 ]`.
+
+| Textos | Números | Archivos |
+|---|---|---|
+| `=` iguales | `-eq` igual, `-ne` distinto | `-e` existe |
+| `!=` distintos | `-lt` menor, `-le` menor o igual | `-f` es un archivo |
+| `-z` vacío | `-gt` mayor, `-ge` mayor o igual | `-d` es una carpeta |
+| `-n` no vacío | | `-r`, `-w`, `-x` se puede leer, escribir, ejecutar |
+
+`!` niega: `[ ! -f "$1" ]`.
+
+```text
+$ cat avisa.sh
+#!/bin/bash
+n=$(grep -c ERROR "$1")
+if [ "$n" -eq 0 ]; then
+    echo "$1: todo bien"
+elif [ "$n" -lt 2 ]; then
+    echo "$1: un error"
+else
+    echo "$1: $n errores"
+fi
+$ ./avisa.sh registros/lunes.log
+registros/lunes.log: 2 errores
+$ ./avisa.sh registros/martes.log
+registros/martes.log: un error
+$ ./avisa.sh notas.txt
+notas.txt: todo bien
+```
+
+
+</Explica>
+
+<Explica concepto="texto-o-numero">
+
+
+`=` compara textos y `-eq`, números. Para `=`, `07` y `7` son distintos; para `-eq`, iguales.
+
+`[ 9 > 10 ]` no compara: `>` es una redirección, y crea un archivo llamado `10`.
+
+```text
+$ [ 07 = 7 ] && echo iguales || echo distintos
+distintos
+$ [ 07 -eq 7 ] && echo iguales || echo distintos
+iguales
+```
+
+
+</Explica>
+
+<Explica concepto="case">
+
+
+`case` compara un texto con varios patrones, que son **comodines**, y ejecuta el primero que coincide. Cada caso acaba con `;;`, y `*)` recoge lo que queda.
+
+```text
+$ cat tipo.sh
+#!/bin/bash
+case "$1" in
+    *.log) echo "registro" ;;
+    *.txt | *.md) echo "texto" ;;
+    *) echo "otra cosa" ;;
+esac
+$ ./tipo.sh lunes.log
+registro
+$ ./tipo.sh foto.png
+otra cosa
+```
+
+
+</Explica>
+
+## Bucles
+
+<Explica concepto="for">
+
+
+`for` da a una variable, uno a uno, los valores de una lista:
+
+```text
+$ cat repasa.sh
+#!/bin/bash
+for f in registros/*.log; do
+    echo "$f: $(wc -l < "$f") lineas"
+done
+$ ./repasa.sh
+registros/lunes.log: 5 lineas
+registros/martes.log: 3 lineas
+```
+
+La lista puede ser de palabras (`for d in lunes martes`), un comodín (`*.log`), los argumentos (`"$@"`) o números: `{1..5}` se cambia por `1 2 3 4 5`.
+
+Para recorrer archivos se usa un comodín, no `$(ls)`: con `$(ls)`, un nombre con espacios se parte en trozos.
+
+
+</Explica>
+
+<Explica concepto="while">
+
+
+`while` repite mientras una orden acabe con 0:
+
+```text
+$ cat cuenta.sh
+#!/bin/bash
+n=3
+while [ "$n" -gt 0 ]; do
+    echo "$n"
+    n=$((n - 1))
+done
+echo "En el aire"
+$ ./cuenta.sh
+3
+2
+1
+En el aire
+```
+
+`break` sale del bucle y `continue` pasa a la vuelta siguiente, como en C.
+
+
+</Explica>
+
+<Explica concepto="leer-linea-a-linea">
+
+
+`read` lee una línea y la reparte entre unas variables. Acaba con 1 cuando no quedan líneas, así que va bien con `while`:
+
+```text
+$ cat titulos.sh
+#!/bin/bash
+while IFS=';' read -r grupo titulo segundos; do
+    echo "$titulo, de $grupo"
+done < "$1"
+$ ./titulos.sh musica/rock.txt
+Marea alta, de Faro
+Salitre, de Norte
+Bruma, de Faro
+Marea baja, de Boya
+```
+
+- `IFS=';'` dice qué separa los trozos. Si no se pone, los espacios.
+- `-r` evita que se cambien las barras `\`.
+- `< "$1"`, detrás de `done`, da el archivo a todo el bucle.
+
+
+</Explica>
+
+<Explica concepto="bucle-tras-una-tuberia">
+
+
+En `bash`, cada orden de una tubería va en un proceso aparte. Lo que un bucle cambia ahí **se pierde** al acabar:
+
+```text
+$ n=0
+$ cat notas.txt | while read -r l; do n=$((n + 1)); done
+$ echo $n
+0
+$ while read -r l; do n=$((n + 1)); done < notas.txt
+$ echo $n
+3
+```
+
+Se arregla con `< archivo` en lugar de la tubería.
+
+
+</Explica>
+
+## Funciones
+
+<Explica concepto="funcion-del-shell">
+
+
+Una **función** da nombre a un grupo de órdenes. Se usa como una orden más, y sus argumentos también son `$1`, `$2`…
+
+```text
+$ cat minutos.sh
+#!/bin/bash
+en_minutos() {
+    local s=$1
+    echo "$((s / 60)):$((s % 60))"
+}
+echo "Dura $(en_minutos 240)"
+echo "Dura $(en_minutos 198)"
+$ ./minutos.sh
+Dura 4:0
+Dura 3:18
+```
+
+- Para dar un resultado, lo **escribe**, y quien la llama lo recoge con `$( )`.
+- `return n` solo da un estado de salida, de 0 a 255.
+- Las variables son de todo el guion, salvo que se declaren con `local`.
+
+El segundo resultado, `3:18`, está bien, pero 245 segundos darían `4:5`. `printf "%d:%02d\n" 4 5` escribe `4:05`.
+
+
+</Explica>
+
+<Explica concepto="guion-que-se-para">
+
+
+Un guion **sigue** aunque una orden falle. Con `set -e` se para en el primer fallo, y con `set -u` se para si se usa una variable que no existe. Se ponen al principio:
+
+```bash
+#!/bin/bash
+set -eu
+cd "$1"
+rm -f *.tmp
+```
+
+Sin `set -e`, si `cd` falla, `rm` borra en la carpeta equivocada. `set -e` no se para por una orden que va en un `if`, un `while` o delante de `&&` o `||`: ahí el fallo se está mirando.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 5](../../ejercicios/tema-5/). Los de escribir una orden se pueden probar antes en la [terminal](../../terminal/).

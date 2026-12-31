@@ -1,0 +1,30 @@
+tipo: orden
+dificultad: media
+conceptos:
+- for
+enunciado:
+  es: Con un bucle, haz de cada archivo `.txt` de esta carpeta una copia que se llame igual con `.bak`
+    al final (`a.txt.bak`).
+  en: With a loop, make a copy of each `.txt` file in this folder with the same name plus `.bak` at the
+    end (`a.txt.bak`).
+archivos:
+  a.txt: '1
+
+    '
+  b.txt: '2
+
+    '
+  c.log: '3
+
+    '
+otros:
+- mi lista.txt: '4
+
+    '
+solucion: for f in *.txt; do cp "$f" "$f.bak"; done
+pistas:
+- es: '`cp *.txt *.bak` no funciona.'
+  en: '`cp *.txt *.bak` does not work.'
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

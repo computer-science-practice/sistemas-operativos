@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuentas-en-el-shell
+- sustitucion-de-ordenes
+enunciado:
+  es: ¿Qué diferencia hay entre `$(5 + 2)` y `$((5 + 2))`?
+  en: What is the difference between `$(5 + 2)` and `$((5 + 2))`?
+opciones:
+- texto:
+    es: El primero da un texto y el segundo, un número
+    en: The first gives a text and the second, a number
+  porque:
+    es: El primero no calcula nada.
+    en: The first calculates nothing.
+- texto:
+    es: El segundo admite decimales
+    en: The second accepts decimals
+  porque:
+    es: Ninguno los admite.
+    en: Neither accepts them.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: El primero da "command not found".
+    en: The first gives "command not found".
+- texto:
+    es: El primero busca una orden llamada `5`
+    en: The first looks for a command called `5`
+  correcta: true
+  porque:
+    es: Un paréntesis ejecuta; dos, calculan.
+    en: One bracket runs; two, calculate.
+pistas:
+- es: ¿Qué hay dentro de `$( )`?
+  en: What goes inside `$( )`?
+explicacion:
+  es: Ver [[cuentas-en-el-shell]].
+  en: See [[cuentas-en-el-shell]].

@@ -1,0 +1,25 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- sustitucion-de-ordenes
+enunciado:
+  es: Muestra `Hay N listas`, donde N es cuántas cosas hay en la carpeta `musica`.
+  en: Show `Hay N listas`, where N is how many things are in the folder `musica`.
+archivos:
+  musica/rock.txt: 'x
+
+    '
+  musica/jazz.txt: 'x
+
+    '
+otros:
+- musica/pop.txt: 'x
+
+    '
+solucion: echo "Hay $(ls musica | wc -l) listas"
+pistas:
+- es: Mete una orden dentro de otra con `$( )`.
+  en: Put one command inside another with `$( )`.
+explicacion:
+  es: Ver [[sustitucion-de-ordenes]].
+  en: See [[sustitucion-de-ordenes]].

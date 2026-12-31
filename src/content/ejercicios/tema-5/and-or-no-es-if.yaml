@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- y-si-va-bien
+- if
+enunciado:
+  es: ¿Qué puede pasar en `a && b || c` que no pasa en `if a; then b; else c; fi`?
+  en: What can happen in `a && b || c` that does not happen in `if a; then b; else c; fi`?
+opciones:
+- texto:
+    es: Que se ejecuten `b` y `c`
+    en: Both `b` and `c` run
+  correcta: true
+  porque:
+    es: Si `a` va bien y `b` falla, se ejecuta `c`.
+    en: If `a` goes well and `b` fails, `c` runs.
+- texto:
+    es: Que se ejecute `b` aunque `a` falle
+    en: '`b` runs even if `a` fails'
+  porque:
+    es: '`&&` lo impide.'
+    en: '`&&` prevents it.'
+- texto:
+    es: Que no se ejecute `a`
+    en: '`a` does not run'
+  porque:
+    es: '`a` va siempre.'
+    en: '`a` always runs.'
+- texto:
+    es: Nada, son iguales
+    en: Nothing, they are the same
+  porque:
+    es: Solo si `b` nunca falla.
+    en: Only if `b` never fails.
+pistas:
+- es: ¿Y si falla `b`?
+  en: What if `b` fails?
+explicacion:
+  es: Ver [[y-si-va-bien]].
+  en: See [[y-si-va-bien]].

@@ -1,0 +1,18 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- y-si-va-bien
+enunciado:
+  es: Crea la carpeta `copias` y, solo si se ha podido crear, muestra `lista`.
+  en: Create the folder `copias` and, only if it could be created, show `lista`.
+otros:
+- copias/a.txt: 'x
+
+    '
+solucion: mkdir copias && echo lista
+pistas:
+- es: Un signo doble que quiere decir "y".
+  en: A double sign that means "and".
+explicacion:
+  es: Ver [[y-si-va-bien]].
+  en: See [[y-si-va-bien]].

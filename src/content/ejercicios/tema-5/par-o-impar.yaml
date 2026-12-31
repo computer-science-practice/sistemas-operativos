@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: media
+conceptos:
+- if
+- cuentas-en-el-shell
+enunciado:
+  es: Escribe el guion `par-o-impar.sh`. Muestra `par` o `impar`, según el número que recibe. Se prueba,
+    entre otras, con `./par-o-impar.sh 4`, `./par-o-impar.sh 7`.
+  en: Write the script `par-o-impar.sh`. It shows `par` (even) or `impar` (odd), depending on the number
+    it receives. It is tested, among others, with `./par-o-impar.sh 4`, `./par-o-impar.sh 7`.
+guion: par-o-impar.sh
+pruebas:
+- ./par-o-impar.sh 4
+- ./par-o-impar.sh 7
+- ./par-o-impar.sh 0
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nif [ $(($1 % 2)) -eq 0 ]; then\n    echo par\nelse\n    echo impar\nfi"
+pistas:
+- es: Mira el resto de dividir entre 2.
+  en: Look at the remainder of dividing by 2.
+explicacion:
+  es: Ver [[if]].
+  en: See [[if]].

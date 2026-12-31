@@ -1,0 +1,36 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- for
+- y-si-va-bien
+enunciado:
+  es: Mueve a la carpeta `revisar`, que hay que crear, los `.log` de esta carpeta que contienen `ERROR`.
+  en: Move to the folder `revisar`, which has to be created, the `.log` files in this folder that contain
+    `ERROR`.
+archivos:
+  a.log: 'INFO arranca
+
+    ERROR red caida
+
+    INFO red bien
+
+    ERROR disco lleno
+
+    '
+  b.log: 'INFO bien
+
+    '
+  c.txt: 'ERROR
+
+    '
+otros:
+- mi dia.log: 'ERROR x
+
+    '
+solucion: mkdir revisar; for f in *.log; do grep -q ERROR "$f" && mv "$f" revisar; done
+pistas:
+- es: '`grep -q` dice si hay alguno sin escribir nada.'
+  en: '`grep -q` says whether there is any without writing.'
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

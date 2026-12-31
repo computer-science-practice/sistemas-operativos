@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- test
+- texto-o-numero
+enunciado:
+  es: Escribe el guion `mayor-de-diez.sh`. Muestra `si` si el número que recibe es mayor que 10, y `no`
+    si no. Se prueba, entre otras, con `./mayor-de-diez.sh 12`, `./mayor-de-diez.sh 9`.
+  en: Write the script `mayor-de-diez.sh`. It shows `si` if the number it receives is greater than 10,
+    and `no` if not. It is tested, among others, with `./mayor-de-diez.sh 12`, `./mayor-de-diez.sh 9`.
+guion: mayor-de-diez.sh
+pruebas:
+- ./mayor-de-diez.sh 12
+- ./mayor-de-diez.sh 9
+- ./mayor-de-diez.sh 10
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nif [ \"$1\" -gt 10 ]; then\n    echo si\nelse\n    echo no\nfi"
+pistas:
+- es: '*Greater than*.'
+  en: Greater than.
+explicacion:
+  es: '`>` sería una redirección. Ver [[test]].'
+  en: '`>` would be a redirection. See [[test]].'

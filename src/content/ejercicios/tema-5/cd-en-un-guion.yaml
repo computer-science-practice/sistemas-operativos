@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- variable-de-entorno
+- guion
+enunciado:
+  es: Un guion hace `cd musica` y acaba. ¿En qué carpeta está Ana después?
+  en: A script does `cd musica` and ends. Which folder is Ana in afterwards?
+opciones:
+- texto:
+    es: En su carpeta personal
+    en: In her home folder
+  porque:
+    es: Nada la lleva allí.
+    en: Nothing takes her there.
+- texto:
+    es: En `musica`
+    en: In `musica`
+  porque:
+    es: Solo cambia el proceso del guion.
+    en: Only the script's process changes.
+- texto:
+    es: En la misma que antes
+    en: The same as before
+  correcta: true
+  porque:
+    es: El guion va en otro proceso, con su propia carpeta actual.
+    en: The script runs in another process, with its own current folder.
+- texto:
+    es: En la carpeta del guion
+    en: In the script's folder
+  porque:
+    es: Tampoco cambia a esa.
+    en: It does not change to that one either.
+pistas:
+- es: ¿Puede un programa cambiar algo de quien lo ejecuta?
+  en: Can a program change something in whoever runs it?
+explicacion:
+  es: Ver [[variable-de-entorno]].
+  en: See [[variable-de-entorno]].

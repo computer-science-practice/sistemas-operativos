@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- guion-que-se-para
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 'A
+
+  B
+
+  1'
+figura:
+  codigo:
+    es: 'bash -c ''set -e; echo A; false || echo B; if false; then echo C; fi; false; echo D''
+
+      echo $?'
+    en: 'bash -c ''set -e; echo A; false || echo B; if false; then echo C; fi; false; echo D''
+
+      echo $?'
+pistas:
+- es: Solo uno de los tres `false` lo para.
+  en: Only one of the three `false` stops it.
+explicacion:
+  es: Los dos primeros se están mirando; el tercero para el guion con estado 1. Ver [[guion-que-se-para]].
+  en: The first two are being looked at; the third stops the script with status 1. See [[guion-que-se-para]].

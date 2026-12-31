@@ -1,0 +1,21 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- for
+- cuentas-en-el-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '16'
+figura:
+  codigo:
+    es: "t=0\nfor i in 1 2 3; do\n    for j in {1..4}; do\n        if [ $((i + j)) -eq 5 ]; then t=$((t\
+      \ + i * j)); fi\n    done\ndone\necho $t"
+    en: "t=0\nfor i in 1 2 3; do\n    for j in {1..4}; do\n        if [ $((i + j)) -eq 5 ]; then t=$((t\
+      \ + i * j)); fi\n    done\ndone\necho $t"
+pistas:
+- es: Busca las parejas que suman 5.
+  en: Look for the pairs that add up to 5.
+explicacion:
+  es: 1·4 + 2·3 + 3·2 = 16. Ver [[for]].
+  en: 1·4 + 2·3 + 3·2 = 16. See [[for]].

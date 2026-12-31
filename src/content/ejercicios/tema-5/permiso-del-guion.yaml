@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guion
+enunciado:
+  es: '`./copia.sh` da "Permission denied", pero `bash copia.sh` funciona. ¿Qué falta?'
+  en: '`./copia.sh` gives "Permission denied", but `bash copia.sh` works. What is missing?'
+opciones:
+- texto:
+    es: Ser root
+    en: Being root
+  porque:
+    es: Basta con ser el dueño.
+    en: Being the owner is enough.
+- texto:
+    es: La línea `#!/bin/bash`
+    en: The line `#!/bin/bash`
+  porque:
+    es: Sin ella no sale ese mensaje.
+    en: Without it that message does not appear.
+- texto:
+    es: El permiso de lectura
+    en: Read permission
+  porque:
+    es: Entonces fallarían las dos formas.
+    en: Then both ways would fail.
+- texto:
+    es: El permiso de ejecución
+    en: Execute permission
+  correcta: true
+  porque:
+    es: Con `bash copia.sh` se ejecuta `bash`, y el guion solo se lee.
+    en: With `bash copia.sh`, `bash` is run, and the script is only read.
+pistas:
+- es: ¿Qué programa se ejecuta en cada caso?
+  en: Which program is run in each case?
+explicacion:
+  es: Ver [[guion]].
+  en: See [[guion]].

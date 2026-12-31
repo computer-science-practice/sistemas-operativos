@@ -1,0 +1,33 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- for
+- funcion-del-shell
+enunciado:
+  es: Escribe el guion `cambiar-extension.sh`. Cambia la extensión de todos los archivos `.txt` de la
+    carpeta actual a `.lst`. No muestra nada. `basename archivo .txt` da el nombre sin esa extensión.
+    Se prueba, entre otras, con `./cambiar-extension.sh; ls`.
+  en: Write the script `cambiar-extension.sh`. It changes the extension of all `.txt` files in the current
+    folder to `.lst`. It shows nothing. `basename file .txt` gives the name without that extension. It
+    is tested, among others, with `./cambiar-extension.sh; ls`.
+archivos:
+  a.txt: '1
+
+    '
+  mi lista.txt: '2
+
+    '
+  c.log: '3
+
+    '
+guion: cambiar-extension.sh
+pruebas:
+- ./cambiar-extension.sh; ls
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nfor f in *.txt; do\n    mv \"$f\" \"$(basename \"$f\" .txt).lst\"\ndone"
+pistas:
+- es: Recoge lo que da `basename` con `$( )`.
+  en: Pick up what `basename` gives with `$( )`.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

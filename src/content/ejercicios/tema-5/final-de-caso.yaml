@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- case
+enunciado:
+  es: ¿Con qué signos acaba cada caso de un `case`?
+  en: Which signs end each case in a `case`?
+respuestas:
+  es:
+  - ;;
+  en:
+  - ;;
+pistas:
+- es: Es un signo repetido.
+  en: It is a repeated sign.
+explicacion:
+  es: Ver [[case]].
+  en: See [[case]].

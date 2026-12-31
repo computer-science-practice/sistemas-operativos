@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- guion-que-se-para
+enunciado:
+  es: Con `set -e`, ¿cuáles **no** paran el guion si `grep` no encuentra nada? Marca todas.
+  en: With `set -e`, which do **not** stop the script if `grep` finds nothing? Mark all.
+opciones:
+- texto:
+    es: '`grep -q x f || echo nada`'
+    en: '`grep -q x f || echo nada`'
+  correcta: true
+  porque:
+    es: Va delante de `||`.
+    en: It goes before `||`.
+- texto:
+    es: '`if grep -q x f; then echo hay; fi`'
+    en: '`if grep -q x f; then echo hay; fi`'
+  correcta: true
+  porque:
+    es: En un `if`, el fallo se está mirando.
+    en: In an `if`, the failure is being looked at.
+- texto:
+    es: '`grep -q x f`'
+    en: '`grep -q x f`'
+  porque:
+    es: 'Un fallo que nadie mira: se para.'
+    en: 'A failure nobody looks at: it stops.'
+- texto:
+    es: '`n=$(grep x f)`'
+    en: '`n=$(grep x f)`'
+  porque:
+    es: La asignación acaba con el estado de `grep`.
+    en: The assignment ends with `grep`'s status.
+pistas:
+- es: ¿En cuáles se mira si ha fallado?
+  en: In which ones is the failure looked at?
+explicacion:
+  es: Ver [[guion-que-se-para]].
+  en: See [[guion-que-se-para]].

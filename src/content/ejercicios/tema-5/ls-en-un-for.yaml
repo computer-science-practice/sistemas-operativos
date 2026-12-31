@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- for
+enunciado:
+  es: ¿Por qué es mejor `for f in *.txt` que `for f in $(ls *.txt)`?
+  en: Why is `for f in *.txt` better than `for f in $(ls *.txt)`?
+opciones:
+- texto:
+    es: Incluye los ocultos
+    en: It includes the hidden ones
+  porque:
+    es: Tampoco los incluye.
+    en: It does not include them either.
+- texto:
+    es: No parte los nombres con espacios
+    en: It does not split names with spaces
+  correcta: true
+  porque:
+    es: El comodín da cada nombre entero.
+    en: The wildcard gives each name whole.
+- texto:
+    es: '`$(ls)` no se puede poner en un `for`'
+    en: '`$(ls)` cannot go in a `for`'
+  porque:
+    es: Se puede, pero falla con espacios.
+    en: It can, but it fails with spaces.
+- texto:
+    es: Los da ordenados
+    en: It gives them in order
+  porque:
+    es: '`ls` también.'
+    en: So does `ls`.
+pistas:
+- es: Piensa en `mi lista.txt`.
+  en: Think of `mi lista.txt`.
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].

@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- case
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: texto
+figura:
+  codigo:
+    es: "f=marea.txt\ncase \"$f\" in\n    *.log) echo registro ;;\n    *.txt) echo texto ;;\n    *) echo\
+      \ otro ;;\nesac"
+    en: "f=marea.txt\ncase \"$f\" in\n    *.log) echo registro ;;\n    *.txt) echo texto ;;\n    *) echo\
+      \ otro ;;\nesac"
+pistas:
+- es: Se ejecuta el primero que coincide.
+  en: The first that matches is run.
+explicacion:
+  es: '`marea.txt` cumple `*.txt`, y ya no se mira más. Ver [[case]].'
+  en: '`marea.txt` matches `*.txt`, and nothing further is looked at. See [[case]].'

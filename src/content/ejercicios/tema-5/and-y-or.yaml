@@ -1,0 +1,28 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- y-si-va-bien
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 'uno
+
+  tres'
+figura:
+  codigo:
+    es: 'false || echo uno
+
+      true || echo dos
+
+      true && echo tres'
+    en: 'false || echo uno
+
+      true || echo dos
+
+      true && echo tres'
+pistas:
+- es: '`true` siempre va bien y `false` siempre falla.'
+  en: '`true` always goes well and `false` always fails.'
+explicacion:
+  es: '`||` ejecuta la segunda si la primera falla; `&&`, si va bien. Ver [[y-si-va-bien]].'
+  en: '`||` runs the second if the first fails; `&&`, if it goes well. See [[y-si-va-bien]].'

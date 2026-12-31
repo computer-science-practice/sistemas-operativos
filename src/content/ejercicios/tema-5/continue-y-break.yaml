@@ -1,0 +1,25 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- while
+- for
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '1
+
+  3
+
+  4'
+figura:
+  codigo:
+    es: "for i in {1..6}; do\n    if [ $i -eq 2 ]; then continue; fi\n    if [ $i -eq 5 ]; then break;\
+      \ fi\n    echo $i\ndone"
+    en: "for i in {1..6}; do\n    if [ $i -eq 2 ]; then continue; fi\n    if [ $i -eq 5 ]; then break;\
+      \ fi\n    echo $i\ndone"
+pistas:
+- es: '`continue` se salta una vuelta y `break` acaba.'
+  en: '`continue` skips a pass and `break` ends.'
+explicacion:
+  es: Se salta el 2 y acaba al llegar al 5. Ver [[while]].
+  en: It skips 2 and ends on reaching 5. See [[while]].

@@ -1,0 +1,23 @@
+tipo: orden
+dificultad: media
+conceptos:
+- texto-o-numero
+enunciado:
+  es: Escribe el guion `igual-o-no.sh`. Recibe dos **textos** y muestra `iguales` o `distintos`. Se prueba,
+    entre otras, con `./igual-o-no.sh mar mar`, `./igual-o-no.sh 07 7`.
+  en: Write the script `igual-o-no.sh`. It receives two **texts** and shows `iguales` or `distintos`.
+    It is tested, among others, with `./igual-o-no.sh mar mar`, `./igual-o-no.sh 07 7`.
+guion: igual-o-no.sh
+pruebas:
+- ./igual-o-no.sh mar mar
+- ./igual-o-no.sh 07 7
+- ./igual-o-no.sh "a b" "a b"
+- ./igual-o-no.sh "" x
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nif [ \"$1\" = \"$2\" ]; then\n    echo iguales\nelse\n    echo distintos\nfi"
+pistas:
+- es: Con las comillas también funciona con textos vacíos.
+  en: With the quotes it also works with empty texts.
+explicacion:
+  es: Ver [[texto-o-numero]].
+  en: See [[texto-o-numero]].

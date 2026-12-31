@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- if
+enunciado:
+  es: ¿Con qué palabra se cierra un `if` del shell?
+  en: Which word closes an `if` in the shell?
+respuestas:
+  es:
+  - fi
+  en:
+  - fi
+pistas:
+- es: Es `if` al revés.
+  en: It is `if` backwards.
+explicacion:
+  es: Ver [[if]].
+  en: See [[if]].

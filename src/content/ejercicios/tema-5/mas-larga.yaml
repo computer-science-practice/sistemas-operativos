@@ -1,0 +1,46 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- leer-linea-a-linea
+- cuentas-en-el-shell
+enunciado:
+  es: Escribe el guion `mas-larga.sh`. Recibe un archivo con líneas `grupo;título;segundos` y muestra
+    el título de la canción más larga. Si hay varias, la primera. Se prueba, entre otras, con `./mas-larga.sh
+    a.txt`, `./mas-larga.sh b.txt`.
+  en: Write the script `mas-larga.sh`. It receives a file with lines `band;title;seconds` and shows the
+    title of the longest song. If there are several, the first. It is tested, among others, with `./mas-larga.sh
+    a.txt`, `./mas-larga.sh b.txt`.
+archivos:
+  a.txt: 'Faro;Marea alta;240
+
+    Norte;Salitre;198
+
+    Faro;Bruma;305
+
+    '
+  b.txt: 'A;uno;90
+
+    B;dos;1000
+
+    C;tres;200
+
+    '
+  c.txt: 'A;uno;90
+
+    B;dos;90
+
+    '
+guion: mas-larga.sh
+pruebas:
+- ./mas-larga.sh a.txt
+- ./mas-larga.sh b.txt
+- ./mas-larga.sh c.txt
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nmax=-1\nwhile IFS=';' read -r g t s; do\n    if [ \"$s\" -gt \"$max\" ]; then\n\
+  \        max=$s\n        mejor=$t\n    fi\ndone < \"$1\"\necho \"$mejor\""
+pistas:
+- es: Guarda la mayor hasta ahora y su título.
+  en: Keep the largest so far and its title.
+explicacion:
+  es: Ver [[leer-linea-a-linea]].
+  en: See [[leer-linea-a-linea]].

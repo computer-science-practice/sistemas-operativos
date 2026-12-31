@@ -1,0 +1,6 @@
+nombre: { es: "Leer línea a línea", en: "Reading line by line" }
+tipo: metodo
+definicion:
+  es: "`while read -r x; do … done < archivo`. Con `IFS=';'` delante de `read`, la línea se reparte por los puntos y comas."
+  en: "`while read -r x; do … done < file`. With `IFS=';'` before `read`, the line is split at the semicolons."
+relacionados: [while, bucle-tras-una-tuberia]

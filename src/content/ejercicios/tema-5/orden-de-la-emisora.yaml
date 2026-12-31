@@ -1,0 +1,26 @@
+tipo: orden
+dificultad: media
+conceptos:
+- case
+enunciado:
+  es: 'Escribe el guion `emisora.sh`. Según su argumento: con `alta` muestra `Emitiendo`; con `baja`,
+    `Parada`; con `estado`, `Sin cambios`; con cualquier otro, `No entiendo` y acaba con estado 2. Se
+    prueba, entre otras, con `./emisora.sh alta; echo $?`, `./emisora.sh saltar; echo $?`.'
+  en: 'Write the script `emisora.sh`. Depending on its argument: with `alta` it shows `Emitiendo`; with
+    `baja`, `Parada`; with `estado`, `Sin cambios`; with any other, `No entiendo` and ends with status
+    2. It is tested, among others, with `./emisora.sh alta; echo $?`, `./emisora.sh saltar; echo $?`.'
+guion: emisora.sh
+pruebas:
+- ./emisora.sh alta; echo $?
+- ./emisora.sh saltar; echo $?
+- ./emisora.sh baja
+- ./emisora.sh estado
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\ncase \"$1\" in\n    alta) echo Emitiendo ;;\n    baja) echo Parada ;;\n    estado)\
+  \ echo \"Sin cambios\" ;;\n    *) echo \"No entiendo\"; exit 2 ;;\nesac"
+pistas:
+- es: El resto se recoge con `*)`.
+  en: The rest is caught with `*)`.
+explicacion:
+  es: Ver [[case]].
+  en: See [[case]].

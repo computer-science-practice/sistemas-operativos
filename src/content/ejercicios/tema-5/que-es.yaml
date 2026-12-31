@@ -1,0 +1,31 @@
+tipo: orden
+dificultad: media
+conceptos:
+- if
+- test
+enunciado:
+  es: Escribe el guion `que-es.sh`. Muestra `carpeta`, `archivo` o `nada`, según lo que sea su argumento.
+    Se prueba, entre otras, con `./que-es.sh musica`, `./que-es.sh notas.txt`.
+  en: Write the script `que-es.sh`. It shows `carpeta`, `archivo` or `nada`, depending on what its argument
+    is. It is tested, among others, with `./que-es.sh musica`, `./que-es.sh notas.txt`.
+archivos:
+  musica/a.txt: 'x
+
+    '
+  notas.txt: 'x
+
+    '
+guion: que-es.sh
+pruebas:
+- ./que-es.sh musica
+- ./que-es.sh notas.txt
+- ./que-es.sh perdido
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nif [ -d \"$1\" ]; then\n    echo carpeta\nelif [ -f \"$1\" ]; then\n    echo archivo\n\
+  else\n    echo nada\nfi"
+pistas:
+- es: 'Son tres casos: hace falta `elif`.'
+  en: 'There are three cases: `elif` is needed.'
+explicacion:
+  es: Ver [[if]].
+  en: See [[if]].

@@ -1,0 +1,16 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- variable-del-shell
+enunciado:
+  es: Crea la variable `grupo` con el valor `Faro` y muestra `Suena Faro` usando la variable. Las dos
+    órdenes, separadas por `;`.
+  en: Create the variable `grupo` with the value `Faro` and show `Suena Faro` using the variable. Both
+    commands, separated by `;`.
+solucion: grupo=Faro; echo "Suena $grupo"
+pistas:
+- es: Sin espacios alrededor del igual.
+  en: No spaces around the equals sign.
+explicacion:
+  es: Ver [[variable-del-shell]].
+  en: See [[variable-del-shell]].

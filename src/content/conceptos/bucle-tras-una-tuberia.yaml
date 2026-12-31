@@ -1,0 +1,6 @@
+nombre: { es: "Un bucle detrás de una tubería", en: "A loop after a pipe" }
+tipo: regla
+definicion:
+  es: "Va en un proceso aparte: las variables que cambia se pierden al acabar."
+  en: "It runs in a separate process: the variables it changes are lost when it ends."
+relacionados: [leer-linea-a-linea, tuberia]

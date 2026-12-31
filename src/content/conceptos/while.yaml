@@ -1,0 +1,6 @@
+nombre: { es: "while en el shell", en: "while in the shell" }
+tipo: definicion
+definicion:
+  es: "Repite mientras una orden acabe con 0."
+  en: "It repeats as long as a command ends with 0."
+relacionados: [for, leer-linea-a-linea]

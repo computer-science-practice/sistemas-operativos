@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- y-si-va-bien
+enunciado:
+  es: '`b` es una orden cualquiera. Escribe 1 si se ejecuta y 0 si no.'
+  en: '`b` is any command. Write 1 if it runs and 0 if not.'
+columnas:
+- es: Cadena
+  en: Chain
+- es: ¿Se ejecuta `b`?
+  en: Does `b` run?
+filas:
+- - '`true && b`'
+  - ?1
+- - '`false && b`'
+  - ?0
+- - '`true || b`'
+  - ?0
+- - '`false || b`'
+  - ?1
+- - '`false ; b`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: '`true` va bien y `false` falla.'
+  en: '`true` goes well and `false` fails.'
+explicacion:
+  es: Con `;` se ejecuta siempre. Ver [[y-si-va-bien]].
+  en: With `;` it always runs. See [[y-si-va-bien]].

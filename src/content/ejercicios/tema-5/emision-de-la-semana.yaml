@@ -1,0 +1,37 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- funcion-del-shell
+- for
+enunciado:
+  es: Escribe el guion `sumas.sh`. Recibe archivos con una duración en segundos en cada línea. Por cada
+    uno muestra el nombre, un espacio y la suma de sus segundos. Hazlo como quieras, pero la suma empieza
+    de cero en cada archivo. Se prueba, entre otras, con `./sumas.sh a.txt b.txt`, `./sumas.sh vacio.txt
+    a.txt`.
+  en: Write the script `sumas.sh`. It receives files with a duration in seconds on each line. For each
+    one it shows the name, a space and the sum of its seconds. Do it any way you like, but the sum starts
+    from zero for each file. It is tested, among others, with `./sumas.sh a.txt b.txt`, `./sumas.sh vacio.txt
+    a.txt`.
+archivos:
+  a.txt: '10
+
+    20
+
+    '
+  b.txt: '5
+
+    '
+  vacio.txt: ''
+guion: sumas.sh
+pruebas:
+- ./sumas.sh a.txt b.txt
+- ./sumas.sh vacio.txt a.txt
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nsuma() {\n    local t=0\n    while read -r s; do\n        t=$((t + s))\n    done\
+  \ < \"$1\"\n    echo $t\n}\nfor f in \"$@\"; do\n    echo \"$f $(suma \"$f\")\"\ndone"
+pistas:
+- es: Una función que suma un archivo y un bucle que la llama.
+  en: A function that adds up a file and a loop that calls it.
+explicacion:
+  es: Ver [[funcion-del-shell]].
+  en: See [[funcion-del-shell]].

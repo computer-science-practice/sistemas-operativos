@@ -1,0 +1,6 @@
+nombre: { es: "Cuentas en el shell", en: "Sums in the shell" }
+tipo: definicion
+definicion:
+  es: "`$((n + 1))`: cuentas con números enteros. La división quita los decimales."
+  en: "`$((n + 1))`: sums with whole numbers. Division drops the decimals."
+relacionados: [sustitucion-de-ordenes]

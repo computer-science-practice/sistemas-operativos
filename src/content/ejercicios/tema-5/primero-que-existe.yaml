@@ -1,0 +1,34 @@
+tipo: orden
+dificultad: media
+conceptos:
+- exit
+- for
+enunciado:
+  es: Escribe el guion `primero-que-existe.sh`. Recibe varios nombres y muestra el primero que sea un
+    archivo que existe. Acaba con estado 0 en ese momento; si no hay ninguno, con 1 y sin mostrar nada.
+    Se prueba, entre otras, con `./primero-que-existe.sh z b.txt a.txt; echo $?`, `./primero-que-existe.sh
+    z y; echo $?`.
+  en: Write the script `primero-que-existe.sh`. It receives several names and shows the first that is
+    an existing file. It ends with status 0 at that moment; if there is none, with 1 and showing nothing.
+    It is tested, among others, with `./primero-que-existe.sh z b.txt a.txt; echo $?`, `./primero-que-existe.sh
+    z y; echo $?`.
+archivos:
+  a.txt: 'x
+
+    '
+  b.txt: 'x
+
+    '
+guion: primero-que-existe.sh
+pruebas:
+- ./primero-que-existe.sh z b.txt a.txt; echo $?
+- ./primero-que-existe.sh z y; echo $?
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nfor f in \"$@\"; do\n    if [ -f \"$f\" ]; then\n        echo \"$f\"\n       \
+  \ exit 0\n    fi\ndone\nexit 1"
+pistas:
+- es: '`exit` también acaba dentro de un bucle.'
+  en: '`exit` also ends inside a loop.'
+explicacion:
+  es: Ver [[exit]].
+  en: See [[exit]].

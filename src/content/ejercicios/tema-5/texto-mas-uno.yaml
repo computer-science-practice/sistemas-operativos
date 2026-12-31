@@ -1,0 +1,33 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- cuentas-en-el-shell
+- variable-del-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '4+1
+
+  5'
+figura:
+  codigo:
+    es: 'n=4
+
+      n=$n+1
+
+      echo $n
+
+      echo $((n))'
+    en: 'n=4
+
+      n=$n+1
+
+      echo $n
+
+      echo $((n))'
+pistas:
+- es: La segunda línea no hace ninguna cuenta.
+  en: The second line does no sum.
+explicacion:
+  es: '`n` pasa a ser el texto `4+1`; solo `$(( ))` lo calcula. Ver [[cuentas-en-el-shell]].'
+  en: '`n` becomes the text `4+1`; only `$(( ))` works it out. See [[cuentas-en-el-shell]].'

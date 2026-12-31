@@ -1,0 +1,22 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- y-si-va-bien
+enunciado:
+  es: Muestra `lista.txt`. Si no se puede, muestra en su lugar `no hay lista`.
+  en: Show `lista.txt`. If that is not possible, show `no hay lista` instead.
+archivos:
+  otra.txt: 'x
+
+    '
+otros:
+- lista.txt: 'rock
+
+    '
+solucion: cat lista.txt || echo "no hay lista"
+pistas:
+- es: Un signo doble que quiere decir "o".
+  en: A double sign that means "or".
+explicacion:
+  es: Ver [[y-si-va-bien]].
+  en: See [[y-si-va-bien]].

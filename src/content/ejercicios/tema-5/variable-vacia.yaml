@@ -1,0 +1,29 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- test
+- variable-del-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: 'vacia
+
+  llena'
+figura:
+  codigo:
+    es: 'if [ -z "$nada" ]; then echo vacia; fi
+
+      nada=" "
+
+      if [ -z "$nada" ]; then echo vacia; else echo llena; fi'
+    en: 'if [ -z "$nada" ]; then echo vacia; fi
+
+      nada=" "
+
+      if [ -z "$nada" ]; then echo vacia; else echo llena; fi'
+pistas:
+- es: Un espacio es un carácter.
+  en: A space is a character.
+explicacion:
+  es: Una variable que no existe vale el texto vacío; un espacio ya no es vacío. Ver [[test]].
+  en: A variable that does not exist is empty text; a space is no longer empty. See [[test]].

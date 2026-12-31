@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- estado-de-salida
+- funcion-del-shell
+enunciado:
+  es: Una función hace `return 300`. ¿Por qué no sirve para dar ese número?
+  en: A function does `return 300`. Why is that no good for giving that number?
+opciones:
+- texto:
+    es: El estado de salida solo va de 0 a 255
+    en: Exit status only goes from 0 to 255
+  correcta: true
+  porque:
+    es: Quedaría 300 − 256 = 44.
+    en: It would leave 300 − 256 = 44.
+- texto:
+    es: Solo vale fuera de las funciones
+    en: It only works outside functions
+  porque:
+    es: Es justo al revés.
+    en: It is just the opposite.
+- texto:
+    es: '`return` no admite números'
+    en: '`return` does not accept numbers'
+  porque:
+    es: Es lo único que admite.
+    en: That is all it accepts.
+- texto:
+    es: Hay que escribir `return "300"`
+    en: You must write `return "300"`
+  porque:
+    es: Es lo mismo.
+    en: It is the same.
+pistas:
+- es: Cabe en un byte.
+  en: It fits in a byte.
+explicacion:
+  es: Para dar un dato, se escribe. Ver [[funcion-del-shell]].
+  en: To give a piece of data, write it. See [[funcion-del-shell]].

@@ -1,0 +1,26 @@
+tipo: orden
+dificultad: baja
+conceptos:
+- if
+- test
+enunciado:
+  es: Escribe el guion `existe.sh`. Si su argumento es un archivo que existe, muestra `si`; si no, `no`.
+    Se prueba, entre otras, con `./existe.sh notas.txt`, `./existe.sh nada.txt`.
+  en: Write the script `existe.sh`. If its argument is a file that exists, it shows `si`; otherwise, `no`.
+    It is tested, among others, with `./existe.sh notas.txt`, `./existe.sh nada.txt`.
+archivos:
+  notas.txt: 'a
+
+    '
+guion: existe.sh
+pruebas:
+- ./existe.sh notas.txt
+- ./existe.sh nada.txt
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nif [ -f \"$1\" ]; then\n    echo si\nelse\n    echo no\nfi"
+pistas:
+- es: '`-f`, con espacios por dentro de los corchetes.'
+  en: '`-f`, with spaces inside the brackets.'
+explicacion:
+  es: Ver [[if]].
+  en: See [[if]].

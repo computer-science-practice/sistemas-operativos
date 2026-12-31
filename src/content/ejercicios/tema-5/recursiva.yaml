@@ -1,0 +1,20 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- funcion-del-shell
+enunciado:
+  es: ¿Qué se ve en la pantalla?
+  en: What do you see on the screen?
+salida: '120'
+figura:
+  codigo:
+    es: "f() {\n    if [ $1 -le 1 ]; then echo 1\n    else echo $(($1 * $(f $(($1 - 1)))))\n    fi\n}\n\
+      f 5"
+    en: "f() {\n    if [ $1 -le 1 ]; then echo 1\n    else echo $(($1 * $(f $(($1 - 1)))))\n    fi\n}\n\
+      f 5"
+pistas:
+- es: La función se llama a sí misma con un número menor.
+  en: The function calls itself with a smaller number.
+explicacion:
+  es: 5 · 4 · 3 · 2 · 1 = 120. Ver [[funcion-del-shell]].
+  en: 5 · 4 · 3 · 2 · 1 = 120. See [[funcion-del-shell]].

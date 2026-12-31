@@ -1,0 +1,46 @@
+tipo: orden
+dificultad: alta
+conceptos:
+- for
+- sustitucion-de-ordenes
+enunciado:
+  es: 'Escribe el guion `resumen-de-registros.sh`. Por cada archivo `.log` de la carpeta que recibe, muestra
+    su nombre **sin la carpeta**, dos puntos, un espacio y cuántas líneas tienen `ERROR`. Al final, `total:
+    ` y la suma. Se prueba, entre otras, con `./resumen-de-registros.sh hoy`, `./resumen-de-registros.sh
+    ayer`.'
+  en: 'Write the script `resumen-de-registros.sh`. For each `.log` file in the folder it receives, it
+    shows its name **without the folder**, a colon, a space and how many lines have `ERROR`. At the end,
+    `total: ` and the sum. It is tested, among others, with `./resumen-de-registros.sh hoy`, `./resumen-de-registros.sh
+    ayer`.'
+archivos:
+  hoy/a.log: 'INFO arranca
+
+    ERROR red caida
+
+    INFO red bien
+
+    ERROR disco lleno
+
+    '
+  hoy/b.log: 'INFO x
+
+    '
+  hoy/c.txt: 'ERROR
+
+    '
+  ayer/z.log: 'ERROR 1
+
+    '
+guion: resumen-de-registros.sh
+pruebas:
+- ./resumen-de-registros.sh hoy
+- ./resumen-de-registros.sh ayer
+inicio: '#!/bin/bash'
+solucion: "#!/bin/bash\nt=0\nfor f in \"$1\"/*.log; do\n    n=$(grep -c ERROR \"$f\")\n    echo \"$(basename\
+  \ \"$f\"): $n\"\n    t=$((t + n))\ndone\necho \"total: $t\""
+pistas:
+- es: '`basename` quita la carpeta.'
+  en: '`basename` removes the folder.'
+explicacion:
+  es: Ver [[for]].
+  en: See [[for]].
