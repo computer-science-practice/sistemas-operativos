@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- tamano-maximo
+- punteros-del-inodo
+enunciado:
+  es: Un inodo tiene 6 números directos, 2 indirectos simples y 1 doble. Los bloques son de 2 KB. En un
+    bloque caben 512 números. ¿Cuántos KB puede tener como mucho un archivo?
+  en: An inode has 6 direct numbers, 2 single indirect and 1 double one. Blocks are 2 KB. 512 numbers
+    fit in a block. How many KB can a file have at most?
+casillas:
+- respuesta: 526348
+pistas:
+- es: Suma los bloques y multiplica por su tamaño.
+  en: Add up the blocks and multiply by their size.
+explicacion:
+  es: 263 174 · 2. Ver [[tamano-maximo]].
+  en: 263 174 · 2. See [[tamano-maximo]].

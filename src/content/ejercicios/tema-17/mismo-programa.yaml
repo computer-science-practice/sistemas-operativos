@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- montar
+- sistema-de-archivos
+enunciado:
+  es: Un reproductor lee canciones de un disco ext4. ¿Qué hay que cambiarle para que las lea de una memoria
+    con FAT32?
+  en: A player reads songs from an ext4 disk. What has to be changed for it to read them from a FAT32
+    stick?
+opciones:
+- texto:
+    es: 'Nada: usa `open` y `read`'
+    en: 'Nothing: it uses `open` and `read`'
+  correcta: true
+  porque:
+    es: El núcleo se ocupa de la diferencia.
+    en: The kernel handles the difference.
+- texto:
+    es: El tamaño de sus búferes
+    en: The size of its buffers
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Las llamadas al sistema
+    en: The system calls
+  porque:
+    es: Son las mismas.
+    en: They are the same.
+- texto:
+    es: Hay que volver a compilarlo
+    en: It has to be recompiled
+  porque:
+    es: No hace falta.
+    en: There is no need.
+pistas:
+- es: ¿Quién sabe cómo está organizado el disco?
+  en: Who knows how the disk is organised?
+explicacion:
+  es: Ver [[montar]].
+  en: See [[montar]].

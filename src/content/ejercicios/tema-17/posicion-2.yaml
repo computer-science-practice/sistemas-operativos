@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bloque-de-una-posicion
+enunciado:
+  es: Con bloques de 1024 bytes, ¿dónde está el byte 9000 de un archivo? Se empieza a contar en 0.
+  en: With 1024-byte blocks, where is byte 9000 of a file? Counting starts at 0.
+casillas:
+- nombre:
+    es: Bloque
+    en: Block
+  respuesta: 8
+- nombre:
+    es: Posición en el bloque
+    en: Position in the block
+  respuesta: 808
+pistas:
+- es: Cociente y resto.
+  en: Quotient and remainder.
+explicacion:
+  es: 9000 = 8 · 1024 + 808. Ver [[bloque-de-una-posicion]].
+  en: 9000 = 8 · 1024 + 808. See [[bloque-de-una-posicion]].

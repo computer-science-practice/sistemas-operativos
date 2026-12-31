@@ -1,0 +1,263 @@
+---
+title: 'Topic 17. How a file is stored on disk'
+description: 'How the system shares out a disk full of blocks among thousands of files, and how it then finds each piece.'
+sidebar:
+  label: '17. How a file is stored on disk'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The station's disk has millions of identical, numbered blocks. It knows nothing about songs or folders. Someone has to note down which blocks belong to each file and which are free.
+
+## Blocks
+
+<Explica concepto="sistema-de-archivos">
+
+
+A **file system** is the way a disk is organised: where the files' records, their data and the list of what is free go. Linux mostly uses **ext4**; Windows, NTFS; USB sticks, exFAT or FAT32.
+
+**Formatting** a disk is writing an empty file system on it.
+
+
+</Explica>
+
+<Explica concepto="bloque">
+
+
+Space is shared out in **blocks** of the same size, almost always 4 KB (4096 bytes). A block belongs to just one file.
+
+A file of $n$ bytes needs $n / 4096$ blocks, rounding up.
+
+**Example.** 10 000 bytes are 3 blocks: 10 000 / 4096 = 2.44.
+
+
+</Explica>
+
+<Explica concepto="hueco-del-ultimo-bloque">
+
+
+The last block is hardly ever filled, and what is left over is wasted. This is **internal fragmentation**.
+
+**Example.** The 10 000 bytes take up 3 blocks, 12 288 bytes. 2288 are wasted.
+
+On average half a block per file is wasted. With large blocks more is wasted; with small blocks there are more blocks to note down.
+
+
+</Explica>
+
+<Explica concepto="bloque-de-una-posicion">
+
+
+To read byte number $p$ you have to know which block of the file it is in. You divide, as with pages: the quotient is the block and the remainder, the place inside it. Counting starts at 0.
+
+**Example.** Byte 10 000 is in block 2, at position 1808.
+
+
+</Explica>
+
+## Where each block is
+
+<Explica concepto="guardar-seguido">
+
+
+The simplest thing is to put each file's blocks **one after another**. Noting the first and how many there are is enough, and reading them in one go is very fast.
+
+The trouble is that a file grows and there may be no room behind it, and that loose gaps are left between files. This is the **external fragmentation** of topic 11. It works for disks that do not change, such as a CD.
+
+
+</Explica>
+
+<Explica concepto="bloques-enlazados">
+
+
+Another way: the blocks go anywhere and each one holds the number of the **next**.
+
+No gaps are left, but to reach block 1000 the 1000 before it have to be read first.
+
+
+</Explica>
+
+<Explica concepto="fat">
+
+
+**FAT** keeps those numbers together, in a **table** with one cell per block. The table is held in memory, so following the chain is fast.
+
+**Example.** A file starts at block 3:
+
+| Block | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Next | — | free | end | 6 | free | free | 2 | free |
+
+Its blocks are 3, 6 and 2. It is the system of many USB sticks and cards.
+
+
+</Explica>
+
+<Explica concepto="punteros-del-inodo">
+
+
+In Unix systems, the block numbers are in the **inode**. But the inode is small, and a file may have millions of blocks. So it has some numbers that lead straight to the data and others that lead to **blocks full of numbers**:
+
+- 12 **direct**: they lead to the first 12 blocks.
+- 1 **single indirect**: it leads to a block of numbers, and each one leads to a data block.
+- 1 **double indirect**: it leads to a block of numbers that lead to blocks of numbers.
+- 1 **triple indirect**: one more level.
+
+With 4 KB blocks and 4-byte numbers, 1024 numbers fit in a block.
+
+
+</Explica>
+
+<Diagrama nombre="tema-17/inodo" />
+
+<Explica concepto="a-que-nivel-esta">
+
+
+With those numbers you know how each block of the file is reached:
+
+| Block of the file | Reached through | Blocks read |
+|---|---|---|
+| 0 to 11 | Direct | 1 |
+| 12 to 1035 | Single indirect | 2 |
+| 1036 to 1 049 611 | Double indirect | 3 |
+| The next ones | Triple indirect | 4 |
+
+The inode is already in memory, and is not counted. Small files, which are almost all of them, go direct.
+
+
+</Explica>
+
+<Explica concepto="tamano-maximo">
+
+
+The largest file is found by adding up everything the numbers reach:
+
+$$(12 + 1024 + 1024^2 + 1024^3) \cdot 4\ \text{KB}$$
+
+That is a little over 4 TB. With just the 12 direct ones, it would be 48 KB.
+
+
+</Explica>
+
+<Explica concepto="bloques-de-numeros">
+
+
+Blocks of numbers take up disk too.
+
+**Example.** A file of 1000 blocks uses 12 direct ones. The other 988 go through the single indirect, which uses 1 more block. In total it takes up 1001.
+
+
+</Explica>
+
+<Explica concepto="extensiones">
+
+
+Noting down a million consecutive numbers is a waste. ext4 stores **extents**: "from block 5000 of the disk, 800 blocks in a row". A huge file is described with few extents, if it is not very broken up.
+
+ext4's inode holds up to 4. If more are needed, they go in separate blocks.
+
+
+</Explica>
+
+## The whole disk
+
+<Explica concepto="zonas-del-disco">
+
+
+A disk with a Unix file system is divided into areas:
+
+| Area | What it holds |
+|---|---|
+| Superblock | The general data: block size, how many blocks and inodes there are |
+| Bitmaps | Which blocks and which inodes are free |
+| Inode table | All the inodes, one after another |
+| Data blocks | The contents of files and folders |
+
+ext4 repeats this in **groups** of 128 MB. That way, a file's inode is close to its data.
+
+
+</Explica>
+
+<Explica concepto="mapa-de-bits">
+
+
+What is free is noted with **one bit per block**: 1 if it is used and 0 if it is free. Looking for room is looking for zeros, preferably several in a row.
+
+**Example.** A bitmap that takes up one 4 KB block has 32 768 bits: it covers 32 768 blocks, 128 MB.
+
+
+</Explica>
+
+<Explica concepto="quedarse-sin-inodos">
+
+
+In ext4, the number of inodes is decided on formatting. With millions of very small files the inodes may run out **even if there is space left**. The error is the same: "No space left on device".
+
+`df` shows the space and `df -i`, the inodes.
+
+
+</Explica>
+
+<Explica concepto="crear-y-borrar-por-dentro">
+
+
+Creating a small file changes several places on the disk:
+
+1. an inode is marked as used and filled in;
+2. the blocks are marked and the data is written;
+3. the name is added to the folder.
+
+Deleting it removes the name and marks the inode and the blocks as free. The data is not touched: that is why it can sometimes be recovered, as long as nobody writes over it.
+
+
+</Explica>
+
+<Explica concepto="tamano-y-espacio">
+
+
+The **size** is how many bytes the file has (`ls -l`). The **space** is how much disk it uses (`du`). They do not usually match:
+
+- a 1-byte file has size 1 and uses 4 KB;
+- one with holes may have a size of 1 GB and use 4 KB.
+
+In C, `st_size` is the size and `st_blocks`, the space, in pieces of 512 bytes.
+
+
+</Explica>
+
+<Explica concepto="diario">
+
+
+If the power goes out halfway through creating a file, the disk is left inconsistent: a used block that belongs to nobody, or a name that leads to an empty inode.
+
+The **journal** prevents it. Before changing anything, everything that is going to be done is noted in a separate area. On booting:
+
+- if the note is **whole**, the changes are repeated;
+- if it is **half done**, nothing is done.
+
+By default, ext4 notes down the changes to inodes, bitmaps and folders, but not the data.
+
+
+</Explica>
+
+<Explica concepto="montar">
+
+
+A computer may have several disks, and in Unix there is a single tree of folders. **Mounting** a disk is hanging it from a folder:
+
+```bash
+mount /dev/sdb1 /media/copia
+```
+
+From then on, `/media/copia` shows what is on that disk. `umount` takes it off, and before that it takes to the disk whatever is left to write: that is why a USB stick should not be pulled out without warning.
+
+The program does not notice the difference: it uses `open` and `read` the same with ext4 as with FAT32.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 17](../../ejercicios/tema-17/).

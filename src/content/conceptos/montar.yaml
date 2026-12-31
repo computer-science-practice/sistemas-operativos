@@ -1,0 +1,7 @@
+nombre: { es: "Montar un disco", en: "Mounting a disk" }
+tipo: definicion
+definicion:
+  es: "Colgarlo de una carpeta del árbol, con `mount`. Se quita con `umount`."
+  en: "Hanging it from a folder in the tree, with `mount`. It is removed with `umount`."
+alias: { es: ["mount, umount"], en: ["mount, umount"] }
+relacionados: [arbol-de-carpetas, sistema-de-archivos]

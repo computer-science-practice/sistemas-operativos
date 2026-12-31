@@ -1,0 +1,6 @@
+nombre: { es: "Mapa de bits", en: "Bitmap" }
+tipo: definicion
+definicion:
+  es: "Un bit por bloque: 1, ocupado; 0, libre."
+  en: "One bit per block: 1, used; 0, free."
+relacionados: [zonas-del-disco]

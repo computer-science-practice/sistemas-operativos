@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bloques-de-numeros
+enunciado:
+  es: Un archivo tiene 1036 bloques de datos. Con 12 números directos y 1024 por bloque, ¿cuántos bloques
+    de números gasta además?
+  en: A file has 1036 data blocks. With 12 direct numbers and 1024 per block, how many blocks of numbers
+    does it also use?
+casillas:
+- respuesta: 1
+pistas:
+- es: Mira cuántos pasan de 12 y cuántos de 1036.
+  en: See how many go beyond 12 and beyond 1036.
+explicacion:
+  es: 'Con el indirecto simple basta: 1 bloque. Ver [[bloques-de-numeros]].'
+  en: 'The single indirect is enough: 1 block. See [[bloques-de-numeros]].'

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bloque
+enunciado:
+  es: Un disco tiene 40 MB para datos, en bloques de 4 KB. ¿Cuántos bloques son?
+  en: A disk has 40 MB for data, in 4 KB blocks. How many blocks is that?
+casillas:
+- respuesta: 10240
+pistas:
+- es: 1 MB son 1024 KB.
+  en: 1 MB is 1024 KB.
+explicacion:
+  es: 40 · 1024 / 4. Ver [[bloque]].
+  en: 40 · 1024 / 4. See [[bloque]].

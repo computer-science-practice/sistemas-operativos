@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- guardar-seguido
+- bloques-enlazados
+- fat
+enunciado:
+  es: Escribe 1 si es cierto y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Qué
+  en: What
+- es: Seguidos
+  en: In a row
+- es: Enlazados
+  en: Linked
+filas:
+- - es: Deja huecos sueltos entre archivos
+    en: Leaves loose gaps between files
+  - ?1
+  - ?0
+- - es: Se llega a un bloque del medio con una lectura
+    en: One read reaches a block in the middle
+  - ?1
+  - ?0
+- - es: Un archivo puede crecer siempre que haya sitio en el disco
+    en: A file can grow as long as the disk has room
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Los enlazados van en cualquier sitio.
+  en: Linked ones go anywhere.
+explicacion:
+  es: Ver [[guardar-seguido]].
+  en: See [[guardar-seguido]].

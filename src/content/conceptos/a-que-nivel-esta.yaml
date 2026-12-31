@@ -1,0 +1,6 @@
+nombre: { es: "Por dónde se llega a un bloque", en: "How a block is reached" }
+tipo: metodo
+definicion:
+  es: "Los 12 primeros, directos; los 1024 siguientes, por el indirecto simple; después, el doble."
+  en: "The first 12, direct; the next 1024, through the single indirect; then, the double."
+relacionados: [punteros-del-inodo, bloque-de-una-posicion]

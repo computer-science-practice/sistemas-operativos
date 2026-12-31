@@ -1,0 +1,6 @@
+nombre: { es: "Lo que se pierde en el último bloque", en: "What is wasted in the last block" }
+tipo: regla
+definicion:
+  es: "Un archivo ocupa bloques enteros. Lo que no llena del último es fragmentación interna."
+  en: "A file takes up whole blocks. What it does not fill of the last one is internal fragmentation."
+relacionados: [bloque, fragmentacion]

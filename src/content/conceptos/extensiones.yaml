@@ -1,0 +1,7 @@
+nombre: { es: "Extensiones", en: "Extents" }
+tipo: definicion
+definicion:
+  es: "Apuntar el primer bloque y cuántos van seguidos, en lugar de uno a uno. Lo hace ext4."
+  en: "Noting the first block and how many are in a row, instead of one by one. ext4 does it."
+alias: { es: ["extent"], en: ["extent"] }
+relacionados: [guardar-seguido]

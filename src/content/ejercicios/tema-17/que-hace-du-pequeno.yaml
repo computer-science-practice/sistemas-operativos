@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- hueco-del-ultimo-bloque
+- tamano-y-espacio
+enunciado:
+  es: Un archivo de 1 byte, con bloques de 4 KB, ¿cuántos KB gasta de disco?
+  en: 'A 1-byte file, with 4 KB blocks: how many KB of disk does it use?'
+respuestas:
+  es:
+  - 4 | 4 KB
+  en:
+  - 4 | 4 KB
+pistas:
+- es: Un bloque entero.
+  en: A whole block.
+explicacion:
+  es: Ver [[hueco-del-ultimo-bloque]].
+  en: See [[hueco-del-ultimo-bloque]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guardar-seguido
+enunciado:
+  es: ¿Cuál es la ventaja de guardar un archivo en bloques seguidos?
+  en: What is the advantage of storing a file in consecutive blocks?
+opciones:
+- texto:
+    es: No deja huecos
+    en: It leaves no gaps
+  porque:
+    es: Sí los deja.
+    en: It does.
+- texto:
+    es: No hace falta apuntar nada
+    en: Nothing needs to be noted
+  porque:
+    es: El primero y cuántos.
+    en: The first and how many.
+- texto:
+    es: Se lee muy deprisa
+    en: It is read very fast
+  correcta: true
+  porque:
+    es: De un tirón.
+    en: In one go.
+- texto:
+    es: Puede crecer sin problemas
+    en: It can grow without trouble
+  porque:
+    es: Es justo lo que cuesta.
+    en: That is just what is hard.
+pistas:
+- es: Piensa en un disco que gira.
+  en: Think of a spinning disk.
+explicacion:
+  es: Ver [[guardar-seguido]].
+  en: See [[guardar-seguido]].

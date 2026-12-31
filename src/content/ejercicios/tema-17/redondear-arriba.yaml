@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- bloque
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  1
+
+  1
+
+  2'
+figura:
+  codigo:
+    es: "long ns[] = {0, 1, 4096, 4097};\nfor (int i = 0; i < 4; i++)\n    printf(\"%ld\\n\", (ns[i] +\
+      \ 4095) / 4096);"
+    en: "long ns[] = {0, 1, 4096, 4097};\nfor (int i = 0; i < 4; i++)\n    printf(\"%ld\\n\", (ns[i] +\
+      \ 4095) / 4096);"
+pistas:
+- es: Sumar 4095 antes de dividir redondea hacia arriba.
+  en: Adding 4095 before dividing rounds up.
+explicacion:
+  es: 0, 1, 1 y 2 bloques. Ver [[bloque]].
+  en: 0, 1, 1 and 2 blocks. See [[bloque]].

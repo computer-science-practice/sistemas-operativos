@@ -1,0 +1,39 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- fat
+- bloque
+enunciado:
+  es: En este disco solo hay dos archivos, que empiezan en los bloques 3 y 8. Los bloques son de 4 KB.
+    La X es el final y una casilla vacía, un bloque libre.
+  en: On this disk there are only two files, which start at blocks 3 and 8. Blocks are 4 KB. X is the
+    end and an empty cell, a free block.
+casillas:
+- nombre:
+    es: KB que gasta el primero
+    en: KB used by the first
+  respuesta: 20
+- nombre:
+    es: KB que gasta el segundo
+    en: KB used by the second
+  respuesta: 20
+- nombre:
+    es: KB libres
+    en: KB free
+  respuesta: 8
+figura:
+  diagrama:
+    tipo: ciclos
+    cabeceras: 0 1 2 3 4 5 6 7 8 9 10 11
+    filas:
+    - nombre: Siguiente|Next
+      v: 9 X 6 0 . 1 10 . 11 5 X 2
+    descripcion: 'Tabla con el siguiente bloque de cada bloque. 0: 9; 1: fin; 2: 6; 3: 0; 4: libre; 5:
+      1; 6: 10; 7: libre; 8: 11; 9: 5; 10: fin; 11: 2|Table with the next block of each block. 0: 9; 1:
+      end; 2: 6; 3: 0; 4: free; 5: 1; 6: 10; 7: free; 8: 11; 9: 5; 10: end; 11: 2'
+pistas:
+- es: Cuenta los bloques de cada cadena.
+  en: Count the blocks in each chain.
+explicacion:
+  es: 5 + 5 + 2 = 12 bloques. Ver [[fat]].
+  en: 5 + 5 + 2 = 12 blocks. See [[fat]].

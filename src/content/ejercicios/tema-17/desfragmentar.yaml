@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- guardar-seguido
+- extensiones
+enunciado:
+  es: ¿Por qué importa menos que un archivo esté troceado en un SSD?
+  en: Why does it matter less that a file is broken up on an SSD?
+opciones:
+- texto:
+    es: En un SSD nunca se trocean
+    en: On an SSD they never break up
+  porque:
+    es: Sí se trocean.
+    en: They do.
+- texto:
+    es: Un SSD no tiene bloques
+    en: An SSD has no blocks
+  porque:
+    es: También los tiene.
+    en: It has them too.
+- texto:
+    es: Lee el disco entero cada vez
+    en: It reads the whole disk each time
+  porque:
+    es: No lo hace.
+    en: It does not.
+- texto:
+    es: No tiene que mover ningún brazo
+    en: It has no arm to move
+  correcta: true
+  porque:
+    es: Llegar a otro sitio casi no cuesta.
+    en: Getting to another place costs almost nothing.
+pistas:
+- es: ¿Qué tarda en un disco de platos?
+  en: What takes time on a disk with platters?
+explicacion:
+  es: Ver [[guardar-seguido]].
+  en: See [[guardar-seguido]].

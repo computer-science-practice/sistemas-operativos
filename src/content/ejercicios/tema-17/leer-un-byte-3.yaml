@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- a-que-nivel-esta
+- bloque-de-una-posicion
+enunciado:
+  es: Bloques de 4096 bytes, 12 números directos y 1024 por bloque. Se quiere el byte 5 000 000, con el
+    inodo ya en la memoria.
+  en: 4096-byte blocks, 12 direct numbers and 1024 per block. Byte 5 000 000 is wanted, with the inode
+    already in memory.
+casillas:
+- nombre:
+    es: Bloque del archivo
+    en: Block of the file
+  respuesta: 1220
+- nombre:
+    es: Bloques del disco que se leen
+    en: Disk blocks read
+  respuesta: 3
+pistas:
+- es: Primero, el bloque.
+  en: First, the block.
+explicacion:
+  es: 'Bloque 1220: indirecto doble. Ver [[a-que-nivel-esta]].'
+  en: 'Block 1220: double indirect. See [[a-que-nivel-esta]].'

@@ -1,0 +1,6 @@
+nombre: { es: "Sistema de archivos", en: "File system" }
+tipo: definicion
+definicion:
+  es: "Forma de organizar un disco para guardar archivos: ext4, NTFS, FAT32…"
+  en: "Way of organising a disk to store files: ext4, NTFS, FAT32…"
+relacionados: [bloque, zonas-del-disco]

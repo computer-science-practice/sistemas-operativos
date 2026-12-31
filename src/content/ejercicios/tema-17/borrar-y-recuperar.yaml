@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- crear-y-borrar-por-dentro
+enunciado:
+  es: ¿Por qué a veces se puede recuperar un archivo borrado?
+  en: Why can a deleted file sometimes be recovered?
+opciones:
+- texto:
+    es: Está entero en el diario
+    en: It is whole in the journal
+  porque:
+    es: No guarda los datos.
+    en: It does not hold the data.
+- texto:
+    es: Sus datos siguen en el disco
+    en: Its data is still on the disk
+  correcta: true
+  porque:
+    es: Hasta que alguien use esos bloques.
+    en: Until someone uses those blocks.
+- texto:
+    es: '`rm` guarda una copia oculta'
+    en: '`rm` keeps a hidden copy'
+  porque:
+    es: No guarda nada.
+    en: It keeps nothing.
+- texto:
+    es: El inodo no se puede borrar
+    en: The inode cannot be deleted
+  porque:
+    es: Se marca como libre.
+    en: It is marked as free.
+pistas:
+- es: ¿Qué se cambia al borrar?
+  en: What is changed on deleting?
+explicacion:
+  es: Ver [[crear-y-borrar-por-dentro]].
+  en: See [[crear-y-borrar-por-dentro]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-y-espacio
+enunciado:
+  es: Los tamaños de una carpeta suman 10 GB, pero gasta 2 GB de disco. ¿Cuál puede ser la causa?
+  en: The sizes in a folder add up to 10 GB, but it uses 2 GB of disk. What may be the cause?
+opciones:
+- texto:
+    es: Hay muchos archivos pequeños
+    en: There are many small files
+  porque:
+    es: Gastarían más, no menos.
+    en: They would use more, not less.
+- texto:
+    es: El disco está fragmentado
+    en: The disk is fragmented
+  porque:
+    es: No cambia el espacio.
+    en: It does not change the space.
+- texto:
+    es: Hay archivos con huecos
+    en: There are files with holes
+  correcta: true
+  porque:
+    es: También puede haber enlaces duros.
+    en: There may be hard links too.
+- texto:
+    es: Los bloques son muy grandes
+    en: The blocks are very large
+  porque:
+    es: Gastarían más.
+    en: They would use more.
+pistas:
+- es: ¿Qué suma en el tamaño y no en el espacio?
+  en: What adds to the size and not to the space?
+explicacion:
+  es: Ver [[tamano-y-espacio]].
+  en: See [[tamano-y-espacio]].

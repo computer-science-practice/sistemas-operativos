@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fat
+enunciado:
+  es: ¿Dónde es fácil encontrar FAT32?
+  en: Where is FAT32 easy to find?
+opciones:
+- texto:
+    es: En la caché del procesador
+    en: In the processor's cache
+  porque:
+    es: No tiene archivos.
+    en: It has no files.
+- texto:
+    es: En los servidores con Linux
+    en: On Linux servers
+  porque:
+    es: Suelen usar ext4 o XFS.
+    en: They usually use ext4 or XFS.
+- texto:
+    es: En la memoria principal
+    en: In the main memory
+  porque:
+    es: No es un disco.
+    en: It is not a disk.
+- texto:
+    es: En memorias USB y tarjetas
+    en: On USB sticks and cards
+  correcta: true
+  porque:
+    es: Lo entienden todos los sistemas.
+    en: All systems understand it.
+pistas:
+- es: Sistemas pequeños que pasan de un ordenador a otro.
+  en: Small systems that move from one computer to another.
+explicacion:
+  es: Ver [[fat]].
+  en: See [[fat]].

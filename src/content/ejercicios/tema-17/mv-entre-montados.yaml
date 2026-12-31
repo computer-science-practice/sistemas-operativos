@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- montar
+enunciado:
+  es: '`/media/copia` es otro disco. ¿Qué pasa con `ln notas.txt /media/copia/notas.txt`?'
+  en: '`/media/copia` is another disk. What happens with `ln notas.txt /media/copia/notas.txt`?'
+opciones:
+- texto:
+    es: 'Falla: los inodos son de otro disco'
+    en: 'It fails: the inodes are another disk''s'
+  correcta: true
+  porque:
+    es: Aunque todo esté en el mismo árbol.
+    en: Even though it is all in the same tree.
+- texto:
+    es: Crea un enlace simbólico
+    en: It creates a symbolic link
+  porque:
+    es: Eso es `ln -s`.
+    en: That is `ln -s`.
+- texto:
+    es: Funciona, pero copia los datos
+    en: It works, but copies the data
+  porque:
+    es: '`ln` no copia.'
+    en: '`ln` does not copy.'
+- texto:
+    es: Funciona, y no gasta espacio
+    en: It works, and uses no space
+  porque:
+    es: Solo dentro del mismo disco.
+    en: Only within the same disk.
+pistas:
+- es: Cada disco numera sus inodos.
+  en: Each disk numbers its own inodes.
+explicacion:
+  es: Ver [[montar]].
+  en: See [[montar]].

@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloque-de-una-posicion
+enunciado:
+  es: Un programa lee 200 bytes a partir del byte 4000, con bloques de 4096. ¿De cuántos bloques lee?
+  en: A program reads 200 bytes from byte 4000 on, with 4096-byte blocks. How many blocks does it read
+    from?
+casillas:
+- respuesta: 2
+pistas:
+- es: Calcula el bloque del primero y el del último.
+  en: Work out the block of the first and of the last.
+explicacion:
+  es: Del bloque 0 al 1. Ver [[bloque-de-una-posicion]].
+  en: From block 0 to 1. See [[bloque-de-una-posicion]].

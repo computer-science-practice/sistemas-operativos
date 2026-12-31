@@ -1,0 +1,44 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tamano-y-espacio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '1000001
+
+  1'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      int fd = open("a", O_WRONLY | O_CREAT, 0644);
+
+      lseek(fd, 1000000, SEEK_SET);
+
+      write(fd, "x", 1);
+
+      fstat(fd, &s);
+
+      printf("%ld\n", (long) s.st_size);
+
+      printf("%d\n", s.st_blocks * 512L < s.st_size);'
+    en: 'struct stat s;
+
+      int fd = open("a", O_WRONLY | O_CREAT, 0644);
+
+      lseek(fd, 1000000, SEEK_SET);
+
+      write(fd, "x", 1);
+
+      fstat(fd, &s);
+
+      printf("%ld\n", (long) s.st_size);
+
+      printf("%d\n", s.st_blocks * 512L < s.st_size);'
+pistas:
+- es: El hueco cuenta en el tamaño, pero no en el espacio.
+  en: The hole counts in the size, but not in the space.
+explicacion:
+  es: Tamaño, 1 000 001. El espacio es de unos pocos KB, y la comparación da 1. Ver [[tamano-y-espacio]].
+  en: Size, 1 000 001. The space is a few KB, and the comparison gives 1. See [[tamano-y-espacio]].

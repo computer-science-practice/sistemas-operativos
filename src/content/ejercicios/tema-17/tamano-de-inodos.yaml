@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- zonas-del-disco
+enunciado:
+  es: Cada inodo ocupa 256 bytes y la tabla tiene 1 048 576 inodos. ¿Cuántos MB ocupa la tabla?
+  en: Each inode takes up 256 bytes and the table has 1 048 576 inodes. How many MB does the table take
+    up?
+casillas:
+- respuesta: 256
+pistas:
+- es: 1 048 576 bytes son 1 MB.
+  en: 1 048 576 bytes is 1 MB.
+explicacion:
+  es: Ver [[zonas-del-disco]].
+  en: See [[zonas-del-disco]].

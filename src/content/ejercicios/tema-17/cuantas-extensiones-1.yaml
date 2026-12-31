@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- extensiones
+enunciado:
+  es: Los bloques de un archivo, en orden, son 40, 41, 42, 43, 90, 91. ¿Cuántas extensiones hacen falta?
+  en: A file's blocks, in order, are 40, 41, 42, 43, 90, 91. How many extents are needed?
+casillas:
+- respuesta: 2
+pistas:
+- es: Una por cada tramo seguido.
+  en: One for each run in a row.
+explicacion:
+  es: Ver [[extensiones]].
+  en: See [[extensiones]].

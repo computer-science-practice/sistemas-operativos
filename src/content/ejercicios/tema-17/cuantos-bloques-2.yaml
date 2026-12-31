@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- bloque
+- hueco-del-ultimo-bloque
+enunciado:
+  es: Un archivo tiene 4097 bytes y los bloques son de 4096.
+  en: A file has 4097 bytes and the blocks are 4096 bytes.
+casillas:
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 2
+- nombre:
+    es: Bytes que se pierden
+    en: Bytes wasted
+  respuesta: 4095
+pistas:
+- es: Divide y redondea hacia arriba.
+  en: Divide and round up.
+explicacion:
+  es: 2 · 4096 − 4097 = 4095. Ver [[bloque]].
+  en: 2 · 4096 − 4097 = 4095. See [[bloque]].

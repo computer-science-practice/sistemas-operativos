@@ -1,0 +1,6 @@
+nombre: { es: "Bloques seguidos", en: "Blocks in a row" }
+tipo: regla
+definicion:
+  es: "Muy rápido de leer, pero deja huecos y cuesta hacer crecer un archivo."
+  en: "Very fast to read, but it leaves gaps and it is hard to make a file grow."
+relacionados: [fragmentacion, extensiones]

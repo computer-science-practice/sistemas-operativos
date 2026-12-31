@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloques-enlazados
+enunciado:
+  es: En un archivo de bloques enlazados se estropea uno del medio. ¿Qué se pierde?
+  en: In a file with linked blocks one in the middle is damaged. What is lost?
+opciones:
+- texto:
+    es: Nada, si hay sitio
+    en: Nothing, if there is room
+  porque:
+    es: El sitio no lo arregla.
+    en: Room does not fix it.
+- texto:
+    es: Solo ese bloque
+    en: Only that block
+  porque:
+    es: Guardaba el número del siguiente.
+    en: It held the next one's number.
+- texto:
+    es: Ese bloque y los siguientes
+    en: That block and the next ones
+  correcta: true
+  porque:
+    es: Se pierde el camino.
+    en: The way is lost.
+- texto:
+    es: Los anteriores
+    en: The ones before it
+  porque:
+    es: A esos se sigue llegando.
+    en: Those can still be reached.
+pistas:
+- es: ¿Cómo se llega al siguiente?
+  en: How is the next one reached?
+explicacion:
+  es: Ver [[bloques-enlazados]].
+  en: See [[bloques-enlazados]].

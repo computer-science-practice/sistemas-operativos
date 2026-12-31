@@ -1,0 +1,26 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- a-que-nivel-esta
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 'directo
+
+  simple
+
+  doble'
+figura:
+  codigo:
+    es: "int ks[] = {5, 12, 1036};\nfor (int i = 0; i < 3; i++) {\n    int k = ks[i];\n    if (k < 12)\n\
+      \        printf(\"directo\\n\");\n    else if (k < 12 + 1024)\n        printf(\"simple\\n\");\n\
+      \    else\n        printf(\"doble\\n\");\n}"
+    en: "int ks[] = {5, 12, 1036};\nfor (int i = 0; i < 3; i++) {\n    int k = ks[i];\n    if (k < 12)\n\
+      \        printf(\"directo\\n\");\n    else if (k < 12 + 1024)\n        printf(\"simple\\n\");\n\
+      \    else\n        printf(\"doble\\n\");\n}"
+pistas:
+- es: Los límites son 12 y 1036.
+  en: The limits are 12 and 1036.
+explicacion:
+  es: Ver [[a-que-nivel-esta]].
+  en: See [[a-que-nivel-esta]].

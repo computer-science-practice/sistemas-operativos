@@ -1,0 +1,30 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- fat
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '0
+
+  4
+
+  6
+
+  5
+
+  2
+
+  5'
+figura:
+  codigo:
+    es: "int fat[] = {4, 0, -1, 0, 6, 2, 5, 0};\nint n = 0;\nfor (int k = 0; k != -1; k = fat[k]) {\n\
+      \    printf(\"%d\\n\", k);\n    n++;\n}\nprintf(\"%d\\n\", n);"
+    en: "int fat[] = {4, 0, -1, 0, 6, 2, 5, 0};\nint n = 0;\nfor (int k = 0; k != -1; k = fat[k]) {\n\
+      \    printf(\"%d\\n\", k);\n    n++;\n}\nprintf(\"%d\\n\", n);"
+pistas:
+- es: Sigue la cadena desde el bloque 0 hasta el −1.
+  en: Follow the chain from block 0 to −1.
+explicacion:
+  es: '0, 4, 6, 5 y 2: cinco bloques. Ver [[fat]].'
+  en: '0, 4, 6, 5 and 2: five blocks. See [[fat]].'

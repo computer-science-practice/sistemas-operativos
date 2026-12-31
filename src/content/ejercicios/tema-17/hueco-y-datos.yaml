@@ -1,0 +1,46 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- tamano-y-espacio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '4
+
+  0
+
+  2'
+figura:
+  codigo:
+    es: 'char t[4] = {9, 9, 9, 9};
+
+      int fd = open("a", O_RDWR | O_CREAT, 0644);
+
+      lseek(fd, 8192, SEEK_SET);
+
+      write(fd, "fin", 3);
+
+      printf("%zd\n", pread(fd, t, 4, 100));
+
+      printf("%d\n", t[0] + t[3]);
+
+      printf("%zd\n", pread(fd, t, 4, 8193));'
+    en: 'char t[4] = {9, 9, 9, 9};
+
+      int fd = open("a", O_RDWR | O_CREAT, 0644);
+
+      lseek(fd, 8192, SEEK_SET);
+
+      write(fd, "fin", 3);
+
+      printf("%zd\n", pread(fd, t, 4, 100));
+
+      printf("%d\n", t[0] + t[3]);
+
+      printf("%zd\n", pread(fd, t, 4, 8193));'
+pistas:
+- es: El hueco se lee como ceros; al final solo quedan 2 bytes.
+  en: The hole is read as zeros; at the end only 2 bytes are left.
+explicacion:
+  es: 4 bytes, todos 0, y luego 2 bytes. Ver [[tamano-y-espacio]].
+  en: 4 bytes, all 0, and then 2 bytes. See [[tamano-y-espacio]].

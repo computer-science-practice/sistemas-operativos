@@ -1,0 +1,6 @@
+nombre: { es: "Crear y borrar por dentro", en: "Creating and deleting from the inside" }
+tipo: metodo
+definicion:
+  es: "Crear: inodo, bloques y nombre. Borrar: quitar el nombre y marcar lo demás como libre."
+  en: "Creating: inode, blocks and name. Deleting: removing the name and marking the rest as free."
+relacionados: [mapa-de-bits, diario]

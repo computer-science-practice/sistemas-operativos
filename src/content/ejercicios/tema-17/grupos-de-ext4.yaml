@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- zonas-del-disco
+enunciado:
+  es: ¿Para qué reparte ext4 el disco en grupos?
+  en: Why does ext4 split the disk into groups?
+opciones:
+- texto:
+    es: Para poder montar cada uno en una carpeta
+    en: To be able to mount each one in a folder
+  porque:
+    es: Se monta todo junto.
+    en: It is all mounted together.
+- texto:
+    es: Para tener el inodo cerca de sus datos
+    en: To keep the inode close to its data
+  correcta: true
+  porque:
+    es: El brazo del disco se mueve menos.
+    en: The disk's arm moves less.
+- texto:
+    es: Para que cada usuario tenga su propio grupo
+    en: So that each user has a group of their own
+  porque:
+    es: No son grupos de usuarios.
+    en: They are not user groups.
+- texto:
+    es: Para que los archivos no puedan crecer
+    en: So that files cannot grow
+  porque:
+    es: Sí crecen.
+    en: They do grow.
+pistas:
+- es: Piensa en un disco de platos.
+  en: Think of a disk with platters.
+explicacion:
+  es: Ver [[zonas-del-disco]].
+  en: See [[zonas-del-disco]].

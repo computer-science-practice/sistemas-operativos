@@ -1,0 +1,23 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- crear-y-borrar-por-dentro
+- diario
+enunciado:
+  es: Un sistema con diario crea un archivo. Ordena los pasos.
+  en: A system with a journal creates a file. Put the steps in order.
+pasos:
+- es: Apuntar en el diario los cambios
+  en: Note the changes in the journal
+- es: Marcar el apunte como entero
+  en: Mark the note as whole
+- es: Cambiar el mapa, el inodo y la carpeta
+  en: Change the bitmap, the inode and the folder
+- es: Borrar el apunte
+  en: Delete the note
+pistas:
+- es: Primero se apunta y después se hace.
+  en: First it is noted and then it is done.
+explicacion:
+  es: Ver [[diario]].
+  en: See [[diario]].

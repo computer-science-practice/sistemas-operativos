@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diario
+enunciado:
+  es: ext4 apunta en el diario los inodos y los mapas, pero no los datos. ¿Qué puede pasar si se va la
+    luz mientras se escribe sobre un archivo?
+  en: ext4 notes inodes and bitmaps in the journal, but not the data. What may happen if the power goes
+    out while a file is being written over?
+opciones:
+- texto:
+    es: El archivo tiene siempre lo nuevo, porque está apuntado
+    en: The file always has the new contents, as they are noted
+  porque:
+    es: Los datos no se apuntan.
+    en: The data is not noted.
+- texto:
+    es: Se pierden todos los archivos que hubiera en esa carpeta
+    en: All the files in that folder are lost
+  porque:
+    es: No se tocan.
+    en: They are not touched.
+- texto:
+    es: El disco queda incoherente y hay que darle formato otra vez
+    en: The disk is left inconsistent and must be formatted again
+  porque:
+    es: El diario lo evita.
+    en: The journal prevents it.
+- texto:
+    es: El disco está bien, pero el archivo puede mezclar viejo y nuevo
+    en: The disk is fine, but the file may mix old and new
+  correcta: true
+  porque:
+    es: Por eso se usa `rename`.
+    en: That is why `rename` is used.
+pistas:
+- es: ¿Qué protege el diario y qué no?
+  en: What does the journal protect and what does it not?
+explicacion:
+  es: Ver [[diario]].
+  en: See [[diario]].

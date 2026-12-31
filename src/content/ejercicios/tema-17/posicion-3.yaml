@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bloque-de-una-posicion
+enunciado:
+  es: Con bloques de 4096 bytes, di en qué bloque y en qué posición está cada byte.
+  en: With 4096-byte blocks, say in which block and at which position each byte is.
+columnas:
+- Byte
+- es: Bloque
+  en: Block
+- es: Posición
+  en: Position
+filas:
+- - '4095'
+  - ?0
+  - ?4095
+- - '4096'
+  - ?1
+  - ?0
+- - 50 000
+  - ?12
+  - ?848
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Se cuenta desde 0.
+  en: Counting starts at 0.
+explicacion:
+  es: Ver [[bloque-de-una-posicion]].
+  en: See [[bloque-de-una-posicion]].

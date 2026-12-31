@@ -1,0 +1,31 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- a-que-nivel-esta
+- bloque-de-una-posicion
+enunciado:
+  es: Bloques de 4096 bytes. Los 12 números directos de un inodo son 31, 32, 33, 34, 35, 36, 37, 38, 39,
+    60, 61 y 62. El indirecto simple lleva a un bloque que empieza por 75, 76, 80, 81. ¿En qué bloque
+    del disco está cada byte del archivo?
+  en: 4096-byte blocks. The 12 direct numbers of an inode are 31, 32, 33, 34, 35, 36, 37, 38, 39, 60,
+    61 and 62. The single indirect leads to a block that starts with 75, 76, 80, 81. In which disk block
+    is each byte of the file?
+casillas:
+- nombre:
+    es: Byte 10 000
+    en: Byte 10 000
+  respuesta: 33
+- nombre:
+    es: Byte 40 000
+    en: Byte 40 000
+  respuesta: 60
+- nombre:
+    es: Byte 60 000
+    en: Byte 60 000
+  respuesta: 80
+pistas:
+- es: Divide entre 4096; si sale 12 o más, resta 12 y mira en el bloque de números.
+  en: Divide by 4096; if it is 12 or more, take away 12 and look in the block of numbers.
+explicacion:
+  es: Bloques 2, 9 y 14 del archivo. El 14 es el número 2 del indirecto. Ver [[a-que-nivel-esta]].
+  en: Blocks 2, 9 and 14 of the file. 14 is number 2 of the indirect one. See [[a-que-nivel-esta]].

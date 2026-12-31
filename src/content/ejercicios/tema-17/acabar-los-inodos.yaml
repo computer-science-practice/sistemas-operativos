@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- quedarse-sin-inodos
+- bloque
+enunciado:
+  es: Un disco tiene 2 000 000 de bloques de 4 KB para datos y 500 000 inodos libres. Se llena de archivos
+    de 6 KB.
+  en: A disk has 2 000 000 blocks of 4 KB for data and 500 000 free inodes. It is filled with 6 KB files.
+casillas:
+- nombre:
+    es: Archivos que caben
+    en: Files that fit
+  respuesta: 500000
+- nombre:
+    es: Bloques que quedan libres
+    en: Blocks left free
+  respuesta: 1000000
+pistas:
+- es: Cada archivo gasta 1 inodo y 2 bloques. ¿Qué se acaba antes?
+  en: Each file uses 1 inode and 2 blocks. Which runs out first?
+explicacion:
+  es: Por bloques cabrían 1 000 000, pero solo hay 500 000 inodos. Ver [[quedarse-sin-inodos]].
+  en: By blocks 1 000 000 would fit, but there are only 500 000 inodes. See [[quedarse-sin-inodos]].

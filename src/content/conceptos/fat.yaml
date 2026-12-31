@@ -1,0 +1,6 @@
+nombre: { es: "FAT", en: "FAT" }
+tipo: definicion
+definicion:
+  es: "Tabla con el siguiente bloque de cada bloque del disco."
+  en: "Table with the next block of each block on the disk."
+relacionados: [bloques-enlazados]

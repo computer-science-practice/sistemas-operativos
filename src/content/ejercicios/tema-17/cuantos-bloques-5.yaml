@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloque
+- hueco-del-ultimo-bloque
+enunciado:
+  es: Un archivo tiene 70 000 bytes y los bloques son de 8192.
+  en: A file has 70 000 bytes and the blocks are 8192 bytes.
+casillas:
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 9
+- nombre:
+    es: Bytes que se pierden
+    en: Bytes wasted
+  respuesta: 3728
+pistas:
+- es: Divide y redondea hacia arriba.
+  en: Divide and round up.
+explicacion:
+  es: 9 · 8192 − 70 000 = 3728. Ver [[bloque]].
+  en: 9 · 8192 − 70 000 = 3728. See [[bloque]].

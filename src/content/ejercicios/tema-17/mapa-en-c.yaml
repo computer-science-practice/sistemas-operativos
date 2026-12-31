@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- mapa-de-bits
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 3 3
+figura:
+  codigo:
+    es: "unsigned char mapa = 0x37;\nint libres = 0, primero = -1;\nfor (int k = 0; k < 8; k++)\n    if\
+      \ (!(mapa >> k & 1)) {\n        libres++;\n        if (primero == -1)\n            primero = k;\n\
+      \    }\nprintf(\"%d %d\\n\", libres, primero);"
+    en: "unsigned char mapa = 0x37;\nint libres = 0, primero = -1;\nfor (int k = 0; k < 8; k++)\n    if\
+      \ (!(mapa >> k & 1)) {\n        libres++;\n        if (primero == -1)\n            primero = k;\n\
+      \    }\nprintf(\"%d %d\\n\", libres, primero);"
+pistas:
+- es: 0x37 es 0011 0111. El bloque 0 es el bit de la derecha.
+  en: 0x37 is 0011 0111. Block 0 is the rightmost bit.
+explicacion:
+  es: Los bits 3, 6 y 7 son 0. Ver [[mapa-de-bits]].
+  en: Bits 3, 6 and 7 are 0. See [[mapa-de-bits]].

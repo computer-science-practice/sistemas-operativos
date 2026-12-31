@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- hueco-del-ultimo-bloque
+enunciado:
+  es: Una carpeta tiene millones de archivos de unos 500 bytes. Se propone usar bloques de 64 KB para
+    que todo vaya más deprisa. ¿Qué pasaría?
+  en: A folder has millions of files of about 500 bytes. Using 64 KB blocks is suggested so that everything
+    goes faster. What would happen?
+opciones:
+- texto:
+    es: Cabrían varios archivos en cada bloque
+    en: Several files would fit in each block
+  porque:
+    es: Un bloque es de un solo archivo.
+    en: A block belongs to just one file.
+- texto:
+    es: Se ganaría espacio, al haber menos bloques
+    en: Space would be saved, with fewer blocks
+  porque:
+    es: Cada archivo gastaría uno entero.
+    en: Each file would use a whole one.
+- texto:
+    es: Se perdería más del 99 % del espacio
+    en: Over 99% of the space would be wasted
+  correcta: true
+  porque:
+    es: 500 de cada 65 536 bytes.
+    en: 500 of every 65 536 bytes.
+- texto:
+    es: 'Nada: el espacio que gastan es el mismo'
+    en: 'Nothing: the space used is the same'
+  porque:
+    es: Sería 16 veces más que con 4 KB.
+    en: It would be 16 times more than with 4 KB.
+pistas:
+- es: Haz la cuenta con un archivo.
+  en: Work it out with one file.
+explicacion:
+  es: Ver [[hueco-del-ultimo-bloque]].
+  en: See [[hueco-del-ultimo-bloque]].

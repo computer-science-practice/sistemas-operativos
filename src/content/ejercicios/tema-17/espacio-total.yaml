@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bloques-de-numeros
+- bloque
+enunciado:
+  es: Un archivo de 5 MB (5 242 880 bytes) se guarda con 12 números directos y 1024 por bloque, en bloques
+    de 4 KB.
+  en: A 5 MB file (5 242 880 bytes) is stored with 12 direct numbers and 1024 per block, in 4 KB blocks.
+casillas:
+- nombre:
+    es: Bloques de datos
+    en: Data blocks
+  respuesta: 1280
+- nombre:
+    es: Bloques de números
+    en: Blocks of numbers
+  respuesta: 3
+pistas:
+- es: 'Pasa de 1036: hace falta el doble.'
+  en: 'It goes beyond 1036: the double one is needed.'
+explicacion:
+  es: '1280 − 1036 = 244 van por el doble: 1 del simple, 1 del doble y 1 más. Ver [[bloques-de-numeros]].'
+  en: '1280 − 1036 = 244 go through the double: 1 for the single, 1 for the double and 1 more. See [[bloques-de-numeros]].'

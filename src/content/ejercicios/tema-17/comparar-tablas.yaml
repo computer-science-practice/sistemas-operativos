@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- fat
+- punteros-del-inodo
+enunciado:
+  es: Un disco tiene 100 000 000 de bloques. FAT usa 4 bytes por casilla y tiene toda la tabla en la memoria.
+    Con inodos de 256 bytes solo hacen falta los de los archivos abiertos, que son 500. ¿Cuántos KB de
+    memoria gasta cada uno? Toma 1 KB = 1000 bytes.
+  en: A disk has 100 000 000 blocks. FAT uses 4 bytes per cell and holds the whole table in memory. With
+    256-byte inodes only those of the open files are needed, which are 500. How many KB of memory does
+    each use? Take 1 KB = 1000 bytes.
+casillas:
+- nombre:
+    es: FAT
+    en: FAT
+  respuesta: 400000
+- nombre:
+    es: Inodos
+    en: Inodes
+  respuesta: 128
+pistas:
+- es: La FAT depende del disco; los inodos, de lo abierto.
+  en: FAT depends on the disk; inodes, on what is open.
+explicacion:
+  es: 100 000 000 · 4 y 500 · 256 bytes. Ver [[fat]].
+  en: 100 000 000 · 4 and 500 · 256 bytes. See [[fat]].

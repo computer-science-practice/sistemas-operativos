@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- quedarse-sin-inodos
+enunciado:
+  es: ¿Qué opción de `df` muestra los inodos?
+  en: Which `df` option shows the inodes?
+respuestas:
+  es:
+  - -i | i | df -i
+  en:
+  - -i | i | df -i
+pistas:
+- es: La primera letra.
+  en: The first letter.
+explicacion:
+  es: Ver [[quedarse-sin-inodos]].
+  en: See [[quedarse-sin-inodos]].

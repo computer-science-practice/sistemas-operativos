@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- punteros-del-inodo
+- resolver-una-ruta
+enunciado:
+  es: Nada está en la caché, salvo el inodo de la raíz. Cada carpeta cabe en un bloque y cada inodo está
+    en un bloque distinto. ¿Cuántos bloques se leen para obtener el primer byte de `/musica/rock.txt`?
+  en: Nothing is cached, except the root's inode. Each folder fits in a block and each inode is in a different
+    block. How many blocks are read to get the first byte of `/musica/rock.txt`?
+casillas:
+- respuesta: 5
+pistas:
+- es: 'Para cada nombre: la carpeta y, después, el inodo que dice.'
+  en: 'For each name: the folder and, then, the inode it gives.'
+explicacion:
+  es: La raíz, el inodo de `musica`, `musica`, el inodo de `rock.txt` y sus datos. Ver [[resolver-una-ruta]].
+  en: The root, `musica`'s inode, `musica`, `rock.txt`'s inode and its data. See [[resolver-una-ruta]].

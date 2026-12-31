@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- fat
+enunciado:
+  es: Una memoria USB de 8 GB (2³³ bytes) usa FAT con bloques de 4 KB y 4 bytes por casilla. ¿Cuántos
+    MB ocupa la tabla?
+  en: An 8 GB USB stick (2³³ bytes) uses FAT with 4 KB blocks and 4 bytes per cell. How many MB does the
+    table take up?
+casillas:
+- respuesta: 8
+pistas:
+- es: Una casilla por bloque.
+  en: One cell per block.
+explicacion:
+  es: 2³³ / 2¹² = 2²¹ bloques, y 2²¹ · 4 = 2²³ bytes. Ver [[fat]].
+  en: 2³³ / 2¹² = 2²¹ blocks, and 2²¹ · 4 = 2²³ bytes. See [[fat]].

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- tamano-y-espacio
+enunciado:
+  es: ¿Qué orden dice cuánto disco gasta un archivo?
+  en: Which command says how much disk a file uses?
+respuestas:
+  es:
+  - du
+  en:
+  - du
+pistas:
+- es: '*Disk usage*.'
+  en: Disk usage.
+explicacion:
+  es: Ver [[tamano-y-espacio]].
+  en: See [[tamano-y-espacio]].

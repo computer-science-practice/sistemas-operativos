@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- hueco-del-ultimo-bloque
+- bloque
+enunciado:
+  es: Un disco solo va a guardar vídeos de varios GB. ¿Qué bloques convienen?
+  en: A disk will only store videos of several GB. Which blocks suit it?
+opciones:
+- texto:
+    es: 'Pequeños: se pierde menos espacio'
+    en: 'Small: less space is wasted'
+  porque:
+    es: En archivos así, da igual.
+    en: With such files, it makes no difference.
+- texto:
+    es: Del tamaño exacto de cada vídeo
+    en: The exact size of each video
+  porque:
+    es: Todos los bloques son iguales.
+    en: All blocks are the same.
+- texto:
+    es: Da igual, si el disco es rápido
+    en: It makes no difference on a fast disk
+  porque:
+    es: Cambia cuántos hay que apuntar.
+    en: How many have to be noted changes.
+- texto:
+    es: 'Grandes: se apuntan menos números'
+    en: 'Large: fewer numbers to note'
+  correcta: true
+  porque:
+    es: Y lo que se pierde es muy poco.
+    en: And very little is wasted.
+pistas:
+- es: Se pierde medio bloque por archivo.
+  en: Half a block is wasted per file.
+explicacion:
+  es: Ver [[hueco-del-ultimo-bloque]].
+  en: See [[hueco-del-ultimo-bloque]].

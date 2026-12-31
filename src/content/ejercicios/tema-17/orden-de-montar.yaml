@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- montar
+enunciado:
+  es: ¿Qué orden cuelga un disco de una carpeta?
+  en: Which command hangs a disk from a folder?
+respuestas:
+  es:
+  - mount
+  en:
+  - mount
+pistas:
+- es: '"Montar" en inglés.'
+  en: '"To mount".'
+explicacion:
+  es: Ver [[montar]].
+  en: See [[montar]].

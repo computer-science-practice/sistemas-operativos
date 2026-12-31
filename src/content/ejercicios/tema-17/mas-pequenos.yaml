@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bloques-de-numeros
+- a-que-nivel-esta
+enunciado:
+  es: Un sistema tiene bloques de 1 KB, números de 4 bytes y 12 directos. Un archivo tiene 300 KB.
+  en: A system has 1 KB blocks, 4-byte numbers and 12 direct ones. A file is 300 KB.
+casillas:
+- nombre:
+    es: Números en un bloque
+    en: Numbers in a block
+  respuesta: 256
+- nombre:
+    es: Bloques de números que gasta
+    en: Blocks of numbers used
+  respuesta: 3
+- nombre:
+    es: Bloques que se leen para el último
+    en: Blocks read for the last one
+  respuesta: 3
+pistas:
+- es: El indirecto simple llega hasta el bloque 267.
+  en: The single indirect reaches up to block 267.
+explicacion:
+  es: 300 − 12 − 256 = 32 van por el doble. Ver [[bloques-de-numeros]].
+  en: 300 − 12 − 256 = 32 go through the double. See [[bloques-de-numeros]].

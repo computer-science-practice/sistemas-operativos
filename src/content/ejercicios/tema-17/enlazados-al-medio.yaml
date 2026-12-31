@@ -1,0 +1,29 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloques-enlazados
+- fat
+enunciado:
+  es: Se quiere leer el bloque 200 de un archivo, contando desde 0. El inodo o la carpeta ya están en
+    la memoria. ¿Cuántos bloques del disco hay que leer?
+  en: Block 200 of a file has to be read, counting from 0. The inode or folder is already in memory. How
+    many disk blocks have to be read?
+casillas:
+- nombre:
+    es: Con bloques enlazados
+    en: With linked blocks
+  respuesta: 201
+- nombre:
+    es: Con FAT, con la tabla en la memoria
+    en: With FAT, with the table in memory
+  respuesta: 1
+- nombre:
+    es: Con bloques seguidos
+    en: With blocks in a row
+  respuesta: 1
+pistas:
+- es: 'Enlazados: hay que pasar por todos.'
+  en: 'Linked: you have to go through them all.'
+explicacion:
+  es: Los bloques 0 a 199, y el 200. Ver [[bloques-enlazados]].
+  en: Blocks 0 to 199, and 200. See [[bloques-enlazados]].

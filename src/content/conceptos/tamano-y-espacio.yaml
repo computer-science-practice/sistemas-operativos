@@ -1,0 +1,7 @@
+nombre: { es: "Tamaño y espacio", en: "Size and space" }
+tipo: regla
+definicion:
+  es: "Tamaño: bytes del archivo (`ls -l`). Espacio: disco que gasta (`du`)."
+  en: "Size: the file's bytes (`ls -l`). Space: disk it uses (`du`)."
+alias: { es: ["du"], en: ["du"] }
+relacionados: [hueco-en-un-archivo, hueco-del-ultimo-bloque]

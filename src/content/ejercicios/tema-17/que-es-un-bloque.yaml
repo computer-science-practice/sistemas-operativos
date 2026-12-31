@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloque
+enunciado:
+  es: ¿Cuántos archivos pueden compartir un bloque?
+  en: How many files can share a block?
+opciones:
+- texto:
+    es: 'Ninguno: es de uno solo'
+    en: 'None: it belongs to just one'
+  correcta: true
+  porque:
+    es: Lo que sobra se pierde.
+    en: What is left over is wasted.
+- texto:
+    es: Todos los que quepan
+    en: As many as fit
+  porque:
+    es: No se comparte.
+    en: It is not shared.
+- texto:
+    es: Los de la misma carpeta
+    en: Those in the same folder
+  porque:
+    es: La carpeta no influye.
+    en: The folder has no influence.
+- texto:
+    es: Dos, si son pequeños
+    en: Two, if they are small
+  porque:
+    es: No se comparte.
+    en: It is not shared.
+pistas:
+- es: ¿Qué pasa con un archivo de 1 byte?
+  en: What happens with a 1-byte file?
+explicacion:
+  es: Ver [[bloque]].
+  en: See [[bloque]].

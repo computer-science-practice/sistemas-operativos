@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sistema-de-archivos
+enunciado:
+  es: ¿Cuál es un sistema de archivos habitual de Linux?
+  en: Which is a usual Linux file system?
+opciones:
+- texto:
+    es: POSIX
+    en: POSIX
+  porque:
+    es: Es una norma.
+    en: It is a standard.
+- texto:
+    es: ext4
+    en: ext4
+  correcta: true
+  porque:
+    es: El más usado.
+    en: The most used.
+- texto:
+    es: NTFS
+    en: NTFS
+  porque:
+    es: Es el de Windows.
+    en: That is Windows's.
+- texto:
+    es: ELF
+    en: ELF
+  porque:
+    es: Es un formato de programas.
+    en: It is a format for programs.
+pistas:
+- es: Empieza por *ext*.
+  en: It starts with "ext".
+explicacion:
+  es: Ver [[sistema-de-archivos]].
+  en: See [[sistema-de-archivos]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- mapa-de-bits
+enunciado:
+  es: Un disco de 64 GB tiene bloques de 4 KB. ¿Cuántos MB ocupa el mapa de bits de los bloques?
+  en: A 64 GB disk has 4 KB blocks. How many MB does the block bitmap take up?
+casillas:
+- respuesta: 2
+pistas:
+- es: Un bit por bloque; 64 GB son 2³⁶ bytes.
+  en: One bit per block; 64 GB is 2³⁶ bytes.
+explicacion:
+  es: 2³⁶ / 2¹² = 2²⁴ bits = 2²¹ bytes. Ver [[mapa-de-bits]].
+  en: 2³⁶ / 2¹² = 2²⁴ bits = 2²¹ bytes. See [[mapa-de-bits]].

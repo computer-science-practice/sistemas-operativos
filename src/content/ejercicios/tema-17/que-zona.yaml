@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- zonas-del-disco
+enunciado:
+  es: ¿Dónde está cada dato? Escribe S (superbloque), M (mapas de bits), I (inodos) o D (datos).
+  en: Where is each piece of data? Write S (superblock), M (bitmaps), I (inodes) or D (data).
+columnas:
+- es: Dato
+  en: Data
+- es: Zona
+  en: Area
+filas:
+- - es: El tamaño de los bloques del disco
+    en: The disk's block size
+  - ?S
+- - es: El dueño de un archivo
+    en: A file's owner
+  - ?I
+- - es: El nombre de un archivo
+    en: A file's name
+  - ?D
+- - es: Si el bloque 700 está libre
+    en: Whether block 700 is free
+  - ?M
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El nombre está en la carpeta, y la carpeta es un archivo más.
+  en: The name is in the folder, and the folder is one more file.
+explicacion:
+  es: Lo que guarda una carpeta son datos, como los de un archivo. Ver [[zonas-del-disco]].
+  en: What a folder holds is data, like a file's. See [[zonas-del-disco]].

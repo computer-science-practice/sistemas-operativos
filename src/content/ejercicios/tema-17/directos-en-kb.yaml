@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- punteros-del-inodo
+- tamano-maximo
+enunciado:
+  es: Con bloques de 4 KB y 12 números directos, ¿hasta cuántos KB tiene un archivo que no necesita ningún
+    indirecto?
+  en: With 4 KB blocks and 12 direct numbers, up to how many KB does a file have that needs no indirect
+    ones?
+casillas:
+- respuesta: 48
+pistas:
+- es: Cada número lleva a un bloque.
+  en: Each number leads to a block.
+explicacion:
+  es: 12 · 4. Ver [[punteros-del-inodo]].
+  en: 12 · 4. See [[punteros-del-inodo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sistema-de-archivos
+enunciado:
+  es: ¿Qué es dar formato a un disco?
+  en: What is formatting a disk?
+opciones:
+- texto:
+    es: Copiar todos sus archivos a otro disco
+    en: Copying all its files to another disk
+  porque:
+    es: No copia nada.
+    en: It copies nothing.
+- texto:
+    es: Colgarlo de una carpeta
+    en: Hanging it from a folder
+  porque:
+    es: Eso es montarlo.
+    en: That is mounting it.
+- texto:
+    es: Poner los archivos seguidos
+    en: Putting its files in a row
+  porque:
+    es: Eso es desfragmentar.
+    en: That is defragmenting.
+- texto:
+    es: Dejarlo con un sistema de archivos vacío
+    en: Leaving it with an empty file system
+  correcta: true
+  porque:
+    es: Se pierde lo que había.
+    en: What was there is lost.
+pistas:
+- es: Queda listo para usarlo.
+  en: It is left ready to use.
+explicacion:
+  es: Ver [[sistema-de-archivos]].
+  en: See [[sistema-de-archivos]].

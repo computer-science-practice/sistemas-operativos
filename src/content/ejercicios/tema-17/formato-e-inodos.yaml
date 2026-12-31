@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- quedarse-sin-inodos
+enunciado:
+  es: Al dar formato a un disco de 16 GB se crea un inodo por cada 16 KB. ¿Cuántos archivos caben como
+    mucho?
+  en: On formatting a 16 GB disk one inode is created for every 16 KB. At most how many files fit?
+casillas:
+- respuesta: 1048576
+pistas:
+- es: Cada archivo necesita un inodo.
+  en: Each file needs an inode.
+explicacion:
+  es: 2³⁴ / 2¹⁴ = 2²⁰. Ver [[quedarse-sin-inodos]].
+  en: 2³⁴ / 2¹⁴ = 2²⁰. See [[quedarse-sin-inodos]].

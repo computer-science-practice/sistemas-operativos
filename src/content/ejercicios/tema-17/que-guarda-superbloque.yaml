@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- zonas-del-disco
+enunciado:
+  es: ¿Qué guarda el superbloque?
+  en: What does the superblock hold?
+opciones:
+- texto:
+    es: El archivo más grande
+    en: The largest file
+  porque:
+    es: No es un archivo.
+    en: It is not a file.
+- texto:
+    es: El programa de arranque
+    en: The boot program
+  porque:
+    es: Está aparte.
+    en: It is separate.
+- texto:
+    es: Los nombres de los archivos
+    en: The files' names
+  porque:
+    es: Están en las carpetas.
+    en: They are in the folders.
+- texto:
+    es: Los datos generales del disco
+    en: The disk's general data
+  correcta: true
+  porque:
+    es: Tamaño de bloque, cuántos hay…
+    en: Block size, how many there are…
+pistas:
+- es: Es lo primero que se lee al montar.
+  en: It is the first thing read on mounting.
+explicacion:
+  es: Ver [[zonas-del-disco]].
+  en: See [[zonas-del-disco]].

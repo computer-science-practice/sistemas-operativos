@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- extensiones
+enunciado:
+  es: 'Un archivo es una sola extensión: 300 bloques desde el bloque 7000 del disco. ¿En qué bloque del
+    disco está el bloque 45 del archivo?'
+  en: 'A file is a single extent: 300 blocks from disk block 7000. In which disk block is block 45 of
+    the file?'
+casillas:
+- respuesta: 7045
+pistas:
+- es: Van seguidos y se cuenta desde 0.
+  en: They are in a row and counting starts at 0.
+explicacion:
+  es: 7000 + 45. Ver [[extensiones]].
+  en: 7000 + 45. See [[extensiones]].

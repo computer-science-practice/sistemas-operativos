@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diario
+enunciado:
+  es: ¿Para qué sirve el diario?
+  en: What is the journal for?
+opciones:
+- texto:
+    es: Para que los archivos ocupen mucho menos sitio
+    en: So that files take up much less room
+  porque:
+    es: Gasta algo más.
+    en: It uses a bit more.
+- texto:
+    es: Para poder recuperar siempre un archivo borrado
+    en: To always be able to recover a deleted file
+  porque:
+    es: No guarda copias.
+    en: It keeps no copies.
+- texto:
+    es: Para que un corte no deje el disco incoherente
+    en: So that a cut does not leave the disk inconsistent
+  correcta: true
+  porque:
+    es: Se apunta antes de cambiar.
+    en: It is noted before changing.
+- texto:
+    es: Para saber quién ha usado cada archivo del disco
+    en: To know who has used each file on the disk
+  porque:
+    es: Eso sería un registro.
+    en: That would be a log of accesses.
+pistas:
+- es: ¿Qué pasa si se va la luz?
+  en: What happens if the power goes out?
+explicacion:
+  es: Ver [[diario]].
+  en: See [[diario]].

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- mapa-de-bits
+- guardar-seguido
+enunciado:
+  es: El mapa de bits es `1101 1000 0111 0001` y el primer bit es el del bloque 0. Un archivo de 4 bloques
+    tiene que ir seguido, en el primer sitio donde quepa. ¿En qué bloque empieza?
+  en: The bitmap is `1101 1000 0111 0001` and the first bit is block 0's. A 4-block file has to go in
+    a row, in the first place where it fits. At which block does it start?
+casillas:
+- respuesta: 5
+pistas:
+- es: Busca cuatro ceros seguidos.
+  en: Look for four zeros in a row.
+explicacion:
+  es: Los bloques 5 a 8. Ver [[mapa-de-bits]].
+  en: Blocks 5 to 8. See [[mapa-de-bits]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fat
+enunciado:
+  es: ¿Qué problema tiene FAT en un disco de varios TB?
+  en: What is the trouble with FAT on a disk of several TB?
+opciones:
+- texto:
+    es: No se puede leer del medio
+    en: The middle cannot be read
+  porque:
+    es: Se sigue la cadena en la memoria.
+    en: The chain is followed in memory.
+- texto:
+    es: La tabla gasta mucha memoria
+    en: The table uses a lot of memory
+  correcta: true
+  porque:
+    es: Una casilla por cada bloque del disco.
+    en: One cell for every block on the disk.
+- texto:
+    es: Quedan huecos entre archivos
+    en: Gaps are left between files
+  porque:
+    es: Los bloques van en cualquier sitio.
+    en: Blocks go anywhere.
+- texto:
+    es: Los archivos no pueden crecer
+    en: Files cannot grow
+  porque:
+    es: Sí pueden.
+    en: They can.
+pistas:
+- es: ¿Cuántas casillas tiene?
+  en: How many cells does it have?
+explicacion:
+  es: Ver [[fat]].
+  en: See [[fat]].

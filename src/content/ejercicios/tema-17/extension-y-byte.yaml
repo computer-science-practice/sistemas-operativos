@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- extensiones
+- bloque-de-una-posicion
+enunciado:
+  es: 'Bloques de 4096 bytes. Un archivo tiene tres extensiones: 10 bloques desde el 200, 5 desde el 600
+    y 20 desde el 90. ¿Dónde está su byte 70 000?'
+  en: '4096-byte blocks. A file has three extents: 10 blocks from 200, 5 from 600 and 20 from 90. Where
+    is its byte 70 000?'
+casillas:
+- nombre:
+    es: Bloque del disco
+    en: Disk block
+  respuesta: 92
+- nombre:
+    es: Posición en el bloque
+    en: Position in the block
+  respuesta: 368
+pistas:
+- es: Calcula el bloque del archivo y mira en qué extensión cae.
+  en: Work out the block of the file and see which extent it falls in.
+explicacion:
+  es: 'Es el bloque 17 del archivo; las dos primeras llevan 15. El sitio: 90 + 2. Ver [[extensiones]].'
+  en: 'It is block 17 of the file; the first two hold 15. The place: 90 + 2. See [[extensiones]].'

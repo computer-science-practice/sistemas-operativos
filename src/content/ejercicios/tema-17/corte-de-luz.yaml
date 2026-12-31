@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- diario
+enunciado:
+  es: Se va la luz mientras se crea un archivo, en un sistema con diario. ¿Existe el archivo al arrancar?
+    Escribe 1 si existe y 0 si no.
+  en: The power goes out while a file is being created, on a system with a journal. Does the file exist
+    on booting? Write 1 if so and 0 if not.
+columnas:
+- es: Momento del corte
+  en: Moment of the cut
+- es: ¿Existe?
+  en: Exists?
+filas:
+- - es: Antes de apuntar nada
+    en: Before noting anything
+  - ?0
+- - es: Con el apunte a medias
+    en: With the note half done
+  - ?0
+- - es: Con el apunte entero y sin hacer los cambios
+    en: With the note whole and the changes not made
+  - ?1
+- - es: Con los cambios a medias
+    en: With the changes half done
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Lo que decide es si el apunte está entero.
+  en: What decides is whether the note is whole.
+explicacion:
+  es: Con el apunte entero se repiten todos los cambios. Ver [[diario]].
+  en: With the note whole, all the changes are repeated. See [[diario]].

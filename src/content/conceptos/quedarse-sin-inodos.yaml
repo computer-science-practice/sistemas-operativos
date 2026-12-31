@@ -1,0 +1,6 @@
+nombre: { es: "Quedarse sin inodos", en: "Running out of inodes" }
+tipo: regla
+definicion:
+  es: "Con muchos archivos pequeños se acaban antes que el espacio. Se ve con `df -i`."
+  en: "With many small files they run out before the space does. It shows with `df -i`."
+relacionados: [inodo]

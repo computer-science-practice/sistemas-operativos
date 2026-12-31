@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- hueco-del-ultimo-bloque
+enunciado:
+  es: Una carpeta tiene 1 000 000 archivos de 3000 bytes, con bloques de 4096. ¿Qué porcentaje del espacio
+    que gastan se pierde?
+  en: A folder has 1 000 000 files of 3000 bytes, with 4096-byte blocks. What percentage of the space
+    they use is wasted?
+casillas:
+- respuesta: 26.7578125
+pistas:
+- es: El porcentaje no depende de cuántos son.
+  en: The percentage does not depend on how many there are.
+explicacion:
+  es: (4096 − 3000) / 4096 · 100. Ver [[hueco-del-ultimo-bloque]].
+  en: (4096 − 3000) / 4096 · 100. See [[hueco-del-ultimo-bloque]].

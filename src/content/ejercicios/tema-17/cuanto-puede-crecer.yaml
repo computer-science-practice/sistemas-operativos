@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloque
+- tamano-y-espacio
+enunciado:
+  es: Un archivo de 6000 bytes se guarda en bloques de 4096. ¿Cuántos bytes más se le pueden añadir sin
+    gastar otro bloque?
+  en: A 6000-byte file is stored in 4096-byte blocks. How many more bytes can be added without using another
+    block?
+casillas:
+- respuesta: 2192
+pistas:
+- es: Mira lo que sobra en el último bloque.
+  en: See what is left over in the last block.
+explicacion:
+  es: 2 · 4096 − 6000. Ver [[bloque]].
+  en: 2 · 4096 − 6000. See [[bloque]].

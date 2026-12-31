@@ -1,0 +1,7 @@
+nombre: { es: "Superbloque, mapas, inodos y datos", en: "Superblock, bitmaps, inodes and data" }
+tipo: definicion
+definicion:
+  es: "Las zonas de un disco con un sistema de archivos de Unix."
+  en: "The areas of a disk with a Unix file system."
+alias: { es: ["superbloque"], en: ["superblock"] }
+relacionados: [mapa-de-bits, inodo]

@@ -1,0 +1,6 @@
+nombre: { es: "En qué bloque está un byte", en: "Which block a byte is in" }
+tipo: metodo
+definicion:
+  es: "Dividir la posición entre el tamaño del bloque: cociente, el bloque; resto, el sitio."
+  en: "Divide the position by the block size: quotient, the block; remainder, the place."
+relacionados: [bloque, a-que-nivel-esta]

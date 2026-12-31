@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- punteros-del-inodo
+enunciado:
+  es: Se estropea el bloque de números del indirecto simple. ¿Qué parte del archivo se pierde?
+  en: The single indirect's block of numbers is damaged. Which part of the file is lost?
+opciones:
+- texto:
+    es: Desde el bloque 12 hasta el 1035
+    en: From block 12 to 1035
+  correcta: true
+  porque:
+    es: Los datos están, pero no se sabe dónde.
+    en: The data is there, but nobody knows where.
+- texto:
+    es: Solo el bloque 12 del archivo
+    en: Only block 12 of the file
+  porque:
+    es: Llevaba a 1024.
+    en: It led to 1024.
+- texto:
+    es: El archivo entero, desde el 0
+    en: The whole file, from 0
+  porque:
+    es: Los directos siguen.
+    en: The direct ones are still there.
+- texto:
+    es: 'Ninguna: hay una copia'
+    en: 'None: there is a copy'
+  porque:
+    es: No la hay.
+    en: There is not.
+pistas:
+- es: ¿A qué bloques llevaba?
+  en: Which blocks did it lead to?
+explicacion:
+  es: Ver [[punteros-del-inodo]].
+  en: See [[punteros-del-inodo]].

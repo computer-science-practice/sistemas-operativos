@@ -1,0 +1,6 @@
+nombre: { es: "Bloques enlazados", en: "Linked blocks" }
+tipo: regla
+definicion:
+  es: "Cada bloque dice cuál es el siguiente. Llegar a uno del medio obliga a leer los anteriores."
+  en: "Each block says which is next. Reaching one in the middle means reading those before it."
+relacionados: [fat]

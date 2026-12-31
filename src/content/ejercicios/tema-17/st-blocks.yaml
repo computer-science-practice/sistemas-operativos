@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tamano-y-espacio
+enunciado:
+  es: '`stat` da `st_size` = 5000 y `st_blocks` = 16. ¿Cuántos bytes de disco gasta el archivo?'
+  en: '`stat` gives `st_size` = 5000 and `st_blocks` = 16. How many bytes of disk does the file use?'
+casillas:
+- respuesta: 8192
+pistas:
+- es: '`st_blocks` cuenta trozos de 512 bytes.'
+  en: '`st_blocks` counts pieces of 512 bytes.'
+explicacion:
+  es: '16 · 512: dos bloques de 4 KB. Ver [[tamano-y-espacio]].'
+  en: '16 · 512: two 4 KB blocks. See [[tamano-y-espacio]].'

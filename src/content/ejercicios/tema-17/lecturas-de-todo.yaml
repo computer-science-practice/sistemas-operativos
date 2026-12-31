@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- a-que-nivel-esta
+- tiempo-de-un-disco
+enunciado:
+  es: Bloques de 4 KB, 12 números directos y 1024 por bloque. Un programa lee entero un archivo de 100
+    bloques. El inodo ya está en la memoria, y todo lo que se lee se queda en la caché. ¿Cuántos bloques
+    se leen del disco?
+  en: 4 KB blocks, 12 direct numbers and 1024 per block. A program reads a whole 100-block file. The inode
+    is already in memory, and everything read stays in the cache. How many blocks are read from disk?
+casillas:
+- respuesta: 101
+pistas:
+- es: El bloque de números solo se lee una vez.
+  en: The block of numbers is only read once.
+explicacion:
+  es: 100 de datos y 1 de números. Ver [[a-que-nivel-esta]].
+  en: 100 of data and 1 of numbers. See [[a-que-nivel-esta]].

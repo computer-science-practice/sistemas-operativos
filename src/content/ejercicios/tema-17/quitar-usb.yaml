@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- montar
+enunciado:
+  es: ¿Por qué hay que desmontar una memoria USB antes de quitarla?
+  en: Why must a USB stick be unmounted before removing it?
+opciones:
+- texto:
+    es: Se perdería el formato
+    en: The format would be lost
+  porque:
+    es: No es lo normal.
+    en: That is not what normally happens.
+- texto:
+    es: Se borraría entera
+    en: It would be wiped
+  porque:
+    es: No se borra.
+    en: It is not wiped.
+- texto:
+    es: Puede quedar algo por escribir
+    en: Something may be left to write
+  correcta: true
+  porque:
+    es: Está en la caché de páginas.
+    en: It is in the page cache.
+- texto:
+    es: El ordenador se apagaría
+    en: The computer would turn off
+  porque:
+    es: No se apaga.
+    en: It does not turn off.
+pistas:
+- es: ¿Cuándo acaba `write`?
+  en: When does `write` finish?
+explicacion:
+  es: Ver [[montar]].
+  en: See [[montar]].

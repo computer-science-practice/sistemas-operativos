@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- a-que-nivel-esta
+- punteros-del-inodo
+enunciado:
+  es: 12 números directos y 1024 números por bloque. ¿Cuántos bloques del disco hay que leer para tener
+    cada bloque del archivo? El inodo ya está en la memoria.
+  en: 12 direct numbers and 1024 numbers per block. How many disk blocks have to be read to get each block
+    of the file? The inode is already in memory.
+columnas:
+- es: Bloque del archivo
+  en: Block of the file
+- es: Lecturas
+  en: Reads
+filas:
+- - '3'
+  - ?1
+- - '11'
+  - ?1
+- - '12'
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Los límites: 11, 1035 y 1 049 611.'
+  en: 'The limits: 11, 1035 and 1 049 611.'
+explicacion:
+  es: Una lectura por nivel, más la de los datos. Ver [[a-que-nivel-esta]].
+  en: One read per level, plus the data's. See [[a-que-nivel-esta]].

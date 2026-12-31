@@ -1,0 +1,7 @@
+tipo: archivo
+carpetas:
+  - { nombre: musica, entradas: [[rock.txt, '87'], [jazz.txt, '91']] }
+inodos:
+  - { n: '87', datos: ['rw-r--r--', '10 000 B'], bloques: ['40', '41', '77'], tono: 1 }
+  - { n: '91', datos: ['rw-r--r--', '3000 B'], bloques: ['58'], tono: 2 }
+descripcion: 'La carpeta musica tiene dos nombres. rock.txt lleva al inodo 87, de 10 000 bytes, con los bloques 40, 41 y 77. jazz.txt lleva al inodo 91, de 3000 bytes, con el bloque 58|The folder musica has two names. rock.txt leads to inode 87, 10 000 bytes, with blocks 40, 41 and 77. jazz.txt leads to inode 91, 3000 bytes, with block 58'

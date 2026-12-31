@@ -1,0 +1,6 @@
+nombre: { es: "El archivo más grande posible", en: "The largest possible file" }
+tipo: metodo
+definicion:
+  es: "Sumar los bloques que alcanzan todos los números y multiplicar por el tamaño del bloque."
+  en: "Add up the blocks all the numbers reach and multiply by the block size."
+relacionados: [punteros-del-inodo]

@@ -1,0 +1,52 @@
+tipo: muestra
+dificultad: media
+conceptos:
+- tamano-y-espacio
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '3
+
+  5000'
+figura:
+  codigo:
+    es: 'struct stat s;
+
+      int fd = open("a", O_RDWR | O_CREAT, 0644);
+
+      write(fd, "marejada", 8);
+
+      ftruncate(fd, 3);
+
+      fstat(fd, &s);
+
+      printf("%ld\n", (long) s.st_size);
+
+      ftruncate(fd, 5000);
+
+      fstat(fd, &s);
+
+      printf("%ld\n", (long) s.st_size);'
+    en: 'struct stat s;
+
+      int fd = open("a", O_RDWR | O_CREAT, 0644);
+
+      write(fd, "marejada", 8);
+
+      ftruncate(fd, 3);
+
+      fstat(fd, &s);
+
+      printf("%ld\n", (long) s.st_size);
+
+      ftruncate(fd, 5000);
+
+      fstat(fd, &s);
+
+      printf("%ld\n", (long) s.st_size);'
+pistas:
+- es: '`ftruncate` pone el tamaño que se le dice.'
+  en: '`ftruncate` sets the size it is given.'
+explicacion:
+  es: Puede cortar y también alargar, con un hueco. Ver [[tamano-y-espacio]].
+  en: It can cut and also lengthen, with a hole. See [[tamano-y-espacio]].

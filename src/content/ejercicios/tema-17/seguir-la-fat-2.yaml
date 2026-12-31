@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- fat
+enunciado:
+  es: Un archivo empieza en el bloque 3. ¿Cuáles son sus bloques, en orden? Escríbelos separados por comas.
+    La X es el final y una casilla vacía, un bloque libre.
+  en: A file starts at block 3. What are its blocks, in order? Write them separated by commas. X is the
+    end and an empty cell, a free block.
+figura:
+  diagrama:
+    tipo: ciclos
+    cabeceras: 0 1 2 3 4 5 6 7 8 9 10 11
+    filas:
+    - nombre: Siguiente|Next
+      v: 9 X 6 0 . 1 10 . 11 5 X 2
+    descripcion: 'Tabla con el siguiente bloque de cada bloque. 0: 9; 1: fin; 2: 6; 3: 0; 4: libre; 5:
+      1; 6: 10; 7: libre; 8: 11; 9: 5; 10: fin; 11: 2|Table with the next block of each block. 0: 9; 1:
+      end; 2: 6; 3: 0; 4: free; 5: 1; 6: 10; 7: free; 8: 11; 9: 5; 10: end; 11: 2'
+respuestas:
+  es:
+  - 3, 0, 9, 5, 1 | 3 0 9 5 1 | 3,0,9,5,1
+  en:
+  - 3, 0, 9, 5, 1 | 3 0 9 5 1 | 3,0,9,5,1
+pistas:
+- es: Cada casilla dice cuál es la siguiente.
+  en: Each cell says which is next.
+explicacion:
+  es: Ver [[fat]].
+  en: See [[fat]].

@@ -1,0 +1,23 @@
+tipo: ordenar
+dificultad: alta
+conceptos:
+- punteros-del-inodo
+- a-que-nivel-esta
+enunciado:
+  es: Ordena lo que se lee para llegar al bloque 5000 de un archivo por el indirecto doble.
+  en: Put in order what is read to reach block 5000 of a file through the double indirect.
+pasos:
+- es: El inodo
+  en: The inode
+- es: El bloque que lleva a otros bloques de números
+  en: The block that leads to other blocks of numbers
+- es: Un bloque que lleva a los datos
+  en: A block that leads to the data
+- es: El bloque de datos
+  en: The data block
+pistas:
+- es: Del inodo a los datos, nivel a nivel.
+  en: From the inode to the data, level by level.
+explicacion:
+  es: Ver [[punteros-del-inodo]].
+  en: See [[punteros-del-inodo]].

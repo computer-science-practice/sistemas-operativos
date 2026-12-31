@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mapa-de-bits
+enunciado:
+  es: Un disco tiene 80 000 bloques. ¿Cuántos bytes ocupa su mapa de bits?
+  en: A disk has 80 000 blocks. How many bytes does its bitmap take up?
+casillas:
+- respuesta: 10000
+pistas:
+- es: Un byte son 8 bits.
+  en: A byte is 8 bits.
+explicacion:
+  es: 80 000 / 8. Ver [[mapa-de-bits]].
+  en: 80 000 / 8. See [[mapa-de-bits]].

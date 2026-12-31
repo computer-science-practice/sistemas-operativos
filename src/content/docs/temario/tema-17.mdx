@@ -1,0 +1,272 @@
+---
+title: 'Tema 17. Cómo se guarda un archivo en el disco'
+description: 'Cómo reparte el sistema un disco lleno de bloques entre miles de archivos, y cómo encuentra después cada trozo.'
+sidebar:
+  label: '17. Cómo se guarda un archivo en el disco'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El disco de la emisora tiene millones de bloques iguales y numerados. No sabe nada de canciones ni de carpetas. Alguien tiene que apuntar qué bloques son de cada archivo y cuáles están libres.
+
+## Bloques
+
+<Explica concepto="sistema-de-archivos">
+
+
+Un **sistema de archivos** es la forma de organizar un disco: dónde van las fichas de los archivos, sus datos y la lista de lo que está libre. Linux usa sobre todo **ext4**; Windows, NTFS; las memorias USB, exFAT o FAT32.
+
+**Dar formato** a un disco es escribir en él un sistema de archivos vacío.
+
+
+</Explica>
+
+<Explica concepto="bloque">
+
+
+El espacio se reparte en **bloques** del mismo tamaño, casi siempre de 4 KB (4096 bytes). Un bloque es de un solo archivo.
+
+Un archivo de $n$ bytes necesita $n / 4096$ bloques, redondeando hacia arriba.
+
+**Ejemplo.** 10 000 bytes son 3 bloques: 10 000 / 4096 = 2,44.
+
+
+
+</Explica>
+
+<Explica concepto="hueco-del-ultimo-bloque">
+
+
+El último bloque casi nunca se llena, y lo que sobra se pierde. Es **fragmentación interna**.
+
+**Ejemplo.** Los 10 000 bytes ocupan 3 bloques, 12 288 bytes. Se pierden 2288.
+
+De media se pierde medio bloque por archivo. Con bloques grandes se pierde más; con bloques pequeños hay más bloques que apuntar.
+
+
+
+</Explica>
+
+<Explica concepto="bloque-de-una-posicion">
+
+
+Para leer el byte número $p$ hay que saber en qué bloque del archivo está. Se divide, como con las páginas: el cociente es el bloque y el resto, el sitio dentro de él. Se empieza a contar en 0.
+
+**Ejemplo.** El byte 10 000 está en el bloque 2, en la posición 1808.
+
+
+
+</Explica>
+
+## Dónde está cada bloque
+
+<Explica concepto="guardar-seguido">
+
+
+Lo más sencillo es poner los bloques de cada archivo **seguidos**. Basta apuntar el primero y cuántos son, y leerlos de un tirón es muy rápido.
+
+El problema es que un archivo crece y puede no tener sitio detrás, y que quedan huecos sueltos entre unos y otros. Es la **fragmentación externa** del tema 11. Sirve para discos que no se cambian, como un CD.
+
+
+</Explica>
+
+<Explica concepto="bloques-enlazados">
+
+
+Otra forma: los bloques van en cualquier sitio y cada uno guarda el número del **siguiente**.
+
+No quedan huecos, pero para llegar al bloque 1000 hay que leer antes los 1000 anteriores.
+
+
+</Explica>
+
+<Explica concepto="fat">
+
+
+**FAT** guarda esos números juntos, en una **tabla** con una casilla por bloque. La tabla se tiene en la memoria, así que seguir la cadena es rápido.
+
+**Ejemplo.** Un archivo empieza en el bloque 3:
+
+| Bloque | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Siguiente | — | libre | fin | 6 | libre | libre | 2 | libre |
+
+Sus bloques son 3, 6 y 2. Es el sistema de muchas memorias USB y tarjetas.
+
+
+</Explica>
+
+<Explica concepto="punteros-del-inodo">
+
+
+En los sistemas de Unix, los números de los bloques están en el **inodo**. Pero el inodo es pequeño, y un archivo puede tener millones de bloques. Por eso tiene unos números que llevan directamente a los datos y otros que llevan a **bloques llenos de números**:
+
+- 12 **directos**: llevan a los 12 primeros bloques.
+- 1 **indirecto simple**: lleva a un bloque de números, y cada uno lleva a un bloque de datos.
+- 1 **indirecto doble**: lleva a un bloque de números que llevan a bloques de números.
+- 1 **indirecto triple**: un nivel más.
+
+Con bloques de 4 KB y números de 4 bytes, en un bloque caben 1024 números.
+
+
+
+</Explica>
+
+<Diagrama nombre="tema-17/inodo" />
+
+<Explica concepto="a-que-nivel-esta">
+
+
+Con esos números se sabe por dónde se llega a cada bloque del archivo:
+
+| Bloque del archivo | Se llega por | Bloques que se leen |
+|---|---|---|
+| 0 a 11 | Directo | 1 |
+| 12 a 1035 | Indirecto simple | 2 |
+| 1036 a 1 049 611 | Indirecto doble | 3 |
+| Los siguientes | Indirecto triple | 4 |
+
+El inodo ya está en la memoria, y no se cuenta. Los archivos pequeños, que son casi todos, van directos.
+
+
+
+</Explica>
+
+<Explica concepto="tamano-maximo">
+
+
+El archivo más grande se saca sumando todo lo que alcanzan los números:
+
+$$(12 + 1024 + 1024^2 + 1024^3) \cdot 4\ \text{KB}$$
+
+Son algo más de 4 TB. Con solo los 12 directos, serían 48 KB.
+
+
+
+</Explica>
+
+<Explica concepto="bloques-de-numeros">
+
+
+Los bloques de números también ocupan disco.
+
+**Ejemplo.** Un archivo de 1000 bloques usa 12 directos. Los otros 988 van por el indirecto simple, que gasta 1 bloque más. En total ocupa 1001.
+
+
+
+</Explica>
+
+<Explica concepto="extensiones">
+
+
+Apuntar un millón de números seguidos es un desperdicio. ext4 guarda **extensiones**: "desde el bloque 5000 del disco, 800 bloques seguidos". Con pocas extensiones se describe un archivo enorme, si está poco troceado.
+
+El inodo de ext4 lleva hasta 4. Si hacen falta más, van en bloques aparte.
+
+
+</Explica>
+
+## El disco entero
+
+<Explica concepto="zonas-del-disco">
+
+
+Un disco con un sistema de archivos de Unix se divide en zonas:
+
+| Zona | Qué guarda |
+|---|---|
+| Superbloque | Los datos generales: tamaño del bloque, cuántos bloques e inodos hay |
+| Mapas de bits | Qué bloques y qué inodos están libres |
+| Tabla de inodos | Todos los inodos, uno detrás de otro |
+| Bloques de datos | El contenido de los archivos y de las carpetas |
+
+ext4 lo repite en **grupos** de 128 MB. Así, el inodo de un archivo queda cerca de sus datos.
+
+
+
+</Explica>
+
+<Explica concepto="mapa-de-bits">
+
+
+Lo libre se apunta con **un bit por bloque**: 1 si está ocupado y 0 si está libre. Buscar sitio es buscar ceros, mejor si hay varios seguidos.
+
+**Ejemplo.** Un mapa que ocupa un bloque de 4 KB tiene 32 768 bits: sirve para 32 768 bloques, 128 MB.
+
+
+
+</Explica>
+
+<Explica concepto="quedarse-sin-inodos">
+
+
+En ext4, el número de inodos se decide al dar formato. Con millones de archivos muy pequeños se pueden acabar los inodos **aunque quede espacio**. El error es el mismo: "No space left on device".
+
+`df` muestra el espacio y `df -i`, los inodos.
+
+
+</Explica>
+
+<Explica concepto="crear-y-borrar-por-dentro">
+
+
+Crear un archivo pequeño cambia varios sitios del disco:
+
+1. se marca un inodo como ocupado y se rellena;
+2. se marcan los bloques y se escriben los datos;
+3. se añade el nombre a la carpeta.
+
+Borrarlo quita el nombre y marca el inodo y los bloques como libres. Los datos no se tocan: por eso a veces se pueden recuperar, mientras nadie los pise.
+
+
+</Explica>
+
+<Explica concepto="tamano-y-espacio">
+
+
+El **tamaño** es cuántos bytes tiene el archivo (`ls -l`). El **espacio** es cuánto disco gasta (`du`). No suelen coincidir:
+
+- un archivo de 1 byte tiene tamaño 1 y gasta 4 KB;
+- uno con huecos puede tener tamaño de 1 GB y gastar 4 KB.
+
+En C, `st_size` es el tamaño y `st_blocks`, el espacio, en trozos de 512 bytes.
+
+
+</Explica>
+
+<Explica concepto="diario">
+
+
+Si se va la luz a mitad de crear un archivo, el disco queda incoherente: un bloque ocupado que no es de nadie, o un nombre que lleva a un inodo vacío.
+
+El **diario** (*journal*) lo evita. Antes de cambiar nada, se apunta en una zona aparte todo lo que se va a hacer. Al arrancar:
+
+- si el apunte está **entero**, se repiten los cambios;
+- si está **a medias**, no se hace nada.
+
+ext4 apunta, por defecto, los cambios de inodos, mapas y carpetas, pero no los datos.
+
+
+</Explica>
+
+<Explica concepto="montar">
+
+
+Un ordenador puede tener varios discos, y en Unix hay un solo árbol de carpetas. **Montar** un disco es colgarlo de una carpeta:
+
+```bash
+mount /dev/sdb1 /media/copia
+```
+
+Desde entonces, `/media/copia` enseña lo que hay en ese disco. `umount` lo quita, y antes lleva al disco lo que falte por escribir: por eso no hay que arrancar una memoria USB sin avisar.
+
+El programa no nota la diferencia: usa `open` y `read` igual con ext4 que con FAT32.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 17](../../ejercicios/tema-17/).

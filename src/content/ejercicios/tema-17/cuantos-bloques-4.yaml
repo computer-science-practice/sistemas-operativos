@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloque
+- hueco-del-ultimo-bloque
+enunciado:
+  es: Un archivo tiene 1 000 000 bytes y los bloques son de 4096.
+  en: A file has 1 000 000 bytes and the blocks are 4096 bytes.
+casillas:
+- nombre:
+    es: Bloques
+    en: Blocks
+  respuesta: 245
+- nombre:
+    es: Bytes que se pierden
+    en: Bytes wasted
+  respuesta: 3520
+pistas:
+- es: Divide y redondea hacia arriba.
+  en: Divide and round up.
+explicacion:
+  es: 245 · 4096 − 1 000 000 = 3520. Ver [[bloque]].
+  en: 245 · 4096 − 1 000 000 = 3520. See [[bloque]].

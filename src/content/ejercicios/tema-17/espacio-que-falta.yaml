@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quedarse-sin-inodos
+enunciado:
+  es: '`touch nuevo.txt` da "No space left on device", pero `df` dice que queda la mitad del disco. ¿Qué
+    miras?'
+  en: '`touch nuevo.txt` gives "No space left on device", but `df` says half the disk is left. What do
+    you check?'
+opciones:
+- texto:
+    es: '`ls -l`: puede faltar permiso'
+    en: '`ls -l`: permission may be missing'
+  porque:
+    es: El error sería otro.
+    en: The error would be another.
+- texto:
+    es: '`df -i`: pueden faltar inodos'
+    en: '`df -i`: inodes may be missing'
+  correcta: true
+  porque:
+    es: Pasa con muchos archivos pequeños.
+    en: It happens with many small files.
+- texto:
+    es: '`du`: puede haber huecos'
+    en: '`du`: there may be holes'
+  porque:
+    es: Los huecos no gastan.
+    en: Holes use nothing.
+- texto:
+    es: '`ps`: puede haber zombis'
+    en: '`ps`: there may be zombies'
+  porque:
+    es: No gastan disco.
+    en: They use no disk.
+pistas:
+- es: Un archivo nuevo necesita dos cosas.
+  en: A new file needs two things.
+explicacion:
+  es: Ver [[quedarse-sin-inodos]].
+  en: See [[quedarse-sin-inodos]].

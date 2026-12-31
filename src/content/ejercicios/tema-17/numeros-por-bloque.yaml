@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- punteros-del-inodo
+enunciado:
+  es: Bloques de 2 KB y números de bloque de 4 bytes. ¿Cuántos números caben en un bloque?
+  en: 2 KB blocks and 4-byte block numbers. How many numbers fit in a block?
+casillas:
+- respuesta: 512
+pistas:
+- es: 2 KB son 2048 bytes.
+  en: 2 KB is 2048 bytes.
+explicacion:
+  es: 2048 / 4. Ver [[punteros-del-inodo]].
+  en: 2048 / 4. See [[punteros-del-inodo]].

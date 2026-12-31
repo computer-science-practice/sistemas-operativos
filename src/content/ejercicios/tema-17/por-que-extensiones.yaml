@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- extensiones
+enunciado:
+  es: ¿Cuándo **no** ayudan las extensiones?
+  en: When do extents **not** help?
+opciones:
+- texto:
+    es: Si solo se lee
+    en: If it is only read
+  porque:
+    es: También ayudan.
+    en: They help too.
+- texto:
+    es: Si el disco es muy rápido
+    en: If the disk is very fast
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: Si el archivo es muy grande
+    en: If the file is very large
+  porque:
+    es: Ahí ayudan más.
+    en: That is where they help most.
+- texto:
+    es: Si el archivo está muy troceado
+    en: If the file is very broken up
+  correcta: true
+  porque:
+    es: Hace falta una por trozo.
+    en: One per piece is needed.
+pistas:
+- es: Apuntan tramos seguidos.
+  en: They note runs in a row.
+explicacion:
+  es: Ver [[extensiones]].
+  en: See [[extensiones]].

@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- bloque-de-una-posicion
+- guardar-seguido
+enunciado:
+  es: Un archivo está en bloques seguidos de 4096 bytes desde el bloque 900 del disco. ¿Dónde está su
+    byte 20 000?
+  en: A file is in consecutive 4096-byte blocks from disk block 900. Where is its byte 20 000?
+casillas:
+- nombre:
+    es: Bloque del disco
+    en: Disk block
+  respuesta: 904
+- nombre:
+    es: Posición en el bloque
+    en: Position in the block
+  respuesta: 3616
+pistas:
+- es: Primero, en qué bloque del archivo está.
+  en: First, which block of the file it is in.
+explicacion:
+  es: 20 000 = 4 · 4096 + 3616; 900 + 4. Ver [[bloque-de-una-posicion]].
+  en: 20 000 = 4 · 4096 + 3616; 900 + 4. See [[bloque-de-una-posicion]].

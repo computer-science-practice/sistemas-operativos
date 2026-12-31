@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mapa-de-bits
+enunciado:
+  es: El mapa de bits de un disco pequeño es `1101 1000 0111 0001`. El primer bit es el del bloque 0.
+  en: The bitmap of a small disk is `1101 1000 0111 0001`. The first bit is block 0's.
+casillas:
+- nombre:
+    es: Bloques libres
+    en: Free blocks
+  respuesta: 8
+- nombre:
+    es: Primer bloque libre
+    en: First free block
+  respuesta: 2
+pistas:
+- es: 0 es libre.
+  en: 0 is free.
+explicacion:
+  es: Ver [[mapa-de-bits]].
+  en: See [[mapa-de-bits]].

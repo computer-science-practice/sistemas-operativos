@@ -1,0 +1,6 @@
+nombre: { es: "Bloque", en: "Block" }
+tipo: definicion
+definicion:
+  es: "Trozo de disco de tamaño fijo, casi siempre 4 KB. Es de un solo archivo."
+  en: "Piece of disk of a fixed size, almost always 4 KB. It belongs to just one file."
+relacionados: [hueco-del-ultimo-bloque]

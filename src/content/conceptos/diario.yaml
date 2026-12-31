@@ -1,0 +1,7 @@
+nombre: { es: "Diario", en: "Journal" }
+tipo: definicion
+definicion:
+  es: "Apuntar los cambios antes de hacerlos, para que un corte no deje el disco incoherente."
+  en: "Noting the changes before making them, so that a cut does not leave the disk inconsistent."
+alias: { es: ["journal, journaling"], en: ["journaling"] }
+relacionados: [crear-y-borrar-por-dentro, guardar-sin-romper]

@@ -1,0 +1,6 @@
+nombre: { es: "Lo que ocupan los bloques de números", en: "What the blocks of numbers take up" }
+tipo: metodo
+definicion:
+  es: "Al espacio de los datos se le suman los bloques indirectos que hagan falta."
+  en: "The indirect blocks needed are added to the data's space."
+relacionados: [punteros-del-inodo]

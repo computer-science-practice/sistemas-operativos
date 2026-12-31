@@ -1,0 +1,22 @@
+tipo: muestra
+dificultad: baja
+conceptos:
+- bloque-de-una-posicion
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: 2 1808
+figura:
+  codigo:
+    es: 'long p = 10000, t = 4096;
+
+      printf("%ld %ld\n", p / t, p % t);'
+    en: 'long p = 10000, t = 4096;
+
+      printf("%ld %ld\n", p / t, p % t);'
+pistas:
+- es: Cociente y resto.
+  en: Quotient and remainder.
+explicacion:
+  es: 10 000 = 2 · 4096 + 1808. Ver [[bloque-de-una-posicion]].
+  en: 10 000 = 2 · 4096 + 1808. See [[bloque-de-una-posicion]].

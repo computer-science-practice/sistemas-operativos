@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bloque
+- tamano-y-espacio
+enunciado:
+  es: Con bloques de 4096 bytes, ¿cuántos bloques y cuántos bytes de disco gasta cada archivo?
+  en: With 4096-byte blocks, how many blocks and how many bytes of disk does each file use?
+columnas:
+- es: Tamaño
+  en: Size
+- es: Bloques
+  en: Blocks
+- es: Espacio
+  en: Space
+filas:
+- - '1'
+  - ?1
+  - ?4096
+- - '8192'
+  - ?2
+  - ?8192
+- - '8193'
+  - ?3
+  - ?12288
+- - 40 000
+  - ?10
+  - ?40960
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Siempre bloques enteros.
+  en: Always whole blocks.
+explicacion:
+  es: Ver [[tamano-y-espacio]].
+  en: See [[tamano-y-espacio]].

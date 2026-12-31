@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- crear-y-borrar-por-dentro
+- diario
+enunciado:
+  es: Sin diario, un sistema añade el nombre a la carpeta **antes** de rellenar el inodo, y se va la luz
+    entre las dos cosas. ¿Qué queda?
+  en: With no journal, a system adds the name to the folder **before** filling in the inode, and the power
+    goes out in between. What is left?
+opciones:
+- texto:
+    es: Un nombre que lleva a un inodo sin datos válidos
+    en: A name that leads to an inode with no valid data
+  correcta: true
+  porque:
+    es: Es peor que un bloque perdido.
+    en: It is worse than a lost block.
+- texto:
+    es: Un bloque marcado que no es de ningún archivo
+    en: A marked block that belongs to no file
+  porque:
+    es: Eso pasa en el orden contrario.
+    en: That happens in the other order.
+- texto:
+    es: 'Nada: el nombre se borra solo al arrancar'
+    en: 'Nothing: the name is deleted by itself on booting'
+  porque:
+    es: Sin diario nadie lo sabe.
+    en: Without a journal nobody knows.
+- texto:
+    es: El archivo entero, porque ya tiene su nombre
+    en: The whole file, as it already has its name
+  porque:
+    es: El nombre no son los datos.
+    en: The name is not the data.
+pistas:
+- es: ¿A dónde lleva ese nombre?
+  en: Where does that name lead?
+explicacion:
+  es: Ver [[crear-y-borrar-por-dentro]].
+  en: See [[crear-y-borrar-por-dentro]].

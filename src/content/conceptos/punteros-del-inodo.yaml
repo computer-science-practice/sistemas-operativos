@@ -1,0 +1,6 @@
+nombre: { es: "Bloques directos e indirectos", en: "Direct and indirect blocks" }
+tipo: definicion
+definicion:
+  es: "El inodo lleva 12 números directos y tres indirectos: simple, doble y triple."
+  en: "The inode holds 12 direct numbers and three indirect ones: single, double and triple."
+relacionados: [inodo, a-que-nivel-esta]

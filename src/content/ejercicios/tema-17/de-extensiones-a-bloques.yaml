@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- extensiones
+enunciado:
+  es: 'Un archivo tiene dos extensiones: 100 bloques desde el 5000 del disco y 50 desde el 8000. ¿En qué
+    bloque del disco está cada bloque del archivo?'
+  en: 'A file has two extents: 100 blocks from disk block 5000 and 50 from 8000. In which disk block is
+    each block of the file?'
+columnas:
+- es: Bloque del archivo
+  en: Block of the file
+- es: Bloque del disco
+  en: Disk block
+filas:
+- - '0'
+  - ?5000
+- - '99'
+  - ?5099
+- - '100'
+  - ?8000
+- - '120'
+  - ?8020
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La segunda empieza en el bloque 100 del archivo.
+  en: The second starts at block 100 of the file.
+explicacion:
+  es: 'El 120 es el 20 de la segunda: 8000 + 20. Ver [[extensiones]].'
+  en: '120 is number 20 of the second: 8000 + 20. See [[extensiones]].'
