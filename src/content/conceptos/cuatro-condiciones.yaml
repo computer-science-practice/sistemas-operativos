@@ -1,0 +1,7 @@
+nombre: { es: "Las cuatro condiciones", en: "The four conditions" }
+tipo: definicion
+definicion:
+  es: "Exclusión mutua, tener y esperar, sin quitar y espera en círculo. Hacen falta todas."
+  en: "Mutual exclusion, hold and wait, no preemption and circular wait. All are needed."
+alias: { es: ["condiciones de Coffman"], en: ["Coffman conditions"] }
+relacionados: [interbloqueo, cuatro-formas]

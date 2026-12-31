@@ -1,0 +1,6 @@
+nombre: { es: "Buscar el ciclo", en: "Looking for the cycle" }
+tipo: metodo
+definicion:
+  es: "Seguir qué pide cada uno y quién lo tiene. Con una copia de cada recurso, ciclo es interbloqueo."
+  en: "Follow what each asks for and who has it. With one copy of each resource, a cycle is a deadlock."
+relacionados: [grafo-de-esperas, interbloqueo]

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encontrar-un-interbloqueo
+enunciado:
+  es: Se miran las llamadas de cada hilo de un programa parado. ¿En qué función se espera ver a los del
+    interbloqueo de dos mutex?
+  en: The calls of each thread of a stuck program are looked at. In which function do you expect to see
+    those in the two-mutex deadlock?
+opciones:
+- texto:
+    es: '`pthread_mutex_unlock`'
+    en: '`pthread_mutex_unlock`'
+  porque:
+    es: Soltar no espera.
+    en: Releasing does not wait.
+- texto:
+    es: '`pthread_mutex_lock`'
+    en: '`pthread_mutex_lock`'
+  correcta: true
+  porque:
+    es: Ahí duermen.
+    en: They sleep there.
+- texto:
+    es: '`pthread_create`'
+    en: '`pthread_create`'
+  porque:
+    es: Los hilos ya existen.
+    en: The threads already exist.
+- texto:
+    es: '`pthread_mutex_trylock`'
+    en: '`pthread_mutex_trylock`'
+  porque:
+    es: Vuelve enseguida.
+    en: It returns at once.
+pistas:
+- es: ¿Cuál puede dormir?
+  en: Which one can sleep?
+explicacion:
+  es: Ver [[encontrar-un-interbloqueo]].
+  en: See [[encontrar-un-interbloqueo]].

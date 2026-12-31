@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cuatro-formas
+enunciado:
+  es: ¿Qué se hace en cada caso? Escribe P (prevenir), E (evitar), D (detectar) o N (nada).
+  en: What is done in each case? Write P (prevent), E (avoid), D (detect) or N (nothing).
+columnas:
+- es: Caso
+  en: Case
+- es: Forma
+  en: Way
+filas:
+- - es: Todos cierran los mutex en el mismo orden
+    en: Everyone locks the mutexes in the same order
+  - ?P
+- - es: Una base de datos ve un ciclo y cancela una operación
+    en: A database sees a cycle and cancels an operation
+  - ?D
+- - es: Antes de dar una copia se mira si el estado será seguro
+    en: Before giving a copy, it is checked whether the state will be safe
+  - ?E
+- - es: Si el programa se para, se reinicia
+    en: If the program stops, it is restarted
+  - ?N
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Prevenir es al escribir el programa; evitar, al dar cada recurso.
+  en: Preventing is when writing the program; avoiding, when giving each resource.
+explicacion:
+  es: Ver [[cuatro-formas]].
+  en: See [[cuatro-formas]].

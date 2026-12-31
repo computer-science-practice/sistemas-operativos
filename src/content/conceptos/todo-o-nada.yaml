@@ -1,0 +1,6 @@
+nombre: { es: "Todo o nada", en: "All or nothing" }
+tipo: metodo
+definicion:
+  es: "Pedir de una vez todo lo que hará falta. Rompe \"tener y esperar\"."
+  en: "Asking at once for everything that will be needed. It breaks \"hold and wait\"."
+relacionados: [cuatro-condiciones]

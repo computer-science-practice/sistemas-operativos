@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuatro-condiciones
+- recurso
+enunciado:
+  es: Hay 12 copias de un recurso y cada proceso necesita 4, pedidas de una en una. ¿Cuántos procesos
+    puede haber, como mucho, sin peligro de interbloqueo?
+  en: There are 12 copies of a resource and each process needs 4, asked for one at a time. At most how
+    many processes can there be with no danger of deadlock?
+casillas:
+- respuesta: 3
+pistas:
+- es: Con n procesos hacen falta 3n + 1 copias.
+  en: With n processes 3n + 1 copies are needed.
+explicacion:
+  es: 3 · 3 + 1 = 10; con 4 harían falta 13. Ver [[cuatro-condiciones]].
+  en: 3 · 3 + 1 = 10; with 4, 13 would be needed. See [[cuatro-condiciones]].

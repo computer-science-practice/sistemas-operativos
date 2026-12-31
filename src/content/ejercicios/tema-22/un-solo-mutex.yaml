@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interbloqueo-con-dos-mutex
+enunciado:
+  es: Un programa tiene un solo mutex y cada hilo lo cierra una vez y lo suelta siempre. ¿Puede haber
+    interbloqueo con él?
+  en: A program has a single mutex and each thread locks it once and always releases it. Can there be
+    a deadlock with it?
+opciones:
+- texto:
+    es: No, porque los hilos no duermen
+    en: No, because threads do not sleep
+  porque:
+    es: Sí duermen al esperar.
+    en: They do sleep while waiting.
+- texto:
+    es: Sí, si hay más de dos hilos
+    en: Yes, if there are more than two threads
+  porque:
+    es: Se turnan, sean los que sean.
+    en: They take turns, however many there are.
+- texto:
+    es: 'No: nadie espera teniendo otro'
+    en: 'No: nobody waits while holding another'
+  correcta: true
+  porque:
+    es: Falta "tener y esperar".
+    en: '"Hold and wait" is missing.'
+- texto:
+    es: Sí, si dos llegan a la vez
+    en: Yes, if two arrive at once
+  porque:
+    es: Entra uno y el otro espera su turno.
+    en: One gets in and the other waits its turn.
+pistas:
+- es: ¿Qué tiene quien está esperando?
+  en: What does the one waiting hold?
+explicacion:
+  es: Ver [[interbloqueo-con-dos-mutex]].
+  en: See [[interbloqueo-con-dos-mutex]].

@@ -48,3 +48,4 @@ command, any one that gives the requested result is accepted, and "Try it" runs 
 19. [Race conditions and mutual exclusion](tema-19/) · [exam](tema-19/examen/)
 20. [Semaphores](tema-20/) · [exam](tema-20/examen/)
 21. [Mutexes, condition variables and classic problems](tema-21/) · [exam](tema-21/examen/)
+22. [Deadlocks](tema-22/) · [exam](tema-22/examen/)

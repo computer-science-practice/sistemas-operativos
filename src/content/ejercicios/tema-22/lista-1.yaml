@@ -1,0 +1,23 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- buscar-el-ciclo
+enunciado:
+  es: De cada recurso hay una sola copia. P1 tiene A y pide B; P2 tiene B y pide A; P3 tiene C.
+  en: There is a single copy of each resource. P1 has A and asks for B; P2 has B and asks for A; P3 has
+    C.
+casillas:
+- nombre:
+    es: Procesos en el ciclo
+    en: Processes in the cycle
+  respuesta: 2
+- nombre:
+    es: Procesos que no podrán seguir
+    en: Processes that will not be able to go on
+  respuesta: 2
+pistas:
+- es: Dibuja quién espera a quién.
+  en: Draw who waits for whom.
+explicacion:
+  es: P1 y P2 se esperan; P3 no pide nada. Ver [[buscar-el-ciclo]].
+  en: P1 and P2 wait for each other; P3 asks for nothing. See [[buscar-el-ciclo]].

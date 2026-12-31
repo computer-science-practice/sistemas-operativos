@@ -1,0 +1,25 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- quien-esta-atrapado
+- buscar-el-ciclo
+enunciado:
+  es: De cada recurso hay una sola copia. P1 tiene A y pide C; P2 tiene B y pide D; P3 tiene C y pide
+    E; P4 tiene D y pide F; P5 tiene E y pide A; P6 tiene F y pide G.
+  en: There is a single copy of each resource. P1 has A and asks for C; P2 has B and asks for D; P3 has
+    C and asks for E; P4 has D and asks for F; P5 has E and asks for A; P6 has F and asks for G.
+casillas:
+- nombre:
+    es: Procesos en el ciclo
+    en: Processes in the cycle
+  respuesta: 3
+- nombre:
+    es: Procesos que no podrán seguir
+    en: Processes that will not be able to go on
+  respuesta: 3
+pistas:
+- es: Dibuja quién espera a quién.
+  en: Draw who waits for whom.
+explicacion:
+  es: 'P1 → P3 → P5 → P1. En la otra fila, G está libre: P6 sigue y desatasca a P4 y P2. Ver [[quien-esta-atrapado]].'
+  en: 'P1 → P3 → P5 → P1. In the other line, G is free: P6 goes on and frees P4 and P2. See [[quien-esta-atrapado]].'

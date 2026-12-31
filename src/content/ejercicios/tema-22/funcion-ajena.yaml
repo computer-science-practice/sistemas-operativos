@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- encontrar-un-interbloqueo
+- siempre-el-mismo-orden
+enunciado:
+  es: ¿Por qué es peligroso llamar a una función de otra persona con un mutex cerrado?
+  en: Why is it dangerous to call someone else's function with a mutex locked?
+opciones:
+- texto:
+    es: El mutex se suelta al llamar
+    en: The mutex is released when calling
+  porque:
+    es: Sigue cerrado.
+    en: It stays locked.
+- texto:
+    es: Puede cerrar otro mutex sin que se sepa
+    en: It may lock another mutex unknown to you
+  correcta: true
+  porque:
+    es: Y romper el orden.
+    en: And break the order.
+- texto:
+    es: Una función no puede usar hilos
+    en: A function cannot use threads
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: La función no puede leer los datos
+    en: The function cannot read the data
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿Se ve desde fuera lo que cierra?
+  en: Can you see from outside what it locks?
+explicacion:
+  es: Ver [[encontrar-un-interbloqueo]].
+  en: See [[encontrar-un-interbloqueo]].

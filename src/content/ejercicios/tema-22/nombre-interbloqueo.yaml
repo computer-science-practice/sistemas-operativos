@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- interbloqueo
+enunciado:
+  es: ¿Cómo se llama lo que pasa cuando varios procesos se esperan en círculo?
+  en: What is it called when several processes wait for each other in a circle?
+respuestas:
+  es:
+  - interbloqueo | deadlock | abrazo mortal
+  en:
+  - deadlock
+pistas:
+- es: En inglés, *deadlock*.
+  en: A dead lock.
+explicacion:
+  es: Ver [[interbloqueo]].
+  en: See [[interbloqueo]].

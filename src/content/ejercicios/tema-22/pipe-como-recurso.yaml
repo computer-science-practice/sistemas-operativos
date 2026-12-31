@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- interbloqueo
+- recurso
+enunciado:
+  es: Un padre escribe en una tubería y espera la respuesta por otra. Su hijo no lee hasta que el padre
+    acabe. La tubería se llena. ¿Qué pasa?
+  en: A parent writes to a pipe and waits for the answer on another. Its child does not read until the
+    parent ends. The pipe fills up. What happens?
+opciones:
+- texto:
+    es: El hijo recibe SIGPIPE
+    en: The child gets SIGPIPE
+  porque:
+    es: Esa es para quien escribe sin lectores.
+    en: That is for a writer with no readers.
+- texto:
+    es: El padre pierde lo que no cabe
+    en: The parent loses what does not fit
+  porque:
+    es: '`write` espera a que quepa.'
+    en: '`write` waits for room.'
+- texto:
+    es: 'Se esperan los dos: es un interbloqueo'
+    en: 'They wait for each other: it is a deadlock'
+  correcta: true
+  porque:
+    es: No hace falta un mutex.
+    en: No mutex is needed.
+- texto:
+    es: La tubería crece y sigue
+    en: The pipe grows and it goes on
+  porque:
+    es: Tiene un tope.
+    en: It has a limit.
+pistas:
+- es: ¿Qué espera cada uno?
+  en: What does each one wait for?
+explicacion:
+  es: Ver [[interbloqueo]].
+  en: See [[interbloqueo]].

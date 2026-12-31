@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- siempre-el-mismo-orden
+enunciado:
+  es: El otro hilo cierra primero `a` y después `b`. ¿Qué va en el hueco?
+  en: The other thread locks `a` first and then `b`. What goes in the gap?
+figura:
+  codigo:
+    es: "pthread_mutex_t a = PTHREAD_MUTEX_INITIALIZER, b = PTHREAD_MUTEX_INITIALIZER;\nint x = 0;\n\n\
+      void *dos(void *arg) {\n    ____\n    x++;\n    pthread_mutex_unlock(&b);\n    pthread_mutex_unlock(&a);\n\
+      \    return NULL;\n}"
+    en: "pthread_mutex_t a = PTHREAD_MUTEX_INITIALIZER, b = PTHREAD_MUTEX_INITIALIZER;\nint x = 0;\n\n\
+      void *dos(void *arg) {\n    ____\n    x++;\n    pthread_mutex_unlock(&b);\n    pthread_mutex_unlock(&a);\n\
+      \    return NULL;\n}"
+opciones:
+- texto:
+    es: '`pthread_mutex_lock(&a); pthread_mutex_lock(&a);`'
+    en: '`pthread_mutex_lock(&a); pthread_mutex_lock(&a);`'
+  porque:
+    es: El segundo se espera a sí mismo.
+    en: The second waits for itself.
+- texto:
+    es: '`pthread_mutex_lock(&a); pthread_mutex_lock(&b);`'
+    en: '`pthread_mutex_lock(&a); pthread_mutex_lock(&b);`'
+  correcta: true
+  porque:
+    es: El mismo orden que el otro.
+    en: The same order as the other.
+- texto:
+    es: '`pthread_mutex_lock(&b); pthread_mutex_lock(&a);`'
+    en: '`pthread_mutex_lock(&b); pthread_mutex_lock(&a);`'
+  porque:
+    es: 'Van cruzados: puede haber interbloqueo.'
+    en: 'They are crossed: there may be a deadlock.'
+- texto:
+    es: '`pthread_mutex_lock(&b); pthread_mutex_lock(&b);`'
+    en: '`pthread_mutex_lock(&b); pthread_mutex_lock(&b);`'
+  porque:
+    es: El segundo se espera a sí mismo.
+    en: The second waits for itself.
+pistas:
+- es: Todos en el mismo orden.
+  en: Everyone in the same order.
+explicacion:
+  es: Ver [[siempre-el-mismo-orden]].
+  en: See [[siempre-el-mismo-orden]].

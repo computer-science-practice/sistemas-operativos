@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- interbloqueo-con-dos-mutex
+enunciado:
+  es: Dos hilos cierran `a` y `b` en distinto orden y el programa lleva meses funcionando. ¿Por qué?
+  en: Two threads lock `a` and `b` in a different order and the program has been working for months. Why?
+opciones:
+- texto:
+    es: Tienen que cruzarse justo entre los cierres
+    en: They must cross just between the locks
+  correcta: true
+  porque:
+    es: Es un momento muy corto.
+    en: It is a very short moment.
+- texto:
+    es: El primer interbloqueo se arregla solo
+    en: The first deadlock fixes itself
+  porque:
+    es: Duran para siempre.
+    en: They last forever.
+- texto:
+    es: Con solo dos hilos no puede pasar
+    en: It cannot happen with only two threads
+  porque:
+    es: Con dos basta.
+    en: Two are enough.
+- texto:
+    es: Linux cambia el orden cuando hace falta
+    en: Linux changes the order when needed
+  porque:
+    es: No lo cambia nunca.
+    en: It never changes it.
+pistas:
+- es: ¿Qué tiene que pasar entre el primer cierre y el segundo?
+  en: What must happen between the first lock and the second?
+explicacion:
+  es: Ver [[interbloqueo-con-dos-mutex]].
+  en: See [[interbloqueo-con-dos-mutex]].

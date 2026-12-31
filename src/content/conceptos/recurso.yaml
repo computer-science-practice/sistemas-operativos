@@ -1,0 +1,6 @@
+nombre: { es: "Recurso", en: "Resource" }
+tipo: definicion
+definicion:
+  es: "Lo que hay que tener para seguir y no pueden usar todos a la vez. Se pide, se usa y se suelta."
+  en: "What you need to have to go on and cannot be used by everyone at once. It is requested, used and released."
+relacionados: [interbloqueo]

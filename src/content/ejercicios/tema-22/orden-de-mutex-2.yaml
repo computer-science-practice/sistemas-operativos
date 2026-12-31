@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- siempre-el-mismo-orden
+- interbloqueo-con-dos-mutex
+enunciado:
+  es: ¿Pueden quedarse todos los hilos parados para siempre? Escribe 1 si puede pasar y 0 si no.
+  en: Can all the threads get stuck forever? Write 1 if it can happen and 0 if not.
+columnas:
+- es: Hilos
+  en: Threads
+- es: ¿Parados?
+  en: Stuck?
+filas:
+- - '`uno`: `a`, `b`, `c` · `dos`: `a`, `c`'
+  - ?0
+- - '`uno`: `a`, `b`, `c` · `dos`: `c`, `b`'
+  - ?1
+- - '`uno`: `a`, `c` · `dos`: `b`, `c`'
+  - ?0
+- - '`uno`: `b`, `c` · `dos`: `c`, `a`, `b`'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Hay dos mutex que cada uno cierre en distinto orden?
+  en: Are there two mutexes that each one locks in a different order?
+explicacion:
+  es: '`b` y `c` van cruzados en la segunda y la cuarta. Ver [[siempre-el-mismo-orden]].'
+  en: '`b` and `c` are crossed in the second and the fourth. See [[siempre-el-mismo-orden]].'

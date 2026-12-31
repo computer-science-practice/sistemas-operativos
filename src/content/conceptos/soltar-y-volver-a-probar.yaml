@@ -1,0 +1,6 @@
+nombre: { es: "Soltar y volver a probar", en: "Releasing and trying again" }
+tipo: metodo
+definicion:
+  es: "Si no se consigue el segundo, se suelta el primero y se espera un rato al azar."
+  en: "If the second is not obtained, the first is released and a random while is waited."
+relacionados: [trylock, bloqueo-activo]

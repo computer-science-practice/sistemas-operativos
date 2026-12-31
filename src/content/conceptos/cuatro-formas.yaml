@@ -1,0 +1,6 @@
+nombre: { es: "Prevenir, evitar, detectar o nada", en: "Prevent, avoid, detect or nothing" }
+tipo: regla
+definicion:
+  es: "Las cuatro formas de tratar los interbloqueos."
+  en: "The four ways of dealing with deadlocks."
+relacionados: [siempre-el-mismo-orden, estado-seguro]

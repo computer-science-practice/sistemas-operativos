@@ -1,0 +1,7 @@
+nombre: { es: "No seguro no es interbloqueo", en: "Unsafe is not deadlock" }
+tipo: regla
+definicion:
+  es: "Solo quiere decir que ya no se puede garantizar que no lo haya."
+  en: "It only means that its absence can no longer be guaranteed."
+alias: { es: ["algoritmo del banquero"], en: ["banker's algorithm"] }
+relacionados: [estado-seguro]

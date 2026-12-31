@@ -1,0 +1,235 @@
+---
+title: 'Tema 22. Interbloqueos'
+description: 'Cuando varios procesos se esperan unos a otros y ninguno puede seguir: cómo se reconoce, por qué pasa y cómo se evita.'
+sidebar:
+  label: '22. Interbloqueos'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Ana graba una entrevista: tiene el estudio y necesita el micrófono bueno. Leo tiene el micrófono y necesita el estudio. Ninguno suelta lo suyo. Pueden pasar así toda la tarde. En un ordenador, pasan así para siempre.
+
+## Qué es
+
+<Explica concepto="interbloqueo">
+
+
+Hay un **interbloqueo** (*deadlock*) cuando un grupo de procesos se espera **en círculo**: cada uno espera algo que solo le puede dar otro del grupo. Nadie avanza ni avanzará nunca.
+
+El programa no da ningún error. Solo deja de hacer cosas, sin gastar procesador.
+
+
+</Explica>
+
+<Explica concepto="recurso">
+
+
+Un **recurso** es algo que hay que tener para seguir y que no pueden usar todos a la vez: un mutex, un archivo cerrado para otros, una impresora, memoria.
+
+Se **pide**, se **usa** y se **suelta**. Si está ocupado, el proceso duerme.
+
+Puede haber una sola copia, como un mutex, o varias iguales, como las tres cabinas.
+
+
+</Explica>
+
+<Explica concepto="interbloqueo-con-dos-mutex">
+
+
+El caso más típico: dos hilos cierran los mismos dos mutex en **distinto orden**.
+
+| Hilo 1 | Hilo 2 |
+|---|---|
+| cierra `a` | cierra `b` |
+| cierra `b` | cierra `a` |
+
+Si el 1 cierra `a` y, antes de que siga, el 2 cierra `b`, los dos se quedan esperando. Si uno va mucho antes que el otro, no pasa nada. Por eso puede tardar meses en salir.
+
+
+</Explica>
+
+## Las cuatro condiciones
+
+<Explica concepto="cuatro-condiciones">
+
+
+Para que haya interbloqueo tienen que darse **las cuatro a la vez**:
+
+| Condición | Qué quiere decir |
+|---|---|
+| Exclusión mutua | El recurso no se puede compartir |
+| Tener y esperar | Quien tiene uno puede pedir otro sin soltarlo |
+| Sin quitar | No se le puede quitar a quien lo tiene |
+| Espera en círculo | Cada uno espera al siguiente, y el último, al primero |
+
+Si se rompe **una**, no puede haber interbloqueo.
+
+
+</Explica>
+
+<Explica concepto="grafo-de-esperas">
+
+
+Se puede dibujar. Un círculo es un proceso y un cuadrado, un recurso:
+
+- una flecha **del recurso al proceso**: lo tiene;
+- una flecha **del proceso al recurso**: lo está pidiendo.
+
+
+</Explica>
+
+<Diagrama nombre="tema-22/ciclo" />
+
+<Explica concepto="buscar-el-ciclo">
+
+
+- Con **una copia** de cada recurso: hay interbloqueo si, y solo si, hay un **ciclo**.
+- Con **varias copias**, un ciclo es necesario, pero no basta: alguien de fuera del ciclo puede soltar una.
+
+Para buscarlo se sigue desde un proceso: qué pide, quién lo tiene, qué pide ese… Si se vuelve a uno por el que ya se ha pasado, hay ciclo.
+
+
+</Explica>
+
+<Explica concepto="quien-esta-atrapado">
+
+
+Pueden quedar atrapados también procesos que **no** están en el círculo: los que esperan algo que tiene uno del círculo.
+
+
+</Explica>
+
+## Qué se puede hacer
+
+<Explica concepto="cuatro-formas">
+
+
+| Forma | En qué consiste |
+|---|---|
+| **Prevenir** | Escribir el programa de modo que falte siempre una condición |
+| **Evitar** | Antes de dar un recurso, comprobar que no hay peligro |
+| **Detectar** | Dejar que pase, buscar el ciclo y deshacerlo |
+| **No hacer nada** | Reiniciar si ocurre |
+
+Linux no evita los de los programas: es cosa de quien los escribe. Las bases de datos detectan el ciclo y cancelan una de las operaciones.
+
+
+</Explica>
+
+<Explica concepto="siempre-el-mismo-orden">
+
+
+La forma más usada de **prevenir**: numerar los recursos y pedirlos **siempre en el mismo orden**, de menor a mayor. Así no se puede cerrar el círculo.
+
+**Ejemplo.** Para pasar algo de la cuenta 7 a la 3 y de la 3 a la 7, los dos hilos cierran antes la 3 y después la 7. Hay que ordenar los números antes de cerrar.
+
+
+</Explica>
+
+<Explica concepto="todo-o-nada">
+
+
+**Pedirlo todo de una vez**: si no está todo, no se coge nada. Rompe "tener y esperar". Hay que saber desde el principio lo que hará falta, y se tienen cosas paradas que aún no se usan.
+
+
+</Explica>
+
+<Explica concepto="soltar-y-volver-a-probar">
+
+
+**Soltar lo que se tiene** si no se consigue lo siguiente, con `pthread_mutex_trylock`:
+
+```c
+pthread_mutex_lock(&a);
+while (pthread_mutex_trylock(&b) != 0) {
+    pthread_mutex_unlock(&a);     // lo devuelve
+    usleep(rand() % 1000);        // un rato al azar
+    pthread_mutex_lock(&a);
+}
+```
+
+Rompe "sin quitar". El rato al azar evita que los dos repitan lo mismo a la vez una y otra vez.
+
+
+</Explica>
+
+<Explica concepto="bloqueo-activo">
+
+
+Un **bloqueo activo** (*livelock*) es parecido, pero nadie duerme: los procesos se siguen moviendo y repiten lo mismo sin avanzar. Es como dos personas en un pasillo que se apartan siempre hacia el mismo lado.
+
+| | ¿Gasta procesador? | ¿Avanza alguien? |
+|---|---|---|
+| Interbloqueo | No | Nadie del grupo |
+| Bloqueo activo | Sí | Nadie del grupo |
+| Hambre | — | Los demás sí |
+
+
+</Explica>
+
+## Evitar: estados seguros
+
+<Explica concepto="estado-seguro">
+
+
+Si se sabe cuánto puede llegar a pedir cada proceso, se puede **evitar**. Un estado es **seguro** si hay algún orden en que **todos** pueden acabar, aunque pidan todo lo que les falta.
+
+Para comprobarlo:
+
+1. se busca un proceso al que le baste con lo que hay libre;
+2. se supone que acaba y devuelve todo lo que tenía;
+3. se repite con los demás.
+
+Si acaban todos, es seguro. Si nadie puede, no lo es.
+
+**Ejemplo.** Hay 10 copias y quedan 2 libres:
+
+| Proceso | Tiene | Puede pedir en total | Le falta |
+|---|---|---|---|
+| A | 3 | 9 | 6 |
+| B | 2 | 4 | 2 |
+| C | 3 | 7 | 4 |
+
+Con 2 acaba B, y quedan 4. Con 4 acaba C, y quedan 7. Con 7 acaba A. Es seguro.
+
+
+
+</Explica>
+
+<Explica concepto="seguro-o-interbloqueo">
+
+
+Un estado **no seguro** no es un interbloqueo: es que ya no se puede **garantizar** que no lo haya. Puede que los procesos no lleguen a pedir tanto.
+
+Esto es el **algoritmo del banquero**: solo se da un recurso si después el estado sigue siendo seguro. Se usa poco, porque casi nunca se sabe cuánto pedirá cada uno.
+
+
+</Explica>
+
+## En la práctica
+
+<Explica concepto="encontrar-un-interbloqueo">
+
+
+Si un programa se queda quieto y no gasta procesador, se mira dónde está cada hilo:
+
+```bash
+gdb -p 4321 -batch -ex "thread apply all bt"  # las llamadas de cada hilo
+```
+
+Si dos están en `pthread_mutex_lock`, se busca qué mutex pide cada uno y quién lo tiene.
+
+Para no llegar a eso:
+
+- cerrar un solo mutex cada vez, si se puede;
+- si son varios, siempre en el mismo orden, y escribirlo en un comentario;
+- no llamar a funciones de otros con un mutex cerrado.
+
+
+</Explica>
+
+## Para practicar
+
+Haz los [ejercicios del tema 22](../../ejercicios/tema-22/).

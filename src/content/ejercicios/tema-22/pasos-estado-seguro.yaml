@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- estado-seguro
+enunciado:
+  es: Ordena cómo se comprueba si un estado es seguro.
+  en: Put in order how to check whether a state is safe.
+pasos:
+- es: Calcular lo que le falta a cada uno
+  en: Work out what each still needs
+- es: Buscar uno al que le baste con lo libre
+  en: Look for one for whom what is free is enough
+- es: Suponer que acaba y sumar lo que devuelve
+  en: Suppose it finishes and add what it gives back
+- es: Repetir con los que quedan
+  en: Repeat with the remaining ones
+- es: Si han acabado todos, es seguro
+  en: If all have finished, it is safe
+pistas:
+- es: Sin saber lo que falta no se puede empezar.
+  en: You cannot start without knowing what is needed.
+explicacion:
+  es: Ver [[estado-seguro]].
+  en: See [[estado-seguro]].

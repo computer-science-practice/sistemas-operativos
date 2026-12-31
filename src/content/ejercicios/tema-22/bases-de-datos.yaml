@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuatro-formas
+enunciado:
+  es: Dos operaciones de una base de datos se esperan en círculo. ¿Qué hace la base de datos?
+  en: Two operations in a database wait for each other in a circle. What does the database do?
+opciones:
+- texto:
+    es: Espera a que acaben las dos
+    en: It waits for both to finish
+  porque:
+    es: No acabarían nunca.
+    en: They would never finish.
+- texto:
+    es: Da el mismo dato a las dos
+    en: It gives the same data to both
+  porque:
+    es: Se estropearía.
+    en: It would be spoiled.
+- texto:
+    es: Cancela una para que siga la otra
+    en: It cancels one so that the other goes on
+  correcta: true
+  porque:
+    es: Detecta el ciclo y lo deshace.
+    en: It detects the cycle and undoes it.
+- texto:
+    es: Las repite en distinto orden
+    en: It repeats them in a different order
+  porque:
+    es: Solo cancela una; repetirla es cosa de quien la pidió.
+    en: It only cancels one; repeating it is up to whoever asked for it.
+pistas:
+- es: Es la forma "detectar".
+  en: It is the "detect" way.
+explicacion:
+  es: Ver [[cuatro-formas]].
+  en: See [[cuatro-formas]].

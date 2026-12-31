@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- estado-seguro
+enunciado:
+  es: Hay 12 copias de un recurso y quedan 2 libres. Completa lo que le falta a cada uno y, en la última
+    fila, 1 si el estado es seguro y 0 si no.
+  en: There are 12 copies of a resource and 2 are left free. Fill in what each still needs and, in the
+    last row, 1 if the state is safe and 0 if not.
+columnas:
+- es: Proceso
+  en: Process
+- es: Tiene
+  en: Has
+- es: Total que puede pedir
+  en: Total it may ask for
+- es: Le falta
+  en: Still needs
+filas:
+- - A
+  - '2'
+  - '9'
+  - ?7
+- - B
+  - '4'
+  - '6'
+  - ?2
+- - C
+  - '1'
+  - '8'
+  - ?7
+- - D
+  - '3'
+  - '7'
+  - ?4
+- - es: ¿Seguro?
+    en: Safe?
+  - —
+  - —
+  - ?1
+casillas:
+- texto
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: Busca a quien le baste con lo libre; al acabar, devuelve lo suyo.
+  en: Look for one for whom what is free is enough; on finishing, it gives its own back.
+explicacion:
+  es: Con 2 acaba B (quedan 6), D (quedan 9), A (quedan 11) y C. Ver [[estado-seguro]].
+  en: With 2 B finishes (6 are left), D (9 are left), A (11 are left) and C. See [[estado-seguro]].

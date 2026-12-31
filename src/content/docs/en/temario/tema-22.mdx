@@ -1,0 +1,234 @@
+---
+title: 'Topic 22. Deadlocks'
+description: 'When several processes wait for each other and none can go on: how it is recognised, why it happens and how it is avoided.'
+sidebar:
+  label: '22. Deadlocks'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Ana is recording an interview: Ana has the studio and needs the good microphone. Leo has the microphone and needs the studio. Neither lets go. They may be like that all afternoon. In a computer, they are like that forever.
+
+## What it is
+
+<Explica concepto="interbloqueo">
+
+
+There is a **deadlock** when a group of processes wait for each other **in a circle**: each one waits for something that only another in the group can give it. Nobody moves on or ever will.
+
+The program gives no error. It just stops doing things, using no processor.
+
+
+</Explica>
+
+<Explica concepto="recurso">
+
+
+A **resource** is something you need to have to go on and that not everyone can use at once: a mutex, a file closed to others, a printer, memory.
+
+It is **requested**, **used** and **released**. If it is taken, the process sleeps.
+
+There may be a single copy, like a mutex, or several identical ones, like the three booths.
+
+
+</Explica>
+
+<Explica concepto="interbloqueo-con-dos-mutex">
+
+
+The most typical case: two threads lock the same two mutexes in a **different order**.
+
+| Thread 1 | Thread 2 |
+|---|---|
+| locks `a` | locks `b` |
+| locks `b` | locks `a` |
+
+If 1 locks `a` and, before it goes on, 2 locks `b`, both are left waiting. If one goes long before the other, nothing happens. That is why it may take months to show up.
+
+
+</Explica>
+
+## The four conditions
+
+<Explica concepto="cuatro-condiciones">
+
+
+For a deadlock to happen **all four must hold at once**:
+
+| Condition | What it means |
+|---|---|
+| Mutual exclusion | The resource cannot be shared |
+| Hold and wait | Whoever has one can ask for another without releasing it |
+| No preemption | It cannot be taken away from whoever has it |
+| Circular wait | Each one waits for the next, and the last, for the first |
+
+If **one** is broken, there can be no deadlock.
+
+
+</Explica>
+
+<Explica concepto="grafo-de-esperas">
+
+
+It can be drawn. A circle is a process and a square, a resource:
+
+- an arrow **from the resource to the process**: it has it;
+- an arrow **from the process to the resource**: it is asking for it.
+
+
+</Explica>
+
+<Diagrama nombre="tema-22/ciclo" />
+
+<Explica concepto="buscar-el-ciclo">
+
+
+- With **one copy** of each resource: there is a deadlock if, and only if, there is a **cycle**.
+- With **several copies**, a cycle is necessary, but not enough: someone outside the cycle may release one.
+
+To look for it you follow from a process: what it asks for, who has it, what that one asks for… If you come back to one you have already been through, there is a cycle.
+
+
+</Explica>
+
+<Explica concepto="quien-esta-atrapado">
+
+
+Processes that are **not** in the circle can be trapped too: those waiting for something held by one in the circle.
+
+
+</Explica>
+
+## What can be done
+
+<Explica concepto="cuatro-formas">
+
+
+| Way | What it consists of |
+|---|---|
+| **Preventing** | Writing the program so that one condition is always missing |
+| **Avoiding** | Before giving a resource, checking that there is no danger |
+| **Detecting** | Letting it happen, looking for the cycle and undoing it |
+| **Doing nothing** | Restarting if it happens |
+
+Linux does not avoid those of programs: that is up to whoever writes them. Databases detect the cycle and cancel one of the operations.
+
+
+</Explica>
+
+<Explica concepto="siempre-el-mismo-orden">
+
+
+The most used way of **preventing**: numbering the resources and asking for them **always in the same order**, from lowest to highest. That way the circle cannot be closed.
+
+**Example.** To move something from account 7 to 3 and from 3 to 7, both threads lock 3 first and then 7. The numbers have to be sorted before locking.
+
+
+</Explica>
+
+<Explica concepto="todo-o-nada">
+
+
+**Asking for everything at once**: if not everything is there, nothing is taken. It breaks "hold and wait". You have to know from the start what will be needed, and things that are not yet used are held idle.
+
+
+</Explica>
+
+<Explica concepto="soltar-y-volver-a-probar">
+
+
+**Releasing what you have** if you do not get the next one, with `pthread_mutex_trylock`:
+
+```c
+pthread_mutex_lock(&a);
+while (pthread_mutex_trylock(&b) != 0) {
+    pthread_mutex_unlock(&a);     // it gives it back
+    usleep(rand() % 1000);        // a random while
+    pthread_mutex_lock(&a);
+}
+```
+
+It breaks "no preemption". The random while prevents both from repeating the same thing at once over and over.
+
+
+</Explica>
+
+<Explica concepto="bloqueo-activo">
+
+
+A **livelock** is similar, but nobody sleeps: the processes keep moving and repeat the same thing without getting anywhere. It is like two people in a corridor who always step aside to the same side.
+
+| | Does it use processor? | Does anyone move on? |
+|---|---|---|
+| Deadlock | No | Nobody in the group |
+| Livelock | Yes | Nobody in the group |
+| Starvation | — | The others do |
+
+
+</Explica>
+
+## Avoiding: safe states
+
+<Explica concepto="estado-seguro">
+
+
+If it is known how much each process may come to ask for, it can be **avoided**. A state is **safe** if there is some order in which **all** can finish, even if they ask for everything they still need.
+
+To check it:
+
+1. look for a process for which what is free is enough;
+2. suppose it finishes and gives back everything it had;
+3. repeat with the others.
+
+If they all finish, it is safe. If nobody can, it is not.
+
+**Example.** There are 10 copies and 2 are left free:
+
+| Process | Has | May ask for in total | Still needs |
+|---|---|---|---|
+| A | 3 | 9 | 6 |
+| B | 2 | 4 | 2 |
+| C | 3 | 7 | 4 |
+
+With 2 B finishes, and 4 are left. With 4 C finishes, and 7 are left. With 7 A finishes. It is safe.
+
+
+</Explica>
+
+<Explica concepto="seguro-o-interbloqueo">
+
+
+An **unsafe** state is not a deadlock: it is that it can no longer be **guaranteed** that there will not be one. The processes may not end up asking for so much.
+
+This is the **banker's algorithm**: a resource is only given if the state is still safe afterwards. It is little used, because it is hardly ever known how much each will ask for.
+
+
+</Explica>
+
+## In practice
+
+<Explica concepto="encontrar-un-interbloqueo">
+
+
+If a program goes still and uses no processor, you look at where each thread is:
+
+```bash
+gdb -p 4321 -batch -ex "thread apply all bt"  # each thread's calls
+```
+
+If two are in `pthread_mutex_lock`, you look for which mutex each is asking for and who has it.
+
+So as not to get there:
+
+- lock a single mutex at a time, if possible;
+- if there are several, always in the same order, and write it in a comment;
+- do not call other people's functions with a mutex locked.
+
+
+</Explica>
+
+## To practise
+
+Do the [exercises for topic 22](../../ejercicios/tema-22/).

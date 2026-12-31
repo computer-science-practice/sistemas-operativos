@@ -1,0 +1,72 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- buscar-el-ciclo
+- quien-esta-atrapado
+enunciado:
+  es: Un círculo es un proceso y un cuadrado, un recurso. ¿Quién no podrá seguir nunca? Escribe 1 si está
+    atrapado y 0 si no.
+  en: A circle is a process and a square, a resource. Who will never be able to go on? Write 1 if trapped
+    and 0 if not.
+figura:
+  diagrama:
+    tipo: esperas
+    procesos:
+      P1:
+      - 0
+      - 0
+      P2:
+      - 2
+      - 0
+      P3:
+      - 1
+      - 2
+    recursos:
+      A:
+        en:
+        - 1
+        - 1
+      B:
+        en:
+        - 1
+        - 0
+      C:
+        en:
+        - 2
+        - 2
+    arcos:
+    - - A
+      - P1
+    - - B
+      - P2
+    - - C
+      - P3
+    - - P1
+      - B
+    - - P2
+      - A
+    - - P3
+      - A
+columnas:
+- es: Proceso
+  en: Process
+- es: ¿Atrapado?
+  en: Trapped?
+filas:
+- - P1
+  - ?1
+- - P2
+  - ?1
+- - P3
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'Flecha del recurso al proceso: lo tiene. Del proceso al recurso: lo pide.'
+  en: 'Arrow from the resource to the process: it has it. From the process to the resource: it asks for
+    it.'
+explicacion:
+  es: P1 y P2 forman el ciclo; P3 espera a uno de ellos. Ver [[buscar-el-ciclo]].
+  en: P1 and P2 form the cycle; P3 waits for one of them. See [[buscar-el-ciclo]].

@@ -1,0 +1,6 @@
+nombre: { es: "Dos mutex en distinto orden", en: "Two mutexes in different order" }
+tipo: regla
+definicion:
+  es: "Un hilo cierra a y b; otro, b y a. A veces se quedan esperando para siempre."
+  en: "One thread locks a and b; another, b and a. Sometimes they are left waiting forever."
+relacionados: [siempre-el-mismo-orden, mutex]

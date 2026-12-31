@@ -1,0 +1,5 @@
+tipo: esperas
+procesos: { Ana: [0, 0], Leo: [2, 0] }
+recursos: { Estudio: { en: [1, 0] }, Micro: { en: [1, 1] } }
+arcos: [[Estudio, Ana], [Ana, Micro], [Micro, Leo], [Leo, Estudio]]
+descripcion: 'Ana tiene el estudio y pide el micrófono; Leo tiene el micrófono y pide el estudio. Las flechas forman un círculo|Ana has the studio and asks for the microphone; Leo has the microphone and asks for the studio. The arrows form a circle'

@@ -1,0 +1,22 @@
+tipo: ordenar
+dificultad: baja
+conceptos:
+- interbloqueo-con-dos-mutex
+enunciado:
+  es: Ordena los pasos que dejan parados a dos hilos. Empieza el hilo 1.
+  en: Put in order the steps that leave two threads stuck. Thread 1 starts.
+pasos:
+- es: El 1 cierra `a`
+  en: 1 locks `a`
+- es: El 2 cierra `b`
+  en: 2 locks `b`
+- es: El 1 pide `b` y se duerme
+  en: 1 asks for `b` and falls asleep
+- es: El 2 pide `a` y se duerme
+  en: 2 asks for `a` and falls asleep
+pistas:
+- es: Cada uno coge el suyo antes de pedir el otro.
+  en: Each takes its own before asking for the other.
+explicacion:
+  es: Ver [[interbloqueo-con-dos-mutex]].
+  en: See [[interbloqueo-con-dos-mutex]].

@@ -1,0 +1,24 @@
+tipo: ordenar
+dificultad: media
+conceptos:
+- encontrar-un-interbloqueo
+enunciado:
+  es: Un programa con hilos se ha quedado quieto. Ordena lo que se hace.
+  en: A program with threads has gone still. Put in order what is done.
+pasos:
+- es: Ver que no gasta procesador
+  en: See that it uses no processor time
+- es: Sacar las llamadas de cada hilo
+  en: Get each thread's calls
+- es: Ver qué mutex pide cada uno y quién lo tiene
+  en: See which mutex each asks for and who has it
+- es: Buscar el ciclo
+  en: Look for the cycle
+- es: Poner los mutex en el mismo orden
+  en: Put the mutexes in the same order
+pistas:
+- es: Primero se encuentra y después se arregla.
+  en: First it is found and then it is fixed.
+explicacion:
+  es: Ver [[encontrar-un-interbloqueo]].
+  en: See [[encontrar-un-interbloqueo]].

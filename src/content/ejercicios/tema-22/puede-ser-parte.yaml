@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- recurso
+enunciado:
+  es: ¿Puede formar parte de un interbloqueo? Escribe 1 si dos hilos se lo pueden estar esperando y 0
+    si no.
+  en: Can it be part of a deadlock? Write 1 if two threads may be waiting for it and 0 if not.
+columnas:
+- es: Cosa
+  en: Thing
+- es: ¿Puede?
+  en: Can it?
+filas:
+- - es: Un mutex
+    en: A mutex
+  - ?1
+- - es: Una constante que solo se lee
+    en: A constant that is only read
+  - ?0
+- - es: El único hueco de una tabla
+    en: The only slot in a table
+  - ?1
+- - es: Una variable local de cada hilo
+    en: A local variable of each thread
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Hay que esperar turno para usarlo?
+  en: Do you have to wait your turn to use it?
+explicacion:
+  es: Ver [[recurso]].
+  en: See [[recurso]].

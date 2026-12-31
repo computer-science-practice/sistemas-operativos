@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- cuatro-condiciones
+enunciado:
+  es: ¿Cuántas condiciones basta con romper para que no haya interbloqueo?
+  en: How many conditions is it enough to break so that there is no deadlock?
+base: 10
+solucion: '1'
+pistas:
+- es: Tienen que darse todas a la vez.
+  en: They must all hold at once.
+explicacion:
+  es: Ver [[cuatro-condiciones]].
+  en: See [[cuatro-condiciones]].

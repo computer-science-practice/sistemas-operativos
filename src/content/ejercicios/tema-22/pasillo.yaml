@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloqueo-activo
+enunciado:
+  es: Dos personas se cruzan en un pasillo y se apartan una y otra vez hacia el mismo lado. ¿A qué se
+    parece?
+  en: Two people meet in a corridor and step aside again and again to the same side. What is it like?
+opciones:
+- texto:
+    es: A un bloqueo activo
+    en: A livelock
+  correcta: true
+  porque:
+    es: Se mueven, pero no avanzan.
+    en: They move, but get nowhere.
+- texto:
+    es: A una carrera
+    en: A race
+  porque:
+    es: No se estropea ningún dato.
+    en: No data is spoiled.
+- texto:
+    es: A un estado seguro
+    en: A safe state
+  porque:
+    es: Eso trata de repartir recursos.
+    en: That is about sharing out resources.
+- texto:
+    es: A un interbloqueo
+    en: A deadlock
+  porque:
+    es: Ahí nadie se mueve.
+    en: There nobody moves.
+pistas:
+- es: No están quietas.
+  en: They are not still.
+explicacion:
+  es: Ver [[bloqueo-activo]].
+  en: See [[bloqueo-activo]].

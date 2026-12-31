@@ -1,0 +1,7 @@
+nombre: { es: "Bloqueo activo", en: "Livelock" }
+tipo: definicion
+definicion:
+  es: "Los procesos siguen moviéndose y repiten lo mismo sin avanzar."
+  en: "The processes keep moving and repeat the same thing without getting anywhere."
+alias: { es: ["livelock"], en: ["livelock"] }
+relacionados: [interbloqueo, hambre]

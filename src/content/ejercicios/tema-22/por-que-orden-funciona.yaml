@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- siempre-el-mismo-orden
+- cuatro-condiciones
+enunciado:
+  es: Todos piden los recursos de menor a mayor. ¿Por qué no puede haber un círculo?
+  en: Everyone asks for the resources from lowest to highest. Why can there be no circle?
+opciones:
+- texto:
+    es: El núcleo comprueba los números y no deja cerrar el círculo
+    en: The kernel checks the numbers and does not let the circle close
+  porque:
+    es: El núcleo no sabe de esos números.
+    en: The kernel knows nothing of those numbers.
+- texto:
+    es: Quien tiene el mayor de todos no espera a nadie del grupo
+    en: Whoever has the highest of all waits for nobody in the group
+  correcta: true
+  porque:
+    es: Pediría uno aún mayor, que nadie del grupo tiene.
+    en: It would ask for an even higher one, which nobody in the group has.
+- texto:
+    es: Los recursos menores se sueltan siempre antes que los mayores
+    en: The lower resources are always released before the higher ones
+  porque:
+    es: Da igual el orden al soltar.
+    en: The order of release does not matter.
+- texto:
+    es: Solo puede haber un hilo con recursos en cada momento
+    en: Only one thread can have resources at any time
+  porque:
+    es: Puede haber muchos.
+    en: There may be many.
+pistas:
+- es: Mira el recurso más alto que está cogido.
+  en: Look at the highest resource taken.
+explicacion:
+  es: Ver [[siempre-el-mismo-orden]].
+  en: See [[siempre-el-mismo-orden]].

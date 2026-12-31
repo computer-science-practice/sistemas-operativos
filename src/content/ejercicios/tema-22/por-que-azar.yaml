@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- soltar-y-volver-a-probar
+- bloqueo-activo
+enunciado:
+  es: Al soltar y volver a probar, ¿por qué se espera un rato **al azar**?
+  en: When releasing and trying again, why is a **random** while waited?
+opciones:
+- texto:
+    es: Porque `trylock` tarda ese rato
+    en: Because `trylock` takes that long
+  porque:
+    es: '`trylock` vuelve enseguida.'
+    en: '`trylock` returns at once.'
+- texto:
+    es: Para que el mutex se abra solo
+    en: So that the mutex opens by itself
+  porque:
+    es: Lo tiene que abrir el otro.
+    en: The other must open it.
+- texto:
+    es: Para que no repitan lo mismo a la vez
+    en: So that they do not repeat the same at once
+  correcta: true
+  porque:
+    es: Sería un bloqueo activo.
+    en: It would be a livelock.
+- texto:
+    es: Para ordenar los dos mutex
+    en: To put the two mutexes in order
+  porque:
+    es: El orden no cambia.
+    en: The order does not change.
+pistas:
+- es: ¿Y si los dos esperan exactamente lo mismo?
+  en: What if both wait exactly the same?
+explicacion:
+  es: Ver [[soltar-y-volver-a-probar]].
+  en: See [[soltar-y-volver-a-probar]].

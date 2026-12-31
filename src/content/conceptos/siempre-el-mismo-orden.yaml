@@ -1,0 +1,6 @@
+nombre: { es: "Siempre en el mismo orden", en: "Always in the same order" }
+tipo: metodo
+definicion:
+  es: "Numerar los recursos y pedirlos de menor a mayor: el círculo no se cierra."
+  en: "Number the resources and ask for them from lowest to highest: the circle does not close."
+relacionados: [cuatro-condiciones, soluciones-de-los-filosofos]

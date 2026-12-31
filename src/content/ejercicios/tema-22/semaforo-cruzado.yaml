@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interbloqueo
+- cuatro-condiciones
+enunciado:
+  es: En un búfer con semáforos, el consumidor hace primero `sem_wait(&mutex)` y después `sem_wait(&datos)`.
+    El búfer está vacío. ¿Qué pasa?
+  en: In a buffer with semaphores, the consumer does `sem_wait(&mutex)` first and then `sem_wait(&datos)`.
+    The buffer is empty. What happens?
+opciones:
+- texto:
+    es: Duerme con el mutex, y el productor no puede entrar
+    en: It sleeps with the mutex, and the producer cannot get in
+  correcta: true
+  porque:
+    es: Se esperan el uno al otro.
+    en: They wait for each other.
+- texto:
+    es: Da vueltas hasta que haya un dato en el búfer
+    en: It goes round until there is an item in the buffer
+  porque:
+    es: '`sem_wait` duerme.'
+    en: '`sem_wait` sleeps.'
+- texto:
+    es: Duerme, y el productor lo despierta al meter un dato
+    en: It sleeps, and the producer wakes it by putting an item in
+  porque:
+    es: Para meterlo necesita el mutex.
+    en: To put it in it needs the mutex.
+- texto:
+    es: Saca un dato que no existe del búfer vacío
+    en: It takes a nonexistent item from the empty buffer
+  porque:
+    es: '`datos` vale 0: se duerme antes.'
+    en: '`datos` is 0: it sleeps first.'
+pistas:
+- es: ¿Qué necesita el productor para meter un dato?
+  en: What does the producer need to put an item in?
+explicacion:
+  es: Ver [[interbloqueo]].
+  en: See [[interbloqueo]].

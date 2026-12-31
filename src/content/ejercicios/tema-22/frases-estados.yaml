@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- seguro-o-interbloqueo
+- estado-seguro
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: En un estado seguro no hay interbloqueo
+    en: In a safe state there is no deadlock
+  - ?1
+- - es: Un estado no seguro acaba siempre en interbloqueo
+    en: An unsafe state always ends in deadlock
+  - ?0
+- - es: Un interbloqueo es un estado no seguro
+    en: A deadlock is an unsafe state
+  - ?1
+- - es: Para saber si es seguro hay que saber cuánto pedirá cada uno
+    en: To know whether it is safe you must know how much each will ask for
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: No seguro es "no se puede garantizar".
+  en: Unsafe is "it cannot be guaranteed".
+explicacion:
+  es: Ver [[seguro-o-interbloqueo]].
+  en: See [[seguro-o-interbloqueo]].

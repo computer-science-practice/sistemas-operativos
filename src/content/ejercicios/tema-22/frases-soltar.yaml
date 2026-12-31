@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- soltar-y-volver-a-probar
+- bloqueo-activo
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Con `trylock` y soltar no hay interbloqueo
+    en: With `trylock` and releasing there is no deadlock
+  - ?1
+- - es: Con `trylock` y soltar es imposible un bloqueo activo
+    en: With `trylock` and releasing a livelock is impossible
+  - ?0
+- - es: En un bloqueo activo se gasta procesador
+    en: A livelock uses processor time
+  - ?1
+- - es: Con `trylock`, pero sin soltar el primero, se arregla igual
+    en: With `trylock`, but without releasing the first, it is fixed all the same
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: ¿Qué pasa si los dos repiten lo mismo a la vez?
+  en: What if both repeat the same thing at the same time?
+explicacion:
+  es: Ver [[soltar-y-volver-a-probar]].
+  en: See [[soltar-y-volver-a-probar]].

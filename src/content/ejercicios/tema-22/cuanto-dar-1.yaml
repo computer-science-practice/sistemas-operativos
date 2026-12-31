@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- seguro-o-interbloqueo
+- estado-seguro
+enunciado:
+  es: Quedan 3 copias libres. A tiene 3 y puede llegar a 6; B tiene 2 y puede llegar a 4; C tiene 2 y
+    puede llegar a 7. ¿Cuántas copias se le pueden dar ahora a C, como mucho, para que el estado siga
+    siendo seguro?
+  en: There are 3 copies free. A has 3 and may reach 6; B has 2 and may reach 4; C has 2 and may reach
+    7. At most how many copies can C be given now so that the state stays safe?
+casillas:
+- respuesta: 1
+pistas:
+- es: Prueba a darle 1, 2… y mira si aún pueden acabar todos.
+  en: Try giving it 1, 2… and see whether they can all still finish.
+explicacion:
+  es: Con una más, no habría ningún orden en que acabaran todos. Ver [[estado-seguro]].
+  en: With one more, there would be no order in which they all finished. See [[estado-seguro]].

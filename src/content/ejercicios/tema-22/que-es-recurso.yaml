@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recurso
+enunciado:
+  es: ¿Qué pasos se siguen con un recurso?
+  en: What steps are followed with a resource?
+opciones:
+- texto:
+    es: Pedirlo, usarlo y soltarlo
+    en: Ask for it, use it and release it
+  correcta: true
+  porque:
+    es: Y si está ocupado, se espera.
+    en: And if it is busy, you wait.
+- texto:
+    es: Usarlo, pedirlo y soltarlo
+    en: Use it, ask for it and release it
+  porque:
+    es: Antes de usarlo hay que tenerlo.
+    en: You must have it before using it.
+- texto:
+    es: Pedirlo y usarlo, sin soltarlo
+    en: Ask for it and use it, without releasing it
+  porque:
+    es: Nadie más podría usarlo.
+    en: Nobody else could use it.
+- texto:
+    es: Copiarlo, usarlo y borrarlo
+    en: Copy it, use it and delete it
+  porque:
+    es: No se hace una copia.
+    en: No copy is made.
+pistas:
+- es: Como un mutex.
+  en: Like a mutex.
+explicacion:
+  es: Ver [[recurso]].
+  en: See [[recurso]].

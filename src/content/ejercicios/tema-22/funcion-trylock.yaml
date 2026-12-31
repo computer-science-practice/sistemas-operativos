@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- soltar-y-volver-a-probar
+enunciado:
+  es: ¿Qué función intenta cerrar un mutex y vuelve enseguida si está cerrado?
+  en: Which function tries to lock a mutex and returns at once if it is locked?
+respuestas:
+  es:
+  - pthread_mutex_trylock | pthread_mutex_trylock()
+  en:
+  - pthread_mutex_trylock | pthread_mutex_trylock()
+pistas:
+- es: Empieza por `pthread_mutex_`.
+  en: It starts with `pthread_mutex_`.
+explicacion:
+  es: Ver [[soltar-y-volver-a-probar]].
+  en: See [[soltar-y-volver-a-probar]].

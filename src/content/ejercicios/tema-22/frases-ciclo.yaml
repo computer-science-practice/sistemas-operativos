@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- buscar-el-ciclo
+- quien-esta-atrapado
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Con una copia de cada recurso, un ciclo es un interbloqueo
+    en: With one copy of each resource, a cycle is a deadlock
+  - ?1
+- - es: Con varias copias, un ciclo es siempre un interbloqueo
+    en: With several copies, a cycle is always a deadlock
+  - ?0
+- - es: Sin ciclo no hay interbloqueo
+    en: Without a cycle there is no deadlock
+  - ?1
+- - es: Solo se quedan parados los del ciclo
+    en: Only those in the cycle get stuck
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Piensa en quien espera desde fuera y en quien puede soltar desde fuera.
+  en: Think of who waits from outside and who can release from outside.
+explicacion:
+  es: Ver [[buscar-el-ciclo]].
+  en: See [[buscar-el-ciclo]].

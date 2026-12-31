@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- encontrar-un-interbloqueo
+- buscar-el-ciclo
+enunciado:
+  es: El hilo 2 tiene `a` y está parado pidiendo `b`. El 3 tiene `b` y está parado pidiendo `c`. El 4
+    tiene `c` y está leyendo del teclado. ¿Qué es?
+  en: Thread 2 has `a` and is stuck asking for `b`. Thread 3 has `b` and is stuck asking for `c`. Thread
+    4 has `c` and is reading from the keyboard. What is it?
+opciones:
+- texto:
+    es: 'Es un interbloqueo de dos hilos: el 2 y el 3'
+    en: 'A deadlock of two threads: 2 and 3'
+  porque:
+    es: El 3 espera al 4, no al 2.
+    en: 3 waits for 4, not for 2.
+- texto:
+    es: 'No es un interbloqueo: el 4 seguirá si alguien escribe'
+    en: 'Not a deadlock: 4 will go on if someone types'
+  correcta: true
+  porque:
+    es: Pero no conviene leer con un mutex cerrado.
+    en: But it is unwise to read with a mutex locked.
+- texto:
+    es: 'Es un interbloqueo de tres hilos: 2, 3 y 4'
+    en: 'A deadlock of three threads: 2, 3 and 4'
+  porque:
+    es: El 4 no espera a ninguno de ellos.
+    en: 4 waits for none of them.
+- texto:
+    es: 'Es un bloqueo activo: los tres se mueven sin avanzar'
+    en: 'A livelock: all three move without progress'
+  porque:
+    es: Los tres están dormidos.
+    en: All three are asleep.
+pistas:
+- es: Sigue la fila hasta el final.
+  en: Follow the line to the end.
+explicacion:
+  es: Ver [[encontrar-un-interbloqueo]].
+  en: See [[encontrar-un-interbloqueo]].

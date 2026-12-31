@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interbloqueo-con-dos-mutex
+- cuatro-condiciones
+enunciado:
+  es: Un hilo tiene los mutex `m` y `n` y llama a `pthread_cond_wait(&c, &m)`. Quien tiene que avisarle
+    necesita `n`. ¿Qué pasa?
+  en: A thread holds mutexes `m` and `n` and calls `pthread_cond_wait(&c, &m)`. The one that has to signal
+    it needs `n`. What happens?
+opciones:
+- texto:
+    es: 'Bloqueo activo: los dos dan vueltas'
+    en: 'Livelock: both keep going round'
+  porque:
+    es: Los dos duermen.
+    en: Both are asleep.
+- texto:
+    es: 'Nada: `wait` suelta todos los mutex'
+    en: 'Nothing: `wait` releases every mutex'
+  porque:
+    es: Solo el que se le pasa.
+    en: Only the one passed to it.
+- texto:
+    es: 'Nada: avisar no necesita ningún mutex'
+    en: 'Nothing: signalling needs no mutex'
+  porque:
+    es: El enunciado dice que necesita `n`.
+    en: The question says it needs `n`.
+- texto:
+    es: 'Interbloqueo: `wait` solo suelta `m`'
+    en: 'Deadlock: `wait` only releases `m`'
+  correcta: true
+  porque:
+    es: Duerme con `n` cerrado.
+    en: It sleeps with `n` locked.
+pistas:
+- es: ¿Qué mutex se le pasa a `wait`?
+  en: Which mutex is passed to `wait`?
+explicacion:
+  es: Ver [[interbloqueo-con-dos-mutex]].
+  en: See [[interbloqueo-con-dos-mutex]].

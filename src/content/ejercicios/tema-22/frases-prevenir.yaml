@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cuatro-condiciones
+- siempre-el-mismo-orden
+- todo-o-nada
+enunciado:
+  es: Escribe 1 si es verdad y 0 si no.
+  en: Write 1 if it is true and 0 if not.
+columnas:
+- es: Frase
+  en: Sentence
+- es: ¿Verdad?
+  en: True?
+filas:
+- - es: Un hilo que nunca tiene más de un mutex no puede estar en un ciclo de mutex
+    en: A thread that never holds more than one mutex cannot be in a cycle of mutexes
+  - ?1
+- - es: Cerrarlos de mayor a menor, siempre todos, también vale
+    en: Locking them from highest to lowest, always everyone, also works
+  - ?1
+- - es: Basta con que la mitad de los hilos respete el orden
+    en: It is enough for half of the threads to respect the order
+  - ?0
+- - es: Hay que soltarlos en el mismo orden en que se cerraron
+    en: They must be released in the same order they were locked
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Soltar nunca hace esperar.
+  en: Releasing never makes anyone wait.
+explicacion:
+  es: Ver [[cuatro-condiciones]].
+  en: See [[cuatro-condiciones]].

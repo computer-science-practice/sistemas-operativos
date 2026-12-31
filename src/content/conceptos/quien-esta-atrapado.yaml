@@ -1,0 +1,6 @@
+nombre: { es: "Atrapados fuera del círculo", en: "Trapped outside the circle" }
+tipo: regla
+definicion:
+  es: "También se paran los que esperan algo que tiene uno del círculo."
+  en: "Those waiting for something held by one in the circle get stuck too."
+relacionados: [buscar-el-ciclo]

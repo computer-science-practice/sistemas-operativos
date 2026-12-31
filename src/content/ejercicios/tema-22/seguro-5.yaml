@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- estado-seguro
+enunciado:
+  es: Hay 13 copias de un recurso y quedan 3 libres. Completa lo que le falta a cada uno y, en la última
+    fila, 1 si el estado es seguro y 0 si no.
+  en: There are 13 copies of a resource and 3 are left free. Fill in what each still needs and, in the
+    last row, 1 if the state is safe and 0 if not.
+columnas:
+- es: Proceso
+  en: Process
+- es: Tiene
+  en: Has
+- es: Total que puede pedir
+  en: Total it may ask for
+- es: Le falta
+  en: Still needs
+filas:
+- - A
+  - '3'
+  - '10'
+  - ?7
+- - B
+  - '2'
+  - '5'
+  - ?3
+- - C
+  - '1'
+  - '4'
+  - ?3
+- - D
+  - '4'
+  - '9'
+  - ?5
+- - es: ¿Seguro?
+    en: Safe?
+  - —
+  - —
+  - ?1
+casillas:
+- texto
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: Busca a quien le baste con lo libre; al acabar, devuelve lo suyo.
+  en: Look for one for whom what is free is enough; on finishing, it gives its own back.
+explicacion:
+  es: Con 3 acaba B (quedan 5), C (quedan 6), D (quedan 10) y A. Ver [[estado-seguro]].
+  en: With 3 B finishes (5 are left), C (6 are left), D (10 are left) and A. See [[estado-seguro]].

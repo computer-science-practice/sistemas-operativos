@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuatro-formas
+enunciado:
+  es: ¿Qué hace Linux con los interbloqueos entre los mutex de un programa?
+  en: What does Linux do about deadlocks among a program's mutexes?
+opciones:
+- texto:
+    es: Cierra el programa
+    en: It closes the program
+  porque:
+    es: Lo deja como está.
+    en: It leaves it as it is.
+- texto:
+    es: Quita un mutex a uno
+    en: It takes a mutex away from one
+  porque:
+    es: No se los quita.
+    en: It does not take them away.
+- texto:
+    es: Los ordena al cerrarlos
+    en: It orders them when locked
+  porque:
+    es: El orden lo pone quien programa.
+    en: The programmer sets the order.
+- texto:
+    es: 'Nada: es cosa del programa'
+    en: 'Nothing: it is up to the program'
+  correcta: true
+  porque:
+    es: Los hilos se quedan dormidos.
+    en: The threads stay asleep.
+pistas:
+- es: ¿Cuánto pueden durar parados?
+  en: How long can they stay stuck?
+explicacion:
+  es: Ver [[cuatro-formas]].
+  en: See [[cuatro-formas]].

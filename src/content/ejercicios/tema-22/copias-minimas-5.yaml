@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuatro-condiciones
+- recurso
+enunciado:
+  es: 4 hilos necesitan 3 búferes cada uno y los piden de uno en uno, sin soltar los que tienen. ¿Cuántos
+    búferes hacen falta, como mínimo, para que nunca se queden todos parados?
+  en: 4 threads need 3 buffers each and ask for them one at a time, without releasing those they have.
+    At least how many buffers are needed so that they never all get stuck?
+casillas:
+- respuesta: 9
+pistas:
+- es: Da a todos uno menos de los que necesitan. ¿Y si queda uno más?
+  en: Give each one fewer than it needs. What if one more is left?
+explicacion:
+  es: 4 · 2 + 1. Ver [[cuatro-condiciones]].
+  en: 4 · 2 + 1. See [[cuatro-condiciones]].

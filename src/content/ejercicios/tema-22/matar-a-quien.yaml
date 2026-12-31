@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-esta-atrapado
+- cuatro-formas
+enunciado:
+  es: P1 y P2 se esperan en círculo, y P3 espera algo que tiene P1. Solo se puede cancelar un proceso.
+    ¿Cuál **no** sirve de nada?
+  en: P1 and P2 wait for each other in a circle, and P3 waits for something P1 has. Only one process can
+    be cancelled. Which one is **no** use?
+opciones:
+- texto:
+    es: P2
+    en: P2
+  porque:
+    es: P1 sigue, y después P3.
+    en: P1 goes on, and then P3.
+- texto:
+    es: P1
+    en: P1
+  porque:
+    es: Suelta lo que piden P2 y P3.
+    en: It releases what P2 and P3 ask for.
+- texto:
+    es: Sirve cualquiera
+    en: Any of them is of use
+  porque:
+    es: P3 no lo tiene nadie esperando.
+    en: Nobody is waiting for P3.
+- texto:
+    es: P3
+    en: P3
+  correcta: true
+  porque:
+    es: No está en el círculo.
+    en: It is not in the circle.
+pistas:
+- es: Hay que romper el ciclo.
+  en: The cycle must be broken.
+explicacion:
+  es: Ver [[quien-esta-atrapado]].
+  en: See [[quien-esta-atrapado]].

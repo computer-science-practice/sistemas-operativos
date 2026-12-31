@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- interbloqueo
+- cuatro-condiciones
+enunciado:
+  es: Un hilo cierra un mutex normal y, sin soltarlo, llama a una función que lo cierra otra vez. ¿Qué
+    pasa?
+  en: A thread locks a normal mutex and, without releasing it, calls a function that locks it again. What
+    happens?
+opciones:
+- texto:
+    es: Se espera a sí mismo para siempre
+    en: It waits for itself forever
+  correcta: true
+  porque:
+    es: Un círculo de uno.
+    en: A circle of one.
+- texto:
+    es: El mutex se abre solo
+    en: The mutex opens by itself
+  porque:
+    es: Solo lo abre quien lo tiene.
+    en: Only its holder opens it.
+- texto:
+    es: La función se salta el cierre
+    en: The function skips the lock
+  porque:
+    es: No se salta nada.
+    en: Nothing is skipped.
+- texto:
+    es: Entra, porque el mutex es suyo
+    en: It gets in, because the mutex is its own
+  porque:
+    es: Uno normal no lo mira.
+    en: A normal one does not check.
+pistas:
+- es: ¿Quién tendría que soltarlo?
+  en: Who would have to release it?
+explicacion:
+  es: Ver [[interbloqueo]].
+  en: See [[interbloqueo]].

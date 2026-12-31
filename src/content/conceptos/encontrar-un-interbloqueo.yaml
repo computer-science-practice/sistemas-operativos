@@ -1,0 +1,6 @@
+nombre: { es: "Encontrar un interbloqueo", en: "Finding a deadlock" }
+tipo: metodo
+definicion:
+  es: "Mirar en qué llamada está parado cada hilo y quién tiene lo que pide."
+  en: "Look at which call each thread is stuck in and who has what it asks for."
+relacionados: [interbloqueo, ps]

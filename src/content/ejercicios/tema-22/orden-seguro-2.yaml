@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- estado-seguro
+enunciado:
+  es: Quedan 2 copias libres. A tiene 3 y puede llegar a 11; B tiene 2 y puede llegar a 5; C tiene 4 y
+    puede llegar a 5. Solo hay un orden en que pueden acabar todos. Escríbelo, con lo que queda libre
+    después de cada uno.
+  en: There are 2 copies free. A has 3 and may reach 11; B has 2 and may reach 5; C has 4 and may reach
+    5. There is only one order in which they can all finish. Write it, with what is free after each one.
+columnas:
+- es: Acaba
+  en: Finishes
+- es: Libres después
+  en: Free afterwards
+filas:
+- - ?C
+  - ?6
+- - ?B
+  - ?8
+- - ?A
+  - ?11
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada uno necesita su máximo menos lo que tiene. Al acabar devuelve lo que tenía.
+  en: Each needs its maximum minus what it has. On finishing it gives back what it had.
+explicacion:
+  es: Ver [[estado-seguro]].
+  en: See [[estado-seguro]].

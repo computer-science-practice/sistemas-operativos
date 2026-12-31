@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- siempre-el-mismo-orden
+enunciado:
+  es: Se pasa dinero de la cuenta `de` a la cuenta `a`. ¿Qué va en el hueco para que no haya interbloqueo?
+  en: Money goes from account `de` to account `a`. What goes in the gap so that there is no deadlock?
+figura:
+  codigo:
+    es: "pthread_mutex_t t[10];\n\nvoid cierra(int de, int a) {\n    int x = ____;\n    int y = de + a\
+      \ - x;\n    pthread_mutex_lock(&t[x]);\n    pthread_mutex_lock(&t[y]);\n}"
+    en: "pthread_mutex_t t[10];\n\nvoid cierra(int de, int a) {\n    int x = ____;\n    int y = de + a\
+      \ - x;\n    pthread_mutex_lock(&t[x]);\n    pthread_mutex_lock(&t[y]);\n}"
+opciones:
+- texto:
+    es: '`a`'
+    en: '`a`'
+  porque:
+    es: 'Es lo mismo al revés: también se cruzan.'
+    en: 'The same the other way round: they also cross.'
+- texto:
+    es: '`de`'
+    en: '`de`'
+  porque:
+    es: Con 3 → 7 y 7 → 3 van cruzados.
+    en: With 3 → 7 and 7 → 3 they are crossed.
+- texto:
+    es: '`de < a ? a : a`'
+    en: '`de < a ? a : a`'
+  porque:
+    es: Sale siempre `a`.
+    en: It is always `a`.
+- texto:
+    es: '`de < a ? de : a`'
+    en: '`de < a ? de : a`'
+  correcta: true
+  porque:
+    es: Primero, siempre la de número menor.
+    en: First, always the one with the lower number.
+pistas:
+- es: Prueba con 3 → 7 y con 7 → 3.
+  en: Try 3 → 7 and 7 → 3.
+explicacion:
+  es: Ver [[siempre-el-mismo-orden]].
+  en: See [[siempre-el-mismo-orden]].

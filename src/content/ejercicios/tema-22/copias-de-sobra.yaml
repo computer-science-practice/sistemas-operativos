@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuatro-condiciones
+- recurso
+enunciado:
+  es: Hay tantas copias que nadie tiene que esperar nunca. ¿Puede haber interbloqueo?
+  en: There are so many copies that nobody ever has to wait. Can there be a deadlock?
+opciones:
+- texto:
+    es: No, si hay más de cuatro copias
+    en: No, if there are more than four copies
+  porque:
+    es: El número depende de lo que se pida.
+    en: The number depends on what is asked for.
+- texto:
+    es: Sí, si se piden en distinto orden
+    en: Yes, if asked for in a different order
+  porque:
+    es: Nadie espera, sea cual sea el orden.
+    en: Nobody waits, whatever the order.
+- texto:
+    es: Sí, si nadie las suelta
+    en: Yes, if nobody releases them
+  porque:
+    es: Se gastan, pero hay para todos.
+    en: They are used up, but there are enough for all.
+- texto:
+    es: 'No: sin esperas no hay círculo'
+    en: 'No: without waits there is no circle'
+  correcta: true
+  porque:
+    es: Falta la espera en círculo.
+    en: The circular wait is missing.
+pistas:
+- es: ¿Quién espera a quién?
+  en: Who waits for whom?
+explicacion:
+  es: Ver [[cuatro-condiciones]].
+  en: See [[cuatro-condiciones]].

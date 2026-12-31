@@ -1,0 +1,6 @@
+nombre: { es: "Estado seguro", en: "Safe state" }
+tipo: metodo
+definicion:
+  es: "Hay un orden en que todos pueden acabar aunque pidan todo lo que les falta."
+  en: "There is an order in which all can finish even if they ask for everything they still need."
+relacionados: [seguro-o-interbloqueo]

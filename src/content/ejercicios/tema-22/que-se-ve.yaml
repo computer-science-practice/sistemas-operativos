@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interbloqueo
+enunciado:
+  es: ¿Qué se ve cuando un programa tiene un interbloqueo?
+  en: What do you see when a program has a deadlock?
+opciones:
+- texto:
+    es: Se queda quieto y no gasta procesador
+    en: It goes still and uses no processor time
+  correcta: true
+  porque:
+    es: Los hilos duermen.
+    en: The threads are asleep.
+- texto:
+    es: Se reinicia el ordenador
+    en: The computer restarts
+  porque:
+    es: Solo se para ese grupo.
+    en: Only that group stops.
+- texto:
+    es: Acaba con un mensaje de error
+    en: It ends with an error message
+  porque:
+    es: No hay ningún aviso.
+    en: There is no warning.
+- texto:
+    es: El procesador se pone al 100 %
+    en: The processor goes to 100%
+  porque:
+    es: Eso es una espera activa.
+    en: That is busy waiting.
+pistas:
+- es: ¿Qué hace un hilo que espera un mutex?
+  en: What does a thread waiting for a mutex do?
+explicacion:
+  es: Ver [[interbloqueo]].
+  en: See [[interbloqueo]].

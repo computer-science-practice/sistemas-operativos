@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- seguro-o-interbloqueo
+enunciado:
+  es: ¿Por qué se usa poco el algoritmo del banquero?
+  en: Why is the banker's algorithm little used?
+opciones:
+- texto:
+    es: No se sabe cuánto pedirá cada uno
+    en: How much each will ask for is unknown
+  correcta: true
+  porque:
+    es: Y sin eso no se puede calcular.
+    en: And without that it cannot be worked out.
+- texto:
+    es: No llega a evitar los interbloqueos
+    en: It does not really avoid deadlocks
+  porque:
+    es: Sí los evita.
+    en: It does avoid them.
+- texto:
+    es: Solo vale con una copia
+    en: It only works with one copy
+  porque:
+    es: Está pensado para varias.
+    en: It is meant for several.
+- texto:
+    es: Solo vale con dos procesos
+    en: It only works with two processes
+  porque:
+    es: Vale con los que sean.
+    en: It works with any number.
+pistas:
+- es: ¿Qué dato pide la tabla para cada proceso?
+  en: What figure does the table need for each process?
+explicacion:
+  es: Ver [[seguro-o-interbloqueo]].
+  en: See [[seguro-o-interbloqueo]].

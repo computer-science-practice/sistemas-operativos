@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- siempre-el-mismo-orden
+enunciado:
+  es: Los mutex se cierran de menor a mayor. Un hilo tiene el 5 y descubre que necesita el 2. ¿Qué hace?
+  en: Mutexes are locked from lowest to highest. A thread holds 5 and finds it needs 2. What does it do?
+opciones:
+- texto:
+    es: Cierra el 2, que está antes
+    en: It locks 2, which goes first
+  porque:
+    es: 'Rompe el orden: puede cruzarse.'
+    en: 'It breaks the order: it may cross.'
+- texto:
+    es: Cambia el número del 5
+    en: It changes the number of 5
+  porque:
+    es: Los demás usan el de siempre.
+    en: The others use the usual one.
+- texto:
+    es: Cierra el 2 si hay prisa
+    en: It locks 2 if in a hurry
+  porque:
+    es: La regla no tiene excepciones.
+    en: The rule has no exceptions.
+- texto:
+    es: Suelta el 5 y cierra el 2 y el 5
+    en: It releases 5 and locks 2 and 5
+  correcta: true
+  porque:
+    es: Así respeta el orden.
+    en: That keeps the order.
+pistas:
+- es: Nunca se pide uno menor que los que se tienen.
+  en: You never ask for one lower than those you hold.
+explicacion:
+  es: Ver [[siempre-el-mismo-orden]].
+  en: See [[siempre-el-mismo-orden]].

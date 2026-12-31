@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- cuatro-condiciones
+enunciado:
+  es: ¿Qué condición se ve en cada frase? Escribe E (exclusión mutua), T (tener y esperar), Q (sin quitar)
+    o C (espera en círculo).
+  en: Which condition is seen in each sentence? Write E (mutual exclusion), T (hold and wait), Q (no pre-emption)
+    or C (circular wait).
+columnas:
+- es: Frase
+  en: Sentence
+- es: Condición
+  en: Condition
+filas:
+- - es: El micrófono solo lo usa uno a la vez
+    en: Only one uses the microphone at a time
+  - ?E
+- - es: Ana espera a Leo, y Leo, a Ana
+    en: Ana waits for Leo, and Leo, for Ana
+  - ?C
+- - es: Ana no suelta el estudio mientras pide el micrófono
+    en: Ana keeps the studio while asking for the microphone
+  - ?T
+- - es: Nadie puede echar a Ana del estudio
+    en: Nobody can throw Ana out of the studio
+  - ?Q
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Mira la tabla de las cuatro condiciones.
+  en: Look at the table of the four conditions.
+explicacion:
+  es: Ver [[cuatro-condiciones]].
+  en: See [[cuatro-condiciones]].

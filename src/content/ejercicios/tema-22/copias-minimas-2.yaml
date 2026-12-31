@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cuatro-condiciones
+- recurso
+enunciado:
+  es: 5 procesos necesitan 3 copias iguales cada uno y las piden de una en una. ¿Cuántas copias tiene
+    que haber, como mínimo, para que no pueda haber interbloqueo?
+  en: 5 processes need 3 identical copies each and ask for them one at a time. At least how many copies
+    must there be so that there can be no deadlock?
+casillas:
+- respuesta: 11
+pistas:
+- es: 'El peor caso: a todos les falta una.'
+  en: 'The worst case: they are all missing one.'
+explicacion:
+  es: 5 · 2 + 1. Ver [[cuatro-condiciones]].
+  en: 5 · 2 + 1. See [[cuatro-condiciones]].

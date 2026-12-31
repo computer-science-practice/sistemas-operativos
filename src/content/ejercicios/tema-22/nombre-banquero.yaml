@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- seguro-o-interbloqueo
+enunciado:
+  es: ¿Cómo se llama el algoritmo que solo da un recurso si el estado sigue siendo seguro? Es un oficio.
+  en: What is the name of the algorithm that only gives a resource if the state stays safe? It is a job.
+respuestas:
+  es:
+  - banquero | del banquero | algoritmo del banquero | el banquero
+  en:
+  - banker | banker's | banker's algorithm | the banker's algorithm
+pistas:
+- es: Presta dinero solo si después puede atender a todos.
+  en: Lends money only if everyone can still be served afterwards.
+explicacion:
+  es: Ver [[seguro-o-interbloqueo]].
+  en: See [[seguro-o-interbloqueo]].

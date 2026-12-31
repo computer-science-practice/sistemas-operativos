@@ -1,0 +1,7 @@
+nombre: { es: "Grafo de esperas", en: "Wait graph" }
+tipo: definicion
+definicion:
+  es: "Dibujo de quién tiene cada recurso y quién lo pide."
+  en: "Drawing of who has each resource and who is asking for it."
+alias: { es: ["grafo de asignación de recursos"], en: ["resource allocation graph"] }
+relacionados: [buscar-el-ciclo]

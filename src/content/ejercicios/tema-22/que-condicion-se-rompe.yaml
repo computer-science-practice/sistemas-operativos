@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cuatro-condiciones
+- siempre-el-mismo-orden
+- todo-o-nada
+- soltar-y-volver-a-probar
+enunciado:
+  es: ¿Qué condición rompe cada solución? Escribe E (exclusión mutua), T (tener y esperar), Q (sin quitar)
+    o C (espera en círculo).
+  en: Which condition does each solution break? Write E (mutual exclusion), T (hold and wait), Q (no pre-emption)
+    or C (circular wait).
+columnas:
+- es: Solución
+  en: Solution
+- es: Rompe
+  en: Breaks
+filas:
+- - es: Numerar los mutex y cerrarlos de menor a mayor
+    en: Number the mutexes and lock them from lowest to highest
+  - ?C
+- - es: Pedir todo de una vez
+    en: Ask for everything at once
+  - ?T
+- - es: Soltar el primero si no se consigue el segundo
+    en: Release the first if the second is not obtained
+  - ?Q
+- - es: Que cada uno tenga su propia copia
+    en: Let each have its own copy
+  - ?E
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Qué deja de ser verdad con cada una?
+  en: What stops being true with each one?
+explicacion:
+  es: Ver [[cuatro-condiciones]].
+  en: See [[cuatro-condiciones]].

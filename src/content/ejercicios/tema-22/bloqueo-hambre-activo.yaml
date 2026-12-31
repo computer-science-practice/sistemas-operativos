@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- bloqueo-activo
+- interbloqueo
+enunciado:
+  es: ¿Qué pasa en cada caso? Escribe I (interbloqueo), A (bloqueo activo) o H (hambre).
+  en: What is happening in each case? Write I (deadlock), A (livelock) or H (starvation).
+columnas:
+- es: Caso
+  en: Case
+- es: ¿Qué es?
+  en: What is it?
+filas:
+- - es: Dos hilos duermen, cada uno esperando el mutex del otro
+    en: Two threads sleep, each waiting for the other's mutex
+  - ?I
+- - es: Dos hilos sueltan y vuelven a coger a la vez, sin parar
+    en: Two threads release and take again at the same time, endlessly
+  - ?A
+- - es: Un hilo no entra nunca porque siempre pasan otros antes
+    en: One thread never gets in because others always go first
+  - ?H
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Duermen? ¿Avanza alguien?
+  en: Are they asleep? Does anyone get anywhere?
+explicacion:
+  es: Ver [[bloqueo-activo]].
+  en: See [[bloqueo-activo]].

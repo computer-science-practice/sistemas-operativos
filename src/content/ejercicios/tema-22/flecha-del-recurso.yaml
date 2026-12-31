@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grafo-de-esperas
+enunciado:
+  es: En el dibujo, una flecha va del recurso A al proceso P. ¿Qué quiere decir?
+  en: In the drawing, an arrow goes from resource A to process P. What does it mean?
+opciones:
+- texto:
+    es: P tiene A
+    en: P has A
+  correcta: true
+  porque:
+    es: Del recurso al proceso, lo tiene.
+    en: From the resource to the process, it has it.
+- texto:
+    es: P pide A
+    en: P asks for A
+  porque:
+    es: Esa va al revés.
+    en: That one goes the other way.
+- texto:
+    es: A espera a P
+    en: A waits for P
+  porque:
+    es: Los recursos no esperan.
+    en: Resources do not wait.
+- texto:
+    es: P ha soltado A
+    en: P has released A
+  porque:
+    es: Entonces no habría flecha.
+    en: Then there would be no arrow.
+pistas:
+- es: La que pide sale del proceso.
+  en: The asking one leaves the process.
+explicacion:
+  es: Ver [[grafo-de-esperas]].
+  en: See [[grafo-de-esperas]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloqueo-activo
+- encontrar-un-interbloqueo
+enunciado:
+  es: Un programa no avanza y gasta el 100 % de un procesador. ¿Qué se puede descartar?
+  en: A program gets nowhere and uses 100% of a processor. What can be ruled out?
+opciones:
+- texto:
+    es: Que todos estén en interbloqueo
+    en: That all are in a deadlock
+  correcta: true
+  porque:
+    es: Dormirían.
+    en: They would be asleep.
+- texto:
+    es: Que haya una espera activa
+    en: That there is busy waiting
+  porque:
+    es: También encaja.
+    en: It also fits.
+- texto:
+    es: Que haya un bucle sin fin
+    en: That there is an endless loop
+  porque:
+    es: También encaja.
+    en: It also fits.
+- texto:
+    es: Que haya un bloqueo activo
+    en: That there is a livelock
+  porque:
+    es: 'Encaja: se mueve sin avanzar.'
+    en: 'It fits: it moves without getting anywhere.'
+pistas:
+- es: ¿Gasta procesador un hilo dormido?
+  en: Does a sleeping thread use processor time?
+explicacion:
+  es: Ver [[bloqueo-activo]].
+  en: See [[bloqueo-activo]].

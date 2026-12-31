@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recurso
+- interbloqueo
+enunciado:
+  es: Un hilo tiene cerrado un mutex y otro hilo del mismo proceso llama a `fork`. En el hijo solo existe
+    el hilo que llamó. ¿Qué pasa si el hijo cierra ese mutex?
+  en: One thread holds a mutex and another thread of the same process calls `fork`. In the child only
+    the calling thread exists. What happens if the child locks that mutex?
+opciones:
+- texto:
+    es: 'Espera para siempre: quien lo tenía no está'
+    en: 'It waits forever: its holder is not there'
+  correcta: true
+  porque:
+    es: El mutex se copió cerrado.
+    en: The mutex was copied locked.
+- texto:
+    es: Espera a que lo suelte el padre
+    en: It waits for the parent to release it
+  porque:
+    es: Son dos copias distintas.
+    en: They are two different copies.
+- texto:
+    es: El hijo termina con un error
+    en: The child ends with an error
+  porque:
+    es: '`lock` no lo sabe.'
+    en: '`lock` does not know.'
+- texto:
+    es: 'Lo cierra: en el hijo todo empieza abierto'
+    en: 'It locks it: in the child everything starts unlocked'
+  porque:
+    es: La memoria se copia tal cual.
+    en: Memory is copied as it is.
+pistas:
+- es: ¿Qué se copia al hacer `fork`?
+  en: What is copied on `fork`?
+explicacion:
+  es: Ver [[interbloqueo]].
+  en: See [[interbloqueo]].

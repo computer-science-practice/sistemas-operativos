@@ -46,5 +46,5 @@ A full explanation of each topic in the subject.
 19. [Race conditions and mutual exclusion](tema-19/)
 20. [Semaphores](tema-20/)
 21. [Mutexes, condition variables and classic problems](tema-21/)
-22. Deadlocks
+22. [Deadlocks](tema-22/)
 23. Shared memory and messages

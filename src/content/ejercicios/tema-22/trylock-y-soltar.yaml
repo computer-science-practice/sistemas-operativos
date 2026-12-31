@@ -1,0 +1,34 @@
+tipo: muestra
+dificultad: alta
+conceptos:
+- soltar-y-volver-a-probar
+enunciado:
+  es: ¿Qué escribe este programa?
+  en: What does this program write?
+salida: '300'
+figura:
+  codigo:
+    es: "pthread_mutex_t a = PTHREAD_MUTEX_INITIALIZER, b = PTHREAD_MUTEX_INITIALIZER;\nint x = 0;\n\n\
+      void coge(pthread_mutex_t *p, pthread_mutex_t *q) {\n    pthread_mutex_lock(p);\n    while (pthread_mutex_trylock(q)\
+      \ != 0) {\n        pthread_mutex_unlock(p);\n        usleep(100);\n        pthread_mutex_lock(p);\n\
+      \    }\n}\n\nvoid *f(void *arg) {\n    int *n = arg;\n    for (int i = 0; i < 100; i++) {\n    \
+      \    if (*n == 1)\n            coge(&a, &b);\n        else\n            coge(&b, &a);\n        x\
+      \ += *n;\n        pthread_mutex_unlock(&a);\n        pthread_mutex_unlock(&b);\n    }\n    return\
+      \ NULL;\n}\n\nint main(void) {\n    pthread_t h, k;\n    int uno = 1, dos = 2;\n    pthread_create(&h,\
+      \ NULL, f, &uno);\n    pthread_create(&k, NULL, f, &dos);\n    pthread_join(h, NULL);\n    pthread_join(k,\
+      \ NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+    en: "pthread_mutex_t a = PTHREAD_MUTEX_INITIALIZER, b = PTHREAD_MUTEX_INITIALIZER;\nint x = 0;\n\n\
+      void coge(pthread_mutex_t *p, pthread_mutex_t *q) {\n    pthread_mutex_lock(p);\n    while (pthread_mutex_trylock(q)\
+      \ != 0) {\n        pthread_mutex_unlock(p);\n        usleep(100);\n        pthread_mutex_lock(p);\n\
+      \    }\n}\n\nvoid *f(void *arg) {\n    int *n = arg;\n    for (int i = 0; i < 100; i++) {\n    \
+      \    if (*n == 1)\n            coge(&a, &b);\n        else\n            coge(&b, &a);\n        x\
+      \ += *n;\n        pthread_mutex_unlock(&a);\n        pthread_mutex_unlock(&b);\n    }\n    return\
+      \ NULL;\n}\n\nint main(void) {\n    pthread_t h, k;\n    int uno = 1, dos = 2;\n    pthread_create(&h,\
+      \ NULL, f, &uno);\n    pthread_create(&k, NULL, f, &dos);\n    pthread_join(h, NULL);\n    pthread_join(k,\
+      \ NULL);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+pistas:
+- es: Van cruzados, pero nadie espera teniendo uno.
+  en: They are crossed, but nobody waits while holding one.
+explicacion:
+  es: 100 · 1 + 100 · 2, sin quedarse parados. Ver [[soltar-y-volver-a-probar]].
+  en: 100 · 1 + 100 · 2, without getting stuck. See [[soltar-y-volver-a-probar]].

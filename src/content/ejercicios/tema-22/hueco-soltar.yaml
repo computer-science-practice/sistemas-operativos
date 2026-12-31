@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- soltar-y-volver-a-probar
+enunciado:
+  es: El otro hilo hace lo mismo empezando por `b`. ¿Qué va en el hueco?
+  en: The other thread does the same starting with `b`. What goes in the gap?
+figura:
+  codigo:
+    es: "pthread_mutex_t a = PTHREAD_MUTEX_INITIALIZER, b = PTHREAD_MUTEX_INITIALIZER;\nint x = 0;\n\n\
+      void coge(void) {\n    pthread_mutex_lock(&a);\n    while (pthread_mutex_trylock(&b) != 0) {\n \
+      \       ____\n        usleep(rand() % 1000);\n        pthread_mutex_lock(&a);\n    }\n}"
+    en: "pthread_mutex_t a = PTHREAD_MUTEX_INITIALIZER, b = PTHREAD_MUTEX_INITIALIZER;\nint x = 0;\n\n\
+      void coge(void) {\n    pthread_mutex_lock(&a);\n    while (pthread_mutex_trylock(&b) != 0) {\n \
+      \       ____\n        usleep(rand() % 1000);\n        pthread_mutex_lock(&a);\n    }\n}"
+opciones:
+- texto:
+    es: '`pthread_mutex_unlock(&b);`'
+    en: '`pthread_mutex_unlock(&b);`'
+  porque:
+    es: '`b` no lo tiene.'
+    en: It does not hold `b`.
+- texto:
+    es: '`pthread_mutex_lock(&b);`'
+    en: '`pthread_mutex_lock(&b);`'
+  porque:
+    es: Esperaría teniendo `a`.
+    en: It would wait while holding `a`.
+- texto:
+    es: '`pthread_mutex_trylock(&a);`'
+    en: '`pthread_mutex_trylock(&a);`'
+  porque:
+    es: '`a` ya es suyo; no suelta nada.'
+    en: '`a` is already its own; it releases nothing.'
+- texto:
+    es: '`pthread_mutex_unlock(&a);`'
+    en: '`pthread_mutex_unlock(&a);`'
+  correcta: true
+  porque:
+    es: No espera teniendo `a`.
+    en: It does not wait while holding `a`.
+pistas:
+- es: ¿Qué tiene que devolver antes de esperar?
+  en: What must it give back before waiting?
+explicacion:
+  es: Ver [[soltar-y-volver-a-probar]].
+  en: See [[soltar-y-volver-a-probar]].

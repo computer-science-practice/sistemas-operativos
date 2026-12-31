@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-el-ciclo
+enunciado:
+  es: Hay un ciclo, pero uno de los recursos tiene dos copias. ¿Cuándo se puede salir?
+  en: There is a cycle, but one of the resources has two copies. When can it be got out of?
+opciones:
+- texto:
+    es: 'Nunca: un ciclo es un interbloqueo'
+    en: 'Never: a cycle is a deadlock'
+  porque:
+    es: Eso, con una sola copia.
+    en: That is with a single copy.
+- texto:
+    es: Si quien tiene la otra puede acabar
+    en: If the holder of the other can finish
+  correcta: true
+  porque:
+    es: La soltará.
+    en: It will release it.
+- texto:
+    es: Siempre que haya más de una copia
+    en: Whenever there is more than one copy
+  porque:
+    es: Sus dueños pueden estar también atrapados.
+    en: Their holders may be trapped too.
+- texto:
+    es: Solo si se mata a un proceso
+    en: Only if a process is killed
+  porque:
+    es: Puede no hacer falta.
+    en: It may not be needed.
+pistas:
+- es: Mira quién tiene la segunda copia.
+  en: See who has the second copy.
+explicacion:
+  es: Ver [[buscar-el-ciclo]].
+  en: See [[buscar-el-ciclo]].

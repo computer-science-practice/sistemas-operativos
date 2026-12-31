@@ -1,0 +1,7 @@
+nombre: { es: "Interbloqueo", en: "Deadlock" }
+tipo: definicion
+definicion:
+  es: "Un grupo de procesos se espera en círculo y ninguno puede seguir."
+  en: "A group of processes wait for each other in a circle and none can go on."
+alias: { es: ["deadlock, abrazo mortal"], en: ["deadlock"] }
+relacionados: [cuatro-condiciones, filosofos, bloqueo-activo]

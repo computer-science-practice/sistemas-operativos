@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- seguro-o-interbloqueo
+enunciado:
+  es: Un estado no es seguro y, sin embargo, todos los procesos acaban. ¿Cómo puede ser?
+  en: A state is not safe and yet all the processes finish. How can that be?
+opciones:
+- texto:
+    es: El estado estaba mal calculado
+    en: The state was worked out wrongly
+  porque:
+    es: Puede estar bien.
+    en: It may be right.
+- texto:
+    es: El banquero quitó copias a uno
+    en: The banker took copies from one
+  porque:
+    es: No quita nada.
+    en: It takes nothing away.
+- texto:
+    es: Alguno no pidió todo lo que podía pedir
+    en: Some did not ask for all they might
+  correcta: true
+  porque:
+    es: El máximo es un "como mucho".
+    en: The maximum is an "at most".
+- texto:
+    es: Aparecieron copias nuevas
+    en: New copies appeared
+  porque:
+    es: No hace falta.
+    en: That is not needed.
+pistas:
+- es: ¿Qué se supone de cada proceso al hacer la cuenta?
+  en: What is assumed about each process when working it out?
+explicacion:
+  es: Ver [[seguro-o-interbloqueo]].
+  en: See [[seguro-o-interbloqueo]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- todo-o-nada
+enunciado:
+  es: ¿Qué pega tiene pedirlo todo de una vez?
+  en: What is the drawback of asking for everything at once?
+opciones:
+- texto:
+    es: Se gasta mucho procesador
+    en: A lot of processor time is used
+  porque:
+    es: Se puede esperar dormido.
+    en: You can wait asleep.
+- texto:
+    es: Puede haber espera en círculo
+    en: There may be a circular wait
+  porque:
+    es: 'No: nadie espera teniendo algo.'
+    en: 'No: nobody waits while holding something.'
+- texto:
+    es: Hay que numerar los recursos
+    en: The resources have to be numbered
+  porque:
+    es: Eso es la otra solución.
+    en: That is the other solution.
+- texto:
+    es: Se tienen cosas que aún no se usan
+    en: You hold things not used yet
+  correcta: true
+  porque:
+    es: Y otros las esperan.
+    en: And others wait for them.
+pistas:
+- es: Ana coge el estudio y el micrófono, y el micrófono lo usa al final.
+  en: Ana takes the studio and the microphone, and uses the microphone at the end.
+explicacion:
+  es: Ver [[todo-o-nada]].
+  en: See [[todo-o-nada]].
